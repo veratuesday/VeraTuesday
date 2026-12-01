@@ -425,3 +425,90 @@ table.border-none:has(#lblPackLeaderTitle) {
     }
   }
 }
+
+/* =========================================================
+   DEN BUTTONS (Pack Dynasty, Overview, Breeding, ...)
+   Images removed; each card becomes a labeled database-style
+   button. 6 in a row on computers, 3 per row on phones.
+   ========================================================= */
+#denCards {
+  --accent: #e6e6e6;
+  --accent-dim: #5a5a5a;
+  --box: #424242;
+  --box-edge: #1d1d1f;
+  --label: #b3b3b3;
+  --mono: "Consolas", "Courier New", monospace;
+
+  counter-reset: denbtn;
+  row-gap: 8px;
+  margin-top: 10px;
+
+  /* header line above the buttons */
+  &::before {
+    content: "DEN ACCESS // SELECT MODULE";
+    flex: 0 0 100%;
+    padding: 0 5px 4px;
+    margin-bottom: 2px;
+    font-family: var(--mono); font-size: 10px; letter-spacing: .3em;
+    color: var(--accent); opacity: .8;
+    border-bottom: 1px solid var(--accent-dim);
+  }
+
+  /* columns: 6 per row on computers, 3 on phones */
+  & > div {
+    flex: 1 1 0; max-width: none; min-width: 0;
+  }
+  @media (max-width: 767px) {
+    & > div { flex: 0 0 33.333%; max-width: 33.333%; }
+    & .card-header b { white-space: normal !important; letter-spacing: .1em !important; }  /* let long labels wrap */
+  }
+
+  & a { display: block; text-decoration: none; }
+
+  & .card {
+    counter-increment: denbtn;
+    margin: 0 !important;
+    height: 100%;
+    background: var(--box) !important;
+    border: 1px solid var(--box-edge) !important;
+    border-left: 2px solid var(--accent-dim) !important;
+    border-radius: 2px !important;
+    transition: background .15s, border-color .15s;
+  }
+  & .card-img-top { display: none !important; }   /* remove the pictures */
+
+  & .card-header {
+    position: static !important;
+    width: auto !important;
+    padding: 8px 8px 9px !important;
+    background: none !important;
+    backdrop-filter: none !important;
+    border: 0 !important; border-radius: 0 !important;
+    text-align: left;
+    font-family: var(--mono);
+    color: #fff;
+  }
+  /* index number above each label: 01, 02, ... */
+  & .card-header::before {
+    content: counter(denbtn, decimal-leading-zero);
+    display: block;
+    font-size: 9px; letter-spacing: .25em; color: var(--label);
+    margin-bottom: 2px;
+  }
+  & .card-header b {
+    font-weight: normal;
+    font-size: 11px; letter-spacing: .15em; text-transform: uppercase;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    display: block;
+  }
+
+  /* hover / tap: invert to white */
+  & a:hover .card,
+  & a:focus-visible .card {
+    background: var(--accent) !important;
+    border-left-color: var(--accent) !important;
+  }
+  & a:hover .card-header,
+  & a:focus-visible .card-header,
+  & a:hover .card-header::before { color: #1d1d1f; }
+}
