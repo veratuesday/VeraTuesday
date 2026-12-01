@@ -242,4 +242,3 @@ table[data-cave-key] > tbody[style*="none"] > tr:has(> td.bottom) {
 table[data-cave-key] > tbody[style*="none"] .row-eq-height::after {
   display: none;
 }
-}
