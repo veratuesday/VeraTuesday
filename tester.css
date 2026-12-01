@@ -512,3 +512,70 @@ table.border-none:has(#lblPackLeaderTitle) {
   & a:focus-visible .card-header,
   & a:hover .card-header::before { color: #1d1d1f; }
 }
+
+/* =========================================================
+   PAGE LAYOUT (computers only, 992px and wider)
+   - The page is wider, so the den gets more of the screen.
+   - The sidebar moves to the top as a row of cards.
+   Phones keep Wolvden's normal layout (sidebar at the bottom).
+   ========================================================= */
+@media (min-width: 992px) {
+  /* wider page: up to 1700px, or 94% of the window */
+  body > .container {
+    max-width: min(1700px, 94vw) !important;
+  }
+
+  /* main + sidebar stacked: sidebar on top, den below, both full width */
+  body > .container > .row { flex-direction: column; }
+  #main,
+  #sidebar {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  #sidebar { order: 1 !important; }
+  #main    { order: 2 !important; }
+
+  /* breadcrumb bar spans the full width too */
+  #header .breadcrumb { flex: 0 0 100%; max-width: 100%; }
+
+  /* sidebar: one row of equal-height cards (wraps if the window is narrow) */
+  #sidebar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  #sidebar > .multi-column,
+  #sidebar > .no-gutters { display: contents; }
+  #sidebar > .no-gutters > br { display: none; }
+
+  #sidebar .card {
+    flex: 1 1 170px;
+    min-width: 0;
+    height: 230px;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  #sidebar .card > .card-body { overflow-y: auto; }   /* long cards scroll inside */
+  #sidebar .card.d-lg-none { display: none !important; }  /* phone-only card stays hidden */
+
+  /* leader card: smaller headshot so the date fits beside it */
+  #sidebar #card-user .w-50 img[width="100"] { width: 70px; height: 70px; }
+
+  /* chat box gets double width, and stays in the row */
+  #sidebar #card-chat { flex: 2 1 340px; order: 0 !important; }
+  #sidebar #card-chat .card-body { overflow: hidden; }
+  #fraSidebarChat iframe { height: 165px !important; }
+
+  /* Report a Bug button: small, at the end of the row */
+  #sidebar > .no-gutters > form {
+    flex: 0 0 100%; order: 99;
+    margin: 0 !important;
+    text-align: right;
+    & .btn { margin: 0 !important; padding: 2px 10px; font-size: 12px; }
+  }
+}
