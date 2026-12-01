@@ -318,6 +318,9 @@ table.border-none:has(#lblPackLeaderTitle) {
   --feat-h: calc(var(--feat-w) / var(--feat-ratio));
   --feat-gap: 32px;
 
+  /* banner height grows with the screen: at least 380px, at most 580px */
+  --banner-h: clamp(380px, 30vw, 580px);
+
   display: block;
   margin-top: 1.2rem !important;
   background: none !important;
@@ -325,7 +328,7 @@ table.border-none:has(#lblPackLeaderTitle) {
   & > tbody {
     display: grid;
     grid-template-columns: 1fr 280px;
-    grid-template-rows: 400px;
+    grid-template-rows: var(--banner-h);
     border: 1px solid var(--edge);
     outline: 1px solid var(--bone-faint);
     outline-offset: 4px;
@@ -355,7 +358,7 @@ table.border-none:has(#lblPackLeaderTitle) {
   /* the pack leader (mirrored, bottom of the image kept in view) */
   & .card-img-top {
     grid-area: 1 / 1 / 2 / 3; z-index: 1;
-    width: 100%; height: 400px;
+    width: 100%; height: var(--banner-h);
     object-position: -99999px 0;
     background: var(--lead-img) no-repeat center bottom / cover;
     transform: scaleX(-1);
@@ -516,9 +519,20 @@ table.border-none:has(#lblPackLeaderTitle) {
     font-family: var(--f-display); font-size: 12px; letter-spacing: .3em; text-transform: uppercase;
     color: var(--bone-dim);
   }
-  & > div { flex: 1 1 0; max-width: none; min-width: 0; }
+  /* force all six to show: one row on computers, two rows of three on phones */
+  display: flex !important;
+  flex-wrap: wrap !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  & > div {
+    display: block !important;
+    flex: 1 1 0 !important;
+    max-width: none !important;
+    min-width: 0;
+  }
   @media (max-width: 767px) {
-    & > div { flex: 0 0 33.333%; max-width: 33.333%; }
+    & > div { flex: 0 0 33.333% !important; max-width: 33.333% !important; }
   }
 
   & a { display: block; text-decoration: none !important; }
@@ -604,8 +618,16 @@ table.table[data-cave-key] th.top a.h4::before {
   color: var(--blood-hi);
 }
 
-/* Expand / Collapse */
+/* Expand / Collapse (forced visible, kept on the right) */
+table.table[data-cave-key] th.top .floatright {
+  display: block !important;
+  float: right !important;
+  visibility: visible !important;
+}
 table.table[data-cave-key] .collapseCave {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
   background: transparent !important;
   border: 1px solid var(--bone-dim) !important;
   border-radius: 0 !important;
@@ -811,7 +833,11 @@ table.table[data-cave-key] td.bottom {
   & .card-body > a:first-child > img {
     display: block;
     width: 100%;
-    height: 150px;
+    /* height follows the card's width (16:10), between 160px and 380px */
+    height: auto;
+    aspect-ratio: 16 / 10;
+    min-height: 160px;
+    max-height: 380px;
     padding: 0 !important;
     object-fit: cover;
     background-position: center;
