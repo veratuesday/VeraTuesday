@@ -221,12 +221,12 @@ table[data-cave-key] > tbody[style*="none"] > tr:has(> td.bottom) {
 }
 .form-row.row-eq-height > div:has(a[href="/wolf/18531674"] > img) .card-body > a:first-child > img {
   object-position: -99999px 0;
-	background-position: center 50%;
+	background-position: center 30%;
   background-image: url("https://wolf.wolvden.com/f/ed/4e/ad/ed4ead8e51db3ec9a8e4358cc42068fb32abc22e.18531674.1796146814.png");
 }
 .form-row.row-eq-height > div:has(a[href="/wolf/18718497"] > img) .card-body > a:first-child > img {
   object-position: -99999px 0;
-	background-position: center 50%;
+	background-position: center 30%;
   background-image: url("https://wolf.wolvden.com/f/81/46/b8/8146b87bc570ff04bb21a738181fe41031b73528.18718497.1796146952.png");
 }
 	
