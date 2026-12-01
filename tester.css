@@ -285,7 +285,7 @@ table.border-none:has(#lblPackLeaderTitle) {
   & .featured-wolf form,
   & .floatright { display: none !important; }
 
-  /* ---- backdrop: dark gradient + faint scanlines + bottom fade ---- */
+  /* ---- backdrop: dark gradient + bottom fade ---- */
   & > tbody::before {
     content: ""; grid-area: 1 / 1 / 2 / 3;
     background:
@@ -294,9 +294,7 @@ table.border-none:has(#lblPackLeaderTitle) {
   }
   & > tbody::after {
     content: ""; grid-area: 1 / 1 / 2 / 3; z-index: 2; pointer-events: none;
-    background:
-      repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px),
-      linear-gradient(180deg, transparent 50%, rgba(29,29,31,.85) 100%);
+    background: linear-gradient(180deg, transparent 50%, rgba(29,29,31,.85) 100%);
   }
 
   /* ---- pack leader fills the banner ---- */
