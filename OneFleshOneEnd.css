@@ -1,0 +1,1039 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap");
+
+/* =====================================================================
+   ONE FLESH, ONE END
+   A bone-and-necromancy theme for THE EMPEROR's den.
+
+   Sections
+     1.  Palette & fonts        (change colours here)
+     2.  Page & background
+     3.  Top menu, breadcrumb, tabs
+     4.  Title & notices
+     5.  Wide layout + sidebar row (computers only)
+     6.  Sidebar cards
+     7.  Leader banner
+     8.  Den buttons
+     9.  Caves
+     10. Wolf cards
+     11. Featured wolves          (ID LISTS live here)
+     12. Collapsed caves keep their featured wolves
+     13. Pups section
+     14. Custom featured images   (one block per wolf)
+     15. Grove services, den options, footer
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. PALETTE & FONTS
+   ===================================================================== */
+:root {
+  --bone:        #e9e0cb;   /* main text, outlines */
+  --bone-dim:    #b3a78c;   /* labels, quieter text */
+  --bone-faint:  rgba(233, 224, 203, .18);  /* hairlines */
+  --ink:         #0d0b0a;   /* deepest black */
+  --char:        #161210;   /* page panels */
+  --panel:       #1e1916;   /* cards */
+  --panel-2:     #262019;   /* raised parts */
+  --edge:        #3b3129;   /* borders */
+  --blood:       #8e1b1d;   /* accent */
+  --blood-hi:    #c23a33;   /* bright accent / hover */
+
+  --f-display: "Cinzel", "Trajan Pro", Georgia, serif;          /* engraved capitals */
+  --f-text:    "Cormorant Garamond", Garamond, Georgia, serif;   /* body text */
+}
+
+
+/* =====================================================================
+   2. PAGE & BACKGROUND
+   Candle-lit black with a faint drift of grave dust.
+   ===================================================================== */
+body {
+  background-color: var(--ink) !important;
+  background-image:
+    radial-gradient(ellipse at 50% -10%, rgba(142, 27, 29, .16), transparent 55%),
+    radial-gradient(ellipse at 50% 110%, rgba(233, 224, 203, .06), transparent 60%),
+    radial-gradient(rgba(233, 224, 203, .05) 1px, transparent 1.5px),
+    radial-gradient(rgba(233, 224, 203, .035) 1px, transparent 1.5px) !important;
+  background-size: 100% 100%, 100% 100%, 37px 37px, 53px 53px !important;
+  background-position: 0 0, 0 0, 0 0, 19px 11px !important;
+  background-attachment: fixed !important;
+  color: var(--bone);
+  font-family: var(--f-text);
+}
+#main, #sidebar { background: none !important; }
+
+#main a:not(.btn) { color: var(--bone); transition: color .2s, text-shadow .2s; }
+#main a:not(.btn):hover { color: #fff; text-decoration: none; text-shadow: 0 0 8px rgba(194, 58, 51, .7); }
+
+::selection { background: var(--blood); color: var(--bone); }
+
+
+/* =====================================================================
+   3. TOP MENU, BREADCRUMB, TABS
+   ===================================================================== */
+#header .navbar-main {
+  background: linear-gradient(180deg, #120f0d, var(--ink)) !important;
+  border-bottom: 1px solid var(--edge);
+}
+#header .navbar-main .nav-link {
+  font-family: var(--f-display);
+  font-size: 13px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--bone-dim) !important;
+  transition: color .2s, text-shadow .2s;
+}
+#header .navbar-main .nav-link .fa { color: var(--blood-hi); opacity: .8; }
+#header .navbar-main .nav-link:hover {
+  color: var(--bone) !important;
+  text-shadow: 0 0 10px rgba(194, 58, 51, .8);
+}
+#header .navbar-status {
+  background: var(--char) !important;
+  border-bottom: 1px solid var(--edge);
+  font-family: var(--f-text);
+  font-size: 16px;
+}
+#header .navbar-status,
+#header .navbar-status a,
+#header .navbar-text { color: var(--bone) !important; }
+#header .dropdown-menu { background: var(--panel) !important; border: 1px solid var(--edge); }
+#header .dropdown-item { color: var(--bone) !important; font-family: var(--f-text); font-size: 16px; }
+#header .dropdown-item:hover { background: var(--panel-2) !important; }
+#header .breadcrumb-nav .breadcrumb {
+  background: transparent !important;
+  font-family: var(--f-display);
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+#header .breadcrumb-item a { color: var(--bone-dim) !important; }
+#header .breadcrumb-item.active { color: var(--bone) !important; }
+#header .breadcrumb-item + .breadcrumb-item::before { content: "\2020"; color: var(--blood-hi); }  /* † */
+
+/* Den / Profile tabs */
+#main .nav-tabs {
+  border-bottom: 1px solid var(--edge);
+  justify-content: center;
+}
+#main .nav-tabs .nav-link {
+  font-family: var(--f-display);
+  font-size: 13px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--bone-dim) !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-bottom: 0 !important;
+}
+#main .nav-tabs .nav-link.active {
+  color: var(--bone) !important;
+  background: var(--panel) !important;
+  border-color: var(--edge) !important;
+}
+#main .nav-tabs .nav-link .fas { color: var(--blood-hi); }
+
+
+/* =====================================================================
+   4. TITLE & NOTICES
+   ===================================================================== */
+#main > h1 {
+  margin: 18px 0 6px;
+  text-align: center;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(30px, 4.2vw, 56px);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--bone);
+  text-shadow: 0 0 18px rgba(194, 58, 51, .35), 0 2px 0 #000;
+}
+@media (max-width: 575px) {
+  #main > h1 { font-size: 26px; letter-spacing: .1em; }
+}
+/* ornament under the title:  ——— ✠ ——— */
+#main > h1::after {
+  content: "\2720";
+  display: block;
+  margin: 6px auto 0;
+  max-width: 420px;
+  font-size: 16px;
+  letter-spacing: 0;
+  color: var(--blood-hi);
+  text-shadow: none;
+  background:
+    linear-gradient(90deg, transparent, var(--bone-faint) 30%, var(--bone-faint)) left center / 44% 1px no-repeat,
+    linear-gradient(90deg, var(--bone-faint), var(--bone-faint) 70%, transparent) right center / 44% 1px no-repeat;
+}
+
+#main .alert {
+  background: var(--panel) !important;
+  color: var(--bone) !important;
+  border: 1px solid var(--edge) !important;
+  border-left: 3px solid var(--bone-dim) !important;
+  border-radius: 2px !important;
+  font-family: var(--f-text);
+  font-size: 17px;
+}
+#main .alert-danger { border-left-color: var(--blood-hi) !important; background: linear-gradient(90deg, rgba(142, 27, 29, .22), var(--panel) 60%) !important; }
+#main .alert-danger a { color: #f0c9c4 !important; }
+#main .alert-danger .fas { color: var(--blood-hi); }
+
+
+/* =====================================================================
+   5. WIDE LAYOUT + SIDEBAR ROW (computers only, 992px and wider)
+   Phones keep Wolvden's normal layout (sidebar at the bottom).
+   ===================================================================== */
+@media (min-width: 992px) {
+  body > .container { max-width: min(1700px, 94vw) !important; }
+  body > .container > .row { flex-direction: column; }
+  #main, #sidebar { flex: 0 0 auto !important; width: 100% !important; max-width: 100% !important; }
+  #sidebar { order: 1 !important; }
+  #main    { order: 2 !important; }
+  #header .breadcrumb { flex: 0 0 100%; max-width: 100%; }
+
+  /* one row: Melvin | wolf | stats | bookmarks | chat | event+activity */
+  #sidebar {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns:
+      minmax(0, 1.25fr) minmax(0, 1.1fr) minmax(0, 1fr)
+      minmax(0, 1fr) minmax(0, 2fr) minmax(0, .85fr);
+    grid-template-rows: auto auto;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin: 14px 0 6px;
+  }
+  #sidebar:not(:has(a[href="/melvin"])) {
+    grid-template-columns:
+      minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr)
+      minmax(0, 2fr) minmax(0, .85fr);
+  }
+  #sidebar > .multi-column,
+  #sidebar > .no-gutters { display: contents; }
+  #sidebar > .no-gutters > br { display: none; }
+
+  #sidebar .card {
+    grid-row: 1 / 3;
+    min-width: 0;
+    height: 230px;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  #sidebar .card > .card-body { overflow-y: auto; }
+  #sidebar .card.d-lg-none { display: none !important; }
+
+  /* Event Currency on top of Activity in the last column */
+  #sidebar .card:has(a[href="/event"]),
+  #sidebar .card:has(a[href="/online"]) { grid-column: -2 / -1; }
+  #sidebar .card:has(a[href="/event"])  { grid-row: 1; height: auto; order: 50; }
+  #sidebar .card:has(a[href="/online"]) { grid-row: 2; height: auto; order: 51; }
+  #sidebar:not(:has(a[href="/event"])) .card:has(a[href="/online"]) { grid-row: 1 / 3; height: 230px; }
+  #sidebar .card:has(a[href="/online"]) .card-body { padding-bottom: 28px !important; }
+
+  #sidebar #card-chat { order: 0 !important; }
+  #sidebar #card-chat .card-body { overflow: hidden; }
+  #fraSidebarChat iframe { height: 165px !important; }
+
+  /* Report a Bug: red text link in the corner of the Activity card */
+  #sidebar > .no-gutters > form {
+    grid-row: 1 / 3; grid-column: -2 / -1;
+    align-self: end; justify-self: start;
+    position: relative; z-index: 2;
+    order: 99;
+    margin: 0 0 10px 14px !important;
+  }
+  #sidebar > .no-gutters > form .btn {
+    margin: 0 !important; padding: 0;
+    background: none !important; border: 0 !important; box-shadow: none !important;
+    font-family: var(--f-display); font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+    color: #ff6b6b !important;
+  }
+  #sidebar > .no-gutters > form .btn:hover { color: #ff9b9b !important; text-decoration: underline; }
+
+  #sidebar #card-user .w-50 img[width="100"] { width: 70px; height: 70px; }
+}
+
+
+/* =====================================================================
+   6. SIDEBAR CARDS
+   ===================================================================== */
+#sidebar .card {
+  background: var(--panel) !important;
+  border: 1px solid var(--edge) !important;
+  border-top: 2px solid var(--bone-dim) !important;
+  border-radius: 2px !important;
+  color: var(--bone);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .45);
+}
+#sidebar .card-body { background: none !important; font-family: var(--f-text); font-size: 15px; }
+#sidebar .card-title,
+#sidebar .card-body > h3,
+#sidebar a[href="/melvin"] > b {
+  font-family: var(--f-display) !important;
+  font-weight: 400 !important;
+  font-size: 13px !important;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--bone) !important;
+}
+#sidebar #card-user h3 a { color: var(--bone) !important; overflow-wrap: normal; }
+#sidebar a { color: var(--bone-dim) !important; }
+#sidebar a:hover { color: var(--bone) !important; text-decoration: none; }
+#sidebar .card small, #sidebar .small { color: var(--bone-dim); font-size: 14px; }
+#sidebar .bookmarks li { line-height: 1.55; }
+#sidebar .bookmarks .fa { color: var(--blood-hi); }
+
+/* stat bars */
+#sidebar .progress { height: 7px; background: var(--ink) !important; border: 1px solid var(--edge); border-radius: 0 !important; }
+#sidebar .progress-bar { border-radius: 0 !important; }
+
+/* chat box */
+#sidebar #card-chat .card-title small,
+#sidebar #card-chat .card-title small a { font-family: var(--f-text); text-transform: none; letter-spacing: 0; font-size: 13px; }
+
+/* Melvin becomes "The Ledger of Tasks" */
+#sidebar a[href="/melvin"] b { font-size: 0 !important; }
+#sidebar a[href="/melvin"] b::after {
+  content: "Ledger of Tasks";
+  font-size: 13px;
+}
+#sidebar a[href="/melvin"] img { filter: grayscale(1) sepia(.35) contrast(1.1); opacity: .85; }
+
+
+/* =====================================================================
+   7. LEADER BANNER
+   The pack leader fills a framed banner; the Cavalier Primary stands
+   in an inset; pack details are kept in a ledger (top right).
+   ===================================================================== */
+table.border-none:has(#lblPackLeaderTitle) {
+  --lead-img: url("https://wolf.wolvden.com/f/42/bb/aa/42bbaa403788a9f7d701173fdd706d0771cb08f3.15782209.1796136565.png");
+  --feat-img: url("https://wolf.wolvden.com/f/4e/62/29/4e6229dbd6b2ac250720641654453089c136d824.16908478.1796136616.png");
+
+  /* featured inset: width and the image's shape (width / height) */
+  --feat-w: 140px;
+  --feat-ratio: 1.333;
+  --feat-h: calc(var(--feat-w) / var(--feat-ratio));
+  --feat-gap: 32px;
+
+  display: block;
+  margin-top: 1.2rem !important;
+  background: none !important;
+
+  & > tbody {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    grid-template-rows: 400px;
+    border: 1px solid var(--edge);
+    outline: 1px solid var(--bone-faint);
+    outline-offset: 4px;
+    background: var(--ink);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, .6);
+  }
+  & > tbody > tr,
+  & > tbody > tr > td.row,
+  & td.row > div:first-child,
+  & .card,
+  & .card > a,
+  & .featured-wolf { display: contents; }
+  & > tbody > tr > th { border: 0 !important; padding: 0 !important; background: none !important; }
+  & .featured-wolf > br,
+  & .featured-wolf form,
+  & .floatright { display: none !important; }
+
+  /* frame + vignette + bottom fade, painted over the picture */
+  & > tbody::after {
+    content: ""; grid-area: 1 / 1 / 2 / 3; z-index: 2; pointer-events: none;
+    background:
+      radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(13, 11, 10, .65) 100%),
+      linear-gradient(180deg, transparent 45%, rgba(13, 11, 10, .92) 100%);
+    box-shadow: inset 0 0 0 10px rgba(13, 11, 10, .55), inset 0 0 0 11px var(--bone-faint);
+  }
+
+  /* the pack leader (mirrored, bottom of the image kept in view) */
+  & .card-img-top {
+    grid-area: 1 / 1 / 2 / 3; z-index: 1;
+    width: 100%; height: 400px;
+    object-position: -99999px 0;
+    background: var(--lead-img) no-repeat center bottom / cover;
+    transform: scaleX(-1);
+  }
+  & .card-body {                         /* status icons */
+    grid-area: 1 / 1; z-index: 3; align-self: start; justify-self: start;
+    margin: 20px; padding: 0 !important;
+    background: none !important; border: 0;
+  }
+  & .card-body img { filter: grayscale(1) sepia(.3) brightness(1.15); }
+
+  /* name + title, bottom left */
+  & > tbody > tr > th {
+    grid-area: 1 / 1; z-index: 3; align-self: end;
+    padding: 0 0 26px 32px !important;
+  }
+  & > tbody > tr > th a {
+    font-family: var(--f-display); font-weight: 600;
+    font-size: 40px; letter-spacing: .12em;
+    color: var(--bone) !important;
+    text-shadow: 0 2px 14px #000, 0 0 2px #000;
+  }
+  & #lblPackLeaderTitle { display: block; font-size: 0; margin-bottom: 2px; }
+  & #lblPackLeaderTitle::before {
+    content: "\2720  Leader of the Nine Houses";
+    font-family: var(--f-text); font-style: italic; font-weight: 600;
+    font-size: 18px; letter-spacing: .06em;
+    color: var(--bone-dim);
+    text-shadow: 0 1px 6px #000;
+  }
+
+  /* Cavalier Primary: outlined inset, bottom right */
+  & .featured-wolf a:has(> img) {
+    grid-area: 1 / 2; z-index: 3; align-self: end; justify-self: end;
+    margin: 0 26px var(--feat-gap) 0;
+  }
+  & .featured-wolf a > img {
+    display: block;
+    width: var(--feat-w) !important; height: var(--feat-h);
+    object-position: -99999px 0;
+    background: var(--feat-img) no-repeat center / contain;
+    border: 1px solid var(--bone);
+    border-top: 0;
+    transform: scaleX(-1);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .55);
+  }
+  & .featured-wolf > a:not(:has(img)) {
+    grid-area: 1 / 2; z-index: 3; align-self: end; justify-self: end;
+    margin: 0 26px 10px 0; white-space: nowrap;
+    font-family: var(--f-display); font-size: 12px; letter-spacing: .14em;
+    color: var(--bone) !important; text-shadow: 0 1px 6px #000;
+  }
+  & #lblFeaturedWolfTitle {
+    grid-area: 1 / 2; z-index: 4; align-self: end; justify-self: end;
+    display: flex; align-items: center; gap: 5px;
+    width: var(--feat-w); height: 12px;
+    margin: 0 26px calc(var(--feat-gap) + var(--feat-h) - 6px) 0;
+    padding-right: 11px;
+    font-size: 0; line-height: 1;
+    background: linear-gradient(var(--bone), var(--bone)) no-repeat right center / 6px 1px;
+  }
+  & #lblFeaturedWolfTitle::before {
+    content: "Cavalier Primary";
+    font-family: var(--f-text); font-style: italic; font-weight: 600;
+    font-size: 13px; color: var(--bone); white-space: nowrap;
+    text-shadow: 0 1px 4px #000;
+  }
+  & #lblFeaturedWolfTitle::after {
+    content: ""; order: -1; flex: 1; height: 1px; background: var(--bone);
+  }
+
+  /* the ledger: pack details, top right */
+  & td.row > div:last-child {
+    grid-area: 1 / 2; z-index: 3; align-self: start;
+    max-width: none; flex: none; min-width: 0;
+    margin: 22px 22px 0 0; padding: 12px 14px 8px;
+    background: rgba(22, 18, 16, .9);
+    border: 1px solid var(--edge);
+    outline: 1px solid var(--bone-faint); outline-offset: -5px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
+  }
+  & td.row > div:last-child::before {
+    content: "Register of the House";
+    display: block; text-align: center;
+    font-family: var(--f-display); font-size: 11px; letter-spacing: .24em; text-transform: uppercase;
+    color: var(--bone);
+    padding-bottom: 6px; margin-bottom: 4px;
+    border-bottom: 1px solid var(--bone-faint);
+  }
+  & td.row > div:last-child::after {
+    content: "\2014  Blood of Eden  \2014";
+    display: block; text-align: center; margin-top: 4px;
+    font-family: var(--f-text); font-style: italic; font-size: 13px;
+    color: var(--blood-hi);
+  }
+  & table.striped tr {
+    display: flex; align-items: baseline; gap: 6px;
+    padding: 3px 0; background: none !important;
+  }
+  & table.striped td { width: auto !important; padding: 0 !important; border: 0; }
+  & table.striped td.b {
+    font-family: var(--f-text); font-weight: 600 !important; font-style: italic;
+    font-size: 14px; color: var(--bone-dim);
+    white-space: nowrap;
+  }
+  /* dotted leader between label and value */
+  & table.striped td.b::after { content: ""; }
+  & table.striped tr::after { content: none; }
+  & table.striped td:not(.b) {
+    order: 3; margin-left: auto;
+    font-family: var(--f-display); font-size: 12px; letter-spacing: .06em;
+    color: var(--bone); text-align: right; white-space: nowrap;
+  }
+  & table.striped tr::before {
+    content: ""; order: 2; flex: 1; min-width: 12px;
+    border-bottom: 1px dotted rgba(179, 167, 140, .45);
+    transform: translateY(-4px);
+  }
+  & table.striped a { color: var(--bone) !important; }
+  & table.striped .text-success { color: #7fa36a !important; }
+
+  /* phones: ledger moves under the banner */
+  @media (max-width: 767px) {
+    --feat-w: 120px;
+    --feat-gap: 28px;
+    & > tbody { grid-template-columns: 1fr 150px; grid-template-rows: 300px auto; outline-offset: 2px; }
+    & .card-img-top { height: 300px; }
+    & > tbody > tr > th { padding: 0 0 18px 18px !important; }
+    & > tbody > tr > th a { font-size: 24px; }
+    & #lblPackLeaderTitle::before { font-size: 13px; }
+    & .featured-wolf a:has(> img) { margin: 0 14px var(--feat-gap) 0; }
+    & .featured-wolf > a:not(:has(img)) { margin: 0 14px 10px 0; font-size: 9px; }
+    & #lblFeaturedWolfTitle { margin-right: 14px; }
+    & #lblFeaturedWolfTitle::before { font-size: 11px; }
+    & td.row > div:last-child {
+      grid-area: 2 / 1 / 3 / 3; margin: 0;
+      outline-offset: -6px;
+      border: 0; border-top: 1px solid var(--edge);
+    }
+  }
+}
+
+
+/* =====================================================================
+   8. DEN BUTTONS  (Pack Dynasty, Overview, Breeding, ...)
+   Engraved tablets numbered I - VI.
+   ===================================================================== */
+#denCards {
+  counter-reset: denbtn;
+  row-gap: 10px;
+  margin: 26px 0 34px;
+
+  &::before {
+    content: "\2720  The Six Doors  \2720";
+    flex: 0 0 100%;
+    margin-bottom: 4px;
+    text-align: center;
+    font-family: var(--f-display); font-size: 12px; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--bone-dim);
+  }
+  & > div { flex: 1 1 0; max-width: none; min-width: 0; }
+  @media (max-width: 767px) {
+    & > div { flex: 0 0 33.333%; max-width: 33.333%; }
+  }
+
+  & a { display: block; text-decoration: none !important; }
+  & .card {
+    counter-increment: denbtn;
+    height: 100%;
+    margin: 0 !important;
+    background: linear-gradient(180deg, var(--panel-2), var(--panel)) !important;
+    border: 1px solid var(--edge) !important;
+    outline: 1px solid var(--bone-faint); outline-offset: -5px;
+    border-radius: 2px !important;
+    transition: background .25s, box-shadow .25s, transform .25s;
+  }
+  & .card-img-top { display: none !important; }
+  & .card-header {
+    position: static !important;
+    width: auto !important;
+    padding: 12px 8px 13px !important;
+    background: none !important; backdrop-filter: none !important;
+    border: 0 !important; border-radius: 0 !important;
+    text-align: center;
+    color: var(--bone);
+  }
+  & .card-header::before {
+    content: counter(denbtn, upper-roman);
+    display: block;
+    font-family: var(--f-text); font-style: italic; font-size: 15px;
+    color: var(--blood-hi);
+    margin-bottom: 1px;
+  }
+  & .card-header b {
+    display: block;
+    font-family: var(--f-display); font-weight: 400;
+    font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  @media (max-width: 767px) {
+    & .card-header b { white-space: normal !important; font-size: 11px; letter-spacing: .08em !important; }
+  }
+  & a:hover .card,
+  & a:focus-visible .card {
+    background: linear-gradient(180deg, #4a1517, var(--blood)) !important;
+    box-shadow: 0 0 18px rgba(194, 58, 51, .45);
+    transform: translateY(-2px);
+  }
+  & a:hover .card-header::before { color: var(--bone); }
+}
+
+
+/* =====================================================================
+   9. CAVES
+   ===================================================================== */
+table.table[data-cave-key] {
+  margin-bottom: 26px;
+  background: var(--char) !important;
+  border: 1px solid var(--edge) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .45);
+  color: var(--bone);
+}
+table.table[data-cave-key] > tbody > tr,
+table.table[data-cave-key] > thead > tr { background: none !important; }
+table.table[data-cave-key] td { border-top: 0 !important; }
+
+/* cave title bar */
+table.table[data-cave-key] th.top {
+  padding: 14px 18px 12px !important;
+  background: linear-gradient(180deg, var(--panel-2), var(--char)) !important;
+  border-bottom: 1px solid var(--edge) !important;
+  text-align: left;
+}
+table.table[data-cave-key] th.top a.h4 {
+  font-family: var(--f-display) !important;
+  font-weight: 400;
+  font-size: 19px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--bone) !important;
+}
+table.table[data-cave-key] th.top a.h4::before {
+  content: "\2720";
+  margin-right: 10px;
+  font-size: 15px;
+  color: var(--blood-hi);
+}
+
+/* Expand / Collapse */
+table.table[data-cave-key] .collapseCave {
+  background: transparent !important;
+  border: 1px solid var(--bone-dim) !important;
+  border-radius: 0 !important;
+  color: var(--bone) !important;
+  font-family: var(--f-display);
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  box-shadow: none !important;
+}
+table.table[data-cave-key] .collapseCave:hover { background: var(--blood) !important; border-color: var(--blood-hi) !important; }
+table.table[data-cave-key] .collapseCave .fas { color: var(--blood-hi); }
+table.table[data-cave-key] .collapseCave:hover .fas { color: var(--bone); }
+
+/* sort bar */
+table.table[data-cave-key] td.bottom {
+  padding: 10px 16px 14px !important;
+  border-top: 1px solid var(--edge) !important;
+  background: none !important;
+}
+#main .form-control {
+  background: var(--ink) !important;
+  border: 1px solid var(--edge) !important;
+  border-radius: 0 !important;
+  color: var(--bone) !important;
+  font-family: var(--f-text);
+  font-size: 16px;
+}
+#main .form-control:focus { border-color: var(--bone-dim) !important; box-shadow: 0 0 0 2px rgba(142, 27, 29, .35) !important; }
+
+/* buttons (Update, Feed, Play, Save, ...) */
+#main .btn-success,
+#main .btn-info:not(.collapseCave),
+#main .btn-warning,
+#main .btn-danger:not(.btn-sm) {
+  background: var(--blood) !important;
+  border: 1px solid var(--blood-hi) !important;
+  border-radius: 0 !important;
+  color: var(--bone) !important;
+  font-family: var(--f-display);
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  box-shadow: none !important;
+}
+#main .btn-success:hover,
+#main .btn-info:not(.collapseCave):hover,
+#main .btn-warning:hover,
+#main .btn-danger:not(.btn-sm):hover { background: var(--blood-hi) !important; }
+
+/* center the wolves in every cave */
+.form-row.row-eq-height { justify-content: center; }
+
+
+/* =====================================================================
+   10. WOLF CARDS
+   ===================================================================== */
+.form-row.row-eq-height > div > .card {
+  background: none !important;
+}
+.form-row.row-eq-height > div .card-body {
+  background: var(--panel) !important;
+  border: 1px solid var(--edge);
+  border-radius: 2px !important;
+  color: var(--bone);
+  transition: border-color .2s, box-shadow .2s;
+}
+.form-row.row-eq-height > div .card-body:hover {
+  border-color: var(--bone-dim);
+  box-shadow: 0 0 14px rgba(194, 58, 51, .25);
+}
+/* name plate */
+.form-row.row-eq-height > div .card-body > a:first-child > div {
+  background: var(--ink) !important;
+  border-bottom: 1px solid var(--edge);
+  border-radius: 0 !important;
+  padding-top: 3px; padding-bottom: 3px;
+}
+.form-row.row-eq-height > div .card-body > a:first-child > div small {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--bone) !important;
+}
+.form-row.row-eq-height > div .card-body > a:first-child > img { border-radius: 0 !important; max-width: 100%; }
+/* stats + age */
+.form-row.row-eq-height > div .card-body small { color: var(--bone-dim); font-family: var(--f-text); font-size: 14px; }
+.form-row.row-eq-height > div .card-body .fa-mars,
+.form-row.row-eq-height > div .card-body .fa-venus { color: var(--blood-hi); }
+/* footnote */
+.form-row.row-eq-height > div .card-body .text-wrap small {
+  font-style: italic;
+  color: var(--bone);
+}
+/* Nursing badge */
+.form-row.row-eq-height .badge-info {
+  background: transparent !important;
+  border: 1px solid var(--blood-hi);
+  border-radius: 0;
+  color: #f0c9c4 !important;
+  font-family: var(--f-display);
+  font-weight: 400;
+  letter-spacing: .1em;
+}
+
+/* stat bars: thin, in bone and blood */
+#main .progress {
+  height: 5px !important;
+  margin: 3px 0;
+  background: var(--ink) !important;
+  border-radius: 0 !important;
+}
+#main .progress-bar { height: 5px !important; border-radius: 0 !important; }
+.bg-warning.progress-bar { background: #c8b78c !important; }   /* energy   - old gold */
+.bg-primary.progress-bar { background: #8593a8 !important; }   /* mood     - pale slate */
+.bg-danger.progress-bar  { background: #a3292a !important; }   /* hunger   - blood */
+.bg-info.progress-bar    { background: #6d8f7c !important; }   /* hp       - verdigris */
+.bg-success.progress-bar { background: var(--bone) !important; } /* survival - bone */
+
+/* status icons in faded sepia */
+.form-row.row-eq-height img[alt]:not([alt=""]):not(.rounded-bottom) {
+  filter: grayscale(1) sepia(.45) brightness(1.1);
+  opacity: .9;
+}
+
+
+/* =====================================================================
+   11. FEATURED WOLVES
+   To add or remove a wolf, edit the ID list in ALL THREE places
+   marked "ID LIST" (here and in section 12).
+
+   Current:
+     17938546 = Kiriona Gaia
+     17835026 = Saint of Devotion
+     17805612 = Lt. Dyas
+     17805818 = Cpt. Deuteros
+     18881104 = Coronabeth Tridentarius
+     18689422 = Ianthe Tridentarius
+     18868155 = Naberius Tern
+     17879620 = Camilla Hect
+     18868352 = Palamedes Sextus
+     18531674 = Isaac Tettares
+     18718497 = Jeannemary Chatur
+   ===================================================================== */
+
+/* ----- ID LIST #1: featured wolves get the first row to themselves ----- */
+.form-row.row-eq-height:has(
+  a[href="/wolf/17938546"] > img,
+  a[href="/wolf/17835026"] > img,
+  a[href="/wolf/17805612"] > img,
+  a[href="/wolf/17805818"] > img,
+  a[href="/wolf/18881104"] > img,
+  a[href="/wolf/18689422"] > img,
+  a[href="/wolf/18868155"] > img,
+  a[href="/wolf/17879620"] > img,
+  a[href="/wolf/18868352"] > img,
+  a[href="/wolf/18531674"] > img,
+  a[href="/wolf/18718497"] > img
+)::before {
+  content: "";
+  order: -1;
+  flex-basis: 100%;
+  height: 0;
+}
+
+/* ----- ID LIST #2: the featured cards ----- */
+.form-row.row-eq-height > div:has(
+  a[href="/wolf/17938546"] > img,
+  a[href="/wolf/17835026"] > img,
+  a[href="/wolf/17805612"] > img,
+  a[href="/wolf/17805818"] > img,
+  a[href="/wolf/18881104"] > img,
+  a[href="/wolf/18689422"] > img,
+  a[href="/wolf/18868155"] > img,
+  a[href="/wolf/17879620"] > img,
+  a[href="/wolf/18868352"] > img,
+  a[href="/wolf/18531674"] > img,
+  a[href="/wolf/18718497"] > img
+) {
+  display: block;
+  order: -2;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 100%;
+  margin-bottom: 22px !important;
+
+  & .card { overflow: visible; }
+  & .card-body {
+    position: relative;
+    padding: 0 !important;
+    background: var(--ink) !important;
+    border: 1px solid var(--bone-dim) !important;
+    outline: 1px solid var(--bone-faint); outline-offset: 4px;
+    overflow: hidden;
+  }
+  & .card-body:hover { box-shadow: 0 0 22px rgba(194, 58, 51, .35); }
+  & .card-body > :not(:first-child) { display: none !important; }
+
+  /* the picture fills the card */
+  & .card-body > a:first-child { display: block; position: relative; }
+  & .card-body > a:first-child > img {
+    display: block;
+    width: 100%;
+    height: 150px;
+    padding: 0 !important;
+    object-fit: cover;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    transition: transform .6s ease;
+  }
+  & .card-body:hover > a:first-child > img { transform: scale(1.04); }
+
+  /* name plate laid over the bottom of the picture */
+  & .card-body > a:first-child > div {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+    padding: 22px 10px 8px !important;
+    background: linear-gradient(180deg, transparent, rgba(13, 11, 10, .92)) !important;
+    border: 0 !important;
+    text-align: center;
+  }
+  & .card-body > a:first-child > div small {
+    font-family: var(--f-display);
+    font-size: 14px !important;
+    letter-spacing: .16em;
+    color: var(--bone) !important;
+    text-shadow: 0 1px 6px #000;
+  }
+}
+
+
+/* =====================================================================
+   12. COLLAPSED CAVES KEEP THEIR FEATURED WOLVES
+   ===================================================================== */
+
+/* ----- ID LIST #3: collapsed caves that have featured wolves ----- */
+table[data-cave-key] > tbody[style*="none"]:has(
+  a[href="/wolf/17938546"] > img,
+  a[href="/wolf/17835026"] > img,
+  a[href="/wolf/17805612"] > img,
+  a[href="/wolf/17805818"] > img,
+  a[href="/wolf/18881104"] > img,
+  a[href="/wolf/18689422"] > img,
+  a[href="/wolf/18868155"] > img,
+  a[href="/wolf/17879620"] > img,
+  a[href="/wolf/18868352"] > img,
+  a[href="/wolf/18531674"] > img,
+  a[href="/wolf/18718497"] > img
+) {
+  display: table-row-group !important;
+}
+/* hide the rest of a collapsed cave (featured cards override this) */
+:where(table[data-cave-key] > tbody[style*="none"]) .row-eq-height > div { display: none; }
+table[data-cave-key] > tbody[style*="none"] > tr:has(> td.bottom) { display: none; }
+table[data-cave-key] > tbody[style*="none"] .row-eq-height::after { display: none; }
+
+
+/* =====================================================================
+   13. PUPS SECTION
+   Any wolf with a "Survival Chance" bar is a pup: pups move to the end
+   of their cave under their own heading. No upkeep needed.
+   ===================================================================== */
+.form-row.row-eq-height > div:has([data-original-title^="Survival Chance"]) { order: 2; }
+.form-row.row-eq-height:has([data-original-title^="Survival Chance"])::after {
+  content: "\2720  Pups  \2720";
+  order: 1;
+  flex: 0 0 100%;
+  margin: 8px 0 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--bone-faint);
+  text-align: center;
+  font-family: var(--f-display);
+  font-size: 12px;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+
+
+/* =====================================================================
+   14. CUSTOM FEATURED IMAGES
+   One block per wolf. "center 30%": lower % shows more of the top of
+   the picture, higher % more of the bottom.
+   ===================================================================== */
+.form-row.row-eq-height > div:has(a[href="/wolf/17938546"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 30%;
+  background-image: url("https://wolf.wolvden.com/f/d0/f0/bb/d0f0bbc5e3daa486d4c20aa61ffc3a5fbb94ea81.17938546.1796072431.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/17835026"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 50%;
+  background-image: url("https://wolf.wolvden.com/f/19/48/bf/1948bf8021277a088791e7c79ebf05d1320ab985.17835026.1796068240.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/17805612"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 20%;
+  background-image: url("https://wolf.wolvden.com/f/4f/d7/12/4fd712bd6dd3fd29f1b504f52ab25e5d61708b33.17805612.1796011547.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/17805818"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 50%;
+  background-image: url("https://wolf.wolvden.com/f/9f/42/58/9f4258f7a37693be4709e5d4fcdecd173f060cf1.17805818.1796041196.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/18881104"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 70%;
+  background-image: url("https://wolf.wolvden.com/f/bf/c4/9c/bfc49cb7f94f8b41f30422b402f84d160f57f558.18881104.1796100555.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/18689422"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 70%;
+  background-image: url("https://wolf.wolvden.com/f/3a/39/7e/3a397e3f313a629d5321381240ecc776ee44e768.18689422.1796098954.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/18868155"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 80%;
+  background-image: url("https://wolf.wolvden.com/f/f3/23/80/f323800f610f44f620737467fcff82dabc159573.18868155.1796098535.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/17879620"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 50%;
+  background-image: url("https://wolf.wolvden.com/f/97/0a/e4/970ae43085e320e6dadc7e46d200868443c2c971.17879620.1796096765.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/18868352"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 60%;
+  background-image: url("https://wolf.wolvden.com/f/b2/76/37/b276371e493d0379bf63413ea70609a5ad3e5f90.18868352.1796096807.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/18531674"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 30%;
+  background-image: url("https://wolf.wolvden.com/f/ed/4e/ad/ed4ead8e51db3ec9a8e4358cc42068fb32abc22e.18531674.1796146814.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/18718497"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 30%;
+  background-image: url("https://wolf.wolvden.com/f/81/46/b8/8146b87bc570ff04bb21a738181fe41031b73528.18718497.1796146952.png");
+}
+
+
+/* =====================================================================
+   15. GROVE SERVICES, DEN OPTIONS, FOOTER
+   ===================================================================== */
+#groveServices .card {
+  background: var(--char) !important;
+  border: 1px solid var(--edge) !important;
+  border-radius: 0 !important;
+  color: var(--bone);
+}
+#groveServices .card + .card,
+#groveServices form + form .card,
+#groveServices .card + form .card { border-top: 0 !important; }
+#groveServices .card-header { background: none !important; border: 0 !important; }
+#groveServices h2 .btn-link {
+  font-family: var(--f-display);
+  font-size: 14px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--bone) !important;
+  text-decoration: none !important;
+}
+#groveServices h2 .btn-link .fas { color: var(--blood-hi); }
+#groveServices a.text-danger { color: var(--bone-dim) !important; font-family: var(--f-text); font-style: italic; font-size: 15px; }
+#groveServices .card-body { font-family: var(--f-text); font-size: 16px; color: var(--bone-dim); }
+
+/* the flower divider becomes a bone ornament */
+#main hr.flowers {
+  height: 24px;
+  margin: 36px auto 10px;
+  border: 0;
+  background:
+    linear-gradient(90deg, transparent, var(--bone-faint) 40%, transparent 49%, transparent 51%, var(--bone-faint) 60%, transparent) center / 100% 1px no-repeat !important;
+  text-align: center;
+  overflow: visible;
+}
+#main hr.flowers::after {
+  content: "\2620";                   /* skull */
+  position: relative; top: -2px;
+  font-size: 20px;
+  color: var(--bone-dim);
+}
+
+/* "View Member Profile" link */
+#main .floatright.b a {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--bone-dim) !important;
+}
+
+/* section headings like "Den Options" */
+#main > h2 {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--bone);
+  border-bottom: 1px solid var(--edge);
+  padding-bottom: 6px;
+}
+#main label.b, #main label {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+#main .bg-bar-input { background: var(--panel) !important; border: 1px solid var(--edge); border-bottom: 0; }
+#main .btn-htmlinput { background: var(--panel-2) !important; color: var(--bone) !important; border: 1px solid var(--edge) !important; border-radius: 0 !important; }
+
+/* Expand Territory / Add Immortal Slot */
+#main .row.mt-3 .card {
+  background: var(--char) !important;
+  border: 1px solid var(--edge) !important;
+  border-radius: 0 !important;
+  color: var(--bone);
+}
+#main .row.mt-3 .card-header {
+  background: var(--panel-2) !important;
+  border-bottom: 1px solid var(--edge) !important;
+  font-family: var(--f-display);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+#main .row.mt-3 .card-header b { font-weight: 400; font-size: 13px; }
+#main .row.mt-3 .card-body p { font-family: var(--f-text); font-size: 17px; color: var(--bone-dim); }
+
+#footer {
+  background: var(--ink) !important;
+  border-top: 1px solid var(--edge);
+  color: var(--bone-dim);
+  font-family: var(--f-text);
+}
+#footer a, #footer .nav-link { color: var(--bone-dim) !important; font-family: var(--f-display); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+#footer a:hover { color: var(--bone) !important; }
