@@ -301,9 +301,10 @@ table.border-none:has(#lblPackLeaderTitle) {
     grid-area: 1 / 1 / 2 / 3; z-index: 1;
     width: 100%; height: 390px;
     object-position: -99999px 0;        /* hide the headshot */
-    /* cover = fill the whole banner; change "center" to move the crop
-       (e.g. "center 30%" shows more of the top) */
-    background: var(--lead-img) no-repeat center / cover;
+    /* cover = fill the whole banner. "center bottom" keeps the bottom of
+       the image in view and trims the top instead. To fine-tune, swap
+       "bottom" for a percentage (0% = top, 100% = bottom). */
+    background: var(--lead-img) no-repeat center bottom / cover;
   }
   & .card-body {                         /* status icons (cooldown etc.) */
     grid-area: 1 / 1; z-index: 3; align-self: start; justify-self: start;
