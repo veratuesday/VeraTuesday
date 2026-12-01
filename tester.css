@@ -616,8 +616,8 @@ table.border-none:has(#lblPackLeaderTitle) {
       margin: 0 !important; padding: 0;
       background: none !important; border: 0 !important; box-shadow: none !important;
       font-size: 11px; letter-spacing: .05em;
-      color: #b3b3b3;
+      color: #ff6b6b !important;          /* red so it's easy to spot */
     }
-    & .btn:hover { color: #fff; text-decoration: underline; }
+    & .btn:hover { color: #ff9b9b !important; text-decoration: underline; }
   }
 }
