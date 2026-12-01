@@ -361,7 +361,7 @@ table.border-none:has(#lblPackLeaderTitle) {
     font-size: 0; line-height: 1;
   }
   & #lblFeaturedWolfTitle::before {
-    content: "Primary Cavalier"; font-family: var(--mono); font-size: 8px;
+    content: "Cavalier Primary"; font-family: var(--mono); font-size: 8px;
     letter-spacing: .2em; text-transform: uppercase; color: var(--accent);
     background: rgba(0,0,0,.85); padding: 1px 4px;
   }
