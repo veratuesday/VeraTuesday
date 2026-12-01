@@ -13,6 +13,8 @@
      18868155 = Naberius Tern
      17879620 = Camilla Hect
      18868352 = Palamedes Sextus
+     18531674 = Isaac Tettares
+     18718497 = Jeannemary Chatur
    ========================================================= */
 
 /* ----- ID LIST #1: line break after the featured wolves ----- */
@@ -25,7 +27,9 @@
   a[href="/wolf/18689422"] > img,
   a[href="/wolf/18868155"] > img,
   a[href="/wolf/17879620"] > img,
-  a[href="/wolf/18868352"] > img
+  a[href="/wolf/18868352"] > img,
+  a[href="/wolf/18531674"] > img,
+  a[href="/wolf/18718497"] > img
 )::before {
   content: "";
   order: -1;
@@ -43,7 +47,9 @@
   a[href="/wolf/18689422"] > img,
   a[href="/wolf/18868155"] > img,
   a[href="/wolf/17879620"] > img,
-  a[href="/wolf/18868352"] > img
+  a[href="/wolf/18868352"] > img,
+  a[href="/wolf/18531674"] > img,
+  a[href="/wolf/18718497"] > img
 ) {
   /* All featured wolves share the first row equally */
   display: block;
@@ -131,7 +137,9 @@ table[data-cave-key] > tbody[style*="none"]:has(
   a[href="/wolf/18689422"] > img,
   a[href="/wolf/18868155"] > img,
   a[href="/wolf/17879620"] > img,
-  a[href="/wolf/18868352"] > img
+  a[href="/wolf/18868352"] > img,
+  a[href="/wolf/18531674"] > img,
+  a[href="/wolf/18718497"] > img
 ) {
   display: table-row-group !important;
 }
@@ -210,6 +218,16 @@ table[data-cave-key] > tbody[style*="none"] > tr:has(> td.bottom) {
   object-position: -99999px 0;
 	background-position: center 60%;
   background-image: url("https://wolf.wolvden.com/f/b2/76/37/b276371e493d0379bf63413ea70609a5ad3e5f90.18868352.1796096807.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/18531674"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0;
+	background-position: center 50%;
+  background-image: url("https://wolf.wolvden.com/f/ed/4e/ad/ed4ead8e51db3ec9a8e4358cc42068fb32abc22e.18531674.1796146814.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/18718497"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0;
+	background-position: center 50%;
+  background-image: url("https://wolf.wolvden.com/f/81/46/b8/8146b87bc570ff04bb21a738181fe41031b73528.18718497.1796146952.png");
 }
 	
 	/* =========================================================
