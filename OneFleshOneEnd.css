@@ -353,7 +353,7 @@ table.border-none:has(#lblPackLeaderTitle) {
   & .featured-wolf form,
   & .floatright { display: none !important; }
 
-  /* ---- heading: title, name, motto ---- */
+  /* ---- heading: title and name ---- */
   & > tbody > tr > th {
     grid-area: 1 / 1 / 2 / 4;
     padding: 16px 0 14px !important;
@@ -374,12 +374,7 @@ table.border-none:has(#lblPackLeaderTitle) {
     color: var(--bone) !important;
     text-shadow: 0 0 18px rgba(194, 58, 51, .35), 0 2px 0 #000;
   }
-  & > tbody > tr > th::after {
-    content: "\2014  Blood of Eden  \2014";
-    display: block; margin-top: 4px;
-    font-family: var(--f-text); font-style: italic; font-weight: 400;
-    font-size: 15px; color: var(--blood-hi);
-  }
+  & > tbody > tr > th > a { display: inline-block; }
 
   /* ---- THE EMPEROR, framed in the middle (mirrored) ---- */
   & .card-img-top {
@@ -483,7 +478,6 @@ table.border-none:has(#lblPackLeaderTitle) {
     }
     & > tbody > tr > th { grid-area: 1 / 1 / 2 / 3; padding: 16px 0 12px !important; }
     & #lblPackLeaderTitle::before { font-size: 14px; }
-    & > tbody > tr > th::after { font-size: 13px; }
     & .card-img-top,
     & > tbody::after,
     & .featured-wolf a:has(> img),
