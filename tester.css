@@ -442,6 +442,7 @@ table.border-none:has(#lblPackLeaderTitle) {
   counter-reset: denbtn;
   row-gap: 8px;
   margin-top: 10px;
+  margin-bottom: 28px;              /* space before the first cave */
 
   /* header line above the buttons */
   &::before {
