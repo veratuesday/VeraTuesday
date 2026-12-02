@@ -1677,15 +1677,15 @@ table.table[data-cave-key] { background: var(--cave-bg) !important; }
    20. CAVE TITLE ART (right-hand side of each title bar)
    Black-background sketches; the black melts into the bar, leaving
    only the white lines.
-     Dominicus        -> cave-sun.png
-     First - Eighth   -> cave-rapier.png
+     Dominicus        -> cave-sun.jpg
+     First - Eighth   -> cave-rapier.jpg
      Ninth            -> cave-longsword.png
    ===================================================================== */
 :root {
   --art-fade: .85;     /* how strong the art is (0 = hidden, 1 = full) */
 }
 table.table[data-cave-key]                  { --cave-art: none; }
-table.table[data-cave-key="222782"]         { --cave-art: url("https://veratuesday.github.io/VeraTuesday/cave-sun.png"); }
+table.table[data-cave-key="222782"]         { --cave-art: url("https://veratuesday.github.io/VeraTuesday/cave-sun.jpg"); }
 table.table[data-cave-key="216924"],
 table.table[data-cave-key="223784"],
 table.table[data-cave-key="215556"],
@@ -1693,23 +1693,32 @@ table.table[data-cave-key="221025"],
 table.table[data-cave-key="215824"],
 table.table[data-cave-key="216282"],
 table.table[data-cave-key="215319"],
-table.table[data-cave-key="229379"]         { --cave-art: url("https://veratuesday.github.io/VeraTuesday/cave-rapier.png"); }
+table.table[data-cave-key="229379"]         { --cave-art: url("https://veratuesday.github.io/VeraTuesday/cave-rapier.jpg"); }
 table.table[data-cave-key="219674"]         { --cave-art: url("https://veratuesday.github.io/VeraTuesday/cave-longsword.png"); }
 
 table.table[data-cave-key] th.top { overflow: hidden; }
 table.table[data-cave-key] th.top::after {
   content: "";
   position: absolute;
-  top: 4px; bottom: 4px; right: 58px;   /* just left of the arrow button */
-  width: 40%;
+  top: 4px; bottom: 4px; right: 14px;
+  width: 42%;
   background: var(--cave-art) right center / contain no-repeat;
+  filter: grayscale(1) contrast(1.8) brightness(.85);  /* drop colour tint, crush greyish backgrounds to black */
   mix-blend-mode: screen;          /* black disappears, white lines remain */
   opacity: var(--art-fade);
   /* fade the art out toward the middle so it never crowds the name */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%);
-          mask-image: linear-gradient(90deg, transparent, #000 45%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 15%, #000 70%);
+          mask-image: linear-gradient(90deg, transparent 15%, #000 70%);
   pointer-events: none;
   z-index: 0;
 }
 table.table[data-cave-key] th.top > * { position: relative; z-index: 1; }
 table.table[data-cave-key] th.top > .floatright { position: absolute !important; z-index: 2; }
+
+/* Expand / Collapse arrow moved to the left end of the title bar */
+table.table[data-cave-key] th.top .floatright {
+  left: 14px !important;
+  right: auto !important;
+}
+/* keep cave names crisp over the art */
+table.table[data-cave-key] th.top a.h4 { text-shadow: 0 0 6px #000, 0 0 12px #000; }
