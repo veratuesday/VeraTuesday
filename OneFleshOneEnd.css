@@ -411,24 +411,48 @@ body::after {
 
   #sidebar #card-user .w-50 img[width="100"] { width: 70px; height: 70px; }
 
-  /* ---- collapsible: the row folds to a strip of card titles and slides
-     open over the page when you hover it (or click into it) ---- */
-  #sidebar {
-    --strip: 38px;                       /* height of the folded strip */
-    position: relative;
-    z-index: 30;
-    margin-bottom: calc(var(--strip) - 230px + 8px) !important;  /* only the strip takes up space */
-    clip-path: inset(-10px -10px calc(100% - var(--strip)) -10px);
-    transition: clip-path .45s ease;
+  /* ---- drop-down: the cards stay folded away until the tab is clicked.
+     The tab is two links in the Den Page HTML:
+       <a href="#sidebar">Open</a> <a href="#close">Close</a>
+     (their text doesn't matter; the CSS writes the label) ---- */
+  #sidebar:not(:target) { display: none !important; }
+  #sidebar:target { animation: ledger-drop .4s ease; }
+  #sidebar { scroll-margin-top: 100vh; }   /* opening doesn't jump the page down */
+  @keyframes ledger-drop {
+    from { opacity: 0; transform: translateY(-14px); }
+    to   { opacity: 1; transform: none; }
   }
-  #sidebar:hover,
-  #sidebar:focus-within {
-    clip-path: inset(-10px -10px -40px -10px);
+
+  #main { position: relative; padding-top: 44px; }
+  #fraDenHTML a[href="#sidebar"],
+  #fraDenHTML a[href="#close"] {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    padding: 6px 22px 7px;
+    border: 1px solid var(--bone-faint);
+    border-top: 0;
+    background: rgba(8, 8, 8, .85);
+    font-size: 0 !important;                 /* hide whatever text was typed */
+    text-decoration: none !important;
+    transition: background .2s, border-color .2s;
   }
-  #sidebar .card { transition: box-shadow .45s ease; }
-  #sidebar:hover .card,
-  #sidebar:focus-within .card { box-shadow: 0 18px 40px rgba(0, 0, 0, .8); }
-  #main { position: relative; z-index: 1; }
+  #fraDenHTML a[href="#sidebar"]::after,
+  #fraDenHTML a[href="#close"]::after {
+    font-family: var(--f-display);
+    font-size: 11px;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+    color: var(--bone);
+  }
+  #fraDenHTML a[href="#sidebar"]::after { content: "\2720  The Ledger  \25BE"; }
+  #fraDenHTML a[href="#close"]::after   { content: "\2720  Fold Away  \25B4"; }
+  #fraDenHTML a[href="#sidebar"]:hover,
+  #fraDenHTML a[href="#close"]:hover { background: var(--panel-2); border-color: var(--bone-dim); }
+  /* show only the tab that makes sense */
+  body:has(#sidebar:target) #fraDenHTML a[href="#sidebar"],
+  body:not(:has(#sidebar:target)) #fraDenHTML a[href="#close"] { display: none !important; }
 }
 
 
@@ -1395,4 +1419,10 @@ table[data-cave-key] > tbody[style*="none"] .row-eq-height::after { display: non
     & .featured-wolf > a:not(:has(img)) { font-size: 9px; }
     & #lblFeaturedWolfTitle::before { font-size: 11px; }
   }
+}
+
+/* the ledger tab links are only for computers; phones always show the cards */
+@media (max-width: 991px) {
+  #fraDenHTML a[href="#sidebar"],
+  #fraDenHTML a[href="#close"] { display: none !important; }
 }
