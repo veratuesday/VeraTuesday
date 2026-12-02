@@ -34,6 +34,7 @@
      18. Cave titles & den buttons in the title font
      19. Compact wolf cards
      20. Cave title art
+     21. Skull expand / collapse buttons
    ===================================================================== */
 
 
@@ -1798,3 +1799,150 @@ table.table[data-cave-key="222782"] th.top::after {
   #denCards > div > a { flex: 1; display: flex !important; }
   #denCards .card { flex: 1; min-height: 74px; justify-content: center; }
 }
+
+/* ---- cave names that wrap onto two lines: keep the sigil beside the
+   words instead of pinned to the far left of the bar ---- */
+table.table[data-cave-key] th.top a.h4 {
+  display: inline !important;
+  line-height: 1.5;
+}
+table.table[data-cave-key] th.top a.h4::before {
+  display: inline-block !important;
+  vertical-align: middle;
+  margin: -4px 12px 0 0 !important;
+}
+
+/* ---- chat box ----
+   Wolvden also loads this stylesheet inside the chat box (a separate
+   page with no #main), so these rules only touch the chat. */
+body:not(:has(#main)) #txtChatInput,
+body:not(:has(#main)) input[type="text"],
+body:not(:has(#main)) textarea,
+body:not(:has(#main)) select,
+body:not(:has(#main)) #label_currentChannel {
+  background: #0b0b0b !important;
+  border: 1px solid var(--edge) !important;
+  border-radius: 0 !important;
+  color: var(--bone) !important;
+  font-family: var(--f-text);
+}
+body:not(:has(#main)) .btn-primary,
+body:not(:has(#main)) .btn-success,
+body:not(:has(#main)) #btnChatSend {
+  background: var(--accent) !important;
+  border: 1px solid var(--accent-hi) !important;
+  border-radius: 0 !important;
+  color: var(--ink) !important;
+  font-family: var(--f-display);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  box-shadow: none !important;
+}
+/* the blue news banner at the top of the chat */
+body:not(:has(#main)) .alert,
+body:not(:has(#main)) .bg-primary,
+body:not(:has(#main)) .bg-info,
+body:not(:has(#main)) [class*="announce"],
+body:not(:has(#main)) [class*="news"] {
+  background: #141414 !important;
+  border: 1px solid var(--edge) !important;
+  border-left: 3px solid var(--accent) !important;
+  border-radius: 0 !important;
+  color: var(--bone) !important;
+}
+body:not(:has(#main)) a { color: var(--bone-dim); }
+body:not(:has(#main)) a:hover { color: var(--accent-hi); }
+/* no arches photo inside the small chat window */
+body:not(:has(#main))::before,
+body:not(:has(#main))::after { display: none !important; }
+
+/* ---- Report a Bug on phones: quiet red outline instead of a big red block ---- */
+@media (max-width: 991px) {
+  #sidebar > .no-gutters > form .btn {
+    background: transparent !important;
+    border: 1px solid #ff6b6b !important;
+    border-radius: 0 !important;
+    color: #ff6b6b !important;
+    font-family: var(--f-display);
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    box-shadow: none !important;
+  }
+}
+
+
+/* =====================================================================
+   21. SKULL EXPAND / COLLAPSE BUTTONS
+   The House skull is the button. Expanded caves: the jaw drops open.
+   Collapsed caves: the jaw is shut. Dominicus's sun turns instead.
+   Visitors (who get no button) still see the skull beside the name.
+   ===================================================================== */
+:root { --skull-btn: .34; }   /* size of the skull buttons */
+/* where each skull's mouth is (fraction of its height) */
+table.table[data-cave-key="216924"] { --jaw: 0.767; }
+table.table[data-cave-key="223784"] { --jaw: 0.767; }
+table.table[data-cave-key="215556"] { --jaw: 0.774; }
+table.table[data-cave-key="221025"] { --jaw: 0.793; }
+table.table[data-cave-key="215824"] { --jaw: 0.774; }
+table.table[data-cave-key="216282"] { --jaw: 0.774; }
+table.table[data-cave-key="215319"] { --jaw: 0.774; }
+table.table[data-cave-key="229379"] { --jaw: 0.767; }
+table.table[data-cave-key="219674"] { --jaw: 0.885; }
+
+/* no separate skull beside the name when the skull is the button */
+table.table[data-cave-key] th.top:has(.collapseCave) a.h4::before { display: none !important; }
+
+table.table[data-cave-key] .collapseCave {
+  position: relative;
+  width:  calc(var(--sw) * var(--skull-btn) * 1px) !important;
+  height: calc(var(--sh) * var(--skull-btn) * 1px + 8px) !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  font-size: 0 !important;
+  overflow: visible;
+}
+/* both halves draw the same skull; each is clipped to its part */
+table.table[data-cave-key] .collapseCave::before,
+table.table[data-cave-key] .collapseCave::after {
+  content: "" !important;
+  position: absolute;
+  left: 0; top: 0;
+  width:  calc(var(--sw) * var(--skull-btn) * 1px);
+  height: calc(var(--sh) * var(--skull-btn) * 1px);
+  background-image: var(--sig-img);
+  background-repeat: no-repeat;
+  background-size: calc(var(--sig-iw) * var(--skull-btn) * 1px) calc(var(--sig-ih) * var(--skull-btn) * 1px);
+  background-position: calc(var(--sx) * var(--skull-btn) * -1px) calc(var(--sy) * var(--skull-btn) * -1px);
+  transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), filter .2s;
+  text-shadow: none !important;
+}
+/* cranium */
+table.table[data-cave-key] .collapseCave::before {
+  clip-path: inset(0 0 calc((1 - var(--jaw, .77)) * 100%) 0);
+}
+/* jaw, hinged at the back so it swings open */
+table.table[data-cave-key] .collapseCave::after {
+  clip-path: inset(calc(var(--jaw, .77) * 100%) 0 0 0);
+  transform-origin: 85% calc(var(--jaw, .77) * 100%);
+}
+/* expanded: jaw drops */
+table.table[data-cave-key] .collapseCave:has(.fa-caret-up)::after {
+  transform: translateY(5px) rotate(-14deg);
+}
+table.table[data-cave-key] .collapseCave:hover::before,
+table.table[data-cave-key] .collapseCave:hover::after {
+  filter: drop-shadow(0 0 4px rgba(236, 231, 220, .6));
+}
+
+/* Dominicus: the sun turns when expanded (no jaw) */
+table.table[data-cave-key="222782"] .collapseCave::before { clip-path: none; }
+table.table[data-cave-key="222782"] .collapseCave::after  { display: none; }
+table.table[data-cave-key="222782"] .collapseCave { height: calc(var(--sh) * var(--skull-btn) * 1px) !important; }
+table.table[data-cave-key="222782"] .collapseCave:has(.fa-caret-up)::before { transform: rotate(45deg); }
+table.table[data-cave-key="222782"] .collapseCave::before { transition: transform .6s ease, filter .2s; }
+
+/* button sits in the left of the title bar */
+table.table[data-cave-key] th.top .floatright { left: 18px !important; }
