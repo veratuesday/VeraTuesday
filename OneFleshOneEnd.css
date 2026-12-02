@@ -31,6 +31,7 @@
      15. Grove services, den options, footer
      16. Two-column den         (wide computer screens)
      17. Throne: picture on top, pack details underneath
+     18. Cave titles & den buttons in the title font
    ===================================================================== */
 
 
@@ -307,7 +308,7 @@ body::after {
   margin: 22px 0 10px;
   text-align: center;
   font-family: var(--f-title);
-  font-weight: 600;
+  font-weight: 400;
   font-size: clamp(40px, 5.6vw, 84px);
   line-height: 1.05;
   letter-spacing: .12em;
@@ -1522,4 +1523,103 @@ table.border-none:has(#lblPackLeaderTitle) .text-success i {
   vertical-align: middle;
   position: relative; top: -1px;
   margin-right: 4px;
+}
+
+
+/* =====================================================================
+   18. CAVE TITLES & DEN BUTTONS IN THE TITLE FONT
+   Cave names centred between two House sigils; Expand / Collapse
+   reduced to an arrow.
+   ===================================================================== */
+/* den buttons */
+#denCards .card-header b {
+  font-family: var(--f-title) !important;
+  font-size: 17px !important;
+  letter-spacing: .1em !important;
+}
+
+/* cave title bar: centred, arrow pinned to the right */
+table.table[data-cave-key] th.top {
+  position: relative;
+  text-align: center !important;
+  padding-left: 64px !important;
+  padding-right: 64px !important;
+}
+table.table[data-cave-key] th.top a.h4 {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-family: var(--f-title) !important;
+  font-size: 18px !important;
+  letter-spacing: .08em !important;
+  text-wrap: balance;
+}
+table.table[data-cave-key="222782"] th.top a.h4::before,
+table.table[data-cave-key="216924"] th.top a.h4::before,
+table.table[data-cave-key="223784"] th.top a.h4::before,
+table.table[data-cave-key="215556"] th.top a.h4::before,
+table.table[data-cave-key="221025"] th.top a.h4::before,
+table.table[data-cave-key="215824"] th.top a.h4::before,
+table.table[data-cave-key="216282"] th.top a.h4::before,
+table.table[data-cave-key="215319"] th.top a.h4::before,
+table.table[data-cave-key="229379"] th.top a.h4::before,
+table.table[data-cave-key="219674"] th.top a.h4::before {
+  margin: 0 !important;
+  flex: none;
+}
+/* the same sigil on the right of the name */
+table.table[data-cave-key="222782"] th.top a.h4::after,
+table.table[data-cave-key="216924"] th.top a.h4::after,
+table.table[data-cave-key="223784"] th.top a.h4::after,
+table.table[data-cave-key="215556"] th.top a.h4::after,
+table.table[data-cave-key="221025"] th.top a.h4::after,
+table.table[data-cave-key="215824"] th.top a.h4::after,
+table.table[data-cave-key="216282"] th.top a.h4::after,
+table.table[data-cave-key="215319"] th.top a.h4::after,
+table.table[data-cave-key="229379"] th.top a.h4::after,
+table.table[data-cave-key="219674"] th.top a.h4::after {
+  content: "";
+  flex: none;
+  display: inline-block;
+  width:  calc(var(--sw) * var(--sigil-icon) * 1px);
+  height: calc(var(--sh) * var(--sigil-icon) * 1px);
+  background-image: var(--sig-img);
+  background-repeat: no-repeat;
+  background-size: calc(var(--sig-iw) * var(--sigil-icon) * 1px) calc(var(--sig-ih) * var(--sigil-icon) * 1px);
+  background-position: calc(var(--sx) * var(--sigil-icon) * -1px) calc(var(--sy) * var(--sigil-icon) * -1px);
+  filter: drop-shadow(0 0 6px rgba(236, 231, 220, .35));
+}
+/* Unsorted keeps a cross on both sides */
+table.table[data-cave-key="0"] th.top a.h4::after { content: "\2720"; font-size: 15px; color: var(--accent-hi); }
+
+/* Expand / Collapse: just an arrow */
+table.table[data-cave-key] th.top .floatright {
+  position: absolute !important;
+  right: 14px; top: 50%;
+  transform: translateY(-50%);
+  float: none !important;
+}
+table.table[data-cave-key] .collapseCave {
+  font-size: 0 !important;
+  width: 34px; height: 34px;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center; justify-content: center;
+  border-radius: 50% !important;
+}
+table.table[data-cave-key] .collapseCave .fas { display: none !important; }
+table.table[data-cave-key] .collapseCave::after {
+  font-size: 15px;
+  line-height: 1;
+  color: var(--bone);
+  content: "\25BE";                                   /* ▾ expand */
+}
+table.table[data-cave-key] .collapseCave:has(.fa-caret-up)::after { content: "\25B4"; }   /* ▴ collapse */
+table.table[data-cave-key] .collapseCave:hover::after { color: var(--ink); }
+
+@media (max-width: 767px) {
+  table.table[data-cave-key] th.top { padding-left: 48px !important; padding-right: 48px !important; }
+  table.table[data-cave-key] th.top a.h4 { font-size: 15px !important; gap: 10px; }
+  table.table[data-cave-key] .collapseCave { width: 30px; height: 30px; }
 }
