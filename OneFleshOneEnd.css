@@ -410,6 +410,25 @@ body::after {
   #sidebar > .no-gutters > form .btn:hover { color: #ff9b9b !important; text-decoration: underline; }
 
   #sidebar #card-user .w-50 img[width="100"] { width: 70px; height: 70px; }
+
+  /* ---- collapsible: the row folds to a strip of card titles and slides
+     open over the page when you hover it (or click into it) ---- */
+  #sidebar {
+    --strip: 50px;                       /* height of the folded strip */
+    position: relative;
+    z-index: 30;
+    margin-bottom: calc(var(--strip) - 230px + 8px) !important;  /* only the strip takes up space */
+    clip-path: inset(-10px -10px calc(100% - var(--strip)) -10px);
+    transition: clip-path .45s ease;
+  }
+  #sidebar:hover,
+  #sidebar:focus-within {
+    clip-path: inset(-10px -10px -40px -10px);
+  }
+  #sidebar .card { transition: box-shadow .45s ease; }
+  #sidebar:hover .card,
+  #sidebar:focus-within .card { box-shadow: 0 18px 40px rgba(0, 0, 0, .8); }
+  #main { position: relative; z-index: 1; }
 }
 
 
