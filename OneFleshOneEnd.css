@@ -7,7 +7,7 @@
    Sections
      1.  Palette & fonts        (change colours here)
      2.  Page & background
-     3.  Top menu, breadcrumb, tabs
+     3.  Top of the page        (logo, menu frieze, status, breadcrumb)
      4.  Title & notices
      5.  Wide layout + sidebar row (computers only)
      6.  Sidebar cards
@@ -94,47 +94,151 @@ body::after {
 
 
 /* =====================================================================
-   3. TOP MENU, BREADCRUMB, TABS
+   3. TOP OF THE PAGE: LOGO, MENU, STATUS LINE, BREADCRUMB, TABS
+   The Wolvden logo stays as it is, centred on its own line. The menu
+   is a full-width frieze of large engraved names between double
+   rules. Everything sits on transparent bars over the arches.
    ===================================================================== */
-#header .navbar-main {
-  background: linear-gradient(180deg, #120f0d, var(--ink)) !important;
-  border-bottom: 1px solid var(--edge);
+#header,
+#header .navbar-main,
+#header .navbar-status,
+#header .breadcrumb-nav,
+#header .breadcrumb { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+
+/* a black fade at the very top so the header reads over the picture */
+#header { position: relative; }
+#header::before {
+  content: "";
+  position: absolute; left: 50%; top: 0; z-index: -1;
+  width: 100vw; height: 100%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, .92) 0%, rgba(0, 0, 0, .7) 55%, transparent 100%);
+  pointer-events: none;
 }
+
+/* ---- logo + menu ---- */
 #header .navbar-main .nav-link {
   font-family: var(--f-display);
-  font-size: 13px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
   color: var(--bone-dim) !important;
-  transition: color .2s, text-shadow .2s;
+  text-transform: uppercase;
+  transition: color .25s, text-shadow .25s, background .25s;
 }
-#header .navbar-main .nav-link .fa { color: var(--accent-hi); opacity: .8; }
-#header .navbar-main .nav-link:hover {
-  color: var(--bone) !important;
-  text-shadow: 0 0 10px rgba(236, 231, 220, .5);
+#header .navbar-main .nav-link:hover { color: var(--accent-hi) !important; text-shadow: 0 0 12px rgba(236, 231, 220, .45); }
+#header .navbar-main .nav-link .fa { color: var(--accent); }
+#header .navbar-toggler { border: 1px solid var(--bone-dim) !important; border-radius: 0 !important; }
+
+@media (min-width: 992px) {
+  #header .navbar-main {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 22px 0 0 !important;
+  }
+  /* the logo, untouched, centred on its own line */
+  #header .navbar-brand { margin: 0 auto 18px !important; float: none; }
+
+  /* the frieze: full width, double rules above and below */
+  #header #main-menu {
+    display: flex !important;
+    flex: 0 0 100%;
+    border-top: 3px double var(--bone-faint);
+    border-bottom: 3px double var(--bone-faint);
+    background: linear-gradient(90deg, transparent, rgba(0, 0, 0, .45) 15%, rgba(0, 0, 0, .45) 85%, transparent) !important;
+  }
+  #header #main-menu .navbar-nav {
+    flex: 1 1 auto;
+    width: 100%;
+    margin: 0 !important;
+    justify-content: space-between;
+  }
+  #header #main-menu .nav-item {
+    flex: 1 1 auto;               /* longer names get a wider slot */
+    text-align: center;
+    position: relative;
+  }
+  /* small cross between names */
+  #header #main-menu .nav-item + .nav-item::before {
+    content: "\2720";
+    position: absolute; left: 0; top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 11px;
+    color: var(--bone-faint);
+    pointer-events: none;
+  }
+  #header #main-menu .nav-link {
+    display: block;
+    padding: 18px 4px 16px !important;
+    font-size: clamp(14px, 1.3vw, 23px);
+    letter-spacing: .16em;
+    line-height: 1;
+    position: relative;
+  }
+  #header #main-menu .nav-link .fa {
+    display: block;
+    margin: 0 auto 9px;
+    font-size: 13px;
+    opacity: .55;
+    transition: opacity .25s;
+  }
+  #header #main-menu .nav-link:hover .fa { opacity: 1; }
+  /* hover: a bone line draws out beneath the name */
+  #header #main-menu .nav-link::after {
+    content: "";
+    position: absolute; left: 25%; right: 25%; bottom: 7px;
+    height: 1px;
+    background: var(--accent-hi);
+    transform: scaleX(0);
+    transition: transform .3s ease;
+  }
+  #header #main-menu .nav-link:hover::after { transform: scaleX(1); }
 }
+
+/* ---- status line: welcome on the left, purse and post on the right ---- */
 #header .navbar-status {
-  background: var(--char) !important;
-  border-bottom: 1px solid var(--edge);
+  padding: 10px 6px 4px !important;
   font-family: var(--f-text);
-  font-size: 16px;
+  font-size: 17px;
 }
 #header .navbar-status,
 #header .navbar-status a,
+#header .navbar-status .btn,
 #header .navbar-text { color: var(--bone) !important; }
-#header .dropdown-menu { background: var(--panel) !important; border: 1px solid var(--edge); }
-#header .dropdown-item { color: var(--bone) !important; font-family: var(--f-text); font-size: 16px; }
-#header .dropdown-item:hover { background: var(--panel-2) !important; }
-#header .breadcrumb-nav .breadcrumb {
-  background: transparent !important;
+#header .navbar-text { font-style: italic; color: var(--bone-dim) !important; }
+#header .navbar-status .dropdown-toggle { font-family: var(--f-display); font-size: 15px; letter-spacing: .12em; text-transform: uppercase; }
+#header .navbar-status .navbar-nav .nav-link {
   font-family: var(--f-display);
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: .12em;
   text-transform: uppercase;
+  color: var(--bone-dim) !important;
 }
+#header .navbar-status .navbar-nav .nav-item + .nav-item { border-left: 1px solid var(--bone-faint); }
+#header .navbar-status .badge-warning {
+  background: var(--accent) !important;
+  color: var(--ink) !important;
+  border-radius: 0;
+  font-family: var(--f-display);
+}
+#header .dropdown-menu { background: var(--panel) !important; border: 1px solid var(--edge); border-radius: 0; }
+#header .dropdown-item { color: var(--bone) !important; font-family: var(--f-text); font-size: 16px; }
+#header .dropdown-item:hover { background: var(--panel-2) !important; }
+
+/* ---- breadcrumb: a quiet centred line ---- */
+#header .breadcrumb {
+  justify-content: center;
+  flex: 0 0 100%;
+  max-width: 100%;
+  margin: 0 !important;
+  padding: 6px 0 10px !important;
+  font-family: var(--f-display);
+  font-size: 11px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+#header .breadcrumb > li.ml-auto { margin-left: 18px !important; }
 #header .breadcrumb-item a { color: var(--bone-dim) !important; }
 #header .breadcrumb-item.active { color: var(--bone) !important; }
-#header .breadcrumb-item + .breadcrumb-item::before { content: "\2020"; color: var(--accent-hi); }  /* † */
+#header .breadcrumb-item + .breadcrumb-item::before { content: "\2020"; color: var(--accent); }  /* † */
+#header #bookmarkPage { color: var(--accent) !important; }
 
 /* Den / Profile tabs */
 #main .nav-tabs {
