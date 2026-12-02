@@ -2277,3 +2277,36 @@ table.border-none:has(#lblPackLeaderTitle) {
   /* the rows that used to hold the names collapse */
   & > tbody { grid-template-rows: repeat(3, calc(var(--win-h) / 3)) 0 18px repeat(3, calc(var(--win-h) / 3)) 0 !important; }
 }
+
+/* ---- windows: art the right way round, reframed, names in opposite corners ---- */
+table.border-none:has(#lblPackLeaderTitle) {
+  --lead-pos: center 78%;    /* show more of the lower part of THE EMPEROR's art */
+  --feat-pos: center 18%;    /* show more of the upper part of the Blade's art */
+
+  & .card-img-top,
+  & .featured-wolf a > img { transform: none !important; }
+
+  /* THE EMPEROR: top-left corner */
+  & > tbody > tr > th {
+    align-self: start !important;
+    justify-self: start !important;
+    text-align: left !important;
+    padding: 10px 60px 30px 14px !important;
+    background: radial-gradient(ellipse at 0% 0%, rgba(0, 0, 0, .85), rgba(0, 0, 0, .4) 55%, transparent 75%) !important;
+  }
+  /* THE EMPEROR'S BLADE: bottom-right corner */
+  & .featured-wolf > a:not(:has(img)) {
+    align-self: end !important;
+    justify-self: end !important;
+    text-align: right !important;
+    margin: 0 1px 1px 0 !important;
+    padding: 30px 14px 10px 60px !important;
+    background: radial-gradient(ellipse at 100% 100%, rgba(0, 0, 0, .85), rgba(0, 0, 0, .4) 55%, transparent 75%) !important;
+  }
+
+  /* ---- pack details: even rhythm, label tight above its value ---- */
+  & table.striped tr { justify-content: center !important; gap: 2px; }
+  & table.striped td { line-height: 1.2 !important; }
+  & table.striped td.b { margin: 0 !important; }
+  & table.striped td:not(.b) { margin: 0 !important; }
+}
