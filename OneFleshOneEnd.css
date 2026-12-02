@@ -128,13 +128,40 @@ body::after {
 #header .navbar-toggler { border: 1px solid var(--bone-dim) !important; border-radius: 0 !important; }
 
 @media (min-width: 992px) {
+  /* Wolvden pins the logo and the status line in fixed spots; release
+     them so everything stacks: logo, menu frieze, status line, breadcrumb */
+  #header,
+  #header .navbar-main,
+  #header .navbar-status,
+  #header .breadcrumb-nav {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+  #header .navbar-main,
+  #header .navbar-status,
+  #header .breadcrumb-nav {
+    position: relative !important;
+    top: auto !important; right: auto !important; bottom: auto !important; left: auto !important;
+    transform: none !important;
+    margin-left: 0 !important; margin-right: 0 !important;
+    width: 100% !important;
+  }
+  #header .navbar-status { display: flex !important; align-items: center; }
+
   #header .navbar-main {
     flex-wrap: wrap;
     justify-content: center;
     padding: 22px 0 0 !important;
   }
   /* the logo, untouched, centred on its own line */
-  #header .navbar-brand { margin: 0 auto 18px !important; float: none; }
+  #header .navbar-brand {
+    position: relative !important;
+    top: auto !important; right: auto !important; bottom: auto !important; left: auto !important;
+    transform: none !important;
+    float: none !important;
+    margin: 0 auto 18px !important;
+  }
 
   /* the frieze: full width, double rules above and below */
   #header #main-menu {
