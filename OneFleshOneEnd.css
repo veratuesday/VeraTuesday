@@ -2,7 +2,7 @@
 
 /* =====================================================================
    ONE FLESH, ONE END
-   A bone-and-necromancy theme for THE EMPEROR's den.
+   A monochrome bone-and-necromancy theme for THE EMPEROR's den.
 
    Sections
      1.  Palette & fonts        (change colours here)
@@ -29,16 +29,17 @@
    1. PALETTE & FONTS
    ===================================================================== */
 :root {
-  --bone:        #e9e0cb;   /* main text, outlines */
-  --bone-dim:    #b3a78c;   /* labels, quieter text */
-  --bone-faint:  rgba(233, 224, 203, .18);  /* hairlines */
-  --ink:         #0d0b0a;   /* deepest black */
-  --char:        #161210;   /* page panels */
-  --panel:       #1e1916;   /* cards */
-  --panel-2:     #262019;   /* raised parts */
-  --edge:        #3b3129;   /* borders */
-  --blood:       #8e1b1d;   /* accent */
-  --blood-hi:    #c23a33;   /* bright accent / hover */
+  /* monochrome: black and charcoal panels, accents in shades of bone */
+  --bone:        #ece7dc;   /* main text, outlines */
+  --bone-dim:    #a8a399;   /* labels, quieter text */
+  --bone-faint:  rgba(236, 231, 220, .16);  /* hairlines */
+  --ink:         #080808;   /* deepest black */
+  --char:        #121212;   /* page panels */
+  --panel:       #191919;   /* cards */
+  --panel-2:     #222222;   /* raised parts */
+  --edge:        #333333;   /* borders */
+  --accent:      #d6cfbf;   /* aged bone: buttons, crosses, numerals */
+  --accent-hi:   #f6f2ea;   /* bright bone: hovers, highlights */
 
   --f-display: "Cinzel", "Trajan Pro", Georgia, serif;          /* engraved capitals */
   --f-text:    "Cormorant Garamond", Garamond, Georgia, serif;   /* body text */
@@ -87,9 +88,9 @@ body::after {
 #main, #sidebar { background: none !important; }
 
 #main a:not(.btn) { color: var(--bone); transition: color .2s, text-shadow .2s; }
-#main a:not(.btn):hover { color: #fff; text-decoration: none; text-shadow: 0 0 8px rgba(194, 58, 51, .7); }
+#main a:not(.btn):hover { color: #fff; text-decoration: none; text-shadow: 0 0 8px rgba(236, 231, 220, .45); }
 
-::selection { background: var(--blood); color: var(--bone); }
+::selection { background: var(--accent); color: var(--ink); }
 
 
 /* =====================================================================
@@ -107,10 +108,10 @@ body::after {
   color: var(--bone-dim) !important;
   transition: color .2s, text-shadow .2s;
 }
-#header .navbar-main .nav-link .fa { color: var(--blood-hi); opacity: .8; }
+#header .navbar-main .nav-link .fa { color: var(--accent-hi); opacity: .8; }
 #header .navbar-main .nav-link:hover {
   color: var(--bone) !important;
-  text-shadow: 0 0 10px rgba(194, 58, 51, .8);
+  text-shadow: 0 0 10px rgba(236, 231, 220, .5);
 }
 #header .navbar-status {
   background: var(--char) !important;
@@ -133,7 +134,7 @@ body::after {
 }
 #header .breadcrumb-item a { color: var(--bone-dim) !important; }
 #header .breadcrumb-item.active { color: var(--bone) !important; }
-#header .breadcrumb-item + .breadcrumb-item::before { content: "\2020"; color: var(--blood-hi); }  /* † */
+#header .breadcrumb-item + .breadcrumb-item::before { content: "\2020"; color: var(--accent-hi); }  /* † */
 
 /* Den / Profile tabs */
 #main .nav-tabs {
@@ -155,7 +156,7 @@ body::after {
   background: var(--panel) !important;
   border-color: var(--edge) !important;
 }
-#main .nav-tabs .nav-link .fas { color: var(--blood-hi); }
+#main .nav-tabs .nav-link .fas { color: var(--accent-hi); }
 
 
 /* =====================================================================
@@ -170,7 +171,7 @@ body::after {
   letter-spacing: .18em;
   text-transform: uppercase;
   color: var(--bone);
-  text-shadow: 0 0 18px rgba(194, 58, 51, .35), 0 2px 0 #000;
+  text-shadow: 0 0 18px rgba(236, 231, 220, .35), 0 2px 0 #000;
 }
 @media (max-width: 575px) {
   #main > h1 { font-size: 26px; letter-spacing: .1em; }
@@ -183,7 +184,7 @@ body::after {
   max-width: 420px;
   font-size: 16px;
   letter-spacing: 0;
-  color: var(--blood-hi);
+  color: var(--accent-hi);
   text-shadow: none;
   background:
     linear-gradient(90deg, transparent, var(--bone-faint) 30%, var(--bone-faint)) left center / 44% 1px no-repeat,
@@ -199,9 +200,9 @@ body::after {
   font-family: var(--f-text);
   font-size: 17px;
 }
-#main .alert-danger { border-left-color: var(--blood-hi) !important; background: linear-gradient(90deg, rgba(142, 27, 29, .22), var(--panel) 60%) !important; }
-#main .alert-danger a { color: #f0c9c4 !important; }
-#main .alert-danger .fas { color: var(--blood-hi); }
+#main .alert-danger { border-left-color: var(--accent-hi) !important; background: linear-gradient(90deg, rgba(236, 231, 220, .07), var(--panel) 60%) !important; }
+#main .alert-danger a { color: var(--accent-hi) !important; }
+#main .alert-danger .fas { color: var(--accent-hi); }
 
 
 /* =====================================================================
@@ -308,7 +309,7 @@ body::after {
 #sidebar a:hover { color: var(--bone) !important; text-decoration: none; }
 #sidebar .card small, #sidebar .small { color: var(--bone-dim); font-size: 14px; }
 #sidebar .bookmarks li { line-height: 1.55; }
-#sidebar .bookmarks .fa { color: var(--blood-hi); }
+#sidebar .bookmarks .fa { color: var(--accent-hi); }
 
 /* stat bars */
 #sidebar .progress { height: 7px; background: var(--ink) !important; border: 1px solid var(--edge); border-radius: 0 !important; }
@@ -357,7 +358,7 @@ table.border-none:has(#lblPackLeaderTitle) {
     grid-template-rows: auto repeat(3, minmax(0, 1fr));
     padding: 0 18px 20px;
     background:
-      radial-gradient(ellipse at 50% 0%, rgba(142, 27, 29, .18), transparent 60%),
+      radial-gradient(ellipse at 50% 0%, rgba(236, 231, 220, .06), transparent 60%),
       var(--char);
     border: 1px solid var(--edge);
     outline: 1px solid var(--bone-faint);
@@ -396,7 +397,7 @@ table.border-none:has(#lblPackLeaderTitle) {
     font-family: var(--f-display); font-weight: 600;
     font-size: clamp(28px, 3vw, 42px); letter-spacing: .16em;
     color: var(--bone) !important;
-    text-shadow: 0 0 18px rgba(194, 58, 51, .35), 0 2px 0 #000;
+    text-shadow: 0 0 18px rgba(236, 231, 220, .35), 0 2px 0 #000;
   }
   & > tbody > tr > th > a { display: inline-block; }
 
@@ -487,7 +488,7 @@ table.border-none:has(#lblPackLeaderTitle) {
     color: var(--bone);
   }
   & table.striped a { color: var(--bone) !important; }
-  & table.striped .text-success { color: #7fa36a !important; }
+  & table.striped .text-success { color: var(--accent-hi) !important; }
 
   /* ---- phones: picture full width, details in two columns below ---- */
   @media (max-width: 767px) {
@@ -574,7 +575,7 @@ table.border-none:has(#lblPackLeaderTitle) {
     content: counter(denbtn, upper-roman);
     display: block;
     font-family: var(--f-text); font-style: italic; font-size: 15px;
-    color: var(--blood-hi);
+    color: var(--accent-hi);
     margin-bottom: 1px;
   }
   & .card-header b {
@@ -588,11 +589,13 @@ table.border-none:has(#lblPackLeaderTitle) {
   }
   & a:hover .card,
   & a:focus-visible .card {
-    background: linear-gradient(180deg, #4a1517, var(--blood)) !important;
-    box-shadow: 0 0 18px rgba(194, 58, 51, .45);
+    background: linear-gradient(180deg, var(--accent-hi), var(--accent)) !important;
+    box-shadow: 0 0 18px rgba(236, 231, 220, .45);
     transform: translateY(-2px);
   }
-  & a:hover .card-header::before { color: var(--bone); }
+  & a:hover .card-header,
+  & a:hover .card-header b,
+  & a:hover .card-header::before { color: var(--ink) !important; }
 }
 
 
@@ -624,7 +627,7 @@ table.table[data-cave-key] td { border-top: 0 !important; }
   letter-spacing: .2em;
   text-transform: uppercase;
   color: var(--bone);
-  text-shadow: 0 0 14px rgba(194, 58, 51, .3);
+  text-shadow: 0 0 14px rgba(236, 231, 220, .3);
 }
 
 /* cave title bar */
@@ -646,7 +649,7 @@ table.table[data-cave-key] th.top a.h4::before {
   content: "\2720";
   margin-right: 10px;
   font-size: 15px;
-  color: var(--blood-hi);
+  color: var(--accent-hi);
 }
 
 /* Expand / Collapse (forced visible, kept on the right) */
@@ -669,9 +672,9 @@ table.table[data-cave-key] .collapseCave {
   text-transform: uppercase;
   box-shadow: none !important;
 }
-table.table[data-cave-key] .collapseCave:hover { background: var(--blood) !important; border-color: var(--blood-hi) !important; }
-table.table[data-cave-key] .collapseCave .fas { color: var(--blood-hi); }
-table.table[data-cave-key] .collapseCave:hover .fas { color: var(--bone); }
+table.table[data-cave-key] .collapseCave:hover { background: var(--accent) !important; border-color: var(--accent-hi) !important; color: var(--ink) !important; }
+table.table[data-cave-key] .collapseCave .fas { color: var(--accent-hi); }
+table.table[data-cave-key] .collapseCave:hover .fas { color: var(--ink); }
 
 /* sort bar */
 table.table[data-cave-key] td.bottom {
@@ -687,17 +690,17 @@ table.table[data-cave-key] td.bottom {
   font-family: var(--f-text);
   font-size: 16px;
 }
-#main .form-control:focus { border-color: var(--bone-dim) !important; box-shadow: 0 0 0 2px rgba(142, 27, 29, .35) !important; }
+#main .form-control:focus { border-color: var(--bone-dim) !important; box-shadow: 0 0 0 2px rgba(236, 231, 220, .18) !important; }
 
 /* buttons (Update, Feed, Play, Save, ...) */
 #main .btn-success,
 #main .btn-info:not(.collapseCave),
 #main .btn-warning,
 #main .btn-danger:not(.btn-sm) {
-  background: var(--blood) !important;
-  border: 1px solid var(--blood-hi) !important;
+  background: var(--accent) !important;
+  border: 1px solid var(--accent-hi) !important;
   border-radius: 0 !important;
-  color: var(--bone) !important;
+  color: var(--ink) !important;
   font-family: var(--f-display);
   font-size: 12px;
   letter-spacing: .14em;
@@ -707,7 +710,7 @@ table.table[data-cave-key] td.bottom {
 #main .btn-success:hover,
 #main .btn-info:not(.collapseCave):hover,
 #main .btn-warning:hover,
-#main .btn-danger:not(.btn-sm):hover { background: var(--blood-hi) !important; }
+#main .btn-danger:not(.btn-sm):hover { background: var(--accent-hi) !important; }
 
 /* center the wolves in every cave */
 .form-row.row-eq-height { justify-content: center; }
@@ -774,7 +777,7 @@ table.table[data-cave-key="219674"] th.top a.h4::before {
   background-repeat: no-repeat;
   background-size: calc(var(--sig-iw) * var(--sigil-icon) * 1px) calc(var(--sig-ih) * var(--sigil-icon) * 1px);
   background-position: calc(var(--sx) * var(--sigil-icon) * -1px) calc(var(--sy) * var(--sigil-icon) * -1px);
-  filter: drop-shadow(0 0 6px rgba(194, 58, 51, .35));
+  filter: drop-shadow(0 0 6px rgba(236, 231, 220, .35));
 }
 
 /* faint sigil inside every wolf card (follows the wolf's current cave) */
@@ -821,7 +824,7 @@ table.table[data-cave-key="219674"] .row-eq-height > div .card-body::after {
 }
 .form-row.row-eq-height > div .card-body:hover {
   border-color: var(--bone-dim);
-  box-shadow: 0 0 14px rgba(194, 58, 51, .25);
+  box-shadow: 0 0 14px rgba(236, 231, 220, .25);
 }
 /* name plate */
 .form-row.row-eq-height > div .card-body > a:first-child > div {
@@ -842,7 +845,7 @@ table.table[data-cave-key="219674"] .row-eq-height > div .card-body::after {
 /* stats + age */
 .form-row.row-eq-height > div .card-body small { color: var(--bone-dim); font-family: var(--f-text); font-size: 14px; }
 .form-row.row-eq-height > div .card-body .fa-mars,
-.form-row.row-eq-height > div .card-body .fa-venus { color: var(--blood-hi); }
+.form-row.row-eq-height > div .card-body .fa-venus { color: var(--bone-dim); }
 /* footnote */
 .form-row.row-eq-height > div .card-body .text-wrap small {
   font-style: italic;
@@ -851,15 +854,15 @@ table.table[data-cave-key="219674"] .row-eq-height > div .card-body::after {
 /* Nursing badge */
 .form-row.row-eq-height .badge-info {
   background: transparent !important;
-  border: 1px solid var(--blood-hi);
+  border: 1px solid var(--bone-dim);
   border-radius: 0;
-  color: #f0c9c4 !important;
+  color: var(--bone) !important;
   font-family: var(--f-display);
   font-weight: 400;
   letter-spacing: .1em;
 }
 
-/* stat bars: thin, in bone and blood */
+/* stat bars: thin, in shades of bone and grey */
 #main .progress {
   height: 5px !important;
   margin: 3px 0;
@@ -867,10 +870,10 @@ table.table[data-cave-key="219674"] .row-eq-height > div .card-body::after {
   border-radius: 0 !important;
 }
 #main .progress-bar { height: 5px !important; border-radius: 0 !important; }
-.bg-warning.progress-bar { background: #c8b78c !important; }   /* energy   - old gold */
-.bg-primary.progress-bar { background: #8593a8 !important; }   /* mood     - pale slate */
-.bg-danger.progress-bar  { background: #a3292a !important; }   /* hunger   - blood */
-.bg-info.progress-bar    { background: #6d8f7c !important; }   /* hp       - verdigris */
+.bg-warning.progress-bar { background: #e2dbcb !important; }   /* energy   - bone */
+.bg-primary.progress-bar { background: #9c9c9c !important; }   /* mood     - grey */
+.bg-danger.progress-bar  { background: #6e6960 !important; }   /* hunger   - dark bone */
+.bg-info.progress-bar    { background: #bdb6a6 !important; }   /* hp       - aged bone */
 .bg-success.progress-bar { background: var(--bone) !important; } /* survival - bone */
 
 /* status icons in faded sepia */
@@ -949,7 +952,7 @@ table.table[data-cave-key="219674"] .row-eq-height > div .card-body::after {
     outline: 1px solid var(--bone-faint); outline-offset: 4px;
     overflow: hidden;
   }
-  & .card-body:hover { box-shadow: 0 0 22px rgba(194, 58, 51, .35); }
+  & .card-body:hover { box-shadow: 0 0 22px rgba(236, 231, 220, .35); }
   & .card-body > :not(:first-child) { display: none !important; }
   & .card-body::after { content: none !important; }   /* no sigil over featured art */
 
@@ -1110,7 +1113,7 @@ table[data-cave-key] > tbody[style*="none"] .row-eq-height::after { display: non
   color: var(--bone) !important;
   text-decoration: none !important;
 }
-#groveServices h2 .btn-link .fas { color: var(--blood-hi); }
+#groveServices h2 .btn-link .fas { color: var(--accent-hi); }
 #groveServices a.text-danger { color: var(--bone-dim) !important; font-family: var(--f-text); font-style: italic; font-size: 15px; }
 #groveServices .card-body { font-family: var(--f-text); font-size: 16px; color: var(--bone-dim); }
 
