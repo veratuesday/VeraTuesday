@@ -1693,7 +1693,7 @@ table.table[data-cave-key] { background: var(--cave-bg) !important; }
   --art-width: 82%;    /* how much of the title bar the art stretches across */
 }
 table.table[data-cave-key]                  { --cave-art: none; }
-table.table[data-cave-key="222782"]         { --cave-art: url("https://veratuesday.github.io/VeraTuesday/cave-sun.jpg"); }
+table.table[data-cave-key="222782"]         { --cave-art: url("https://veratuesday.github.io/VeraTuesday/cave-sun-t.png"); }
 table.table[data-cave-key="216924"],
 table.table[data-cave-key="223784"],
 table.table[data-cave-key="215556"],
@@ -1701,8 +1701,8 @@ table.table[data-cave-key="221025"],
 table.table[data-cave-key="215824"],
 table.table[data-cave-key="216282"],
 table.table[data-cave-key="215319"],
-table.table[data-cave-key="229379"]         { --cave-art: url("https://veratuesday.github.io/VeraTuesday/cave-rapier.jpg"); }
-table.table[data-cave-key="219674"]         { --cave-art: url("https://veratuesday.github.io/VeraTuesday/cave-longsword.png"); }
+table.table[data-cave-key="229379"]         { --cave-art: url("https://veratuesday.github.io/VeraTuesday/cave-rapier-t.png"); }
+table.table[data-cave-key="219674"]         { --cave-art: url("https://veratuesday.github.io/VeraTuesday/cave-longsword-t.png"); }
 
 table.table[data-cave-key] th.top { overflow: hidden; }
 table.table[data-cave-key] th.top::after {
@@ -1983,7 +1983,7 @@ table.table[data-cave-key] th.top:has(.collapseCave) {
   height: 46px;
   margin: 0 auto;
   top: 0;
-  background: url("https://veratuesday.github.io/VeraTuesday/cave-rapier.jpg") center / contain no-repeat;
+  background: url("https://veratuesday.github.io/VeraTuesday/cave-rapier-t.png") center / contain no-repeat;
   filter: grayscale(1) contrast(1.8) brightness(.85);
   mix-blend-mode: screen;          /* black disappears, only the sword shows */
   opacity: .7;
@@ -2117,7 +2117,7 @@ table.table[data-cave-key] th.top {
   width: var(--hw) !important;
   aspect-ratio: 800 / 199;
   transform: translateY(-50%);
-  background-image: url("https://veratuesday.github.io/VeraTuesday/cave-rapier.jpg") !important;
+  background-image: url("https://veratuesday.github.io/VeraTuesday/cave-rapier-t.png") !important;
   background-position: center !important;
 }
 /* right: the longsword, flipped; scaled 1.115x so its blade matches the
@@ -2127,7 +2127,7 @@ table.table[data-cave-key] th.top {
   width: calc(var(--hw) * 1.115) !important;
   aspect-ratio: 846 / 123;
   transform: translateY(-50%) scaleX(-1);
-  background-image: url("https://veratuesday.github.io/VeraTuesday/cave-longsword.png") !important;
+  background-image: url("https://veratuesday.github.io/VeraTuesday/cave-longsword-t.png") !important;
   background-position: center !important;
 }
 
@@ -2363,4 +2363,13 @@ table.border-none:has(#lblPackLeaderTitle) {
       z-index: 2;
     }
   }
+}
+
+/* the art images now have transparent backgrounds (…-t.png), so no
+   blending is needed - this is what makes them work on iPhone/Safari */
+table.table[data-cave-key] th.top::after,
+#main hr.flowers::before,
+#main hr.flowers::after {
+  mix-blend-mode: normal !important;
+  filter: none !important;
 }
