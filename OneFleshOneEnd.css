@@ -37,6 +37,7 @@
      21. Skull expand / collapse buttons
      22. Featured wolf titles
      23. Featured wolf order
+     24. Throne: two offset windows
    ===================================================================== */
 
 
@@ -2127,4 +2128,130 @@ table.table[data-cave-key] th.top {
   transform: translateY(-50%) scaleX(-1);
   background-image: url("https://veratuesday.github.io/VeraTuesday/cave-longsword.png") !important;
   background-position: center !important;
+}
+
+
+/* =====================================================================
+   24. THRONE: TWO OFFSET WINDOWS
+   THE EMPEROR's window top-left, the featured wolf's window lower-right,
+   both the same size; three pack details beside each window; names
+   under the windows, titles hidden.
+     --win-h      height of both windows
+     --lead-pos   which part of the leader's art shows (x y)
+     --feat-pos   which part of the featured wolf's art shows
+   ===================================================================== */
+table.border-none:has(#lblPackLeaderTitle) {
+  --win-h: clamp(150px, 13vw, 230px);
+  --lead-pos: center 40%;
+  --feat-pos: center 45%;
+
+  & > tbody {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr) !important;
+    grid-template-rows: repeat(3, calc(var(--win-h) / 3)) auto 10px repeat(3, calc(var(--win-h) / 3)) auto !important;
+    row-gap: 0 !important;
+    column-gap: 0 !important;
+    padding: 22px 18px 20px !important;
+  }
+  & > tbody::after { display: none !important; }          /* old frame overlay */
+  & #lblPackLeaderTitle,
+  & #lblFeaturedWolfTitle { display: none !important; }    /* titles hidden */
+
+  /* ---- the two windows ---- */
+  & .card-img-top,
+  & .featured-wolf a > img {
+    width: 100% !important;
+    height: var(--win-h) !important;
+    max-width: none !important;
+    margin: 0 !important;
+    object-position: -99999px 0 !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    border: 1px solid var(--bone-dim) !important;
+    outline: 1px solid var(--bone-faint) !important;
+    outline-offset: 4px !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .6) !important;
+    border-radius: 0 !important;
+  }
+  & .card-img-top {
+    grid-area: 1 / 1 / 4 / 3 !important;
+    background-image: var(--lead-img) !important;
+    background-position: var(--lead-pos) !important;
+  }
+  & .featured-wolf a:has(> img) {
+    grid-area: 6 / 2 / 9 / 4 !important;
+    align-self: stretch !important; justify-self: stretch !important;
+    margin: 0 !important;
+  }
+  & .featured-wolf a > img {
+    display: block !important;
+    background-image: var(--feat-img) !important;
+    background-position: var(--feat-pos) !important;
+  }
+  & .card-body {                                            /* status icons on the leader's window */
+    grid-area: 1 / 1 !important;
+    margin: 10px !important;
+  }
+
+  /* ---- names under the windows ---- */
+  & > tbody > tr > th,
+  & .featured-wolf > a:not(:has(img)) {
+    display: block !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 12px 0 0 !important;
+    text-align: center !important;
+    align-self: start !important;
+    justify-self: stretch !important;
+    white-space: normal !important;
+  }
+  & > tbody > tr > th { grid-area: 4 / 1 / 5 / 3 !important; }
+  & .featured-wolf > a:not(:has(img)) { grid-area: 9 / 2 / 10 / 4 !important; }
+  & > tbody > tr > th a,
+  & .featured-wolf > a:not(:has(img)) {
+    font-family: var(--f-display) !important;
+    font-weight: 400 !important;
+    font-size: clamp(14px, 1.15vw, 19px) !important;
+    letter-spacing: .18em !important;
+    text-transform: uppercase;
+    color: var(--bone) !important;
+    text-shadow: 0 2px 8px #000 !important;
+  }
+
+  /* ---- pack details: 1-3 right of the leader, 4-6 left of the featured wolf ---- */
+  & table.striped tr {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 2px 16px !important;
+    border: 0 !important;
+  }
+  & table.striped tr:nth-child(-n+3) { grid-column: 3 !important; text-align: left !important;  border-left: 1px solid var(--bone-faint) !important; border-right: 0 !important; margin-left: 18px !important; margin-right: 0 !important; }
+  & table.striped tr:nth-child(n+4)  { grid-column: 1 !important; text-align: right !important; border-right: 1px solid var(--bone-faint) !important; border-left: 0 !important; margin-right: 18px !important; margin-left: 0 !important; }
+  & table.striped tr:nth-child(1) { grid-row: 1 !important; }
+  & table.striped tr:nth-child(2) { grid-row: 2 !important; }
+  & table.striped tr:nth-child(3) { grid-row: 3 !important; }
+  & table.striped tr:nth-child(4) { grid-row: 6 !important; }
+  & table.striped tr:nth-child(5) { grid-row: 7 !important; }
+  & table.striped tr:nth-child(6) { grid-row: 8 !important; }
+  & table.striped td.b { font-size: 13px !important; }
+  & table.striped td:not(.b) { font-size: 15px !important; letter-spacing: .06em !important; white-space: nowrap; }
+
+  @media (max-width: 767px) {
+    --win-h: 132px;
+    & > tbody {
+      grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr) minmax(0, .85fr) !important;
+      padding: 16px 10px 16px !important;
+    }
+    & table.striped tr { padding: 1px 8px !important; }
+    & table.striped tr:nth-child(-n+3) { margin-left: 10px !important; }
+    & table.striped tr:nth-child(n+4)  { margin-right: 10px !important; }
+    & table.striped td.b { font-size: 11px !important; }
+    & table.striped td:not(.b) { font-size: 12.5px !important; letter-spacing: .02em !important; white-space: nowrap !important; }
+    /* phones: show just "VERA" (hide the #number) so the detail fits its row */
+    & table.striped tr:first-child td:not(.b) { font-size: 0 !important; }
+    & table.striped tr:first-child td:not(.b) > * { font-size: 12.5px !important; }
+    & > tbody > tr > th a,
+    & .featured-wolf > a:not(:has(img)) { font-size: 12px !important; letter-spacing: .12em !important; }
+  }
 }
