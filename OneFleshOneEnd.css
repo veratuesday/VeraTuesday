@@ -2402,3 +2402,16 @@ table.table[data-cave-key] th.top:not(:has(.collapseCave)) > a.h4::before {
 }
 /* centre the skull itself (not the extra jaw room below it) */
 table.table[data-cave-key] th.top .floatright { transform: translateY(calc(-50% + 4px)) !important; }
+
+/* ---- phone / tablet drop-down menu: no icons, bigger names ---- */
+@media (max-width: 991px) {
+  #header #main-menu .nav-link .fa,
+  #header #main-menu .nav-link .fas { display: none !important; }
+  #header #main-menu .nav-link {
+    font-family: var(--f-display) !important;
+    font-size: 22px !important;
+    letter-spacing: .16em !important;
+    padding: 10px 6px !important;
+  }
+  #header #main-menu .nav-item + .nav-item { border-top: 1px solid var(--bone-faint); }
+}
