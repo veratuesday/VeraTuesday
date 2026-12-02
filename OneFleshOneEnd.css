@@ -1984,3 +1984,35 @@ table.table[data-cave-key] th.top:has(.collapseCave) {
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
           mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
 }
+
+/* featured cards: no grey box behind the name; just a fade over the art
+   (uses the featured ID list, section 11 - keep it in sync) */
+.form-row.row-eq-height > div:has(
+  a[href="/wolf/17938546"] > img,
+  a[href="/wolf/17835026"] > img,
+  a[href="/wolf/17805612"] > img,
+  a[href="/wolf/17805818"] > img,
+  a[href="/wolf/18881104"] > img,
+  a[href="/wolf/18689422"] > img,
+  a[href="/wolf/18868155"] > img,
+  a[href="/wolf/17879620"] > img,
+  a[href="/wolf/18868352"] > img,
+  a[href="/wolf/18531674"] > img,
+  a[href="/wolf/18718497"] > img
+) .card-body > a:first-child > div {
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .75)) !important;
+  border: 0 !important;
+}
+.form-row.row-eq-height > div:has(
+  a[href="/wolf/17938546"] > img,
+  a[href="/wolf/17835026"] > img,
+  a[href="/wolf/17805612"] > img,
+  a[href="/wolf/17805818"] > img,
+  a[href="/wolf/18881104"] > img,
+  a[href="/wolf/18689422"] > img,
+  a[href="/wolf/18868155"] > img,
+  a[href="/wolf/17879620"] > img,
+  a[href="/wolf/18868352"] > img,
+  a[href="/wolf/18531674"] > img,
+  a[href="/wolf/18718497"] > img
+) .card-body > a:first-child > div small { background: transparent !important; }
