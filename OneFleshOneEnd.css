@@ -2373,3 +2373,32 @@ table.table[data-cave-key] th.top::after,
   mix-blend-mode: normal !important;
   filter: none !important;
 }
+
+/* ---- visitors (no Expand/Collapse button): the House skull sits at the
+   left edge of the title bar too, vertically centred, same size ---- */
+table.table[data-cave-key] th.top:not(:has(.collapseCave)) {
+  --sigil-icon: var(--skull-btn);
+  height: 62px;
+  padding-left: 54px !important;
+  padding-right: 54px !important;
+}
+table.table[data-cave-key] th.top:not(:has(.collapseCave)) > a.h4 {
+  display: block !important;
+}
+table.table[data-cave-key] th.top:not(:has(.collapseCave)) > a.h4::before {
+  position: absolute !important;
+  left: -46px;                       /* 8px from the bar's left edge */
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0 !important;
+}
+@media (max-width: 767px) {
+  table.table[data-cave-key] th.top:not(:has(.collapseCave)) {
+    height: 56px;
+    padding-left: 44px !important;
+    padding-right: 44px !important;
+  }
+  table.table[data-cave-key] th.top:not(:has(.collapseCave)) > a.h4::before { left: -36px; }
+}
+/* centre the skull itself (not the extra jaw room below it) */
+table.table[data-cave-key] th.top .floatright { transform: translateY(calc(-50% + 4px)) !important; }
