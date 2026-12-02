@@ -30,6 +30,7 @@
      14. Custom featured images   (one block per wolf)
      15. Grove services, den options, footer
      16. Two-column den         (wide computer screens)
+     17. Throne: picture on top, pack details underneath
    ===================================================================== */
 
 
@@ -1440,4 +1441,62 @@ table[data-cave-key] > tbody[style*="none"] .row-eq-height::after { display: non
 @media (max-width: 991px) {
   #fraDenHTML a[href="#sidebar"],
   #fraDenHTML a[href="#close"] { display: none !important; }
+}
+
+
+/* =====================================================================
+   17. THRONE: PICTURE ON TOP, PACK DETAILS UNDERNEATH (tablets and up)
+   THE EMPEROR spans the whole section with the Cavalier inset; the six
+   pack details sit below in a 3 x 2 register.
+   ===================================================================== */
+@media (min-width: 768px) {
+  table.border-none:has(#lblPackLeaderTitle) {
+    --throne-h: clamp(340px, 27vw, 560px);
+    --feat-w: clamp(150px, 11vw, 220px);
+    --feat-gap: 32px;
+
+    & > tbody {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      grid-template-rows: auto auto auto auto;
+      padding: 0 16px 18px !important;
+    }
+    /* the picture and everything laid over it span all three columns */
+    & .card-img-top,
+    & > tbody::after,
+    & .featured-wolf a:has(> img),
+    & .featured-wolf > a:not(:has(img)),
+    & #lblFeaturedWolfTitle { grid-area: 2 / 1 / 3 / 4 !important; }
+    & .card-body { grid-area: 2 / 1 !important; }
+    & .featured-wolf a:has(> img)       { margin: 0 22px var(--feat-gap) 0 !important; }
+    & .featured-wolf > a:not(:has(img)) { margin: 0 22px 10px 0 !important; font-size: 12px !important; }
+    & #lblFeaturedWolfTitle             { margin-right: 22px !important; }
+    & #lblFeaturedWolfTitle::before     { font-size: 13px !important; }
+
+    /* the register: three across, two rows, under the picture */
+    & table.striped tr {
+      margin: 0 !important;
+      padding: 12px 8px 10px !important;
+      text-align: center !important;
+      border: 0 !important;
+      border-bottom: 1px solid var(--bone-faint) !important;
+    }
+    & table.striped tr:nth-child(n) { grid-column: auto; }
+    & table.striped tr:nth-child(1) { grid-area: 3 / 1; }
+    & table.striped tr:nth-child(2) { grid-area: 3 / 2; }
+    & table.striped tr:nth-child(3) { grid-area: 3 / 3; }
+    & table.striped tr:nth-child(4) { grid-area: 4 / 1; }
+    & table.striped tr:nth-child(5) { grid-area: 4 / 2; }
+    & table.striped tr:nth-child(6) { grid-area: 4 / 3; }
+    & table.striped tr:nth-child(1),
+    & table.striped tr:nth-child(2),
+    & table.striped tr:nth-child(3) { margin-top: 14px !important; }
+    & table.striped tr:nth-child(2),
+    & table.striped tr:nth-child(5) {
+      border-left: 1px solid var(--bone-faint) !important;
+      border-right: 1px solid var(--bone-faint) !important;
+    }
+    & table.striped tr:nth-child(n+4) { border-bottom: 0 !important; }
+    & table.striped td.b { font-size: 14px !important; }
+    & table.striped td:not(.b) { font-size: 17px !important; letter-spacing: .08em !important; }
+  }
 }
