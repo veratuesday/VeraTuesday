@@ -2074,3 +2074,11 @@ table.table[data-cave-key] th.top:has(.collapseCave) {
 .form-row.row-eq-height > div:has(a[href="/wolf/18868155"] > img) { order: -3 !important; }  /* Naberius Tern */
 .form-row.row-eq-height > div:has(a[href="/wolf/17879620"] > img) { order: -3 !important; }  /* Camilla Hect */
 .form-row.row-eq-height > div:has(a[href="/wolf/18718497"] > img) { order: -3 !important; }  /* Jeannemary Chatur */
+
+/* one-line cave names sit in the vertical middle of their title bar
+   (the site's tables align header cells to the bottom by default) */
+table.table[data-cave-key] th.top {
+  vertical-align: middle !important;
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+}
