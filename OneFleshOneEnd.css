@@ -14,7 +14,7 @@
      7.  The throne (pack leader)
      8.  Den buttons
      9.  Caves
-     9b. House sigils           (cave name + watermark)
+     9b. House sigils           (cave name + inside wolf cards)
      10. Wolf cards
      11. Featured wolves          (ID LISTS live here)
      12. Collapsed caves keep their featured wolves
@@ -675,8 +675,9 @@ table.table[data-cave-key] td.bottom {
 
 /* =====================================================================
    9b. HOUSE SIGILS
-   Each cave shows its House's sigil beside its name and as a faint
-   watermark behind its wolves. The sigils come from sigilshouses.svg
+   Each cave shows its House's sigil beside its name, and every wolf
+   card carries it faintly in its background (it changes on its own
+   when a wolf moves to another cave). The sigils come from sigilshouses.svg
    (one sheet holding all nine); each cave picks its skull by position.
    Dominicus uses the sun (sigilsdominicus.svg).
    ===================================================================== */
@@ -684,8 +685,8 @@ table.table[data-cave-key] td.bottom {
   --sigil-sheet: url("https://veratuesday.github.io/VeraTuesday/sigilshouses.svg");
   --sigil-sun:   url("https://veratuesday.github.io/VeraTuesday/sigilsdominicus.svg");
   --sigil-icon:  .27;    /* size of the sigil beside a cave name   */
-  --sigil-mark:  2.1;    /* size of the watermark behind the wolves */
-  --sigil-fade:  .09;    /* watermark strength (0 = invisible, 1 = solid) */
+  --sigil-card:  .72;    /* size of the faint sigil inside each wolf card */
+  --sigil-fade:  .11;    /* how visible it is (0 = invisible, 1 = solid)  */
 }
 
 /* which sigil each cave uses: its position (x, y) and size (w, h) on the sheet */
@@ -736,47 +737,32 @@ table.table[data-cave-key="219674"] th.top a.h4::before {
   filter: drop-shadow(0 0 6px rgba(194, 58, 51, .35));
 }
 
-/* faint watermark behind the wolves, on the right side of the cave */
-table.table[data-cave-key="222782"] > tbody > tr:first-child > td,
-table.table[data-cave-key="216924"] > tbody > tr:first-child > td,
-table.table[data-cave-key="223784"] > tbody > tr:first-child > td,
-table.table[data-cave-key="215556"] > tbody > tr:first-child > td,
-table.table[data-cave-key="221025"] > tbody > tr:first-child > td,
-table.table[data-cave-key="215824"] > tbody > tr:first-child > td,
-table.table[data-cave-key="216282"] > tbody > tr:first-child > td,
-table.table[data-cave-key="215319"] > tbody > tr:first-child > td,
-table.table[data-cave-key="229379"] > tbody > tr:first-child > td,
-table.table[data-cave-key="219674"] > tbody > tr:first-child > td {
-  position: relative;
-  overflow: hidden;
-}
-table.table[data-cave-key="222782"] > tbody > tr:first-child > td::before,
-table.table[data-cave-key="216924"] > tbody > tr:first-child > td::before,
-table.table[data-cave-key="223784"] > tbody > tr:first-child > td::before,
-table.table[data-cave-key="215556"] > tbody > tr:first-child > td::before,
-table.table[data-cave-key="221025"] > tbody > tr:first-child > td::before,
-table.table[data-cave-key="215824"] > tbody > tr:first-child > td::before,
-table.table[data-cave-key="216282"] > tbody > tr:first-child > td::before,
-table.table[data-cave-key="215319"] > tbody > tr:first-child > td::before,
-table.table[data-cave-key="229379"] > tbody > tr:first-child > td::before,
-table.table[data-cave-key="219674"] > tbody > tr:first-child > td::before {
+/* faint sigil inside every wolf card (follows the wolf's current cave) */
+table.table[data-cave-key] .row-eq-height > div .card-body { position: relative; }
+table.table[data-cave-key] .row-eq-height > div .card-body > * { position: relative; z-index: 1; }
+table.table[data-cave-key="222782"] .row-eq-height > div .card-body::after,
+table.table[data-cave-key="216924"] .row-eq-height > div .card-body::after,
+table.table[data-cave-key="223784"] .row-eq-height > div .card-body::after,
+table.table[data-cave-key="215556"] .row-eq-height > div .card-body::after,
+table.table[data-cave-key="221025"] .row-eq-height > div .card-body::after,
+table.table[data-cave-key="215824"] .row-eq-height > div .card-body::after,
+table.table[data-cave-key="216282"] .row-eq-height > div .card-body::after,
+table.table[data-cave-key="215319"] .row-eq-height > div .card-body::after,
+table.table[data-cave-key="229379"] .row-eq-height > div .card-body::after,
+table.table[data-cave-key="219674"] .row-eq-height > div .card-body::after {
   content: "";
   position: absolute;
-  top: 50%; right: 3%;                 /* to the right, beside the wolves */
-  transform: translateY(-50%);
-  width:  calc(var(--sw) * var(--sigil-mark) * 1px);
-  height: calc(var(--sh) * var(--sigil-mark) * 1px);
+  left: 50%; bottom: 10px;
+  transform: translateX(-50%);
+  width:  calc(var(--sw) * var(--sigil-card) * 1px);
+  height: calc(var(--sh) * var(--sigil-card) * 1px);
   background-image: var(--sig-img);
   background-repeat: no-repeat;
-  background-size: calc(var(--sig-iw) * var(--sigil-mark) * 1px) calc(var(--sig-ih) * var(--sigil-mark) * 1px);
-  background-position: calc(var(--sx) * var(--sigil-mark) * -1px) calc(var(--sy) * var(--sigil-mark) * -1px);
+  background-size: calc(var(--sig-iw) * var(--sigil-card) * 1px) calc(var(--sig-ih) * var(--sigil-card) * 1px);
+  background-position: calc(var(--sx) * var(--sigil-card) * -1px) calc(var(--sy) * var(--sigil-card) * -1px);
   opacity: var(--sigil-fade);
   pointer-events: none;
   z-index: 0;
-}
-table.table[data-cave-key] > tbody > tr:first-child > td > .row-eq-height {
-  position: relative;
-  z-index: 1;   /* wolves sit above the watermark */
 }
 
 
@@ -925,6 +911,7 @@ table.table[data-cave-key] > tbody > tr:first-child > td > .row-eq-height {
   }
   & .card-body:hover { box-shadow: 0 0 22px rgba(194, 58, 51, .35); }
   & .card-body > :not(:first-child) { display: none !important; }
+  & .card-body::after { content: none !important; }   /* no sigil over featured art */
 
   /* the picture fills the card */
   & .card-body > a:first-child { display: block; position: relative; }
