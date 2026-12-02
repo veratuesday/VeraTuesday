@@ -2082,3 +2082,49 @@ table.table[data-cave-key] th.top {
   padding-top: 12px !important;
   padding-bottom: 12px !important;
 }
+
+/* divider above Den Options: rapier and longsword, mirrored, pommels meeting
+   in the middle with the blades pointing outward. Each sword is sized from
+   its own image so both are the same length and sit the same distance
+   from the centre. --hw = length of one half. */
+#main hr.flowers {
+  --hw: min(380px, 46%);
+  position: relative;
+  overflow: visible;
+  height: 100px !important;
+  margin: 30px auto 6px !important;
+}
+@media (max-width: 767px) { #main hr.flowers { height: 54px !important; } }
+#main hr.flowers::before,
+#main hr.flowers::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 50% !important;
+  height: auto !important;
+  margin: 0 !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  filter: grayscale(1) contrast(1.8) brightness(.85);
+  mix-blend-mode: screen;
+  opacity: .7;
+  -webkit-mask-image: none; mask-image: none;
+}
+/* left: the rapier as drawn; pommel 3.6% in from its image's right edge */
+#main hr.flowers::after {
+  right: 50% !important; left: auto !important;
+  width: var(--hw) !important;
+  aspect-ratio: 800 / 199;
+  transform: translateY(-50%);
+  background-image: url("https://veratuesday.github.io/VeraTuesday/cave-rapier.jpg") !important;
+  background-position: center !important;
+}
+/* right: the longsword, flipped; scaled 1.115x so its blade matches the
+   rapier's length, and shifted so its pommel mirrors the rapier's */
+#main hr.flowers::before {
+  left: calc(50% - var(--hw) * .0588) !important;
+  width: calc(var(--hw) * 1.115) !important;
+  aspect-ratio: 846 / 123;
+  transform: translateY(-50%) scaleX(-1);
+  background-image: url("https://veratuesday.github.io/VeraTuesday/cave-longsword.png") !important;
+  background-position: center !important;
+}
