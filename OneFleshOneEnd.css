@@ -2255,3 +2255,25 @@ table.border-none:has(#lblPackLeaderTitle) {
     & .featured-wolf > a:not(:has(img)) { font-size: 12px !important; letter-spacing: .12em !important; }
   }
 }
+
+/* names laid over the top of each window, on a dark fade */
+table.border-none:has(#lblPackLeaderTitle) {
+  & > tbody > tr > th,
+  & .featured-wolf > a:not(:has(img)) {
+    position: relative;
+    z-index: 6 !important;
+    align-self: start !important;
+    margin: 1px 1px 0 !important;
+    padding: 9px 10px 26px !important;
+    background: linear-gradient(180deg, rgba(0, 0, 0, .85), rgba(0, 0, 0, .45) 55%, transparent) !important;
+    pointer-events: none;
+  }
+  & > tbody > tr > th a { pointer-events: auto; }
+  & .featured-wolf > a:not(:has(img)) { pointer-events: auto; }
+  & > tbody > tr > th { grid-area: 1 / 1 / 4 / 3 !important; }
+  & .featured-wolf > a:not(:has(img)) { grid-area: 6 / 2 / 9 / 4 !important; }
+  /* status icons move to the bottom-left of the leader's window */
+  & .card-body { grid-area: 3 / 1 !important; align-self: end !important; z-index: 6 !important; margin: 0 0 10px 10px !important; }
+  /* the rows that used to hold the names collapse */
+  & > tbody { grid-template-rows: repeat(3, calc(var(--win-h) / 3)) 0 18px repeat(3, calc(var(--win-h) / 3)) 0 !important; }
+}
