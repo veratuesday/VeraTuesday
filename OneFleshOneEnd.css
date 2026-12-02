@@ -2280,8 +2280,8 @@ table.border-none:has(#lblPackLeaderTitle) {
 
 /* ---- windows: art the right way round, reframed, names in opposite corners ---- */
 table.border-none:has(#lblPackLeaderTitle) {
-  --lead-pos: center 78%;    /* show more of the lower part of THE EMPEROR's art */
-  --feat-pos: center 18%;    /* show more of the upper part of the Blade's art */
+  --lead-pos: center 64%;    /* THE EMPEROR: lower % = he sits lower in the window */
+  --feat-pos: center 30%;    /* the Blade: higher % = it sits higher in the window */
 
   & .card-img-top,
   & .featured-wolf a > img { transform: none !important; }
