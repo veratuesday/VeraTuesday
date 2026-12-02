@@ -14,6 +14,7 @@
      7.  The throne (pack leader)
      8.  Den buttons
      9.  Caves
+     9b. House sigils           (cave name + watermark)
      10. Wolf cards
      11. Featured wolves          (ID LISTS live here)
      12. Collapsed caves keep their featured wolves
@@ -670,6 +671,113 @@ table.table[data-cave-key] td.bottom {
 
 /* center the wolves in every cave */
 .form-row.row-eq-height { justify-content: center; }
+
+
+/* =====================================================================
+   9b. HOUSE SIGILS
+   Each cave shows its House's sigil beside its name and as a faint
+   watermark behind its wolves. The sigils come from sigilshouses.svg
+   (one sheet holding all nine); each cave picks its skull by position.
+   Dominicus uses the sun (sigilsdominicus.svg).
+   ===================================================================== */
+:root {
+  --sigil-sheet: url("https://veratuesday.github.io/VeraTuesday/sigilshouses.svg");
+  --sigil-sun:   url("https://veratuesday.github.io/VeraTuesday/sigilsdominicus.svg");
+  --sigil-icon:  .27;    /* size of the sigil beside a cave name   */
+  --sigil-mark:  2.1;    /* size of the watermark behind the wolves */
+  --sigil-fade:  .09;    /* watermark strength (0 = invisible, 1 = solid) */
+}
+
+/* which sigil each cave uses: its position (x, y) and size (w, h) on the sheet */
+table.table[data-cave-key="222782"],
+table.table[data-cave-key="216924"],
+table.table[data-cave-key="223784"],
+table.table[data-cave-key="215556"],
+table.table[data-cave-key="221025"],
+table.table[data-cave-key="215824"],
+table.table[data-cave-key="216282"],
+table.table[data-cave-key="215319"],
+table.table[data-cave-key="229379"],
+table.table[data-cave-key="219674"] {
+  --sig-img: var(--sigil-sheet); --sig-iw: 518; --sig-ih: 800;
+}
+table.table[data-cave-key="222782"] { --sig-img: var(--sigil-sun);   --sig-iw: 100; --sig-ih: 100; --sx: 0;   --sy: 0;   --sw: 100; --sh: 100; }  /* Dominicus: the sun */
+table.table[data-cave-key="216924"] { --sx: 46; --sy: 39; --sw: 99; --sh: 133; }  /* The First House: I */
+table.table[data-cave-key="223784"] { --sx: 206; --sy: 39; --sw: 106; --sh: 133; }  /* House of the Second: II */
+table.table[data-cave-key="215556"] { --sx: 371; --sy: 38; --sw: 100; --sh: 133; }  /* House of the Third: III */
+table.table[data-cave-key="221025"] { --sx: 39; --sy: 286; --sw: 112; --sh: 145; }  /* House of the Fourth: IV */
+table.table[data-cave-key="215824"] { --sx: 208; --sy: 298; --sw: 102; --sh: 133; }  /* House of the Fifth: V */
+table.table[data-cave-key="216282"] { --sx: 368; --sy: 298; --sw: 108; --sh: 133; }  /* House of the Sixth: VI */
+table.table[data-cave-key="215319"] { --sx: 45; --sy: 547; --sw: 105; --sh: 133; }  /* House of the Seventh: VII */
+table.table[data-cave-key="229379"] { --sx: 207; --sy: 547; --sw: 104; --sh: 133; }  /* House of the Eighth: VIII */
+table.table[data-cave-key="219674"] { --sx: 372; --sy: 547; --sw: 99; --sh: 104; }  /* House of the Ninth: IX */
+
+/* beside the cave name (replaces the cross) */
+table.table[data-cave-key="222782"] th.top a.h4::before,
+table.table[data-cave-key="216924"] th.top a.h4::before,
+table.table[data-cave-key="223784"] th.top a.h4::before,
+table.table[data-cave-key="215556"] th.top a.h4::before,
+table.table[data-cave-key="221025"] th.top a.h4::before,
+table.table[data-cave-key="215824"] th.top a.h4::before,
+table.table[data-cave-key="216282"] th.top a.h4::before,
+table.table[data-cave-key="215319"] th.top a.h4::before,
+table.table[data-cave-key="229379"] th.top a.h4::before,
+table.table[data-cave-key="219674"] th.top a.h4::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  margin: -6px 12px 0 0;
+  width:  calc(var(--sw) * var(--sigil-icon) * 1px);
+  height: calc(var(--sh) * var(--sigil-icon) * 1px);
+  background-image: var(--sig-img);
+  background-repeat: no-repeat;
+  background-size: calc(var(--sig-iw) * var(--sigil-icon) * 1px) calc(var(--sig-ih) * var(--sigil-icon) * 1px);
+  background-position: calc(var(--sx) * var(--sigil-icon) * -1px) calc(var(--sy) * var(--sigil-icon) * -1px);
+  filter: drop-shadow(0 0 6px rgba(194, 58, 51, .35));
+}
+
+/* faint watermark behind the wolves, on the right side of the cave */
+table.table[data-cave-key="222782"] > tbody > tr:first-child > td,
+table.table[data-cave-key="216924"] > tbody > tr:first-child > td,
+table.table[data-cave-key="223784"] > tbody > tr:first-child > td,
+table.table[data-cave-key="215556"] > tbody > tr:first-child > td,
+table.table[data-cave-key="221025"] > tbody > tr:first-child > td,
+table.table[data-cave-key="215824"] > tbody > tr:first-child > td,
+table.table[data-cave-key="216282"] > tbody > tr:first-child > td,
+table.table[data-cave-key="215319"] > tbody > tr:first-child > td,
+table.table[data-cave-key="229379"] > tbody > tr:first-child > td,
+table.table[data-cave-key="219674"] > tbody > tr:first-child > td {
+  position: relative;
+  overflow: hidden;
+}
+table.table[data-cave-key="222782"] > tbody > tr:first-child > td::before,
+table.table[data-cave-key="216924"] > tbody > tr:first-child > td::before,
+table.table[data-cave-key="223784"] > tbody > tr:first-child > td::before,
+table.table[data-cave-key="215556"] > tbody > tr:first-child > td::before,
+table.table[data-cave-key="221025"] > tbody > tr:first-child > td::before,
+table.table[data-cave-key="215824"] > tbody > tr:first-child > td::before,
+table.table[data-cave-key="216282"] > tbody > tr:first-child > td::before,
+table.table[data-cave-key="215319"] > tbody > tr:first-child > td::before,
+table.table[data-cave-key="229379"] > tbody > tr:first-child > td::before,
+table.table[data-cave-key="219674"] > tbody > tr:first-child > td::before {
+  content: "";
+  position: absolute;
+  top: 50%; right: 3%;                 /* to the right, beside the wolves */
+  transform: translateY(-50%);
+  width:  calc(var(--sw) * var(--sigil-mark) * 1px);
+  height: calc(var(--sh) * var(--sigil-mark) * 1px);
+  background-image: var(--sig-img);
+  background-repeat: no-repeat;
+  background-size: calc(var(--sig-iw) * var(--sigil-mark) * 1px) calc(var(--sig-ih) * var(--sigil-mark) * 1px);
+  background-position: calc(var(--sx) * var(--sigil-mark) * -1px) calc(var(--sy) * var(--sigil-mark) * -1px);
+  opacity: var(--sigil-fade);
+  pointer-events: none;
+  z-index: 0;
+}
+table.table[data-cave-key] > tbody > tr:first-child > td > .row-eq-height {
+  position: relative;
+  z-index: 1;   /* wolves sit above the watermark */
+}
 
 
 /* =====================================================================
