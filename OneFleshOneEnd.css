@@ -47,14 +47,15 @@
 
 /* =====================================================================
    2. PAGE & BACKGROUND
-   The arches, drained of colour, darkened and softly blurred, held
-   still behind the page; grave dust and a red glow drift over them.
+   The arches, drained of colour, deep in shadow and hard in contrast,
+   held still behind the page under a heavy vignette.
    ===================================================================== */
 :root {
   --bg-image:  url("https://veratuesday.github.io/VeraTuesday/arches.jpg");
-  --bg-bright: .32;   /* brightness of the picture (1 = original, lower = darker) */
-  --bg-blur:   3px;   /* softness (0px = sharp)                                    */
-  --bg-veil:   .55;   /* extra black laid over it (0 = none, 1 = solid black)      */
+  --bg-bright:   .28;  /* brightness of the picture (1 = original, lower = darker) */
+  --bg-contrast: 2.1;  /* contrast (1 = original, higher = harsher lights/darks)   */
+  --bg-blur:     2px;  /* softness (0px = sharp)                                    */
+  --bg-veil:     .45;  /* extra black laid over it (0 = none, 1 = solid black)      */
 }
 body {
   background: var(--ink) !important;
@@ -68,21 +69,19 @@ body::before {
   inset: -20px;                       /* a little extra so blurred edges stay off-screen */
   z-index: -2;
   background: var(--bg-image) center / cover no-repeat;
-  filter: grayscale(1) brightness(var(--bg-bright)) contrast(1.1) blur(var(--bg-blur));
+  filter: grayscale(1) contrast(var(--bg-contrast)) brightness(var(--bg-bright)) blur(var(--bg-blur));
   pointer-events: none;
 }
-/* the veil, red glow and grave dust on top of it */
+/* the veil and a heavy vignette on top of it */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(ellipse at 50% -10%, rgba(142, 27, 29, .18), transparent 55%),
-    radial-gradient(ellipse at 50% 50%, transparent 35%, rgba(13, 11, 10, .75) 100%),
-    radial-gradient(rgba(233, 224, 203, .05) 1px, transparent 1.5px) 0 0 / 37px 37px,
-    radial-gradient(rgba(233, 224, 203, .035) 1px, transparent 1.5px) 19px 11px / 53px 53px,
-    rgba(13, 11, 10, var(--bg-veil));
+    radial-gradient(ellipse at 50% 45%, transparent 25%, rgba(0, 0, 0, .9) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, .55), transparent 30%, transparent 70%, rgba(0, 0, 0, .6)),
+    rgba(0, 0, 0, var(--bg-veil));
   pointer-events: none;
 }
 #main, #sidebar { background: none !important; }
