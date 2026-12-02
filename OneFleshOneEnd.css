@@ -588,6 +588,23 @@ table.table[data-cave-key] > tbody > tr,
 table.table[data-cave-key] > thead > tr { background: none !important; }
 table.table[data-cave-key] td { border-top: 0 !important; }
 
+/* "The Nine Houses" heading above the first cave */
+#denCards + form:has(table[data-cave-key])::before {
+  content: "\2720  The Nine Houses  \2720";
+  display: block;
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--bone-faint);
+  text-align: center;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(20px, 2vw, 28px);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--bone);
+  text-shadow: 0 0 14px rgba(194, 58, 51, .3);
+}
+
 /* cave title bar */
 table.table[data-cave-key] th.top {
   padding: 14px 18px 12px !important;
