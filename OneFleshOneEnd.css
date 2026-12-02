@@ -1678,7 +1678,7 @@ table.table[data-cave-key] .collapseCave:hover::after { color: var(--ink); }
 .form-row.row-eq-height > div.col-md-2 .card-body img:not(.rounded-bottom) { width: 14px; height: auto; }
 /* the House sigil scaled to the smaller card */
 table.table[data-cave-key] .row-eq-height > div.col-md-2 .card-body {
-  --sigil-card: .62;
+  --sigil-card: .95;
   --sigil-fade: .16;
   isolation: isolate;              /* keep the sigil drawn above the card's own background */
 }
