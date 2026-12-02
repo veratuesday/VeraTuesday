@@ -1963,3 +1963,24 @@ table.table[data-cave-key] th.top:has(.collapseCave) {
     padding-right: 44px !important;
   }
 }
+
+/* divider above Den Options: your rapier instead of the skull symbol */
+#main hr.flowers {
+  height: 46px !important;
+  margin: 40px auto 14px !important;
+  background: none !important;
+}
+#main hr.flowers::after {
+  content: "" !important;
+  display: block;
+  width: min(520px, 90%);
+  height: 46px;
+  margin: 0 auto;
+  top: 0;
+  background: url("https://veratuesday.github.io/VeraTuesday/cave-rapier.jpg") center / contain no-repeat;
+  filter: grayscale(1) contrast(1.8) brightness(.85);
+  mix-blend-mode: screen;          /* black disappears, only the sword shows */
+  opacity: .7;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+}
