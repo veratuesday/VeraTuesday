@@ -1736,28 +1736,31 @@ table.table[data-cave-key] .collapseCave:hover::after { color: var(--accent-hi);
 
 /* per-image fitting
    sun:    natural shape (never stretched), enlarged, against the right edge
-   swords: whole sword visible, centred in the bar, only lightly stretched */
+   swords: whole sword visible, centred top-to-bottom, pushed right so the
+           pommel nearly touches the edge, only lightly stretched */
 table.table[data-cave-key="222782"] th.top {
   --art-fit: right center / auto 150%;
 }
-table.table[data-cave-key="216924"] th.top, table.table[data-cave-key="223784"] th.top,
-table.table[data-cave-key="215556"] th.top, table.table[data-cave-key="221025"] th.top,
-table.table[data-cave-key="215824"] th.top, table.table[data-cave-key="216282"] th.top,
-table.table[data-cave-key="215319"] th.top, table.table[data-cave-key="229379"] th.top,
-table.table[data-cave-key="219674"] th.top {
-  --art-w: auto;
-  --art-fit: center center / var(--sword-len, 56%) 100%;
-}
+table.table[data-cave-key] th.top { --sword-len: 56%; }
 @media (max-width: 767px) {
   table.table[data-cave-key] th.top { --sword-len: 88%; }
 }
-/* swords run the full bar width (centred), with no edge fade so nothing is cut off */
 table.table[data-cave-key="216924"] th.top::after, table.table[data-cave-key="223784"] th.top::after,
 table.table[data-cave-key="215556"] th.top::after, table.table[data-cave-key="221025"] th.top::after,
 table.table[data-cave-key="215824"] th.top::after, table.table[data-cave-key="216282"] th.top::after,
-table.table[data-cave-key="215319"] th.top::after, table.table[data-cave-key="229379"] th.top::after,
+table.table[data-cave-key="215319"] th.top::after, table.table[data-cave-key="229379"] th.top::after {
+  /* rapier: the pommel sits 3.6% in from its image's right edge */
+  width: var(--sword-len);
+  right: calc(6px - var(--sword-len) * .036);
+  background-position: center;
+  background-size: 100% 100%;
+  -webkit-mask-image: none; mask-image: none;
+}
 table.table[data-cave-key="219674"] th.top::after {
-  left: 0; right: 0;
-  -webkit-mask-image: none;
-          mask-image: none;
+  /* longsword: the pommel sits 8.5% in from its image's right edge */
+  width: var(--sword-len);
+  right: calc(6px - var(--sword-len) * .085);
+  background-position: center;
+  background-size: 100% 100%;
+  -webkit-mask-image: none; mask-image: none;
 }
