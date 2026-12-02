@@ -1946,3 +1946,20 @@ table.table[data-cave-key="222782"] .collapseCave::before { transition: transfor
 
 /* button sits in the left of the title bar */
 table.table[data-cave-key] th.top .floatright { left: 18px !important; }
+
+/* ---- skull buttons: smaller, further left, never clipped ---- */
+:root { --skull-btn: .27; }
+@media (max-width: 767px) { :root { --skull-btn: .24; } }
+table.table[data-cave-key] th.top .floatright { left: 8px !important; }
+table.table[data-cave-key] th.top:has(.collapseCave) {
+  height: 62px;                         /* tall enough for a skull with its jaw open */
+  padding-left: 54px !important;        /* keep names clear of the skull, still centred */
+  padding-right: 54px !important;
+}
+@media (max-width: 767px) {
+  table.table[data-cave-key] th.top:has(.collapseCave) {
+    height: 56px;
+    padding-left: 44px !important;
+    padding-right: 44px !important;
+  }
+}
