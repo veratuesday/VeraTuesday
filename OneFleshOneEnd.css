@@ -1739,7 +1739,10 @@ table.table[data-cave-key] .collapseCave:hover::after { color: var(--accent-hi);
    swords: whole sword visible, centred top-to-bottom, pushed right so the
            pommel nearly touches the edge, only lightly stretched */
 table.table[data-cave-key="222782"] th.top {
-  --art-fit: right center / auto 150%;
+  /* sun: bigger, never stretched, shifted down to show more of the dark disc
+     and pushed past the right edge (some of it is cut off on purpose) */
+  --art-fit: right -70px top 88% / auto 210%;
+  --art-right: 0px;
 }
 table.table[data-cave-key] th.top { --sword-len: 56%; }
 @media (max-width: 767px) {
@@ -1763,4 +1766,15 @@ table.table[data-cave-key="219674"] th.top::after {
   background-position: center;
   background-size: 100% 100%;
   -webkit-mask-image: none; mask-image: none;
+}
+/* soften the sun's left edge so the image has no visible border */
+table.table[data-cave-key="222782"] th.top::after {
+  -webkit-mask-image: linear-gradient(90deg, transparent 57%, #000 82%);
+          mask-image: linear-gradient(90deg, transparent 57%, #000 82%);
+}
+@media (max-width: 767px) {
+  table.table[data-cave-key="222782"] th.top::after {
+    -webkit-mask-image: linear-gradient(90deg, transparent 5%, #000 35%);
+            mask-image: linear-gradient(90deg, transparent 5%, #000 35%);
+  }
 }
