@@ -1679,7 +1679,7 @@ table.table[data-cave-key] .collapseCave:hover::after { color: var(--ink); }
 /* the House sigil scaled to the smaller card */
 table.table[data-cave-key] .row-eq-height > div.col-md-2 .card-body {
   --sigil-card: .95;
-  --sigil-fade: .16;
+  --sigil-fade: .09;
   isolation: isolate;              /* keep the sigil drawn above the card's own background */
 }
 
