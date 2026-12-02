@@ -47,20 +47,43 @@
 
 /* =====================================================================
    2. PAGE & BACKGROUND
-   Candle-lit black with a faint drift of grave dust.
+   The arches, drained of colour, darkened and softly blurred, held
+   still behind the page; grave dust and a red glow drift over them.
    ===================================================================== */
+:root {
+  --bg-image:  url("https://veratuesday.github.io/VeraTuesday/arches.jpg");
+  --bg-bright: .32;   /* brightness of the picture (1 = original, lower = darker) */
+  --bg-blur:   3px;   /* softness (0px = sharp)                                    */
+  --bg-veil:   .55;   /* extra black laid over it (0 = none, 1 = solid black)      */
+}
 body {
-  background-color: var(--ink) !important;
-  background-image:
-    radial-gradient(ellipse at 50% -10%, rgba(142, 27, 29, .16), transparent 55%),
-    radial-gradient(ellipse at 50% 110%, rgba(233, 224, 203, .06), transparent 60%),
-    radial-gradient(rgba(233, 224, 203, .05) 1px, transparent 1.5px),
-    radial-gradient(rgba(233, 224, 203, .035) 1px, transparent 1.5px) !important;
-  background-size: 100% 100%, 100% 100%, 37px 37px, 53px 53px !important;
-  background-position: 0 0, 0 0, 0 0, 19px 11px !important;
-  background-attachment: fixed !important;
+  background: var(--ink) !important;
   color: var(--bone);
   font-family: var(--f-text);
+}
+/* the picture */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20px;                       /* a little extra so blurred edges stay off-screen */
+  z-index: -2;
+  background: var(--bg-image) center / cover no-repeat;
+  filter: grayscale(1) brightness(var(--bg-bright)) contrast(1.1) blur(var(--bg-blur));
+  pointer-events: none;
+}
+/* the veil, red glow and grave dust on top of it */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(142, 27, 29, .18), transparent 55%),
+    radial-gradient(ellipse at 50% 50%, transparent 35%, rgba(13, 11, 10, .75) 100%),
+    radial-gradient(rgba(233, 224, 203, .05) 1px, transparent 1.5px) 0 0 / 37px 37px,
+    radial-gradient(rgba(233, 224, 203, .035) 1px, transparent 1.5px) 19px 11px / 53px 53px,
+    rgba(13, 11, 10, var(--bg-veil));
+  pointer-events: none;
 }
 #main, #sidebar { background: none !important; }
 
