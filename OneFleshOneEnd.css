@@ -414,7 +414,7 @@ body::after {
   /* ---- collapsible: the row folds to a strip of card titles and slides
      open over the page when you hover it (or click into it) ---- */
   #sidebar {
-    --strip: 50px;                       /* height of the folded strip */
+    --strip: 38px;                       /* height of the folded strip */
     position: relative;
     z-index: 30;
     margin-bottom: calc(var(--strip) - 230px + 8px) !important;  /* only the strip takes up space */
@@ -475,7 +475,15 @@ body::after {
   content: "Ledger of Tasks";
   font-size: 13px;
 }
-#sidebar a[href="/melvin"] img { filter: grayscale(1) sepia(.35) contrast(1.1); opacity: .85; }
+/* Melvin's mouse becomes the Dominicus sun */
+#sidebar a[href="/melvin"] img,
+img[src$="melvinmouse.png"] {
+  content: url("https://veratuesday.github.io/VeraTuesday/sigilsdominicus.svg");
+  width: 44px !important; height: 44px !important;
+  margin-top: -4px !important;
+  object-fit: contain;
+  filter: none; opacity: .9;
+}
 
 
 /* =====================================================================
