@@ -35,6 +35,7 @@
      19. Compact wolf cards
      20. Cave title art
      21. Skull expand / collapse buttons
+     22. Featured wolf titles
    ===================================================================== */
 
 
@@ -1092,7 +1093,8 @@ table.table[data-cave-key="219674"] .row-eq-height > div .card-body::after {
    11. FEATURED WOLVES
    Each featured wolf appears in FIVE identical ID lists (ID LIST #1-#3,
    plus two near the end of the file) and has one image block in
-   section 14. Only its background-position differs from the others.
+   section 14, plus (optionally) a title line in section 22. Only its
+   background-position and title differ from the others.
 
    Current:
      17938546 = Kiriona Gaia
@@ -2017,3 +2019,37 @@ table.table[data-cave-key] th.top:has(.collapseCave) {
   a[href="/wolf/18531674"] > img,
   a[href="/wolf/18718497"] > img
 ) .card-body > a:first-child > div small { background: transparent !important; }
+
+
+/* =====================================================================
+   22. FEATURED WOLF TITLES
+   A small italic title above each featured wolf's name. One line per
+   wolf; a wolf without a line simply shows no title.
+   ===================================================================== */
+.form-row.row-eq-height > div .card-body > a:first-child > div::before {
+  display: block;
+  margin-bottom: 1px;
+  font-family: var(--f-text);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: .04em;
+  text-transform: none;
+  color: var(--bone);
+  opacity: .85;
+  text-shadow: 0 1px 6px #000, 0 0 2px #000;
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/17938546"] > img) .card-body > a:first-child > div::before { content: "Crown Prince"; }  /* Kiriona Gaia */
+.form-row.row-eq-height > div:has(a[href="/wolf/17835026"] > img) .card-body > a:first-child > div::before { content: "Harrowhark the First"; }  /* Saint of Devotion */
+.form-row.row-eq-height > div:has(a[href="/wolf/17805612"] > img) .card-body > a:first-child > div::before { content: "Cavalier Primary"; }  /* Lt. Dyas */
+.form-row.row-eq-height > div:has(a[href="/wolf/17805818"] > img) .card-body > a:first-child > div::before { content: "Necromancer Heir"; }  /* Cpt. Deuteros */
+.form-row.row-eq-height > div:has(a[href="/wolf/18689422"] > img) .card-body > a:first-child > div::before { content: "Necromancer Heir"; }  /* Ianthe Tridentarius */
+.form-row.row-eq-height > div:has(a[href="/wolf/18881104"] > img) .card-body > a:first-child > div::before { content: "Princess of Ida"; }  /* Coronabeth Tridentarius */
+.form-row.row-eq-height > div:has(a[href="/wolf/18868155"] > img) .card-body > a:first-child > div::before { content: "Cavalier Primary"; }  /* Naberius Tern */
+.form-row.row-eq-height > div:has(a[href="/wolf/17879620"] > img) .card-body > a:first-child > div::before { content: "Cavalier Primary"; }  /* Camilla Hect */
+.form-row.row-eq-height > div:has(a[href="/wolf/18868352"] > img) .card-body > a:first-child > div::before { content: "Necromancer Heir"; }  /* Palamedes Sextus */
+.form-row.row-eq-height > div:has(a[href="/wolf/18531674"] > img) .card-body > a:first-child > div::before { content: "Necromancer Heir"; }  /* Isaac Tettares */
+.form-row.row-eq-height > div:has(a[href="/wolf/18718497"] > img) .card-body > a:first-child > div::before { content: "Cavalier Primary"; }  /* Jeannemary Chatur */
+@media (max-width: 767px) {
+  .form-row.row-eq-height > div .card-body > a:first-child > div::before { font-size: 12px; }
+}
