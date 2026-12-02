@@ -38,6 +38,7 @@
      22. Featured wolf titles
      23. Featured wolf order
      24. Throne: two offset windows
+     25. "Bones" box under the den buttons
    ===================================================================== */
 
 
@@ -2309,4 +2310,57 @@ table.border-none:has(#lblPackLeaderTitle) {
   & table.striped td { line-height: 1.2 !important; }
   & table.striped td.b { margin: 0 !important; }
   & table.striped td:not(.b) { margin: 0 !important; }
+}
+
+
+/* =====================================================================
+   25. "BONES" BOX: your own content under the den buttons
+   Wrap anything in your Den Page HTML in <div class="bones"> ... </div>.
+   Wide computer screens (two columns): it hangs directly under the den
+   buttons in the left column, always lined up with them.
+   Everywhere else it stays in the normal flow of the page.
+   ===================================================================== */
+.bones {
+  margin: 18px 0;
+  padding: 22px 26px;
+  background: rgba(8, 8, 8, .78);
+  border: 1px solid var(--edge);
+  outline: 1px solid var(--bone-faint);
+  outline-offset: 4px;
+  color: var(--bone);
+  font-family: var(--f-text);
+  font-size: 17px;
+  line-height: 1.55;
+  text-align: left;
+  overflow-wrap: break-word;
+}
+.bones h1, .bones h2, .bones h3, .bones h4 {
+  margin: 0 0 .6em;
+  font-family: var(--f-display);
+  font-weight: 400;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--bone);
+  text-align: center;
+}
+.bones h1 { font-size: 24px; }
+.bones h2 { font-size: 20px; }
+.bones h3 { font-size: 17px; }
+.bones p { margin: 0 0 1em; }
+.bones a { color: var(--accent-hi) !important; text-decoration: underline; text-decoration-color: var(--bone-faint); }
+.bones img { max-width: 100%; height: auto; }
+
+@media (min-width: 1200px) {
+  #denCards { anchor-name: --den-doors; }
+  @supports (anchor-name: --a) {
+    .bones {
+      position: absolute;
+      position-anchor: --den-doors;
+      top: calc(anchor(bottom) + 30px);
+      left: anchor(left);
+      width: anchor-size(width);
+      margin: 0;
+      z-index: 2;
+    }
+  }
 }
