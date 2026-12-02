@@ -36,6 +36,7 @@
      20. Cave title art
      21. Skull expand / collapse buttons
      22. Featured wolf titles
+     23. Featured wolf order
    ===================================================================== */
 
 
@@ -2053,3 +2054,23 @@ table.table[data-cave-key] th.top:has(.collapseCave) {
 @media (max-width: 767px) {
   .form-row.row-eq-height > div .card-body > a:first-child > div::after { font-size: 11px; }
 }
+
+
+/* =====================================================================
+   23. FEATURED WOLF ORDER
+   Necromancers first, then anyone in between, then Cavaliers.
+   (Lower number = further left. Wolves not listed keep the cave's
+   own sort order, e.g. the First House and Dominicus.)
+   ===================================================================== */
+/* Necromancer Heirs */
+.form-row.row-eq-height > div:has(a[href="/wolf/17805818"] > img) { order: -5 !important; }  /* Cpt. Deuteros */
+.form-row.row-eq-height > div:has(a[href="/wolf/18689422"] > img) { order: -5 !important; }  /* Ianthe Tridentarius */
+.form-row.row-eq-height > div:has(a[href="/wolf/18868352"] > img) { order: -5 !important; }  /* Palamedes Sextus */
+.form-row.row-eq-height > div:has(a[href="/wolf/18531674"] > img) { order: -5 !important; }  /* Isaac Tettares */
+/* in between (Princess of Ida) */
+.form-row.row-eq-height > div:has(a[href="/wolf/18881104"] > img) { order: -4 !important; }  /* Coronabeth Tridentarius */
+/* Cavaliers Primary */
+.form-row.row-eq-height > div:has(a[href="/wolf/17805612"] > img) { order: -3 !important; }  /* Lt. Dyas */
+.form-row.row-eq-height > div:has(a[href="/wolf/18868155"] > img) { order: -3 !important; }  /* Naberius Tern */
+.form-row.row-eq-height > div:has(a[href="/wolf/17879620"] > img) { order: -3 !important; }  /* Camilla Hect */
+.form-row.row-eq-height > div:has(a[href="/wolf/18718497"] > img) { order: -3 !important; }  /* Jeannemary Chatur */
