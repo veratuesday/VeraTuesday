@@ -1090,8 +1090,9 @@ table.table[data-cave-key="219674"] .row-eq-height > div .card-body::after {
 
 /* =====================================================================
    11. FEATURED WOLVES
-   To add or remove a wolf, edit the ID list in ALL THREE places
-   marked "ID LIST" (here and in section 12).
+   Each featured wolf appears in FIVE identical ID lists (ID LIST #1-#3,
+   plus two near the end of the file) and has one image block in
+   section 14. Only its background-position differs from the others.
 
    Current:
      17938546 = Kiriona Gaia
