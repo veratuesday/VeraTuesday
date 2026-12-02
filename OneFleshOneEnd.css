@@ -1659,15 +1659,15 @@ table.table[data-cave-key] .collapseCave:hover::after { color: var(--ink); }
 /* round headshot with a bone ring */
 .form-row.row-eq-height > div.col-md-2 .card-body > a:first-child > img {
   display: block;
-  width: 72px !important;
-  height: 72px !important;
+  width: 100px !important;
+  height: 100px !important;
   max-width: none;
   margin: 10px auto 4px;
   padding: 0 !important;
   object-fit: cover;
   border-radius: 50% !important;
   border: 1px solid var(--bone-dim);
-  box-shadow: 0 0 0 3px var(--panel), 0 0 0 4px var(--bone-faint);
+  box-shadow: 0 0 0 3px var(--card-bg), 0 0 0 4px var(--bone-faint);
 }
 /* tighter text inside the card */
 .form-row.row-eq-height > div.col-md-2 .card-body > a:first-child > div small { font-size: 10px; letter-spacing: .08em; }
@@ -1684,3 +1684,12 @@ table.table[data-cave-key] .row-eq-height > div.col-md-2 .card-body {
 }
 
 @media (max-width: 767px) { :root { --feat-card-h: 150px; } }
+
+/* darker wolf cards on see-through caves (the arches show faintly behind) */
+:root {
+  --card-bg: #0b0b0b;                  /* wolf card background */
+  --cave-bg: rgba(8, 8, 8, .55);       /* cave background (0 = clear, 1 = solid black) */
+}
+table.table[data-cave-key] { background: var(--cave-bg) !important; }
+.form-row.row-eq-height > div .card-body { background: var(--card-bg) !important; }
+.form-row.row-eq-height > div .card-body > a:first-child > div { background: #000 !important; }
