@@ -980,7 +980,7 @@ table.table[data-cave-key="219674"] th.top a.h4::before {
   background-repeat: no-repeat;
   background-size: calc(var(--sig-iw) * var(--sigil-icon) * 1px) calc(var(--sig-ih) * var(--sigil-icon) * 1px);
   background-position: calc(var(--sx) * var(--sigil-icon) * -1px) calc(var(--sy) * var(--sigil-icon) * -1px);
-  filter: drop-shadow(0 0 6px rgba(236, 231, 220, .35));
+  filter: none;
 }
 
 /* faint sigil inside every wolf card (follows the wolf's current cave) */
@@ -1606,7 +1606,7 @@ table.table[data-cave-key="219674"] th.top a.h4::after {
   background-repeat: no-repeat;
   background-size: calc(var(--sig-iw) * var(--sigil-icon) * 1px) calc(var(--sig-ih) * var(--sigil-icon) * 1px);
   background-position: calc(var(--sx) * var(--sigil-icon) * -1px) calc(var(--sy) * var(--sigil-icon) * -1px);
-  filter: drop-shadow(0 0 6px rgba(236, 231, 220, .35));
+  filter: none;
 }
 /* Unsorted keeps a cross on both sides */
 table.table[data-cave-key="0"] th.top a.h4::after { content: "\2720"; font-size: 15px; color: var(--accent-hi); }
@@ -1677,6 +1677,10 @@ table.table[data-cave-key] .collapseCave:hover::after { color: var(--ink); }
 .form-row.row-eq-height > div.col-md-2 .card-body .badge-info { font-size: 10px; padding: 1px 5px; }
 .form-row.row-eq-height > div.col-md-2 .card-body img:not(.rounded-bottom) { width: 14px; height: auto; }
 /* the House sigil scaled to the smaller card */
-table.table[data-cave-key] .row-eq-height > div.col-md-2 .card-body { --sigil-card: .55; }
+table.table[data-cave-key] .row-eq-height > div.col-md-2 .card-body {
+  --sigil-card: .62;
+  --sigil-fade: .16;
+  isolation: isolate;              /* keep the sigil drawn above the card's own background */
+}
 
 @media (max-width: 767px) { :root { --feat-card-h: 150px; } }
