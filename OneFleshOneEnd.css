@@ -1500,3 +1500,26 @@ table[data-cave-key] > tbody[style*="none"] .row-eq-height::after { display: non
     & table.striped td:not(.b) { font-size: 17px !important; letter-spacing: .08em !important; }
   }
 }
+
+/* ---- small details ---- */
+/* the Cavalier's name centred under its frame */
+table.border-none:has(#lblPackLeaderTitle) .featured-wolf > a:not(:has(img)) {
+  width: var(--feat-w);
+  display: flex !important;
+  justify-content: center;          /* longer names spill evenly to both sides */
+  text-align: center;
+}
+/* smaller online dot by the player name, and smaller bullets in the Ledger of Tasks */
+table.border-none:has(#lblPackLeaderTitle) .text-success .fa-circle,
+table.border-none:has(#lblPackLeaderTitle) .text-success i {
+  font-size: 7px !important;
+  vertical-align: middle;
+  position: relative; top: -2px;
+  margin-right: 3px;
+}
+#sidebar .fa-circle {
+  font-size: 6px !important;
+  vertical-align: middle;
+  position: relative; top: -1px;
+  margin-right: 4px;
+}
