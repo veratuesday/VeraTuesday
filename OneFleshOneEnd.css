@@ -1682,7 +1682,8 @@ table.table[data-cave-key] { background: var(--cave-bg) !important; }
      Ninth            -> cave-longsword.png
    ===================================================================== */
 :root {
-  --art-fade: .85;     /* how strong the art is (0 = hidden, 1 = full) */
+  --art-fade: .45;     /* how strong the art is (0 = hidden, 1 = full) */
+  --art-width: 82%;    /* how much of the title bar the art stretches across */
 }
 table.table[data-cave-key]                  { --cave-art: none; }
 table.table[data-cave-key="222782"]         { --cave-art: url("https://veratuesday.github.io/VeraTuesday/cave-sun.jpg"); }
@@ -1700,15 +1701,15 @@ table.table[data-cave-key] th.top { overflow: hidden; }
 table.table[data-cave-key] th.top::after {
   content: "";
   position: absolute;
-  top: 4px; bottom: 4px; right: 14px;
-  width: 42%;
-  background: var(--cave-art) right center / contain no-repeat;
+  top: 2px; bottom: 2px; right: 10px;
+  width: var(--art-width);
+  background: var(--cave-art) right center / 100% 100% no-repeat;   /* stretched to fill */
   filter: grayscale(1) contrast(1.8) brightness(.85);  /* drop colour tint, crush greyish backgrounds to black */
   mix-blend-mode: screen;          /* black disappears, white lines remain */
   opacity: var(--art-fade);
   /* fade the art out toward the middle so it never crowds the name */
-  -webkit-mask-image: linear-gradient(90deg, transparent 15%, #000 70%);
-          mask-image: linear-gradient(90deg, transparent 15%, #000 70%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%);
+          mask-image: linear-gradient(90deg, transparent, #000 22%);
   pointer-events: none;
   z-index: 0;
 }
@@ -1722,3 +1723,12 @@ table.table[data-cave-key] th.top .floatright {
 }
 /* keep cave names crisp over the art */
 table.table[data-cave-key] th.top a.h4 { text-shadow: 0 0 6px #000, 0 0 12px #000; }
+/* arrows without the circle */
+table.table[data-cave-key] .collapseCave {
+  border: 0 !important;
+  background: transparent !important;
+  width: 28px; height: 28px;
+}
+table.table[data-cave-key] .collapseCave::after { font-size: 18px; }
+table.table[data-cave-key] .collapseCave:hover { background: transparent !important; }
+table.table[data-cave-key] .collapseCave:hover::after { color: var(--accent-hi); text-shadow: 0 0 8px rgba(236, 231, 220, .6); }
