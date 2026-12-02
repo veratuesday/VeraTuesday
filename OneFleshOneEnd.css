@@ -52,6 +52,7 @@
   --accent-hi:   #f6f2ea;   /* bright bone: hovers, highlights */
 
   --f-title:   "We Do Bones", "Cinzel", Georgia, serif;   /* the pack name */
+  --f-heading: var(--f-display);   /* cave names + den buttons (swap in a font here) */
   --f-display: "Cinzel", "Trajan Pro", Georgia, serif;          /* engraved capitals */
   --f-text:    "Cormorant Garamond", Garamond, Georgia, serif;   /* body text */
 }
@@ -1533,7 +1534,7 @@ table.border-none:has(#lblPackLeaderTitle) .text-success i {
    ===================================================================== */
 /* den buttons */
 #denCards .card-header b {
-  font-family: var(--f-title) !important;
+  font-family: var(--f-heading) !important;
   font-size: 17px !important;
   letter-spacing: .1em !important;
 }
@@ -1550,7 +1551,7 @@ table.table[data-cave-key] th.top a.h4 {
   align-items: center;
   justify-content: center;
   gap: 14px;
-  font-family: var(--f-title) !important;
+  font-family: var(--f-heading) !important;
   font-size: 18px !important;
   letter-spacing: .08em !important;
   text-wrap: balance;
