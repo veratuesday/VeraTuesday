@@ -21,6 +21,7 @@
      13. Pups section
      14. Custom featured images   (one block per wolf)
      15. Grove services, den options, footer
+     16. Two-column den         (wide computer screens)
    ===================================================================== */
 
 
@@ -1148,3 +1149,50 @@ table[data-cave-key] > tbody[style*="none"] .row-eq-height::after { display: non
 }
 #footer a, #footer .nav-link { color: var(--bone-dim) !important; font-family: var(--f-display); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
 #footer a:hover { color: var(--bone) !important; }
+
+
+/* =====================================================================
+   16. TWO-COLUMN DEN (wide computer screens only, 1200px and up)
+   Left:  den title, tabs, notices, the throne and the den buttons.
+   Right: the caves, grove services and den options.
+   The sidebar row stays across the top; phones and smaller screens
+   keep a single column.
+   ===================================================================== */
+@media (min-width: 1200px) {
+  #main {
+    column-count: 2;
+    column-gap: 30px;
+    column-rule: 1px solid var(--bone-faint);
+  }
+  #main > * { break-inside: avoid; }
+
+  /* everything after the den buttons starts the right-hand column */
+  #denCards + * { break-before: column; }
+
+  /* left column: den buttons three to a row */
+  #denCards > div { flex: 0 0 33.333% !important; max-width: 33.333% !important; }
+
+  /* right column: regular wolf cards four to a row (featured wolves keep their own row) */
+  .form-row.row-eq-height > div.col-md-2 { flex: 0 0 25%; max-width: 25%; }
+
+  /* the cave tables start flush with the top of the right column */
+  #denCards + form > table.table[data-cave-key] { margin-top: 0; }
+
+  /* left column is narrower: scale the title and the throne to fit */
+  #main > h1 { font-size: clamp(28px, 2.3vw, 46px); letter-spacing: .14em; }
+  table.border-none:has(#lblPackLeaderTitle) {
+    --throne-h: clamp(220px, 15vw, 300px);
+    --feat-w: 100px;
+    --feat-gap: 26px;
+    & > tbody { padding: 0 12px 18px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr); }
+    & > tbody > tr > th a { font-size: clamp(24px, 2.1vw, 36px); }
+    & #lblPackLeaderTitle::before { font-size: 15px; }
+    & table.striped tr { padding: 4px 12px; }
+    & table.striped tr:nth-child(-n+3) { margin-right: 12px; }
+    & table.striped tr:nth-child(n+4)  { margin-left: 12px; }
+    & table.striped td.b { font-size: 13px; }
+    & table.striped td:not(.b) { font-size: 14px; letter-spacing: .04em; }
+    & .featured-wolf > a:not(:has(img)) { font-size: 9px; }
+    & #lblFeaturedWolfTitle::before { font-size: 11px; }
+  }
+}
