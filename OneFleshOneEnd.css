@@ -1116,6 +1116,9 @@ table.table[data-cave-key="219674"] .row-eq-height > div .card-body::after {
      18718497 = Jeannemary Chatur
      18917246 = Abigail Pent
      18905451 = Dulcinea Septimus
+     18917984 = Magnus Quinn
+     18868247 = Protesilaus Abdoma
+     18868061 = Colum Asht
    ===================================================================== */
 
 /* ----- ID LIST #1: featured wolves get the first row to themselves ----- */
@@ -1132,7 +1135,10 @@ table.table[data-cave-key="219674"] .row-eq-height > div .card-body::after {
   a[href="/wolf/18531674"] > img,
   a[href="/wolf/18718497"] > img,
   a[href="/wolf/18917246"] > img,
-  a[href="/wolf/18905451"] > img
+  a[href="/wolf/18905451"] > img,
+  a[href="/wolf/18917984"] > img,
+  a[href="/wolf/18868247"] > img,
+  a[href="/wolf/18868061"] > img
 )::before {
   content: "";
   order: -1;
@@ -1154,7 +1160,10 @@ table.table[data-cave-key="219674"] .row-eq-height > div .card-body::after {
   a[href="/wolf/18531674"] > img,
   a[href="/wolf/18718497"] > img,
   a[href="/wolf/18917246"] > img,
-  a[href="/wolf/18905451"] > img
+  a[href="/wolf/18905451"] > img,
+  a[href="/wolf/18917984"] > img,
+  a[href="/wolf/18868247"] > img,
+  a[href="/wolf/18868061"] > img
 ) {
   display: block;
   order: -2;
@@ -1245,7 +1254,10 @@ table[data-cave-key] > tbody[style*="none"]:has(
   a[href="/wolf/18531674"] > img,
   a[href="/wolf/18718497"] > img,
   a[href="/wolf/18917246"] > img,
-  a[href="/wolf/18905451"] > img
+  a[href="/wolf/18905451"] > img,
+  a[href="/wolf/18917984"] > img,
+  a[href="/wolf/18868247"] > img,
+  a[href="/wolf/18868061"] > img
 ) {
   display: table-row-group !important;
   /* rows-and-columns listing: same grid as an open cave (section 26) */
@@ -1335,6 +1347,18 @@ table[data-cave-key] > tbody[style*="none"] .row-eq-height::after { display: non
 .form-row.row-eq-height > div:has(a[href="/wolf/18905451"] > img) .card-body > a:first-child > img {
   object-position: -99999px 0; background-position: center 50%;
   background-image: url("https://wolf.wolvden.com/f/ad/89/e6/ad89e67534d41481dff9b83d63791afd8ec315d2.18905451.1796274628.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/18917984"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 50%;
+  background-image: url("https://wolf.wolvden.com/f/72/4f/8f/724f8f0a5a93ec75b0230d2bbbe2daf90c3f16eb.18917984.1796312393.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/18868247"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 50%;
+  background-image: url("https://wolf.wolvden.com/f/73/94/35/739435faa5d206502f67dba8d53a6edac4108623.18868247.1796310665.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/18868061"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 50%;
+  background-image: url("https://wolf.wolvden.com/f/de/bf/fc/debffcaca2506900b25a0b664d80304804c18f46.18868061.1796310215.png");
 }
 
 
@@ -2168,7 +2192,10 @@ table.table[data-cave-key] th.top:has(.collapseCave) {
   a[href="/wolf/18531674"] > img,
   a[href="/wolf/18718497"] > img,
   a[href="/wolf/18917246"] > img,
-  a[href="/wolf/18905451"] > img
+  a[href="/wolf/18905451"] > img,
+  a[href="/wolf/18917984"] > img,
+  a[href="/wolf/18868247"] > img,
+  a[href="/wolf/18868061"] > img
 ) .card-body > a:first-child > div {
   background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .75)) !important;
   border: 0 !important;
@@ -2186,7 +2213,10 @@ table.table[data-cave-key] th.top:has(.collapseCave) {
   a[href="/wolf/18531674"] > img,
   a[href="/wolf/18718497"] > img,
   a[href="/wolf/18917246"] > img,
-  a[href="/wolf/18905451"] > img
+  a[href="/wolf/18905451"] > img,
+  a[href="/wolf/18917984"] > img,
+  a[href="/wolf/18868247"] > img,
+  a[href="/wolf/18868061"] > img
 ) .card-body > a:first-child > div small { background: transparent !important; }
 
 
@@ -2234,6 +2264,12 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/187
 table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18917246"]) .text-break:first-child::after { content: "Necromancer Heir"; }  /* Abigail Pent */
 .form-row.row-eq-height > div:has(a[href="/wolf/18905451"] > img) .card-body > a:first-child > div::after,
 table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18905451"]) .text-break:first-child::after { content: "Necromancer Heir"; }  /* Dulcinea Septimus */
+.form-row.row-eq-height > div:has(a[href="/wolf/18917984"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18917984"]) .text-break:first-child::after { content: "Cavalier Primary"; }  /* Magnus Quinn */
+.form-row.row-eq-height > div:has(a[href="/wolf/18868247"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18868247"]) .text-break:first-child::after { content: "Cavalier Primary"; }  /* Protesilaus Abdoma */
+.form-row.row-eq-height > div:has(a[href="/wolf/18868061"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18868061"]) .text-break:first-child::after { content: "Cavalier Primary"; }  /* Colum Asht */
 @media (max-width: 767px) {
   .form-row.row-eq-height > div .card-body > a:first-child > div::after { font-size: 11px; }
 }
@@ -2270,6 +2306,12 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/188
 table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/17879620"]) > td { order: -3 !important; }  /* Camilla Hect */
 .form-row.row-eq-height > div:has(a[href="/wolf/18718497"] > img),
 table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18718497"]) > td { order: -3 !important; }  /* Jeannemary Chatur */
+.form-row.row-eq-height > div:has(a[href="/wolf/18917984"] > img),
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18917984"]) > td { order: -3 !important; }  /* Magnus Quinn */
+.form-row.row-eq-height > div:has(a[href="/wolf/18868247"] > img),
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18868247"]) > td { order: -3 !important; }  /* Protesilaus Abdoma */
+.form-row.row-eq-height > div:has(a[href="/wolf/18868061"] > img),
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18868061"]) > td { order: -3 !important; }  /* Colum Asht */
 
 /* one-line cave names sit in the vertical middle of their title bar
    (the site's tables align header cells to the bottom by default) */
@@ -2799,7 +2841,10 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(
   a[href="/wolf/18531674"],
   a[href="/wolf/18718497"],
   a[href="/wolf/18917246"],
-  a[href="/wolf/18905451"]
+  a[href="/wolf/18905451"],
+  a[href="/wolf/18917984"],
+  a[href="/wolf/18868247"],
+  a[href="/wolf/18868061"]
 ) > td {
   display: flex !important;          /* stays visible in a closed cave */
   order: -2;
