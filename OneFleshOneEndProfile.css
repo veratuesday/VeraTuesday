@@ -12,38 +12,40 @@
      4. Profile tables (Member Information, Recent Friends, Groups)
      5. Achievements & Wishlist
      6. Settings: cards, checkboxes, HTML box, account standing
-     7. Bone white: the den's few fixed dark touches, lightened
+     7. Ash & bone: the den's few fixed dark touches, lightened
    ===================================================================== */
 
 
 /* =====================================================================
    1. THE DEN STYLESHEET + THIS PAGE'S BACKGROUND
-   The picture gets the same treatment as the den's arches (darkened,
-   drained, veiled); the four --bg- settings are in the den file.
+   The four --bg- settings dim the photo; the palette below is the
+   den's turned inside out (ash panels, ink text).
    ===================================================================== */
 @import url("OneFleshOneEnd.css");
 
 :root {
   --bg-image: url("https://veratuesday.github.io/VeraTuesday/swords.jpg");
 
-  /* the picture stays pale: just drained of colour and softened */
-  --bg-bright:   1.02;
-  --bg-contrast: .92;
+  /* the picture: still the pale snow, but dimmed a little */
+  --bg-bright:   .74;
+  --bg-contrast: .95;
   --bg-blur:     1px;
-  --bg-veil:     0;
+  --bg-veil:     .08;
 
-  /* BONE WHITE: the den's palette turned inside out.
+  /* ASH & BONE: the den's palette turned inside out, kept dim.
      Same names as the den, so every shared rule flips with them. */
-  --bone:        #1d1b18;   /* main text: ink */
-  --bone-dim:    #5e5950;   /* labels, quieter text */
-  --bone-faint:  rgba(29, 27, 24, .16);  /* hairlines */
-  --ink:         #fbf9f4;   /* the lightest: inputs, deepest wells */
-  --char:        rgba(247, 244, 237, .9);  /* page panels */
-  --panel:       #f1ece2;   /* cards */
-  --panel-2:     #e6e0d3;   /* raised parts */
-  --edge:        #cfc7b8;   /* borders */
-  --accent:      #2b2925;   /* buttons, crosses, numerals: charcoal */
-  --accent-hi:   #0b0b0b;   /* hovers, highlights: black */
+  --bone:        #121110;   /* main text: ink */
+  --bone-dim:    #37332d;   /* labels, quieter text (still dark enough to read) */
+  --bone-faint:  rgba(18, 17, 16, .24);  /* hairlines */
+  --ink:         #d6d0c4;   /* inputs, deepest wells */
+  --char:        rgba(194, 187, 174, .93);  /* page panels: ash */
+  --panel:       #c3bcaf;   /* cards */
+  --panel-2:     #b2ab9e;   /* raised parts, title bars */
+  --edge:        #8a8377;   /* borders */
+  --accent:      #23211e;   /* buttons, crosses, numerals: charcoal */
+  --accent-hi:   #000000;   /* hovers, highlights */
+
+  --wash:        rgba(176, 170, 158, .9);   /* fades and halos over the photo */
 }
 
 
@@ -373,72 +375,112 @@
 
 
 /* =====================================================================
-   7. BONE WHITE
+   7. ASH & BONE
    The den file has a few touches that are dark on purpose (vignette,
-   shadows behind text, the chat window). Here they turn pale.
+   menu band, shadows behind text). Here they turn to ash.
    ===================================================================== */
-body { background: #f4f1ea !important; }
+body { background: #a8a296 !important; }
 
-/* soft white vignette instead of the black one */
+/* soft ash vignette instead of the black one */
 body::after {
   background:
-    radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(250, 248, 243, .75) 100%),
-    linear-gradient(180deg, rgba(250, 248, 243, .6), transparent 30%, transparent 75%, rgba(250, 248, 243, .55)) !important;
+    radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(120, 114, 104, .55) 100%),
+    linear-gradient(180deg, rgba(150, 144, 133, .5), transparent 30%, transparent 75%, rgba(120, 114, 104, .45)) !important;
 }
-#header::before { background: linear-gradient(180deg, rgba(250, 248, 243, .95) 0%, rgba(250, 248, 243, .75) 55%, transparent 100%) !important; }
-#header .navbar-main .nav-link:hover { text-shadow: 0 0 12px rgba(0, 0, 0, .18) !important; }
+#header::before { background: linear-gradient(180deg, rgba(176, 170, 158, .95) 0%, rgba(176, 170, 158, .7) 55%, transparent 100%) !important; }
 
-/* the title: ink with a pale halo instead of a black drop */
-#main > h1 {
-  text-shadow: 0 0 2px rgba(255, 255, 255, .9), 0 0 24px rgba(255, 255, 255, .8) !important;
+/* the menu band: ash with ink names, not a dark band with grey names */
+@media (min-width: 992px) {
+  #header #main-menu { background: linear-gradient(90deg, transparent, rgba(194, 187, 174, .85) 12%, rgba(194, 187, 174, .85) 88%, transparent) !important; }
 }
+#header .navbar-main .nav-link { color: var(--bone) !important; }
+#header .navbar-main .nav-link:hover { color: #000 !important; text-shadow: none !important; }
+#header #main-menu .nav-item + .nav-item::before { color: var(--bone-dim) !important; }
 
-/* panels sit on the photo: lighter shadows */
+/* the title: ink with a soft ash halo */
+#main > h1 { text-shadow: 0 0 2px var(--wash), 0 0 22px var(--wash) !important; }
+#main > h1 small { color: var(--bone) !important; }
+
+/* tabs: the inactive one gets its own ash backing so it can be read */
+#main .nav-tabs .nav-link:not(.active) {
+  color: var(--bone) !important;
+  background: rgba(194, 187, 174, .7) !important;
+  border-color: var(--edge) !important;
+}
+#main .nav-tabs .nav-link:not(.active):hover { background: var(--panel) !important; }
+#main .nav-tabs .nav-link .fas { color: var(--bone) !important; }
+
+/* panels: softer, darker shadows */
 #main table.table:not([data-cave-key]),
-#fraProfileHTML { box-shadow: 0 10px 28px rgba(60, 50, 35, .18) !important; }
-#fraProfileHTML { background: rgba(250, 248, 243, .86) !important; }
-#sidebar .card { box-shadow: 0 6px 18px rgba(60, 50, 35, .16) !important; }
-#main .user-tag { box-shadow: 0 6px 18px rgba(60, 50, 35, .25) !important; }
+#fraProfileHTML { box-shadow: 0 10px 28px rgba(30, 26, 20, .28) !important; }
+#fraProfileHTML { background: rgba(198, 191, 178, .9) !important; }
+#sidebar .card { box-shadow: 0 6px 18px rgba(30, 26, 20, .25) !important; }
+#main .user-tag { box-shadow: 0 6px 18px rgba(30, 26, 20, .35) !important; }
 
-/* stat bars: charcoal shades so they read on white */
-.bg-warning.progress-bar { background: #2b2925 !important; }   /* energy */
-.bg-primary.progress-bar { background: #77726a !important; }   /* mood   */
-.bg-danger.progress-bar  { background: #5a554d !important; }   /* hunger */
-.bg-info.progress-bar    { background: #3e3a34 !important; }   /* hp     */
-.bg-success.progress-bar { background: #8d877c !important; }   /* exp    */
-#main > .progress .progress-bar { background: linear-gradient(90deg, #8d877c, #1d1b18) !important; color: #fbf9f4; }
+/* small italic text is the hardest to read: give it full ink */
+#main table.table .form-row small,
+#main table.table .form-row small a,
+#main .text-muted,
+#sidebar small, #sidebar .small { color: var(--bone) !important; }
+
+/* stat bars: charcoal shades */
+.bg-warning.progress-bar { background: #23211e !important; }   /* energy */
+.bg-primary.progress-bar { background: #5f5a52 !important; }   /* mood   */
+.bg-danger.progress-bar  { background: #48443d !important; }   /* hunger */
+.bg-info.progress-bar    { background: #33302b !important; }   /* hp     */
+.bg-success.progress-bar { background: #6e685e !important; }   /* exp    */
+#main > .progress .progress-bar { background: linear-gradient(90deg, #6e685e, #121110) !important; color: #d6d0c4; }
 
 /* side cards tab */
 @media (min-width: 992px) {
   #fraProfileHTML a[href="#sidebar"],
-  #fraProfileHTML a[href="#close"] { background: rgba(250, 248, 243, .92) !important; }
+  #fraProfileHTML a[href="#close"] { background: rgba(194, 187, 174, .95) !important; border-color: var(--edge) !important; }
 }
 
 /* the chat window (this file is loaded inside it too) */
-body:has(#fra_chatContainer) { background: #f7f4ed !important; }
+body:has(#fra_chatContainer) { background: #c3bcaf !important; }
 #fra_chatContainer {
   & #label_currentChannel,
   & .chatMenu-container,
   & #txtChatInput,
-  & .emoteList { background: #fbf9f4 !important; }
+  & .emoteList { background: #d6d0c4 !important; }
   & .chatMenu-container,
-  & .emoteList { box-shadow: 0 8px 22px rgba(60, 50, 35, .2) !important; }
+  & .emoteList { box-shadow: 0 8px 22px rgba(30, 26, 20, .3) !important; }
   & .s-chat-message__pinned,
-  & #channelMessage { background: #ece7dc !important; }
+  & #channelMessage { background: #b2ab9e !important; }
 }
 
-/* text that sits straight on the photo: a pale halo so it reads over the swords */
-#header .nav-link,
+/* text that sits straight on the photo: an ash halo so it reads over the swords */
 #header .navbar-text,
+#header .navbar-status a,
 #header .breadcrumb,
 #header .breadcrumb a,
 #main > h1 small,
-#main .nav-tabs .nav-link:not(.active),
 #main > h2,
 #main > h6,
 #main label,
 #main > form > p,
 #main > p {
-  text-shadow: 0 0 3px rgba(250, 248, 243, .95), 0 0 10px rgba(250, 248, 243, .85) !important;
+  color: var(--bone) !important;
+  text-shadow: 0 0 3px var(--wash), 0 0 10px var(--wash) !important;
 }
-#main > h1 small { color: var(--bone) !important; }
+
+/* headings and loose labels get their own ash backing, so the dark
+   swords behind them never swallow the text */
+#main > h2 {
+  padding: 8px 14px 7px !important;
+  background: rgba(194, 187, 174, .9);
+  border: 1px solid var(--edge) !important;
+  border-left: 3px solid var(--bone) !important;
+  text-shadow: none !important;
+}
+#main label.b,
+#main .form-group > label,
+#main > h6,
+#main > form > p > i,
+#main > p > i {
+  display: inline-block;
+  padding: 3px 8px;
+  background: rgba(194, 187, 174, .9);
+  text-shadow: none !important;
+}
