@@ -12,6 +12,7 @@
      4. Profile tables (Member Information, Recent Friends, Groups)
      5. Achievements & Wishlist
      6. Settings: cards, checkboxes, HTML box, account standing
+     7. Bone white: the den's few fixed dark touches, lightened
    ===================================================================== */
 
 
@@ -24,6 +25,25 @@
 
 :root {
   --bg-image: url("https://veratuesday.github.io/VeraTuesday/swords.jpg");
+
+  /* the picture stays pale: just drained of colour and softened */
+  --bg-bright:   1.02;
+  --bg-contrast: .92;
+  --bg-blur:     1px;
+  --bg-veil:     0;
+
+  /* BONE WHITE: the den's palette turned inside out.
+     Same names as the den, so every shared rule flips with them. */
+  --bone:        #1d1b18;   /* main text: ink */
+  --bone-dim:    #5e5950;   /* labels, quieter text */
+  --bone-faint:  rgba(29, 27, 24, .16);  /* hairlines */
+  --ink:         #fbf9f4;   /* the lightest: inputs, deepest wells */
+  --char:        rgba(247, 244, 237, .9);  /* page panels */
+  --panel:       #f1ece2;   /* cards */
+  --panel-2:     #e6e0d3;   /* raised parts */
+  --edge:        #cfc7b8;   /* borders */
+  --accent:      #2b2925;   /* buttons, crosses, numerals: charcoal */
+  --accent-hi:   #0b0b0b;   /* hovers, highlights: black */
 }
 
 
@@ -350,3 +370,75 @@
   font-size: 9px;
   letter-spacing: .14em;
 }
+
+
+/* =====================================================================
+   7. BONE WHITE
+   The den file has a few touches that are dark on purpose (vignette,
+   shadows behind text, the chat window). Here they turn pale.
+   ===================================================================== */
+body { background: #f4f1ea !important; }
+
+/* soft white vignette instead of the black one */
+body::after {
+  background:
+    radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(250, 248, 243, .75) 100%),
+    linear-gradient(180deg, rgba(250, 248, 243, .6), transparent 30%, transparent 75%, rgba(250, 248, 243, .55)) !important;
+}
+#header::before { background: linear-gradient(180deg, rgba(250, 248, 243, .95) 0%, rgba(250, 248, 243, .75) 55%, transparent 100%) !important; }
+#header .navbar-main .nav-link:hover { text-shadow: 0 0 12px rgba(0, 0, 0, .18) !important; }
+
+/* the title: ink with a pale halo instead of a black drop */
+#main > h1 {
+  text-shadow: 0 0 2px rgba(255, 255, 255, .9), 0 0 24px rgba(255, 255, 255, .8) !important;
+}
+
+/* panels sit on the photo: lighter shadows */
+#main table.table:not([data-cave-key]),
+#fraProfileHTML { box-shadow: 0 10px 28px rgba(60, 50, 35, .18) !important; }
+#fraProfileHTML { background: rgba(250, 248, 243, .86) !important; }
+#sidebar .card { box-shadow: 0 6px 18px rgba(60, 50, 35, .16) !important; }
+#main .user-tag { box-shadow: 0 6px 18px rgba(60, 50, 35, .25) !important; }
+
+/* stat bars: charcoal shades so they read on white */
+.bg-warning.progress-bar { background: #2b2925 !important; }   /* energy */
+.bg-primary.progress-bar { background: #77726a !important; }   /* mood   */
+.bg-danger.progress-bar  { background: #5a554d !important; }   /* hunger */
+.bg-info.progress-bar    { background: #3e3a34 !important; }   /* hp     */
+.bg-success.progress-bar { background: #8d877c !important; }   /* exp    */
+#main > .progress .progress-bar { background: linear-gradient(90deg, #8d877c, #1d1b18) !important; color: #fbf9f4; }
+
+/* side cards tab */
+@media (min-width: 992px) {
+  #fraProfileHTML a[href="#sidebar"],
+  #fraProfileHTML a[href="#close"] { background: rgba(250, 248, 243, .92) !important; }
+}
+
+/* the chat window (this file is loaded inside it too) */
+body:has(#fra_chatContainer) { background: #f7f4ed !important; }
+#fra_chatContainer {
+  & #label_currentChannel,
+  & .chatMenu-container,
+  & #txtChatInput,
+  & .emoteList { background: #fbf9f4 !important; }
+  & .chatMenu-container,
+  & .emoteList { box-shadow: 0 8px 22px rgba(60, 50, 35, .2) !important; }
+  & .s-chat-message__pinned,
+  & #channelMessage { background: #ece7dc !important; }
+}
+
+/* text that sits straight on the photo: a pale halo so it reads over the swords */
+#header .nav-link,
+#header .navbar-text,
+#header .breadcrumb,
+#header .breadcrumb a,
+#main > h1 small,
+#main .nav-tabs .nav-link:not(.active),
+#main > h2,
+#main > h6,
+#main label,
+#main > form > p,
+#main > p {
+  text-shadow: 0 0 3px rgba(250, 248, 243, .95), 0 0 10px rgba(250, 248, 243, .85) !important;
+}
+#main > h1 small { color: var(--bone) !important; }
