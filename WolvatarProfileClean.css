@@ -1,0 +1,508 @@
+/* =====================================================================
+   WOLVATAR PROFILE — cleaned-up version of WolvatarProfile.css
+   Same look as the original. Colours live in one place (:root).
+
+   CONTENTS
+     1. Colours & fonts
+     2. Page basics (text, cursor, scrollbar, background, links)
+     3. Navbar & tabs
+     4. Main area, alerts & buttons
+     5. Pack leader & featured wolf
+     6. Sidebar & chat
+     7. Stat bars
+     8. Tables & listing
+     9. Wolf cards
+    10. Den cards
+    11. Cave mats, HTML bar & footer
+    12. Profile page
+    13. Fog overlay
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. COLOURS & FONTS
+   ===================================================================== */
+:root {
+	--glow:      #00dcff;                  /* glow around tables and cards */
+	--ring:      #00e2ffa8;                /* double rings round pictures  */
+	--ring-2:    #00e2ffc4;
+	--ring-3:    #00e2ffde;
+	--panel:     rgba(7, 25, 43, .4);      /* see-through navy panels      */
+	--panel-2:   rgba(7, 25, 43, .7);
+	--stripe:    rgba(3, 134, 181, .2);
+	--title-bar: #08001cb3;
+	--blue-glass: #3535b64f;
+	--deep:      #022431c9;
+}
+
+@font-face {
+	font-family: "Toruksc";
+	src: url("https://chef-duck.github.io/ducky/Toruksc.ttf") format("truetype");
+}
+@font-face {
+	font-family: "Papyrus";
+	src: url("https://chef-duck.github.io/ducky/papyrus.ttf") format("truetype");
+}
+
+
+/* =====================================================================
+   2. PAGE BASICS
+   ===================================================================== */
+body {
+	font-family: 'Toruksc';
+	font-style: normal;
+	font-weight: lighter;
+	color: white;
+	background: url("https://images.squarespace-cdn.com/content/v1/5a7f41ad8fd4d236a4ad76d0/1518308244588-3IMS3EJW4LEWUM43G3MA/38_MtnsPanoRightSide_v01.jpg") center center / cover no-repeat fixed;
+}
+
+h1, h2, h3, h4 {
+	font-family: 'Papyrus';
+	font-style: normal;
+}
+h1 {
+	font-size: 70px;
+	text-align: center;
+}
+h2 { font-size: 25px; }
+h3, h4 { font-size: 21px; }
+
+/* cursor */
+* {
+	cursor: url('https://i.postimg.cc/3rbq7WvJ/Toruk-Cursor.png'), progress !important;
+}
+
+/* scrollbar */
+::-webkit-scrollbar       { width: 10px; }
+::-webkit-scrollbar-track { background: #1d363f; }
+::-webkit-scrollbar-thumb { background: #44645f; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #59756f; }
+
+/* links */
+a { color: white; }
+a:hover,
+td a:hover {
+	color: white;
+	text-shadow: 1px 1px 10px #fff, 1px 1px 5px #ccc;
+	text-decoration: none;
+}
+a:hover {
+	cursor: url('https://i.postimg.cc/6pZTGcZ8/Image-To-Stl-com-cursor-13.png'), progress !important;
+}
+
+/* square corners by default */
+img,
+.form-control,
+.note-btn { border-radius: 0; }
+
+
+/* =====================================================================
+   3. NAVBAR & TABS
+   ===================================================================== */
+.navbar-status { background-color: var(--panel) !important; }
+nav.navbar-main,
+.breadcrumb-nav { background-color: rgba(42, 189, 199, .4) !important; }
+
+.breadcrumb-item.active { color: #00eaffd4; }
+
+/* credit */
+.breadcrumb.col-lg-9.ml-auto.text-break::after {
+	content: "CSS by #181677 & #181724";
+	color: white !important;
+	font-size: 14px !important;
+	position: absolute;
+	right: 6%;
+	z-index: 100;
+}
+
+.nav-tabs {
+	justify-content: center;
+	border: none;
+	margin-top: -5px;
+}
+.nav-tabs .nav-link {
+	background-color: #1c5e804a;
+	border-radius: 10px;
+	border: none;
+}
+.nav-tabs .nav-item.show .nav-link,
+.nav-tabs .nav-link.active { background-color: #00d5ff59; }
+
+
+/* =====================================================================
+   4. MAIN AREA, ALERTS & BUTTONS
+   ===================================================================== */
+#main { background-color: var(--panel) !important; }
+#main .card {
+	background: none;
+	border-radius: 0;
+}
+.card-header { border: none; }
+
+.alert {
+	background: none;
+	border: none;
+	color: inherit;
+	text-align: center;
+}
+
+.btn-success {
+	background-color: #00d5ff78;
+	border: none;
+}
+.btn.btn-warning {
+	color: white;
+	background-color: #4a2f84d4;
+	border: none;
+}
+
+
+/* =====================================================================
+   5. PACK LEADER & FEATURED WOLF
+   ===================================================================== */
+.card-body.pt-1.pb-1 { display: none; }        /* the hourglass strip */
+.btn.btn-link.btn-sm.text-danger { display: none; }   /* "remove featured" link */
+
+div.col-xl-3.col-sm-7.text-center { margin-top: 30px !important; }
+.border-none .card { background-color: transparent !important; }
+
+/* both pictures: rounded with a double ring */
+.border-none .card-img-top,
+.featured-wolf img {
+	border-radius: 70px;
+	border: double 8px var(--ring);
+}
+.featured-wolf img {
+	width: 172.25px !important;
+	height: 172.25px;
+}
+
+/* leader title bar: Wolvden's title hidden, "Olo'eyktan" shown */
+.pt-1.pb-1 {
+	font-size: 0 !important;
+	background-color: var(--title-bar);
+	border-radius: 20px 20px 0 0;
+}
+.pt-1.pb-1 a { font-size: 30px !important; }
+th.pt-1.pb-1::before {
+	content: "Olo'eyktan";
+	font-size: 40px !important;
+	font-family: 'Papyrus', sans-serif;
+	padding: 10px;
+}
+
+/* featured: Wolvden's title hidden, "Tsahík" shown */
+.featured-wolf b {
+	display: flex;
+	align-self: center !important;
+	line-height: 1;
+	font-size: 0 !important;
+}
+.featured-wolf::before {
+	content: "Tsahík";
+	font-size: 20px;
+}
+.col-xl-3.col-sm-5.order-xl-12.order-4.text-center.text-break.featured-wolf a { font-size: 17px; }
+
+tr { background-color: transparent !important; }
+
+
+/* =====================================================================
+   6. SIDEBAR & CHAT
+   ===================================================================== */
+#sidebar { background-color: var(--panel) !important; }
+#sidebar .multi-column { padding-top: 15px; }
+#sidebar .card {
+	background-color: rgba(0, 23, 34, .56);
+	border-radius: 5px;
+	border: none;
+}
+#sidebar .card-body {
+	border-radius: 6px;
+	box-shadow: 0 0 10px var(--glow);
+}
+#sidebar #card-user a img { border: solid 3px var(--ring-2); }
+
+/* user card pictures */
+.card-body .w-50:first-child div { border: none !important; }
+.w-50 > a img {
+	transition: .5s ease;
+	border-radius: 20px;
+	border: 2px solid #ffffff5c;
+}
+.w-50 div a img {
+	border-radius: 10px;
+	border: 2px solid #ffffff5c;
+}
+
+/* Melvin's mouse */
+img[src$="melvinmouse.png"] {
+	content: url('https://i.ibb.co/zhg5kHd3/Woodsprite-Back-Bling-Fortnite.png');
+}
+
+/* chat */
+.px-3 .card-title { margin-left: 10px !important; }
+.fa-plus::before,
+.fa-minus::before { margin-right: 15px; }
+
+.s-chat-sidebar #chatMessageList,
+.s-chat-sidebar #chatMessageContainer {
+	height: 380px;
+	border-color: #ccc;
+	color: white;
+}
+.s-chat-message:nth-child(odd)  { background: var(--panel-2); }
+.s-chat-message:nth-child(even) {
+	background: var(--stripe);
+	color: white;
+}
+.s-chat-sidebar #label_currentChannel {
+	background: var(--panel-2);
+	color: white;
+}
+#fra_chatContainer #txtChatInput {
+	background: var(--panel-2);
+	color: white;
+	border: 1px solid #ccc;
+}
+
+
+/* =====================================================================
+   7. STAT BARS
+   The sidebar and cave listing use different colours for the same bar.
+   ===================================================================== */
+.progress { background-color: var(--panel) !important; }
+
+#sidebar .progress-energy,
+.bg-warning,
+.bg-success                { background-color: #7e7fdc !important; }
+#sidebar .bg-danger,
+.bg-primary                { background-color: #c0a1ee !important; }
+#sidebar .bg-info,
+.bg-danger                 { background-color: #2abdc7 !important; }
+#sidebar .bg-success,
+.bg-info                   { background-color: #2851c4 !important; }
+.progress .progress-bar.bg-success { background-color: teal !important; }
+
+
+/* =====================================================================
+   8. TABLES & LISTING
+   ===================================================================== */
+.table {
+	border: none;
+	border-radius: 20px;
+	background-color: transparent;
+	box-shadow: 0 0 10px var(--glow);
+}
+.table th a { color: #fff; }
+.table .subheader { background-color: rgba(11, 10, 58, .6) !important; }
+.table.table-striped th.top {
+	background-color: var(--title-bar);
+	border-radius: 20px 20px 0 0;
+}
+
+td.row {
+	display: flex;
+	align-items: stretch;
+	justify-content: center;
+	margin: 0 !important;
+	background-color: #0505275c;
+	border-radius: 0 0 20px 20px;
+}
+
+/* striped rows; pups get the lighter stripe */
+.table-striped tbody tr:nth-of-type(odd)  { background: #1711665c; }
+.table-striped tbody tr:nth-of-type(even) { background-color: #08073c61; }
+.table tr.pup,
+.table tr.pup:nth-of-type(odd),
+.table tr.pup:nth-of-type(even) { background: var(--stripe); }
+
+/* sort bar */
+.table td.bottom {
+	background-color: #050527db;
+	border-radius: 0 0 20px 20px;
+}
+.form-control {
+	background-color: #140131d1 !important;
+	border: none;
+}
+.table .form-control {
+	background-color: var(--deep) !important;
+	border-radius: 100px;
+}
+
+/* headshots */
+.border,
+.border-bottom,
+.border-left,
+.border-right,
+.border-top img {
+	filter: saturate(.5);
+	border-radius: 100px;
+	border: double var(--ring-3) !important;
+	margin: 5px;
+}
+.p-2 { padding: 0 !important; }
+
+
+/* =====================================================================
+   9. WOLF CARDS
+   ===================================================================== */
+.col-4 { background: none; }
+
+.bg-light,
+.btn-light {
+	border-radius: 20px;
+	background-color: var(--blue-glass) !important;
+}
+.rounded-top,
+.rounded-right {
+	border-radius: 20px 20px 0 0 !important;
+	background-color: var(--blue-glass) !important;
+}
+.rounded-left {
+	border-radius: 100px;
+	border: double 4px var(--ring-3);
+}
+.rounded-bottom {
+	border: double 4px var(--ring-3);
+	border-radius: 100px 100px 40px 40px !important;
+}
+.rounded-right { border-radius: 100px 100px 40px 40px !important; }
+
+.pl-3,
+.px-3 { padding: 0 !important; }
+
+
+/* =====================================================================
+   10. DEN CARDS
+   Each picture is swapped and its label replaced with a Na'vi name.
+   ===================================================================== */
+#denCards .card {
+	border-radius: 20px;
+	box-shadow: 0 0 10px var(--glow);
+}
+#denCards .card-header { border-radius: 0 0 20px 20px; }
+
+/* pictures */
+img[src$="packdynasty.png"],
+img[src$="packoverview.png"],
+img[src$="breeding.png"],
+img[src$="pupsitting.png"],
+img[src$="nesting.png"],
+img[src$="socializing.png"] { border-radius: 20px; }
+
+img[src$="packdynasty.png"]  { content: url('https://i.ibb.co/B2qYM4Bp/IMG-7504.jpg') !important; }
+img[src$="packoverview.png"] { content: url('https://i.ibb.co/yBFNBztz/IMG-7506.jpg') !important; }
+img[src$="breeding.png"]     { content: url('https://i.ibb.co/prR50RZF/IMG-7512.jpg') !important; }
+img[src$="pupsitting.png"]   { content: url('https://i.ibb.co/VWWTZH2D/IMG-7509.jpg') !important; }
+img[src$="nesting.png"]      { content: url('https://i.ibb.co/23YTHH3C/IMG-7511.jpg') !important; height: 150.92px; }
+img[src$="socializing.png"]  { content: url('https://i.ibb.co/JW6WyBtq/IMG-7510.jpg') !important; }
+
+/* labels: hide Wolvden's, show the new one */
+#denCards .card-header b { font-size: 0; }
+#denCards .card-header b::before {
+	display: inline-block;
+	width: 100%;
+	font-size: 15px;
+	text-align: center;
+}
+img[alt="Pack Dynasty"] + .card-header b::before { content: "Vitraya Ramunong - Tree of Souls"; }
+img[alt="Pack Overview"] + .card-header b::before { content: "Na’vi - The People"; }
+img[alt="Breeding"]      + .card-header b::before { content: "Muntxa - Mated Pairs"; }
+img[alt="Pupsitting"]    + .card-header b::before { content: "Uniltaron - Rite of Passage"; }
+img[alt="Nesting"]       + .card-header b::before { content: "Iknimaya - The Trial"; }
+img[alt="Socializing"]   + .card-header b::before { content: "Tsaheylu - The Bond"; }
+
+
+/* =====================================================================
+   11. CAVE MATS, HTML BAR & FOOTER
+   ===================================================================== */
+#main .card.mb-3 { background: none; }
+.card.mb-3 .card-body {
+	background-color: #00719ea3;
+	border-radius: 500px;
+}
+
+hr.flowers {
+	content: url('https://i.postimg.cc/L5YfwZbk/image.png');
+	background: none;
+	width: 600px !important;
+	height: 150px !important;
+	margin-top: 0 !important;
+	margin-bottom: 0 !important;
+	opacity: .75;
+}
+
+#fraHTMLInputBar { background-color: #001118; }
+.btn.btn-htmlinput {
+	background-color: #182a2b;
+	border: none;
+}
+textarea[data-htmlbar="true"] { background-color: #02242d !important; }
+
+#footer { background-color: var(--panel); }
+
+
+/* =====================================================================
+   12. PROFILE PAGE
+   ===================================================================== */
+.table th {
+	background-color: var(--deep);
+	border-radius: 20px 20px 0 0;
+}
+.table .left { background: none; }
+
+.user-tag {
+	border-radius: 50px;
+	border: double 8px var(--ring-2);
+	margin-right: 40px;
+}
+
+/* decoration beside the profile picture */
+#main .table .text-right::before {
+	content: '';
+	position: absolute;
+	top: 46%;
+	left: 57%;
+	z-index: 1 !important;
+	display: inline-block;
+	width: 125px;
+	height: 700px;
+	background: url('https://i.postimg.cc/9Fwbk3Tz/image-12.png') no-repeat;
+	background-size: 100% auto;
+	mix-blend-mode: lighten;
+	transform: rotate(50deg);
+	pointer-events: none;
+}
+
+.text-success { color: #00e2ff !important; }
+
+.form-row .col-12.col-md-6.mb-2 .mr-2,
+.mx-2 {
+	border-radius: 100px;
+	border: solid 3px var(--ring-2);
+}
+.custom-control hr { display: none; }
+.card.bg-light.border .card-body { background-color: #00ffc32e; }
+.form-control.file.search { background-color: var(--deep) !important; }
+
+@media (max-width: 768px) {
+	#main .table .text-right::before { top: 42%; left: 24%; }
+}
+
+
+/* =====================================================================
+   13. FOG OVERLAY
+   Needs this in the HTML:  <div class="fog"></div>
+   ===================================================================== */
+.fog {
+	position: fixed;
+	inset: 0;
+	z-index: 999;
+	background: url("https://files.catbox.moe/oktmwo.gif") repeat;
+	background-size: cover;
+	opacity: .5;                /* fog thickness */
+	mix-blend-mode: screen;     /* black becomes see-through */
+	pointer-events: none;
+}
