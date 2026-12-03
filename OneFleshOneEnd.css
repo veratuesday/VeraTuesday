@@ -1114,6 +1114,7 @@ table.table[data-cave-key="219674"] .row-eq-height > div .card-body::after {
      18868352 = Palamedes Sextus
      18531674 = Isaac Tettares
      18718497 = Jeannemary Chatur
+     18917246 = Abigail Pent
    ===================================================================== */
 
 /* ----- ID LIST #1: featured wolves get the first row to themselves ----- */
@@ -1128,7 +1129,8 @@ table.table[data-cave-key="219674"] .row-eq-height > div .card-body::after {
   a[href="/wolf/17879620"] > img,
   a[href="/wolf/18868352"] > img,
   a[href="/wolf/18531674"] > img,
-  a[href="/wolf/18718497"] > img
+  a[href="/wolf/18718497"] > img,
+  a[href="/wolf/18917246"] > img
 )::before {
   content: "";
   order: -1;
@@ -1148,7 +1150,8 @@ table.table[data-cave-key="219674"] .row-eq-height > div .card-body::after {
   a[href="/wolf/17879620"] > img,
   a[href="/wolf/18868352"] > img,
   a[href="/wolf/18531674"] > img,
-  a[href="/wolf/18718497"] > img
+  a[href="/wolf/18718497"] > img,
+  a[href="/wolf/18917246"] > img
 ) {
   display: block;
   order: -2;
@@ -1237,7 +1240,8 @@ table[data-cave-key] > tbody[style*="none"]:has(
   a[href="/wolf/17879620"] > img,
   a[href="/wolf/18868352"] > img,
   a[href="/wolf/18531674"] > img,
-  a[href="/wolf/18718497"] > img
+  a[href="/wolf/18718497"] > img,
+  a[href="/wolf/18917246"] > img
 ) {
   display: table-row-group !important;
   /* rows-and-columns listing: same grid as an open cave (section 26) */
@@ -1319,6 +1323,10 @@ table[data-cave-key] > tbody[style*="none"] .row-eq-height::after { display: non
 .form-row.row-eq-height > div:has(a[href="/wolf/18718497"] > img) .card-body > a:first-child > img {
   object-position: -99999px 0; background-position: center 30%;
   background-image: url("https://wolf.wolvden.com/f/81/46/b8/8146b87bc570ff04bb21a738181fe41031b73528.18718497.1796146952.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/18917246"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 50%;
+  background-image: url("https://wolf.wolvden.com/f/f1/c7/de/f1c7ded3bf78136e17af0d5a612a8b84e554da03.18917246.1796270494.png");
 }
 
 
@@ -2150,7 +2158,8 @@ table.table[data-cave-key] th.top:has(.collapseCave) {
   a[href="/wolf/17879620"] > img,
   a[href="/wolf/18868352"] > img,
   a[href="/wolf/18531674"] > img,
-  a[href="/wolf/18718497"] > img
+  a[href="/wolf/18718497"] > img,
+  a[href="/wolf/18917246"] > img
 ) .card-body > a:first-child > div {
   background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .75)) !important;
   border: 0 !important;
@@ -2166,7 +2175,8 @@ table.table[data-cave-key] th.top:has(.collapseCave) {
   a[href="/wolf/17879620"] > img,
   a[href="/wolf/18868352"] > img,
   a[href="/wolf/18531674"] > img,
-  a[href="/wolf/18718497"] > img
+  a[href="/wolf/18718497"] > img,
+  a[href="/wolf/18917246"] > img
 ) .card-body > a:first-child > div small { background: transparent !important; }
 
 
@@ -2210,6 +2220,8 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/188
 table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18531674"]) .text-break:first-child::after { content: "Necromancer Heir"; }  /* Isaac Tettares */
 .form-row.row-eq-height > div:has(a[href="/wolf/18718497"] > img) .card-body > a:first-child > div::after,
 table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18718497"]) .text-break:first-child::after { content: "Cavalier Primary"; }  /* Jeannemary Chatur */
+.form-row.row-eq-height > div:has(a[href="/wolf/18917246"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18917246"]) .text-break:first-child::after { content: "Necromancer Heir"; }  /* Abigail Pent */
 @media (max-width: 767px) {
   .form-row.row-eq-height > div .card-body > a:first-child > div::after { font-size: 11px; }
 }
@@ -2230,6 +2242,8 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/186
 table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18868352"]) > td { order: -5 !important; }  /* Palamedes Sextus */
 .form-row.row-eq-height > div:has(a[href="/wolf/18531674"] > img),
 table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18531674"]) > td { order: -5 !important; }  /* Isaac Tettares */
+.form-row.row-eq-height > div:has(a[href="/wolf/18917246"] > img),
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18917246"]) > td { order: -5 !important; }  /* Abigail Pent */
 /* in between (Princess of Ida) */
 .form-row.row-eq-height > div:has(a[href="/wolf/18881104"] > img),
 table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18881104"]) > td { order: -4 !important; }  /* Coronabeth Tridentarius */
@@ -2769,7 +2783,8 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(
   a[href="/wolf/17879620"],
   a[href="/wolf/18868352"],
   a[href="/wolf/18531674"],
-  a[href="/wolf/18718497"]
+  a[href="/wolf/18718497"],
+  a[href="/wolf/18917246"]
 ) > td {
   display: flex !important;          /* stays visible in a closed cave */
   order: -2;
