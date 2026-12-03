@@ -1,0 +1,795 @@
+/* =====================================================================
+   WOLVATAR — cleaned-up version of Wolvatar.css
+   Same look as the original. Colours live in one place (:root) so a
+   change there updates the whole page.
+
+   CONTENTS
+     1. Colours & fonts
+     2. Page basics (cursor, background, scrollbar, text, links)
+     3. Navbar & breadcrumb
+     4. Main area, tabs & alerts
+     5. Sidebar & chat
+     6. Pack leader & featured wolf
+     7. Den cards (the six big buttons)
+     8. Standard listing & stat bars
+     9. Card listing
+    10. Cave mats, den options & buttons
+    11. Spores overlay
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. COLOURS & FONTS
+   ===================================================================== */
+:root {
+	color-scheme: dark only !important;
+
+	--frost:   #e0f9ff;   /* main pale text           */
+	--ice:     #bbf2ff;   /* secondary pale text      */
+	--glow:    #7be6ff;   /* soft glow / hover        */
+	--accent:  #39b8d5;   /* borders, buttons         */
+	--teal:    #1ba2c2;
+	--neon:    #00ffe2;   /* bright cyan glow         */
+	--neon-2:  #00fffc;
+
+	--f-text:  'Toruksc';
+	--f-title: 'Papyrus';
+}
+
+@font-face {
+	font-family: "Toruksc";
+	src: url("https://chef-duck.github.io/ducky/Toruksc.ttf") format("truetype");
+}
+@font-face {
+	font-family: "Papyrus";
+	src: url("https://chef-duck.github.io/ducky/papyrus.ttf") format("truetype");
+}
+
+
+/* =====================================================================
+   2. PAGE BASICS
+   ===================================================================== */
+* {
+	cursor: url('https://i.ibb.co/wNfSbfsB/Image-To-Stl-com-cursor-6.png'), auto !important;
+	font-family: var(--f-text);
+	font-weight: bold;
+	color: white !important;   /* NOTE: this beats every colour below that has no !important */
+}
+
+body {
+	background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Na%27vi_River_Journey_-_Disney%27s_Animal_Kingdom_03.jpg/3840px-Na%27vi_River_Journey_-_Disney%27s_Animal_Kingdom_03.jpg') !important;
+}
+
+/* scrollbar */
+::-webkit-scrollbar       { width: 10px; }
+::-webkit-scrollbar-track { background: #11294b; }
+::-webkit-scrollbar-thumb { background: #6258aa; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #7076e8; }
+
+/* page title */
+h1 {
+	font-family: var(--f-title);
+	font-size: 85px;
+	text-align: center;
+	text-shadow: 0 0 8px #2a82ff;
+	color: #f1ffff;
+}
+
+/* links */
+a {
+	font-family: var(--f-text);
+	transition: text-shadow .35s ease;
+}
+a:hover {
+	cursor: url('https://i.postimg.cc/kGDgMv9X/Image-To-Stl-com-cursor-14.png'), progress !important;
+	color: #fafefe !important;
+	text-decoration: none;
+	text-shadow: 0 0 3px var(--glow), 0 0 3px var(--glow), 0 0 3px var(--glow);
+}
+
+@media (max-width: 768px) {
+	h1 { font-size: 80px; }
+}
+
+
+/* =====================================================================
+   3. NAVBAR & BREADCRUMB
+   ===================================================================== */
+#header.container {
+	margin-top: 20px;
+	margin-bottom: 20px;
+	border-radius: 10px;
+	background-color: transparent;
+	background-image: linear-gradient(to bottom, #1241557a, #2e87ac7d, #3cacc291);
+}
+#header.container .navbar-main { background: none; }
+#header.container .navbar-status,
+#header.container .breadcrumb-nav {
+	background-color: transparent;
+	border: none !important;
+}
+
+#header .navbar-main .nav-link {
+	font-family: var(--f-title) !important;
+	font-size: 17px;
+	color: var(--frost);
+	transition: 1s ease;
+}
+#header .navbar-main .nav-link .fa { display: none; }
+
+#header .navbar-status a,
+.navbar-text,
+li.breadcrumb-item a {
+	font-weight: bold;
+	color: var(--ice);
+}
+#header .navbar-status a:hover { color: var(--accent); }
+.breadcrumb-item.active {
+	font-weight: bold;
+	color: var(--frost);
+}
+
+button.btn.dropdown-toggle.border-0.text-light.b.m-0.p-0 { color: var(--frost) !important; }
+
+.btn-group > .btn,
+.btn-group-vertical > .btn { padding: 5px !important; }
+
+/* currency icons */
+.icon-beetle-gold,  .icon-gold-cone::before,
+.icon-beetle-silver, .icon-silver-cone::before {
+	content: '';
+	background-repeat: no-repeat;
+	background-size: contain;
+	width: 20px;
+	height: 30px;
+}
+.icon-beetle-gold,  .icon-gold-cone::before   { background-image: url('https://i.postimg.cc/h4sgsxhZ/New-Project-(11).png') !important; }
+.icon-beetle-silver, .icon-silver-cone::before { background-image: url('https://i.postimg.cc/ZYHZH3Ck/New-Project-(10).png') !important; }
+
+#header .breadcrumb-nav .breadcrumb {
+	max-width: 99%;
+	margin-left: 5px !important;
+}
+/* credit */
+.breadcrumb.col-lg-9.ml-auto.text-break::after {
+	content: "CSS by #181677";
+	font-weight: lighter !important;
+	color: var(--accent);
+	position: absolute;
+	right: 4%;
+	z-index: 100;
+}
+
+#bookmarkPage::before { color: var(--accent); }
+
+.dropdown-menu.show,
+a.dropdown-item {
+	background-color: #0d314d;
+	border: none;
+}
+
+@media (max-width: 768px) {
+	.breadcrumb.col-lg-9.ml-auto.text-break::after { right: 8%; }
+}
+
+
+/* =====================================================================
+   4. MAIN AREA, TABS & ALERTS
+   ===================================================================== */
+#main {
+	background-color: #00c3ff17;
+	border-radius: 10px;
+}
+
+.nav.nav-tabs {
+	display: flex !important;
+	justify-content: center !important;
+	border: none;
+	background-color: transparent;
+	font-size: 18px;
+}
+.nav-tabs .nav-link {
+	border: none;
+	color: var(--frost);
+	text-shadow: 0 0 5px var(--glow);
+}
+.nav-tabs .nav-item.show .nav-link,
+.nav-tabs .nav-link.active {
+	background-color: transparent;
+	font-size: 18px;
+	color: var(--frost);
+}
+
+/* tab icons swapped for Font Awesome tree / leaf */
+i.fas.fa-home.mr-2::before,
+.fa-user::before {
+	font-family: "Font Awesome 5 Free";
+	font-size: 20px !important;
+	color: var(--frost);
+	text-align: center !important;
+}
+i.fas.fa-home.mr-2::before { content: "\f6b9"; }
+.fa-user::before           { content: "\e01f"; }
+
+/* spoiler buttons */
+button.btn.btn-warning.btn-spoiler {
+	background-color: var(--teal);
+	border: solid 2px var(--glow);
+	border-radius: 5px !important;
+	color: var(--frost);
+}
+button.btn.btn-warning.btn-spoiler.active {
+	background-color: #086980;
+	border: solid 2px var(--teal);
+}
+
+/* alerts: soft round glows */
+.alert-success,
+.alert-danger,
+.alert-info {
+	border-radius: 100px;
+	padding-bottom: 10px;
+}
+.alert-success {
+	background-color: transparent;
+	background-image: radial-gradient(circle, #0098bb78, #00586670, #7d7b9500);
+	border: none;
+	text-align: center;
+	backdrop-filter: blur(25px);
+}
+.alert-danger {
+	background-color: transparent;
+	border: solid 1px var(--accent);
+	margin-bottom: 50px;
+	padding-bottom: 10px !important;
+	backdrop-filter: blur(5px);
+}
+.alert-danger a { color: #fafefe !important; }
+.alert-info {
+	background-color: transparent;
+	background-image: radial-gradient(circle, #1e222b, #1e222b9c, #1e222b00);
+	border: none;
+	text-align: center;
+}
+
+.table { border: none; }
+
+
+/* =====================================================================
+   5. SIDEBAR & CHAT
+   ===================================================================== */
+#sidebar {
+	background-color: transparent;
+	border-radius: 10px 0 0 10px;
+}
+#sidebar div.card {
+	background: none;
+	border: none;
+}
+#sidebar div.card-body {
+	background-color: #061218c7;
+	border: solid 2px var(--accent);
+	border-radius: 10px;
+	box-shadow: 0 0 7px 2px #7be6ffab;
+}
+
+/* sidebar text colours */
+#sidebar div.card-body b,
+#sidebar div.card-body h4,
+#sidebar div.card-body h3.mb-3,
+#sidebar div.card-body h3.mb-3 a,
+#sidebar div.card-body a,
+#sidebar div.card-body p.text-center.mb-0.mt-2 small,
+#sidebar div.card-body div.d-flex.justify-content-between.mt-1.small span { color: var(--ice); }
+
+#sidebar div.card-body span,
+#sidebar div.card-body div small,
+#sidebar div.card-body p.m-1 a,
+#sidebar div.card-body li a,
+#sidebar div.card-body h4.card-title small a,
+#sidebar div.card-body a b { color: var(--frost); }
+
+/* stat bars (sidebar) */
+.progress {
+	background-color: transparent !important;
+	border-radius: 100px !important;
+}
+#sidebar .bg-warning,
+#sidebar .bg-danger,
+#sidebar .bg-info,
+#sidebar .bg-success {
+	background-color: transparent !important;
+	border-radius: 100px;
+}
+#sidebar .bg-warning { background-image: linear-gradient(to right, #dddfff00, #7e7fdc); }
+#sidebar .bg-danger  { background-image: linear-gradient(to right, #a6aadb00, #c0a1ee); }
+#sidebar .bg-info    { background-image: linear-gradient(to right, #5c5c5c00, #2abdc7); }
+#sidebar .bg-success { background-image: linear-gradient(to right, #28274400, #2851c4); }
+
+button.btn.btn-danger.mb-3 {
+	background-color: var(--accent);
+	border: none;
+	border-radius: 10px;
+}
+
+img[alt="Wolf Headshot"] {
+	border-radius: 100px;
+	border: solid 3px var(--ice);
+}
+
+/* Melvin's mouse */
+img[src$="melvinmouse.png"] {
+	content: url('https://i.ibb.co/zhg5kHd3/Woodsprite-Back-Bling-Fortnite.png');
+}
+
+/* chat */
+.s-chat-sidebar #label_currentChannel {
+	color: white !important;
+	background-color: #005b6d !important;
+	border: none !important;
+}
+.s-chat-sidebar #fraChatChannelMenu,
+#fra_chatContainer .channelMenu .channelSwitcher {
+	background-color: #003444 !important;
+	border: none !important;
+}
+#chatMessageContainer { border: none !important; }
+.s-chat-sidebar #chatMessagePinned,
+#chatMessagePinned .s-chat-message_content {
+	background-color: #068a93 !important;
+	border: none !important;
+}
+.s-chat-message:nth-child(odd)  { background-color: #00262d !important; }
+.s-chat-message:nth-child(even) { background-color: #001f24 !important; }
+a.s-chat__username { color: #50909e !important; }
+#chatMessageContainer span a { color: #80cad9 !important; }
+#fra_chatContainer #txtChatInput {
+	background-color: #005b6d !important;
+	border: none !important;
+}
+#btnChatSend,
+button.btn-chat-connect.btn.btn-info {
+	background-color: var(--accent) !important;
+}
+#btnChatSend { border: none !important; }
+.s-chat-sidebar .s-chat-error_screen { background-color: #001a24 !important; }
+
+
+/* =====================================================================
+   6. PACK LEADER & FEATURED WOLF
+   ===================================================================== */
+table.table.table-striped.border-none.mt-3.mb-0 tr {
+	background: none;
+	background-color: transparent !important;
+	border-radius: 10px;
+}
+
+/* leader title bar */
+th.pt-1.pb-1 {
+	border-radius: 30px 30px 0 0;
+	background: none !important;
+	padding-top: 10px !important;
+	padding-left: 10px !important;
+	text-align: left;
+	font-size: 24px !important;
+	color: var(--ice);
+}
+th.pt-1.pb-1 a {
+	font-size: 22px !important;
+	color: var(--ice);
+	font-family: var(--f-title), sans-serif;
+}
+th.pt-1.pb-1::before {
+	content: "Olo'eyktan";
+	font-size: 22px !important;
+	font-family: var(--f-title), sans-serif;
+	color: var(--frost);
+}
+
+/* leader picture */
+div.card.mb-3 {
+	background: none !important;
+	margin-top: -10px !important;
+}
+div.card.mb-3 img {
+	border-radius: 60px;
+	z-index: 2 !important;
+	margin-top: 10px;
+	border: double 6px var(--accent);
+}
+div.card-body.pt-1.pb-1 { display: none; }
+
+/* decoration behind the leader */
+#main .table .card.mb-3 a::before {
+	content: '';
+	position: absolute;
+	top: -180%;
+	left: -45%;
+	z-index: 1 !important;
+	display: inline-block;
+	width: 150px;
+	height: 700px;
+	background: url('https://i.postimg.cc/T3n7H8mf/latest.png') no-repeat;
+	background-size: 100% auto;
+	transform: rotate(135deg);
+	pointer-events: none;
+}
+
+/* pack details box */
+.order-xl-9 {
+	max-width: 420px;
+	backdrop-filter: blur(10px);
+	border-radius: 15px;
+	margin-top: -10px;
+	margin-bottom: 20px;
+}
+.order-xl-9 table.striped tbody tr { background: none !important; }
+.order-xl-9 table.striped tbody td { text-align: center; }
+.order-xl-9 table.striped tbody td.b {
+	text-align: right;
+	width: 155px;
+}
+.order-xl-9 table.striped a {
+	color: var(--ice);
+	transition: color 1s ease-in-out;
+}
+i.fas.fa-circle { color: var(--teal); }
+i.fas.fa-question-circle,
+button.btn.btn-link.btn-sm.text-danger { display: none; }
+
+/* featured wolf */
+.featured-wolf { margin-top: -48px; }
+.featured-wolf::before {
+	content: "Tsahík";
+	font-size: 22px;
+	font-family: var(--f-title), sans-serif;
+	color: var(--frost);
+}
+span#lblFeaturedWolfTitle.b {
+	font-size: 24px;
+	color: #a6d0ff !important;
+}
+.featured-wolf img {
+	width: 200px !important;
+	border-radius: 50px;
+	border: double 6px var(--accent);
+	margin-top: 15px;
+	margin-bottom: 0;
+}
+.featured-wolf a {
+	font-size: 22px;
+	font-family: var(--f-title), sans-serif;
+	color: var(--ice);
+	z-index: 1;
+}
+#main .featured-wolf a:first-of-type::before {
+	content: '';
+	position: absolute;
+	top: 28%;
+	left: 20%;
+	z-index: 0;
+	display: inline-block;
+	width: 225px;
+	height: 600px;
+	background: url('https://i.postimg.cc/pXq3JMD7/360.png') no-repeat;
+	background-size: 100% auto;
+	pointer-events: none;
+}
+
+@media (max-width: 768px) {
+	th.pt-1.pb-1 { text-align: center; }
+	#main .table .card.mb-3 a::before { top: -155%; left: -30%; }
+	td.row {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+	.order-xl-9 {
+		margin-top: 20px;
+		align-items: center !important;
+	}
+	.featured-wolf {
+		margin-top: 50px;
+		margin-bottom: 10px;
+	}
+	#main .featured-wolf a:first-of-type::before { top: 33%; left: 38%; }
+}
+
+
+/* =====================================================================
+   7. DEN CARDS (the six big buttons)
+   Each picture is swapped for a gif and its label for a Na'vi name.
+   ===================================================================== */
+#denCards .card {
+	background: none;
+	border-radius: 200px !important;
+}
+#denCards .card-header {
+	background: none;
+	backdrop-filter: none;
+	border: none;
+}
+#denCards .card-header b {
+	font-family: var(--f-text) !important;
+	font-weight: lighter !important;
+	font-size: 0;                      /* hides Wolvden's label… */
+	text-shadow: 0 0 3px #001977;
+}
+#denCards .card-header b::before {   /* …and shows the new one */
+	display: inline-block;
+	width: 100%;
+	font-size: 15px;
+	text-align: center;
+}
+img[alt="Pack Dynasty"] + .card-header b::before { content: "Vitraya Ramunong - Tree of Souls"; }
+img[alt="Pack Overview"] + .card-header b::before { content: "Na’vi - The People"; }
+img[alt="Breeding"]      + .card-header b::before { content: "Muntxa - Mated Pairs"; }
+img[alt="Pupsitting"]    + .card-header b::before { content: "Uniltaron - Rite of Passage"; }
+img[alt="Nesting"]       + .card-header b::before { content: "Iknimaya - The Trial"; }
+img[alt="Socializing"]   + .card-header b::before { content: "Tsaheylu - The Bond"; }
+
+/* the pictures */
+img[src$="packdynasty.png"],
+img[src$="packoverview.png"],
+img[src$="breeding.png"],
+img[src$="pupsitting.png"],
+img[src$="nesting.png"],
+img[src$="socializing.png"] {
+	height: 130px;
+	border: solid 1px var(--accent);
+	border-radius: 10px;
+	transition: box-shadow .6s ease-in-out;
+}
+img[src$="packdynasty.png"]:hover,
+img[src$="packoverview.png"]:hover,
+img[src$="breeding.png"]:hover,
+img[src$="pupsitting.png"]:hover,
+img[src$="nesting.png"]:hover,
+img[src$="socializing.png"]:hover {
+	box-shadow: 0 0 7px 2px var(--glow);
+}
+img[src$="packdynasty.png"]  { content: url('https://i.postimg.cc/76qYZMb2/avatargifdynasty.gif') !important; }
+img[src$="packoverview.png"] { content: url('https://i.postimg.cc/NMQfj7LF/avatargifoverview.webp') !important; }
+img[src$="breeding.png"]     { content: url('https://i.postimg.cc/tT9C4t7Y/avatargifbreeding.gif') !important; }
+img[src$="pupsitting.png"]   { content: url('https://i.postimg.cc/LXm68Bhq/avatargifpupsitting.gif') !important; }
+img[src$="nesting.png"]      { content: url('https://i.postimg.cc/ZRJK5F05/avatargifnesting.gif') !important; }
+img[src$="socializing.png"]  { content: url('https://i.postimg.cc/6TJPBz5D/avatargifsocializing.gif') !important; height: 125px; }
+
+@media (max-width: 768px) {
+	#denCards.form-row {
+		display: grid !important;
+		grid-template-columns: repeat(2, 1fr);
+		grid-template-rows: repeat(2, 1fr);
+		gap: 2.5rem !important;
+		margin: 0 auto 70px !important;
+	}
+	.col-6 { max-width: 100% !important; }
+	#denCards .card { height: 65px; }
+	#denCards .card-img-top { border-radius: 10px !important; }
+	#denCards .card-header { top: 0; }
+	#denCards .card-header b { font-size: 0 !important; }
+}
+
+
+/* =====================================================================
+   8. STANDARD LISTING & STAT BARS
+   ===================================================================== */
+/* cave title bar */
+table.table.table-striped th.top {
+	text-align: center !important;
+	border-radius: 10px;
+	box-shadow: 0 0 10px var(--neon-2);
+	background-color: transparent;
+}
+table.table.table-striped th.top a.h4 {
+	font-family: var(--f-text);
+	font-size: 26px;
+	font-weight: lighter;
+	color: var(--frost);
+	text-shadow: 0 0 5px var(--neon-2);
+}
+button.collapseCave.btn.btn-info.btn-sm {
+	background: none;
+	border: none;
+	color: #fff;
+	font-size: 14px;
+	text-shadow: 0 0 3px var(--neon);
+}
+
+div.form-row,
+tr.font-weight-bold td,
+.table-striped tbody tr:nth-of-type(odd),
+.table-striped tbody tr:nth-of-type(even) { background-color: transparent !important; }
+
+/* headshots */
+td.p-0 img {
+	border: solid 1px #00ffe2ab !important;
+	border-radius: 100px;
+	box-shadow: 0 0 5px var(--neon);
+	margin: 3px;
+}
+img.border-bottom.p-2 {               /* pups */
+	padding: 0 !important;
+	width: 46px;
+	margin-left: 8px;
+}
+table.table.table-striped div.text-break a { color: var(--ice); }
+
+/* stat bars (cave listing) */
+.bg-warning,
+.bg-success,
+.bg-primary,
+.bg-danger,
+.bg-info {
+	background-color: transparent !important;
+	border-radius: 100px;
+}
+.bg-warning,
+.bg-success { background-image: linear-gradient(to right, #dddfff00, #7e7fdc); }
+.bg-primary { background-image: linear-gradient(to right, #a6aadb00, #c0a1ee); }
+.bg-danger  { background-image: linear-gradient(to right, #5c5c5c00, #2abdc7); }
+.bg-info    { background-image: linear-gradient(to right, #28274400, #2851c4); }
+
+/* sort bar */
+td.bottom {
+	background-color: transparent !important;
+	border-radius: 100px;
+}
+.form-control {
+	background-color: #00051fde !important;
+	border: none;
+	border-radius: 100px;
+}
+button.btn.btn-success {
+	background-color: #1775a080;
+	border: none;
+	border-radius: 100px;
+}
+
+@media (max-width: 768px) {
+	table.table.table-striped th.top a.h4 { font-size: 22px !important; }
+}
+
+
+/* =====================================================================
+   9. CARD LISTING
+   ===================================================================== */
+.bg-light {
+	background-color: transparent !important;
+	background-image: linear-gradient(to bottom, #006b86b3, #005c86b0, #000227bd) !important;
+	border: solid 2px #038aac !important;
+	border-radius: 10px;
+	padding-bottom: 5px !important;
+}
+.text-truncate {
+	background: none !important;
+	color: var(--ice) !important;
+}
+.text-truncate small.b { font-size: 14px; }
+
+.rounded-bottom,
+.rounded-left {
+	border: double 6px #00fbff;
+	box-shadow: 0 0 8px #00ffe27d;
+	border-radius: 100px 100px 15px 15px !important;
+	margin-top: 5px;
+	margin-bottom: 5px;
+	width: 115px;
+}
+img.rounded-bottom.pl-3.pr-3.pt-2.pb-1 {
+	padding: 0 !important;
+	width: 115px;
+	height: auto;
+}
+.pr-4,
+.px-4 { margin-bottom: 5px; }
+
+@media (max-width: 768px) {
+	.rounded-bottom,
+	.rounded-left {
+		width: 140px !important;
+		height: auto !important;
+	}
+}
+
+
+/* =====================================================================
+   10. CAVE MATS, DEN OPTIONS & BUTTONS
+   ===================================================================== */
+div.card.mb-3 div.card-body {
+	background-color: transparent;
+	border-radius: 20px;
+}
+div.card.m-0 { background-color: rgba(0, 11, 45, .8) !important; }
+.col-md-1 img { border: none !important; }
+.border-0 { color: #fff; }
+a.text-danger.small.ml-2,
+div.floatright.b.mt-2 a { color: var(--ice) !important; }
+
+hr.flowers {
+	content: url('https://i.postimg.cc/506hSn7L/17f8e4be401a9745acdab1b5da9e7492-(1).png');
+	background: none;
+	width: 600px;
+	height: 160px !important;
+	opacity: .5;
+	mix-blend-mode: lighten;
+}
+
+/* den options */
+.bg-bar-input { background-color: #081b39eb; }
+div.alert.alert-warning {
+	background-color: #081b39eb !important;
+	border: none !important;
+}
+textarea#txtDenHTML.form-control { border-radius: 0; }
+
+.col-md-6 div.card.text-center { background: none !important; }
+.col-md-6 div.card.text-center p { font-size: 16px; }
+.col-md-6 div.card.text-center div.card-header {
+	border: none;
+	background: none;
+}
+
+/* buttons */
+button#submitBtn.btn.btn-primary {
+	background-color: #028badc7;
+	border-radius: 10px;
+	border: none;
+}
+.btn.btn-htmlinput {
+	background-color: #173c5d;
+	border: none;
+}
+.btn-danger {
+	background-color: #128c94;
+	border: none;
+}
+button.btn.btn-info.btn-sm {
+	background-color: transparent;
+	border: none;
+}
+.btn-info {
+	background-color: #02456cd1;
+	border: none;
+	border-radius: 10px;
+}
+.btn-info:hover { background-color: #2268b4; }
+button.btn.btn-danger.h-100 {
+	background-color: #02456cd1;
+	border-radius: 10px;
+}
+.btn-warning {
+	background-color: #001f54e0;
+	border: solid 2px #05317d;
+	border-radius: 100px;
+	color: #fff;
+}
+.btn-warning:hover {
+	background-color: #003e89c4;
+	border: solid 2px #2f86f1c2;
+	color: white;
+}
+
+#footer.container { background-color: transparent; }
+
+@media (max-width: 768px) {
+	hr.flowers {
+		width: 450px;
+		height: 120px !important;
+	}
+}
+
+
+/* =====================================================================
+   11. SPORES OVERLAY
+   Needs this in the Den HTML:  <div class="spores"></div>
+   ===================================================================== */
+.spores {
+	position: fixed;
+	inset: 0;
+	z-index: -999;
+	background: url("https://i.postimg.cc/0QcM5Rhb/Particles-for-Wolvden.gif") top / cover;
+	opacity: 1 !important;      /* fog thickness */
+	mix-blend-mode: screen;     /* black becomes see-through */
+	pointer-events: none;
+}
