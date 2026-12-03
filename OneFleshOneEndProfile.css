@@ -1,0 +1,352 @@
+/* =====================================================================
+   ONE FLESH, ONE END — PROFILE
+   Uses the den stylesheet for everything shared (colours, fonts, menu,
+   side cards, chat, buttons) and adds only what the profile page needs.
+   Any change to OneFleshOneEnd.css shows up here too.
+
+   CONTENTS
+     1. The den stylesheet + this page's background
+     2. Side cards tab (same "Ledger" drop-down as the den)
+    2b. Two columns on wide screens
+     3. Title & About text
+     4. Profile tables (Member Information, Recent Friends, Groups)
+     5. Achievements & Wishlist
+     6. Settings: cards, checkboxes, HTML box, account standing
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. THE DEN STYLESHEET + THIS PAGE'S BACKGROUND
+   The picture gets the same treatment as the den's arches (darkened,
+   drained, veiled); the four --bg- settings are in the den file.
+   ===================================================================== */
+@import url("OneFleshOneEnd.css");
+
+:root {
+  --bg-image: url("https://veratuesday.github.io/VeraTuesday/swords.jpg");
+}
+
+
+/* =====================================================================
+   2. SIDE CARDS TAB
+   Same drop-down as the den. Put the two links anywhere in the
+   Profile HTML:   <a href="#sidebar">Open</a> <a href="#close">Close</a>
+   Without them, the side cards simply stay open.
+   ===================================================================== */
+@media (min-width: 992px) {
+  body:not(:has(#fraProfileHTML a[href="#sidebar"])) #sidebar:not(:target) { display: grid !important; }
+  body:not(:has(#fraProfileHTML a[href="#sidebar"])) #main { padding-top: 0; }
+
+  #fraProfileHTML a[href="#sidebar"],
+  #fraProfileHTML a[href="#close"] {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    padding: 6px 22px 7px;
+    border: 1px solid var(--bone-faint);
+    border-top: 0;
+    background: rgba(8, 8, 8, .85);
+    font-size: 0 !important;
+    text-decoration: none !important;
+    transition: background .2s, border-color .2s;
+  }
+  #fraProfileHTML a[href="#sidebar"]::after,
+  #fraProfileHTML a[href="#close"]::after {
+    font-family: var(--f-display);
+    font-size: 11px;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+    color: var(--bone);
+  }
+  #fraProfileHTML a[href="#sidebar"]::after { content: "\2720  The Ledger  \25BE"; }
+  #fraProfileHTML a[href="#close"]::after   { content: "\2720  Fold Away  \25B4"; }
+  #fraProfileHTML a[href="#sidebar"]:hover,
+  #fraProfileHTML a[href="#close"]:hover { background: var(--panel-2); border-color: var(--bone-dim); }
+  body:has(#sidebar:target) #fraProfileHTML a[href="#sidebar"],
+  body:not(:has(#sidebar:target)) #fraProfileHTML a[href="#close"] { display: none !important; }
+}
+/* phones: the links aren't needed */
+@media (max-width: 991px) {
+  #fraProfileHTML a[href="#sidebar"],
+  #fraProfileHTML a[href="#close"] { display: none !important; }
+}
+
+
+/* =====================================================================
+   2b. TWO COLUMNS (wide screens, like the den)
+   Left: name, tabs and About.  Right: Member Information, Friends,
+   Groups, Achievements.  The settings run full width underneath.
+   ===================================================================== */
+@media (min-width: 1200px) {
+  #fraProfileHTML + * { break-before: column; }
+  #main > a[name="account-settings"],
+  #main > a[name="account-settings"] ~ * { column-span: all; }
+  #main > table.table:first-of-type { margin-top: 0 !important; }
+}
+
+
+/* =====================================================================
+   3. TITLE & ABOUT TEXT
+   ===================================================================== */
+/* "vera #181677": the number becomes a small engraved line underneath */
+#main > h1 small {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--f-display);
+  font-size: 14px;
+  letter-spacing: .3em;
+  color: var(--bone-dim);
+  text-shadow: none;
+}
+
+#fraProfileHTML {
+  margin: 10px auto 28px;
+  padding: 26px clamp(16px, 4vw, 48px);
+  background: rgba(8, 8, 8, .72);
+  border: 1px solid var(--edge);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .45);
+  color: var(--bone);
+  font-family: var(--f-text);
+  font-size: 18px;
+  line-height: 1.55;
+}
+#fraProfileHTML h1, #fraProfileHTML h2, #fraProfileHTML h3,
+#fraProfileHTML h4, #fraProfileHTML h5 {
+  font-family: var(--f-heading);
+  font-weight: 400;
+  letter-spacing: .08em;
+  color: var(--accent-hi);
+}
+#fraProfileHTML h4 b { font-weight: 400; }
+#fraProfileHTML a { color: var(--accent-hi) !important; text-decoration: underline; text-decoration-color: var(--bone-faint); text-underline-offset: 3px; }
+#fraProfileHTML a:hover { text-decoration-color: var(--accent-hi); }
+#fraProfileHTML u { text-decoration: none; }
+#fraProfileHTML u i {
+  font-family: var(--f-display);
+  font-style: normal;
+  font-size: 13px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+#fraProfileHTML p { margin-bottom: .4em; }
+#fraProfileHTML img { max-width: 100%; }
+
+
+/* =====================================================================
+   4. PROFILE TABLES
+   Styled like the den's caves.
+   ===================================================================== */
+#main table.table:not([data-cave-key]) {
+  margin-bottom: 26px;
+  background: var(--char) !important;
+  border: 1px solid var(--edge) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .45);
+  color: var(--bone);
+
+  & > tbody > tr { background: none !important; }
+  & td,
+  & th { border-top: 0 !important; vertical-align: middle; }
+
+  /* title bar */
+  & th {
+    padding: 14px 18px 12px !important;
+    background: linear-gradient(180deg, var(--panel-2), var(--char)) !important;
+    border-bottom: 1px solid var(--edge) !important;
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: 17px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--bone);
+  }
+  & th::before {
+    content: "\2720";
+    margin-right: 10px;
+    font-size: 14px;
+    color: var(--accent-hi);
+  }
+  & th .floatright a {
+    font-size: 11px;
+    letter-spacing: .16em;
+    color: var(--bone-dim) !important;
+  }
+  & th .floatright a:hover { color: var(--accent-hi) !important; }
+  & th .floatright .fas { color: var(--accent-hi); }
+
+  /* label | value rows */
+  & td { font-family: var(--f-text); font-size: 17px; }
+  & td + td { border-left: 0 !important; }
+  & tr + tr > td { border-top: 1px solid rgba(236, 231, 220, .07) !important; }
+  & td.left {
+    width: 1%;
+    white-space: nowrap;
+    padding-left: 18px;
+    background: none !important;
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: 12px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--bone-dim);
+  }
+  & td.right { background: none !important; }
+  & a { color: var(--bone) !important; }
+  & a:hover { color: var(--accent-hi) !important; }
+  & .text-success { color: var(--accent-hi) !important; font-style: italic; }
+  & .text-muted { color: var(--bone-dim) !important; font-style: italic; }
+}
+
+/* the user tag in Member Information */
+#main .user-tag {
+  border: 1px solid var(--bone-dim);
+  outline: 1px solid var(--bone-faint);
+  outline-offset: 4px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .6);
+  margin: 6px 10px;
+}
+#main td.text-right[rowspan] { border-left: 1px solid rgba(236, 231, 220, .07) !important; text-align: center !important; }
+@media (max-width: 575px) {
+  #main .user-tag { width: 84px !important; height: auto; margin: 4px; }
+  #main table.table:not([data-cave-key]) td.left { padding-left: 12px; font-size: 10.5px; letter-spacing: .1em; }
+  #main table.table:not([data-cave-key]) td { font-size: 15px; }
+}
+
+/* Recent Friends: round headshots like the den listing */
+#main table.table .form-row > [class*="col-"] > img.float-left {
+  width: 64px !important;
+  height: 64px;
+  object-fit: cover;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  background: var(--ink);
+  margin: 0 14px 8px 0 !important;
+  transition: border-color .2s, box-shadow .2s;
+}
+#main table.table .form-row > [class*="col-"]:hover > img.float-left {
+  border-color: var(--bone-dim);
+  box-shadow: 0 0 10px rgba(236, 231, 220, .25);
+}
+#main table.table .form-row > [class*="col-"] > a:first-of-type {
+  font-family: var(--f-heading);
+  font-size: 18px;
+}
+#main table.table .form-row small { font-size: 14px; color: var(--bone-dim); font-style: italic; }
+#main table.table .form-row small .fas { font-style: normal; color: var(--bone-dim); margin-right: 3px; }
+
+/* Groups: banners in a thin frame */
+#main .group-banner img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--edge);
+  filter: grayscale(.35) contrast(1.05);
+  transition: filter .3s, border-color .3s;
+}
+#main .group-banner:hover img { filter: none; border-color: var(--bone-dim); }
+#main .group-banner + .mt-1 a { font-family: var(--f-heading); font-size: 16px; }
+
+
+/* =====================================================================
+   5. ACHIEVEMENTS & WISHLIST
+   ===================================================================== */
+#main a:has(> .alert-info) { text-decoration: none !important; }
+#main .alert-info h3 {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 15px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--bone);
+}
+#main .alert-info h3 .fas { margin-right: 8px; color: var(--accent-hi); }
+#main a:hover > .alert-info { border-left-color: var(--accent-hi) !important; background: var(--panel-2) !important; }
+
+
+/* =====================================================================
+   6. SETTINGS
+   ===================================================================== */
+/* Change Password / Manage Devices / ... */
+#main > .form-row > [class*="col-"] > a > .card {
+  background: var(--char) !important;
+  border: 1px solid var(--edge) !important;
+  border-radius: 0 !important;
+  transition: border-color .2s, background .2s;
+}
+#main > .form-row > [class*="col-"] > a > .card .card-body {
+  padding: 12px 6px !important;
+  font-family: var(--f-display);
+  font-weight: 400 !important;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--bone);
+}
+#main > .form-row > [class*="col-"] > a:hover > .card { border-color: var(--bone-dim) !important; background: var(--panel-2) !important; }
+
+/* the checkbox panel */
+#main .card.bg-light.border {
+  background: var(--char) !important;
+  border: 1px solid var(--edge) !important;
+  border-radius: 0 !important;
+}
+#main .custom-control-label {
+  font-family: var(--f-text);
+  font-size: 16px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--bone);
+}
+#main .custom-control-label::before {
+  background: var(--ink) !important;
+  border: 1px solid var(--bone-dim) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+#main .custom-control-input:checked ~ .custom-control-label::before {
+  background: var(--accent) !important;
+  border-color: var(--accent-hi) !important;
+}
+#main .custom-control-label .fa-question-circle { color: var(--bone-dim); font-size: 12px; }
+
+/* HTML box and CSS file boxes */
+#main textarea.form-control { font-family: Consolas, Menlo, monospace; font-size: 13px; line-height: 1.5; }
+#main #fraHTMLInputBar .dropdown-menu { background: var(--panel) !important; border: 1px solid var(--edge) !important; border-radius: 0 !important; }
+#main .form-row-message { font-family: var(--f-text); font-style: italic; color: var(--accent-hi) !important; }
+#main .font-weight-normal.small { color: var(--bone-dim); }
+#main > form > p > i,
+#main > form + p i { font-family: var(--f-text); color: var(--bone-dim); }
+
+/* "+" / "−" beside the CSS files */
+#main #btnAddCSSFile,
+#main [data-action="remove"] {
+  background: transparent !important;
+  border: 1px solid var(--bone-dim) !important;
+  color: var(--bone) !important;
+}
+#main #btnAddCSSFile:hover,
+#main [data-action="remove"]:hover { background: var(--accent) !important; color: var(--ink) !important; }
+
+/* Account Standing */
+#main > h6 {
+  font-family: var(--f-display);
+  font-size: 12px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+#main > h6 b { font-weight: 400; }
+#main > .progress {
+  height: 12px !important;
+  background: var(--ink) !important;
+  border: 1px solid var(--edge);
+  border-radius: 0 !important;
+}
+#main > .progress .progress-bar {
+  height: 100% !important;
+  background: linear-gradient(90deg, var(--bone-dim), var(--accent-hi)) !important;
+  color: var(--ink);
+  font-family: var(--f-display);
+  font-size: 9px;
+  letter-spacing: .14em;
+}
