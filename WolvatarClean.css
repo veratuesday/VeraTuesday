@@ -374,8 +374,8 @@ th.pt-1.pb-1 {
 	font-size: 24px !important;
 	color: var(--ice);
 }
-th.pt-1.pb-1 a {
-	font-size: 22px !important;
+th.pt-1.pb-1 a {                     /* pack leader's name */
+	font-size: 15px !important;
 	color: var(--ice);
 	font-family: var(--f-title), sans-serif;
 }
@@ -456,8 +456,8 @@ span#lblFeaturedWolfTitle.b {
 	margin-top: 15px;
 	margin-bottom: 0;
 }
-.featured-wolf a {
-	font-size: 22px;
+.featured-wolf a {                   /* featured wolf's name */
+	font-size: 15px;
 	font-family: var(--f-title), sans-serif;
 	color: var(--ice);
 	z-index: 1;
