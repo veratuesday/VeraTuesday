@@ -39,6 +39,7 @@
      23. Featured wolf order
      24. Throne: two offset windows
      25. "Bones" box under the den buttons
+     26. Rows-and-columns listing  (the "Standard listing" cave display)
    ===================================================================== */
 
 
@@ -1094,8 +1095,8 @@ table.table[data-cave-key="219674"] .row-eq-height > div .card-body::after {
 
 /* =====================================================================
    11. FEATURED WOLVES
-   Each featured wolf appears in FIVE identical ID lists (ID LIST #1-#3,
-   plus two near the end of the file) and has one image block in
+   Each featured wolf appears in SIX identical ID lists (ID LIST #1-#3,
+   two near the end of the file, and ID LIST #6 in section 26) and has one image block in
    section 14, plus (optionally) a title line in section 22. Only its
    background-position and title differ from the others.
 
@@ -1237,6 +1238,8 @@ table[data-cave-key] > tbody[style*="none"]:has(
   a[href="/wolf/18718497"] > img
 ) {
   display: table-row-group !important;
+  /* rows-and-columns listing: same grid as an open cave (section 26) */
+  &:has(> tr > td.subheader) { display: grid !important; }
 }
 /* hide the rest of a collapsed cave (featured cards override this) */
 :where(table[data-cave-key] > tbody[style*="none"]) .row-eq-height > div { display: none; }
@@ -2042,17 +2045,28 @@ table.table[data-cave-key] th.top:has(.collapseCave) {
   opacity: .85;
   text-shadow: 0 1px 6px #000, 0 0 2px #000;
 }
-.form-row.row-eq-height > div:has(a[href="/wolf/17938546"] > img) .card-body > a:first-child > div::after { content: "Crown Prince"; }  /* Kiriona Gaia */
-.form-row.row-eq-height > div:has(a[href="/wolf/17835026"] > img) .card-body > a:first-child > div::after { content: "Harrowhark the First"; }  /* Saint of Devotion */
-.form-row.row-eq-height > div:has(a[href="/wolf/17805612"] > img) .card-body > a:first-child > div::after { content: "Cavalier Primary"; }  /* Lt. Dyas */
-.form-row.row-eq-height > div:has(a[href="/wolf/17805818"] > img) .card-body > a:first-child > div::after { content: "Necromancer Heir"; }  /* Cpt. Deuteros */
-.form-row.row-eq-height > div:has(a[href="/wolf/18689422"] > img) .card-body > a:first-child > div::after { content: "Necromancer Heir"; }  /* Ianthe Tridentarius */
-.form-row.row-eq-height > div:has(a[href="/wolf/18881104"] > img) .card-body > a:first-child > div::after { content: "Princess of Ida"; }  /* Coronabeth Tridentarius */
-.form-row.row-eq-height > div:has(a[href="/wolf/18868155"] > img) .card-body > a:first-child > div::after { content: "Cavalier Primary"; }  /* Naberius Tern */
-.form-row.row-eq-height > div:has(a[href="/wolf/17879620"] > img) .card-body > a:first-child > div::after { content: "Cavalier Primary"; }  /* Camilla Hect */
-.form-row.row-eq-height > div:has(a[href="/wolf/18868352"] > img) .card-body > a:first-child > div::after { content: "Necromancer Heir"; }  /* Palamedes Sextus */
-.form-row.row-eq-height > div:has(a[href="/wolf/18531674"] > img) .card-body > a:first-child > div::after { content: "Necromancer Heir"; }  /* Isaac Tettares */
-.form-row.row-eq-height > div:has(a[href="/wolf/18718497"] > img) .card-body > a:first-child > div::after { content: "Cavalier Primary"; }  /* Jeannemary Chatur */
+.form-row.row-eq-height > div:has(a[href="/wolf/17938546"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/17938546"]) .text-break:first-child::after { content: "Crown Prince"; }  /* Kiriona Gaia */
+.form-row.row-eq-height > div:has(a[href="/wolf/17835026"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/17835026"]) .text-break:first-child::after { content: "Harrowhark the First"; }  /* Saint of Devotion */
+.form-row.row-eq-height > div:has(a[href="/wolf/17805612"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/17805612"]) .text-break:first-child::after { content: "Cavalier Primary"; }  /* Lt. Dyas */
+.form-row.row-eq-height > div:has(a[href="/wolf/17805818"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/17805818"]) .text-break:first-child::after { content: "Necromancer Heir"; }  /* Cpt. Deuteros */
+.form-row.row-eq-height > div:has(a[href="/wolf/18689422"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18689422"]) .text-break:first-child::after { content: "Necromancer Heir"; }  /* Ianthe Tridentarius */
+.form-row.row-eq-height > div:has(a[href="/wolf/18881104"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18881104"]) .text-break:first-child::after { content: "Princess of Ida"; }  /* Coronabeth Tridentarius */
+.form-row.row-eq-height > div:has(a[href="/wolf/18868155"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18868155"]) .text-break:first-child::after { content: "Cavalier Primary"; }  /* Naberius Tern */
+.form-row.row-eq-height > div:has(a[href="/wolf/17879620"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/17879620"]) .text-break:first-child::after { content: "Cavalier Primary"; }  /* Camilla Hect */
+.form-row.row-eq-height > div:has(a[href="/wolf/18868352"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18868352"]) .text-break:first-child::after { content: "Necromancer Heir"; }  /* Palamedes Sextus */
+.form-row.row-eq-height > div:has(a[href="/wolf/18531674"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18531674"]) .text-break:first-child::after { content: "Necromancer Heir"; }  /* Isaac Tettares */
+.form-row.row-eq-height > div:has(a[href="/wolf/18718497"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18718497"]) .text-break:first-child::after { content: "Cavalier Primary"; }  /* Jeannemary Chatur */
 @media (max-width: 767px) {
   .form-row.row-eq-height > div .card-body > a:first-child > div::after { font-size: 11px; }
 }
@@ -2065,17 +2079,26 @@ table.table[data-cave-key] th.top:has(.collapseCave) {
    own sort order, e.g. the First House and Dominicus.)
    ===================================================================== */
 /* Necromancer Heirs */
-.form-row.row-eq-height > div:has(a[href="/wolf/17805818"] > img) { order: -5 !important; }  /* Cpt. Deuteros */
-.form-row.row-eq-height > div:has(a[href="/wolf/18689422"] > img) { order: -5 !important; }  /* Ianthe Tridentarius */
-.form-row.row-eq-height > div:has(a[href="/wolf/18868352"] > img) { order: -5 !important; }  /* Palamedes Sextus */
-.form-row.row-eq-height > div:has(a[href="/wolf/18531674"] > img) { order: -5 !important; }  /* Isaac Tettares */
+.form-row.row-eq-height > div:has(a[href="/wolf/17805818"] > img),
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/17805818"]) > td { order: -5 !important; }  /* Cpt. Deuteros */
+.form-row.row-eq-height > div:has(a[href="/wolf/18689422"] > img),
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18689422"]) > td { order: -5 !important; }  /* Ianthe Tridentarius */
+.form-row.row-eq-height > div:has(a[href="/wolf/18868352"] > img),
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18868352"]) > td { order: -5 !important; }  /* Palamedes Sextus */
+.form-row.row-eq-height > div:has(a[href="/wolf/18531674"] > img),
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18531674"]) > td { order: -5 !important; }  /* Isaac Tettares */
 /* in between (Princess of Ida) */
-.form-row.row-eq-height > div:has(a[href="/wolf/18881104"] > img) { order: -4 !important; }  /* Coronabeth Tridentarius */
+.form-row.row-eq-height > div:has(a[href="/wolf/18881104"] > img),
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18881104"]) > td { order: -4 !important; }  /* Coronabeth Tridentarius */
 /* Cavaliers Primary */
-.form-row.row-eq-height > div:has(a[href="/wolf/17805612"] > img) { order: -3 !important; }  /* Lt. Dyas */
-.form-row.row-eq-height > div:has(a[href="/wolf/18868155"] > img) { order: -3 !important; }  /* Naberius Tern */
-.form-row.row-eq-height > div:has(a[href="/wolf/17879620"] > img) { order: -3 !important; }  /* Camilla Hect */
-.form-row.row-eq-height > div:has(a[href="/wolf/18718497"] > img) { order: -3 !important; }  /* Jeannemary Chatur */
+.form-row.row-eq-height > div:has(a[href="/wolf/17805612"] > img),
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/17805612"]) > td { order: -3 !important; }  /* Lt. Dyas */
+.form-row.row-eq-height > div:has(a[href="/wolf/18868155"] > img),
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18868155"]) > td { order: -3 !important; }  /* Naberius Tern */
+.form-row.row-eq-height > div:has(a[href="/wolf/17879620"] > img),
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/17879620"]) > td { order: -3 !important; }  /* Camilla Hect */
+.form-row.row-eq-height > div:has(a[href="/wolf/18718497"] > img),
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18718497"]) > td { order: -3 !important; }  /* Jeannemary Chatur */
 
 /* one-line cave names sit in the vertical middle of their title bar
    (the site's tables align header cells to the bottom by default) */
@@ -2414,4 +2437,218 @@ table.table[data-cave-key] th.top .floatright { transform: translateY(calc(-50% 
     padding: 10px 6px !important;
   }
   #header #main-menu .nav-item + .nav-item { border-top: 1px solid var(--bone-faint); }
+}
+
+
+/* =====================================================================
+   26. ROWS-AND-COLUMNS LISTING
+   For Den Options > Cave Display > "Standard listing" (rows instead of
+   cards). Same rules as the cards: featured wolves first (in the order
+   from section 23, with their titles from section 22), pups last under
+   their own heading, and a collapsed cave still shows its featured
+   wolves. Each cave becomes a grid so rows can be reordered.
+   ===================================================================== */
+table.table[data-cave-key]:has(> tbody > tr > td.subheader) {
+  display: block;
+  & > thead { display: block; }
+  & > thead > tr { display: table; width: 100%; }
+}
+table.table[data-cave-key] > tbody:has(> tr > td.subheader) {
+  display: grid;            /* a closed cave's own display:none still wins */
+  grid-template-columns: 62px minmax(150px, 1fr) auto auto auto 88px;
+  position: relative;
+  /* "without headshots": no picture column */
+  &:not(:has(> tr > td.p-0)) { grid-template-columns: minmax(150px, 1fr) auto auto auto 88px; }
+
+  & > tr { display: contents; }
+  & > tr > td {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 9px 12px !important;
+    border-bottom: 1px solid rgba(236, 231, 220, .07) !important;
+    background: none;
+    color: var(--bone);
+    position: relative;
+    z-index: 1;
+  }
+  & > tr > td[colspan="2"] { grid-column: span 2; }
+  & > tr > td[colspan="6"],
+  & > tr > td.bottom { grid-column: 1 / -1; order: 3; }
+  & > tr:hover > td:not(.subheader):not(.bottom) { background: rgba(236, 231, 220, .035); }
+
+  /* column headings */
+  & > tr > td.subheader {
+    order: -10;
+    padding-top: 10px !important; padding-bottom: 8px !important;
+    background: rgba(0, 0, 0, .3);
+    border-bottom: 1px solid var(--edge) !important;
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--bone-dim);
+  }
+  & > tr > td.subheader.text-right { align-items: flex-end; }
+
+  /* headshot */
+  & > tr > td.p-0 { align-items: center; padding: 6px 4px 6px 12px !important; }
+  & > tr > td.p-0 img {
+    width: 46px; height: 46px;
+    padding: 0 !important;
+    object-fit: cover;
+    border: 1px solid var(--edge) !important;
+    border-radius: 50%;
+    background: var(--ink);
+    transition: border-color .2s, box-shadow .2s;
+  }
+  & > tr:hover > td.p-0 img { border-color: var(--bone-dim) !important; box-shadow: 0 0 10px rgba(236, 231, 220, .25); }
+
+  /* name + footnote */
+  & > tr > td .text-break:first-child a {
+    font-family: var(--f-heading);
+    font-size: 17px;
+    line-height: 1.2;
+    color: var(--bone) !important;
+  }
+  & > tr > td .text-break:first-child a:hover { color: var(--accent-hi) !important; }
+  & > tr > td .text-break + .text-break small {
+    font-family: var(--f-text);
+    font-variant-numeric: lining-nums;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--bone-dim);
+  }
+  & > tr > td .text-break + .text-break:has(small:empty) { display: none; }
+  & .fa-mars.text-danger { color: var(--accent-hi) !important; }   /* breeding male */
+
+  /* stats + level/age */
+  & > tr > td > small {
+    font-family: var(--f-text);
+    font-variant-numeric: lining-nums;
+    font-size: 15px;
+    line-height: 1.25;
+    color: var(--bone-dim);
+  }
+  & .fa-mars, & .fa-venus { color: var(--bone-dim); }
+
+  /* status icons: a small wrapped cluster, faded like the cards */
+  & > tr > td.text-right:not(.subheader) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: flex-end;
+    gap: 2px;
+    max-width: 104px;
+  }
+  & > tr > td.text-right img {
+    margin-top: 0 !important;
+    filter: grayscale(1) sepia(.45) brightness(1.1);
+    opacity: .9;
+  }
+
+  /* stat bars */
+  & > tr > td:last-child:not(.bottom):not(.subheader) .progress { width: 100%; }
+
+  /* ---- pups: last, under their own heading ---- */
+  & > tr:has([data-original-title^="Survival Chance"]) > td { order: 2; }
+  & > tr:has([data-original-title^="Survival Chance"]) > td.p-0 img { width: 36px; height: 36px; }
+  & > tr:has([data-original-title^="Survival Chance"]) .text-break:first-child a { font-size: 15px; }
+  & > tr > td > .ml-3 { margin-left: 6px !important; }
+  &:has([data-original-title^="Survival Chance"])::before {
+    content: "\2720  Pups  \2720";
+    order: 1;
+    grid-column: 1 / -1;
+    padding: 12px 0 8px;
+    border-bottom: 1px solid rgba(236, 231, 220, .07);
+    text-align: center;
+    font-family: var(--f-display);
+    font-size: 12px;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--bone-dim);
+  }
+
+  /* faint House sigil behind the rows */
+  &::after {
+    content: "";
+    position: absolute;
+    right: 28px; top: 50%;
+    transform: translateY(-50%);
+    width:  calc(var(--sw) * 1px);
+    height: calc(var(--sh) * 1px);
+    background-image: var(--sig-img);
+    background-repeat: no-repeat;
+    background-size: calc(var(--sig-iw) * 1px) calc(var(--sig-ih) * 1px);
+    background-position: calc(var(--sx) * -1px) calc(var(--sy) * -1px);
+    opacity: .05;
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+
+/* a featured wolf's title under its name (the words come from section 22) */
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr .text-break:first-child::after {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--f-text);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--bone);
+  opacity: .85;
+}
+
+/* ----- ID LIST #6: featured wolves in the listing ----- */
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(
+  a[href="/wolf/17938546"],
+  a[href="/wolf/17835026"],
+  a[href="/wolf/17805612"],
+  a[href="/wolf/17805818"],
+  a[href="/wolf/18881104"],
+  a[href="/wolf/18689422"],
+  a[href="/wolf/18868155"],
+  a[href="/wolf/17879620"],
+  a[href="/wolf/18868352"],
+  a[href="/wolf/18531674"],
+  a[href="/wolf/18718497"]
+) > td {
+  display: flex !important;          /* stays visible in a closed cave */
+  order: -2;
+  background: rgba(236, 231, 220, .055);
+  &:first-child { box-shadow: inset 2px 0 0 var(--bone-dim); }
+  &.p-0 img {
+    width: var(--feat-hs, 54px) !important; height: var(--feat-hs, 54px) !important;
+    border-color: var(--bone-dim) !important;
+    outline: 1px solid var(--bone-faint); outline-offset: 3px;
+  }
+  & .text-break:first-child a { color: var(--accent-hi) !important; font-size: var(--feat-name, 18px); }
+}
+
+/* a closed cave: only its featured wolves stay out */
+table[data-cave-key] > tbody[style*="none"]:has(> tr > td.subheader) > tr > td { display: none !important; }
+table[data-cave-key] > tbody[style*="none"]:has(> tr > td.subheader)::before { content: none !important; }
+
+/* phones */
+@media (max-width: 767px) {
+  table.table[data-cave-key] > tbody:has(> tr > td.subheader) {
+    grid-template-columns: 48px minmax(104px, 1fr) auto auto auto 58px;
+    &:not(:has(> tr > td.p-0)) { grid-template-columns: minmax(104px, 1fr) auto auto auto 58px; }
+    & > tr > td { padding: 7px 6px !important; }
+    & > tr > td.p-0 { padding: 5px 2px 5px 8px !important; }
+    & > tr > td.p-0 img { width: 38px; height: 38px; }
+    & > tr:has([data-original-title^="Survival Chance"]) > td.p-0 img { width: 30px; height: 30px; }
+    & > tr > td.subheader { font-size: 9.5px; letter-spacing: .12em; }
+    & > tr > td .text-break:first-child a { font-size: 15px; }
+    & > tr > td .text-break + .text-break small { font-size: 12.5px; }
+    & > tr > td > small { font-size: 13px; }
+    & > tr > td.text-right:not(.subheader) { max-width: 60px; }
+    & > tr > td:last-child:not(.bottom) { padding-right: 10px !important; }
+    &::after { right: 10px; opacity: .04; }
+    --feat-hs: 44px;
+    --feat-name: 16px;
+  }
+  table[data-cave-key] > tbody:has(> tr > td.subheader) > tr .text-break:first-child::after { font-size: 12px; }
 }
