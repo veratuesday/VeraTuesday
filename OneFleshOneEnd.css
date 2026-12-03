@@ -2576,7 +2576,7 @@ table.table[data-cave-key] > tbody:has(> tr > td.subheader) {
   grid-template-columns: 62px minmax(150px, 1fr) auto auto auto 88px;
   position: relative;
   /* "without headshots": no picture column */
-  &:not(:has(> tr > td.p-0)) { grid-template-columns: minmax(150px, 1fr) auto auto auto 88px; }
+  &:not(:has(> tr > td.p-0)) { grid-template-columns: 0 minmax(150px, 1fr) auto auto auto 88px; }  /* name spans the empty picture column */
 
   & > tr { display: contents; }
   & > tr > td {
@@ -2753,7 +2753,7 @@ table[data-cave-key] > tbody[style*="none"]:has(> tr > td.subheader)::before { c
 @media (max-width: 767px) {
   table.table[data-cave-key] > tbody:has(> tr > td.subheader) {
     grid-template-columns: 48px minmax(104px, 1fr) auto auto auto 58px;
-    &:not(:has(> tr > td.p-0)) { grid-template-columns: minmax(104px, 1fr) auto auto auto 58px; }
+    &:not(:has(> tr > td.p-0)) { grid-template-columns: 0 minmax(104px, 1fr) auto auto auto 58px; }
     & > tr > td { padding: 7px 6px !important; }
     & > tr > td.p-0 { padding: 5px 2px 5px 8px !important; }
     & > tr > td.p-0 img { width: 38px; height: 38px; }
