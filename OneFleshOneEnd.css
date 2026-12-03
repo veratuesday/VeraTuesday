@@ -70,15 +70,15 @@
 
 /* =====================================================================
    2. PAGE & BACKGROUND
-   The arches, drained of colour, deep in shadow and hard in contrast,
+   The arches, drained of colour, sunk deep in soft shadow,
    held still behind the page under a heavy vignette.
    ===================================================================== */
 :root {
   --bg-image:  url("https://veratuesday.github.io/VeraTuesday/arches.jpg");
-  --bg-bright:   .28;  /* brightness of the picture (1 = original, lower = darker) */
-  --bg-contrast: 2.1;  /* contrast (1 = original, higher = harsher lights/darks)   */
-  --bg-blur:     2px;  /* softness (0px = sharp)                                    */
-  --bg-veil:     .45;  /* extra black laid over it (0 = none, 1 = solid black)      */
+  --bg-bright:   .2;   /* brightness of the picture (1 = original, lower = darker) */
+  --bg-contrast: 1.1;  /* contrast (1 = original, higher = harsher lights/darks)   */
+  --bg-blur:     3px;  /* softness (0px = sharp)                                    */
+  --bg-veil:     .6;   /* extra black laid over it (0 = none, 1 = solid black)      */
 }
 body {
   background: var(--ink) !important;
