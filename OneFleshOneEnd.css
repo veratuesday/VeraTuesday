@@ -215,20 +215,15 @@ body::after {
   }
   #header #main-menu .nav-link {
     display: block;
-    padding: 18px 4px 16px !important;
+    padding: 20px 4px 18px !important;
     font-size: clamp(14px, 1.3vw, 23px);
     letter-spacing: .16em;
     line-height: 1;
     position: relative;
   }
-  #header #main-menu .nav-link .fa {
-    display: block;
-    margin: 0 auto 9px;
-    font-size: 13px;
-    opacity: .55;
-    transition: opacity .25s;
-  }
-  #header #main-menu .nav-link:hover .fa { opacity: 1; }
+  /* no icons above the names (same as the phone menu) */
+  #header #main-menu .nav-link .fa,
+  #header #main-menu .nav-link .fas { display: none !important; }
   /* hover: a bone line draws out beneath the name */
   #header #main-menu .nav-link::after {
     content: "";
