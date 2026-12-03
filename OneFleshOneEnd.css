@@ -40,7 +40,6 @@
      24. Throne: two offset windows
      25. "Bones" box under the den buttons
      26. Rows-and-columns listing  (the "Standard listing" cave display)
-     27. Spoilers               (centred button, your own label)
    ===================================================================== */
 
 
@@ -2801,41 +2800,4 @@ table[data-cave-key] > tbody[style*="none"]:has(> tr > td.subheader)::before { c
     --feat-name: 16px;
   }
   table[data-cave-key] > tbody:has(> tr > td.subheader) > tr .text-break:first-child::after { font-size: 12px; }
-}
-
-
-/* =====================================================================
-   27. SPOILERS (in the Den / Profile HTML)
-   The button is centred and its label rewritten. To change the words,
-   edit the two "content" lines below (closed / open).
-   ===================================================================== */
-#main .btn-spoiler {
-  display: block !important;
-  margin: 14px auto 10px !important;
-  padding: 8px 24px !important;
-  font-size: 0 !important;             /* hides Wolvden's own label */
-  line-height: 1 !important;
-}
-#main .btn-spoiler::after {
-  content: "\2720  Reveal  \2720";       /* label while closed */
-  font-family: var(--f-display);
-  font-size: 12px;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-}
-#main .btn-spoiler.active::after {
-  content: "\2720  Conceal  \2720";      /* label while open */
-}
-/* the hidden content, once revealed */
-#main .btn-spoiler + * {
-  margin: 0 auto 14px;
-  padding: 14px 20px;
-  max-width: 640px;
-  background: var(--panel);
-  border: 1px solid var(--edge);
-  border-top: 2px solid var(--bone-dim);
-  color: var(--bone);
-  font-family: var(--f-text);
-  font-size: 17px;
-  text-align: center;
 }
