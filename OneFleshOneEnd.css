@@ -2569,6 +2569,13 @@ table.table[data-cave-key] th.top:not(:has(.collapseCave)) > a.h4::before {
 /* centre the skull itself (not the extra jaw room below it) */
 table.table[data-cave-key] th.top .floatright { transform: translateY(calc(-50% + 4px)) !important; }
 
+/* Dominicus: the sun is drawn bigger than the skulls (its thin rays read
+   small) and sits dead centre, since it has no jaw to make room for */
+table.table[data-cave-key="222782"] { --skull-btn: .46; }
+@media (max-width: 767px) { table.table[data-cave-key="222782"] { --skull-btn: .4; } }
+table.table[data-cave-key="222782"] th.top .floatright { transform: translateY(-50%) !important; left: 6px !important; }
+table.table[data-cave-key="222782"] .collapseCave { display: block !important; }
+
 /* ---- phone / tablet drop-down menu: no icons, bigger names ---- */
 @media (max-width: 991px) {
   #header #main-menu .nav-link .fa,
