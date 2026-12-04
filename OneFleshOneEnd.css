@@ -958,7 +958,7 @@ table.table[data-cave-key="229379"],
 table.table[data-cave-key="219674"] {
   --sig-img: var(--sigil-sheet); --sig-iw: 518; --sig-ih: 800;
 }
-table.table[data-cave-key="222782"] { --sig-img: var(--sigil-tomb);  --sig-iw: 94;  --sig-ih: 128; --sx: 0;   --sy: 0;   --sw: 94;  --sh: 128; }  /* The Locked Tomb: the chained coffin */
+table.table[data-cave-key="222782"] { --sig-img: var(--sigil-tomb);  --sig-iw: 94;  --sig-ih: 128; --sx: 0;   --sy: 0;   --sw: 94;  --sh: 128; }  /* The Locked Tomb: the coffin bound by crossed chains */
 table.table[data-cave-key="216924"] { --sx: 46; --sy: 39; --sw: 99; --sh: 133; }  /* The First House: I */
 table.table[data-cave-key="223784"] { --sx: 206; --sy: 39; --sw: 106; --sh: 133; }  /* House of the Second: II */
 table.table[data-cave-key="215556"] { --sx: 371; --sy: 38; --sw: 100; --sh: 133; }  /* House of the Third: III */

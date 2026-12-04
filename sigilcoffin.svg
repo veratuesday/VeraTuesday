@@ -4,35 +4,40 @@
   <!-- the coffin, solid, with the lid's edge cut as a fine line -->
   <path d="M31 2 H63 L84 34 L65 126 H29 L10 34 Z" fill="#fff"/>
   <path d="M34 10 H60 L75 35 L59.5 118 H34.5 L19 35 Z" fill="none" stroke="#000" stroke-width="2.4" stroke-linejoin="round"/>
-  <!-- a cross on the lid, between the chains -->
-  <path d="M47 54 V76 M40 61 H54" stroke="#000" stroke-width="3.4" stroke-linecap="round"/>
-  <!-- two chains wrapped around it, running past both edges -->
-  <line x1="1" y1="36" x2="93" y2="48" stroke="#000" stroke-width="11" stroke-linecap="round"/>
-<ellipse cx="1.0" cy="36.0" rx="5.6" ry="3.6" transform="rotate(7.4 1.0 36.0)" fill="none" stroke="#fff" stroke-width="2.6"/>
-<rect x="4.4" y="35.6" width="10" height="3" rx="1.5" transform="rotate(7.4 9.4 37.1)" fill="#fff"/>
-<ellipse cx="17.7" cy="38.2" rx="5.6" ry="3.6" transform="rotate(7.4 17.7 38.2)" fill="none" stroke="#fff" stroke-width="2.6"/>
-<rect x="21.1" y="37.8" width="10" height="3" rx="1.5" transform="rotate(7.4 26.1 39.3)" fill="#fff"/>
-<ellipse cx="34.5" cy="40.4" rx="5.6" ry="3.6" transform="rotate(7.4 34.5 40.4)" fill="none" stroke="#fff" stroke-width="2.6"/>
-<rect x="37.8" y="40.0" width="10" height="3" rx="1.5" transform="rotate(7.4 42.8 41.5)" fill="#fff"/>
-<ellipse cx="51.2" cy="42.5" rx="5.6" ry="3.6" transform="rotate(7.4 51.2 42.5)" fill="none" stroke="#fff" stroke-width="2.6"/>
-<rect x="54.5" y="42.1" width="10" height="3" rx="1.5" transform="rotate(7.4 59.5 43.6)" fill="#fff"/>
-<ellipse cx="67.9" cy="44.7" rx="5.6" ry="3.6" transform="rotate(7.4 67.9 44.7)" fill="none" stroke="#fff" stroke-width="2.6"/>
-<rect x="71.3" y="44.3" width="10" height="3" rx="1.5" transform="rotate(7.4 76.3 45.8)" fill="#fff"/>
-<ellipse cx="84.6" cy="46.9" rx="5.6" ry="3.6" transform="rotate(7.4 84.6 46.9)" fill="none" stroke="#fff" stroke-width="2.6"/>
-<rect x="88.0" y="46.5" width="10" height="3" rx="1.5" transform="rotate(7.4 93.0 48.0)" fill="#fff"/>
-  <line x1="1" y1="96" x2="93" y2="84" stroke="#000" stroke-width="11" stroke-linecap="round"/>
-<ellipse cx="1.0" cy="96.0" rx="5.6" ry="3.6" transform="rotate(-7.4 1.0 96.0)" fill="none" stroke="#fff" stroke-width="2.6"/>
-<rect x="4.4" y="93.4" width="10" height="3" rx="1.5" transform="rotate(-7.4 9.4 94.9)" fill="#fff"/>
-<ellipse cx="17.7" cy="93.8" rx="5.6" ry="3.6" transform="rotate(-7.4 17.7 93.8)" fill="none" stroke="#fff" stroke-width="2.6"/>
-<rect x="21.1" y="91.2" width="10" height="3" rx="1.5" transform="rotate(-7.4 26.1 92.7)" fill="#fff"/>
-<ellipse cx="34.5" cy="91.6" rx="5.6" ry="3.6" transform="rotate(-7.4 34.5 91.6)" fill="none" stroke="#fff" stroke-width="2.6"/>
-<rect x="37.8" y="89.0" width="10" height="3" rx="1.5" transform="rotate(-7.4 42.8 90.5)" fill="#fff"/>
-<ellipse cx="51.2" cy="89.5" rx="5.6" ry="3.6" transform="rotate(-7.4 51.2 89.5)" fill="none" stroke="#fff" stroke-width="2.6"/>
-<rect x="54.5" y="86.9" width="10" height="3" rx="1.5" transform="rotate(-7.4 59.5 88.4)" fill="#fff"/>
-<ellipse cx="67.9" cy="87.3" rx="5.6" ry="3.6" transform="rotate(-7.4 67.9 87.3)" fill="none" stroke="#fff" stroke-width="2.6"/>
-<rect x="71.3" y="84.7" width="10" height="3" rx="1.5" transform="rotate(-7.4 76.3 86.2)" fill="#fff"/>
-<ellipse cx="84.6" cy="85.1" rx="5.6" ry="3.6" transform="rotate(-7.4 84.6 85.1)" fill="none" stroke="#fff" stroke-width="2.6"/>
-<rect x="88.0" y="82.5" width="10" height="3" rx="1.5" transform="rotate(-7.4 93.0 84.0)" fill="#fff"/>
+  <!-- two chains crossing in an X, each from a shoulder to the opposite foot;
+       the second passes over the first where they meet -->
+  <line x1="9" y1="30" x2="70" y2="116" stroke="#000" stroke-width="11" stroke-linecap="round"/>
+<ellipse cx="9.00" cy="30.00" rx="5.6" ry="3.6" transform="rotate(54.7 9.00 30.00)" fill="none" stroke="#fff" stroke-width="2.6"/>
+<rect x="8.36" y="34.64" width="10" height="3" rx="1.5" transform="rotate(54.7 13.36 36.14)" fill="#fff"/>
+<ellipse cx="17.71" cy="42.29" rx="5.6" ry="3.6" transform="rotate(54.7 17.71 42.29)" fill="none" stroke="#fff" stroke-width="2.6"/>
+<rect x="17.07" y="46.93" width="10" height="3" rx="1.5" transform="rotate(54.7 22.07 48.43)" fill="#fff"/>
+<ellipse cx="26.43" cy="54.57" rx="5.6" ry="3.6" transform="rotate(54.7 26.43 54.57)" fill="none" stroke="#fff" stroke-width="2.6"/>
+<rect x="25.79" y="59.21" width="10" height="3" rx="1.5" transform="rotate(54.7 30.79 60.71)" fill="#fff"/>
+<ellipse cx="35.14" cy="66.86" rx="5.6" ry="3.6" transform="rotate(54.7 35.14 66.86)" fill="none" stroke="#fff" stroke-width="2.6"/>
+<rect x="34.50" y="71.50" width="10" height="3" rx="1.5" transform="rotate(54.7 39.50 73.00)" fill="#fff"/>
+<ellipse cx="43.86" cy="79.14" rx="5.6" ry="3.6" transform="rotate(54.7 43.86 79.14)" fill="none" stroke="#fff" stroke-width="2.6"/>
+<rect x="43.21" y="83.79" width="10" height="3" rx="1.5" transform="rotate(54.7 48.21 85.29)" fill="#fff"/>
+<ellipse cx="52.57" cy="91.43" rx="5.6" ry="3.6" transform="rotate(54.7 52.57 91.43)" fill="none" stroke="#fff" stroke-width="2.6"/>
+<rect x="51.93" y="96.07" width="10" height="3" rx="1.5" transform="rotate(54.7 56.93 97.57)" fill="#fff"/>
+<ellipse cx="61.29" cy="103.71" rx="5.6" ry="3.6" transform="rotate(54.7 61.29 103.71)" fill="none" stroke="#fff" stroke-width="2.6"/>
+<rect x="60.64" y="108.36" width="10" height="3" rx="1.5" transform="rotate(54.7 65.64 109.86)" fill="#fff"/>
+<ellipse cx="70.00" cy="116.00" rx="5.6" ry="3.6" transform="rotate(54.7 70.00 116.00)" fill="none" stroke="#fff" stroke-width="2.6"/>
+  <line x1="85" y1="30" x2="24" y2="116" stroke="#000" stroke-width="11" stroke-linecap="round"/>
+<ellipse cx="85.00" cy="30.00" rx="5.6" ry="3.6" transform="rotate(125.3 85.00 30.00)" fill="none" stroke="#fff" stroke-width="2.6"/>
+<rect x="75.64" y="34.64" width="10" height="3" rx="1.5" transform="rotate(125.3 80.64 36.14)" fill="#fff"/>
+<ellipse cx="76.29" cy="42.29" rx="5.6" ry="3.6" transform="rotate(125.3 76.29 42.29)" fill="none" stroke="#fff" stroke-width="2.6"/>
+<rect x="66.93" y="46.93" width="10" height="3" rx="1.5" transform="rotate(125.3 71.93 48.43)" fill="#fff"/>
+<ellipse cx="67.57" cy="54.57" rx="5.6" ry="3.6" transform="rotate(125.3 67.57 54.57)" fill="none" stroke="#fff" stroke-width="2.6"/>
+<rect x="58.21" y="59.21" width="10" height="3" rx="1.5" transform="rotate(125.3 63.21 60.71)" fill="#fff"/>
+<ellipse cx="58.86" cy="66.86" rx="5.6" ry="3.6" transform="rotate(125.3 58.86 66.86)" fill="none" stroke="#fff" stroke-width="2.6"/>
+<rect x="49.50" y="71.50" width="10" height="3" rx="1.5" transform="rotate(125.3 54.50 73.00)" fill="#fff"/>
+<ellipse cx="50.14" cy="79.14" rx="5.6" ry="3.6" transform="rotate(125.3 50.14 79.14)" fill="none" stroke="#fff" stroke-width="2.6"/>
+<rect x="40.79" y="83.79" width="10" height="3" rx="1.5" transform="rotate(125.3 45.79 85.29)" fill="#fff"/>
+<ellipse cx="41.43" cy="91.43" rx="5.6" ry="3.6" transform="rotate(125.3 41.43 91.43)" fill="none" stroke="#fff" stroke-width="2.6"/>
+<rect x="32.07" y="96.07" width="10" height="3" rx="1.5" transform="rotate(125.3 37.07 97.57)" fill="#fff"/>
+<ellipse cx="32.71" cy="103.71" rx="5.6" ry="3.6" transform="rotate(125.3 32.71 103.71)" fill="none" stroke="#fff" stroke-width="2.6"/>
+<rect x="23.36" y="108.36" width="10" height="3" rx="1.5" transform="rotate(125.3 28.36 109.86)" fill="#fff"/>
+<ellipse cx="24.00" cy="116.00" rx="5.6" ry="3.6" transform="rotate(125.3 24.00 116.00)" fill="none" stroke="#fff" stroke-width="2.6"/>
 </mask>
 </defs>
 <rect width="94" height="128" fill="#f8f3eb" mask="url(#m)"/>
