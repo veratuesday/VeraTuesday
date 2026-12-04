@@ -2604,7 +2604,6 @@ table.border-none:has(#lblPackLeaderTitle) {
 /* ---- height limit: long lore scrolls inside the box ---- */
 .bones {                                   /* (its max-height is set in the .bones rule above) */
   overflow-y: auto;
-  overscroll-behavior: contain;            /* scrolling the box doesn't drag the page */
   scrollbar-width: thin;
   scrollbar-color: var(--bone-dim) transparent;
 }
@@ -2617,7 +2616,6 @@ table.border-none:has(#lblPackLeaderTitle) {
 .bones .lore-scroll {
   max-height: var(--lore-h, 1000px);       /* about half the bones box */
   overflow-y: auto;
-  overscroll-behavior: contain;
   margin: 0 -10px 28px 0;
   padding: 4px 14px 4px 0;
   border-bottom: 1px solid var(--bone-faint);
