@@ -2600,6 +2600,57 @@ table.border-none:has(#lblPackLeaderTitle) {
 .bones p { margin: 0 0 1em; }
 .bones a { color: var(--accent-hi) !important; text-decoration: underline; text-decoration-color: var(--bone-faint); }
 .bones img { max-width: 100%; height: auto; }
+
+/* ---- height limit: long lore scrolls inside the box ---- */
+:root { --bones-max: 900px; }              /* tallest the box gets on computers */
+.bones {
+  max-height: var(--bones-max);
+  overflow-y: auto;
+  overscroll-behavior: contain;            /* scrolling the box doesn't drag the page */
+  scrollbar-width: thin;
+  scrollbar-color: var(--bone-dim) transparent;
+}
+.bones::-webkit-scrollbar { width: 6px; }
+.bones::-webkit-scrollbar-thumb { background: var(--bone-dim); }
+.bones::-webkit-scrollbar-track { background: transparent; }
+
+/* ---- phones and tablets: hidden behind a Lore button ----
+   In the Den HTML:  <a href="#lore" class="lore-open">Lore</a>
+                     <div class="bones" id="lore"> <a href="#houses" class="lore-close">Close</a> … </div>
+   (the link text doesn't matter; the CSS writes the labels) */
+.lore-open, .lore-close { display: none; }
+@media (max-width: 991px) {
+  .bones#lore:not(:target) { display: none !important; }
+  .bones#lore { max-height: 70vh; scroll-margin-top: 12px; position: relative; }
+  .lore-open,
+  .bones#lore .lore-close {
+    display: block;
+    width: max-content;
+    margin: 18px auto;
+    padding: 8px 22px 9px;
+    border: 1px solid var(--bone-dim);
+    background: rgba(8, 8, 8, .85);
+    font-size: 0 !important;                /* hide whatever text was typed */
+    text-decoration: none !important;
+  }
+  .lore-open::after,
+  .bones#lore .lore-close::after {
+    font-family: var(--f-display);
+    font-size: 12px;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: var(--bone);
+  }
+  .lore-open::after { content: "\2720  The Houses  \25BE"; }
+  .bones#lore .lore-close::after { content: "\2715  Close"; }
+  .bones#lore .lore-close {
+    position: sticky; top: 0; z-index: 3;   /* stays reachable while scrolling */
+    margin: -8px 0 12px auto;
+    padding: 5px 12px;
+  }
+  /* while open, the button that opened it hides */
+  body:has(.bones#lore:target) .lore-open { display: none; }
+}
 /* lore pieces: an italic opening line, a cross divider, a signature */
 .bones .lede {
   margin: 0 auto 1.1em;
