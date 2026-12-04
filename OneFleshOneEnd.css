@@ -2583,7 +2583,7 @@ table.border-none:has(#lblPackLeaderTitle) {
   line-height: 1.55;
   text-align: left;
   overflow-wrap: break-word;
-  max-height: 2000px;                      /* tallest the box gets on computers; longer lore scrolls inside */
+  max-height: 2020px;                      /* tallest the box gets on computers; anything longer scrolls inside */
 }
 .bones h1, .bones h2, .bones h3, .bones h4 {
   margin: 0 0 .6em;
@@ -2612,42 +2612,94 @@ table.border-none:has(#lblPackLeaderTitle) {
 .bones::-webkit-scrollbar-thumb { background: var(--bone-dim); }
 .bones::-webkit-scrollbar-track { background: transparent; }
 
-/* ---- phones and tablets: hidden behind a Lore button ----
-   In the Den HTML:  <a href="#lore" class="lore-open">Lore</a>
-                     <div class="bones" id="lore"> <a href="#houses" class="lore-close">Close</a> … </div>
+/* ---- the lore: its own scroll box in the top half of the bones box ----
+   <div class="lore-scroll" id="lore"> … </div>                          */
+.bones .lore-scroll {
+  max-height: var(--lore-h, 1000px);       /* about half the bones box */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0 -10px 28px 0;
+  padding: 4px 14px 4px 0;
+  border-bottom: 1px solid var(--bone-faint);
+  scrollbar-width: thin;
+  scrollbar-color: var(--bone-dim) transparent;
+  /* the bottom edge fades, hinting there's more to scroll */
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 40px), transparent);
+          mask-image: linear-gradient(180deg, #000 calc(100% - 40px), transparent);
+  padding-bottom: 30px;
+}
+.bones .lore-scroll::-webkit-scrollbar { width: 6px; }
+.bones .lore-scroll::-webkit-scrollbar-thumb { background: var(--bone-dim); }
+
+/* ---- the gallery: commissioned art in two columns, credits beneath ----
+   <div class="gallery"> <div class="art"><a href="IMG"><img src="IMG"></a>
+   <p>Art by <a href="…">Name</a></p></div> … </div>                     */
+.bones .gallery {
+  columns: 3 150px;                        /* up to three across; fewer on narrow screens */
+  column-gap: 16px;
+}
+.bones .gallery > h2,
+.bones .gallery > .dp-title { column-span: all; }
+.bones .gallery .art {
+  break-inside: avoid;
+  margin: 0 0 16px;
+  text-align: center;
+}
+.bones .gallery .art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--edge);
+  outline: 1px solid var(--bone-faint);
+  outline-offset: 3px;
+  transition: border-color .25s, box-shadow .25s;
+}
+.bones .gallery .art a:hover img { border-color: var(--bone-dim); box-shadow: 0 0 18px rgba(236, 231, 220, .25); }
+.bones .gallery .art p {
+  margin: 8px 0 0;
+  font-family: var(--f-display);
+  font-size: 10.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+.bones .gallery .art p a { color: var(--bone) !important; text-decoration: none; }
+
+/* ---- phones and tablets: the lore hides behind a button ----
+   <a href="#lore" class="lore-open">Lore</a> just before the lore box, and
+   <a href="#houses" class="lore-close">Close</a> as the first thing inside it
    (the link text doesn't matter; the CSS writes the labels) */
 .lore-open, .lore-close { display: none; }
 @media (max-width: 991px) {
-  .bones#lore:not(:target) { display: none !important; }
-  .bones#lore { max-height: 70vh; scroll-margin-top: 12px; position: relative; }
-  .lore-open,
-  .bones#lore .lore-close {
+  #lore.lore-scroll:not(:target) { display: none !important; }
+  #lore.lore-scroll { max-height: 70vh; scroll-margin-top: 12px; position: relative; }
+  .bones .lore-open,
+  #lore .lore-close {
     display: block;
     width: max-content;
-    margin: 18px auto;
+    margin: 4px auto 22px;
     padding: 8px 22px 9px;
     border: 1px solid var(--bone-dim);
     background: rgba(8, 8, 8, .85);
-    font-size: 0 !important;                /* hide whatever text was typed */
+    font-size: 0 !important;
     text-decoration: none !important;
   }
-  .lore-open::after,
-  .bones#lore .lore-close::after {
+  .bones .lore-open::after,
+  #lore .lore-close::after {
     font-family: var(--f-display);
     font-size: 12px;
     letter-spacing: .24em;
     text-transform: uppercase;
     color: var(--bone);
   }
-  .lore-open::after { content: "\2720  The Houses  \25BE"; }
-  .bones#lore .lore-close::after { content: "\2715  Close"; }
-  .bones#lore .lore-close {
-    position: sticky; top: 0; z-index: 3;   /* stays reachable while scrolling */
-    margin: -8px 0 12px auto;
+  .bones .lore-open::after { content: "\2720  The Houses  \25BE"; }
+  #lore .lore-close::after { content: "\2715  Close"; }
+  #lore .lore-close {
+    position: sticky; top: 0; z-index: 3;
+    margin: 0 0 12px auto;
     padding: 5px 12px;
   }
-  /* while open, the button that opened it hides */
-  body:has(.bones#lore:target) .lore-open { display: none; }
+  body:has(#lore:target) .bones .lore-open { display: none; }
 }
 /* lore pieces: an italic opening line, a cross divider, a signature */
 .bones .lede {
