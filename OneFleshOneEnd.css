@@ -2670,7 +2670,17 @@ table.border-none:has(#lblPackLeaderTitle) {
    Phones and tablets: the spoiler button opens and closes it.        */
 @media (min-width: 992px) {
   #main .bones .btn-spoiler { display: none !important; }
-  #main .bones .btn-spoiler + * { display: block !important; }
+  /* whatever Wolvden wraps the spoiler content in, it stays open:
+     every element between the bones box and the lore box is shown */
+  #main .bones .btn-spoiler + *,
+  #main .bones :has(.lore-scroll) {
+    display: block !important;
+    visibility: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    opacity: 1 !important;
+    overflow: visible !important;
+  }
 }
 @media (max-width: 991px) {
   #main .bones .btn-spoiler {
