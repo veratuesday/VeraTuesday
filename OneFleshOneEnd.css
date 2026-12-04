@@ -2583,6 +2583,7 @@ table.border-none:has(#lblPackLeaderTitle) {
   line-height: 1.55;
   text-align: left;
   overflow-wrap: break-word;
+  max-height: 2000px;
 }
 .bones h1, .bones h2, .bones h3, .bones h4 {
   margin: 0 0 .6em;
