@@ -1,0 +1,253 @@
+/* =====================================================================
+   ONE FLESH, ONE END — EXTRAS
+   An optional layer on top of OneFleshOneEnd.css: gradients, engraved
+   frames, deeper shadows and a few new shades of bone and ash.
+   Add it as a SECOND CSS file on the den (after OneFleshOneEnd.css).
+   Remove it and the den goes back to exactly how it was.
+
+   CONTENTS
+     1. Extra shades
+     2. The title
+     3. Caves: engraved frames, gradient title bars
+     4. Wolf cards
+     5. Den buttons
+     6. Side cards
+     7. Buttons, inputs, stat bars
+     8. Menu, headings, scrollbars
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. EXTRA SHADES
+   Variants of the den's bone and charcoal. Change these to retune
+   everything in this file at once.
+   ===================================================================== */
+:root {
+  --ivory:      #fbf8f1;   /* the brightest bone: highlights, sheen */
+  --bone-warm:  #e9dfcb;   /* yellowed bone */
+  --bone-cool:  #dedbd3;   /* grey bone */
+  --parchment:  #c9bfab;   /* aged, darker bone */
+  --ash:        #8b867d;   /* mid grey */
+  --slate:      #3a3835;   /* dark grey */
+  --soot:       #0e0d0c;   /* warm black */
+  --void:       #040404;   /* deepest black */
+
+  /* reusable pieces */
+  --sheen:      linear-gradient(90deg, transparent, var(--bone-dim) 20%, var(--ivory) 50%, var(--bone-dim) 80%, transparent);
+  --engrave:    inset 0 1px 0 rgba(251, 248, 241, .08), inset 0 -1px 0 rgba(0, 0, 0, .6);
+  --frame:      0 0 0 1px var(--void), 0 0 0 2px rgba(201, 191, 171, .18);
+  --deep-shadow: 0 18px 40px -10px rgba(0, 0, 0, .85), 0 4px 10px rgba(0, 0, 0, .5);
+  --bone-glow:  0 0 0 1px rgba(233, 223, 203, .35), 0 0 22px rgba(233, 223, 203, .18);
+
+  /* bone corner brackets, like the fittings on a reliquary.
+     --cl = arm length, --cw = thickness, --cc = colour */
+  --cl: 18px; --cw: 2px; --cc: var(--bone-warm);
+  --corners:
+    linear-gradient(var(--cc), var(--cc)) top left     / var(--cl) var(--cw) no-repeat,
+    linear-gradient(var(--cc), var(--cc)) top left     / var(--cw) var(--cl) no-repeat,
+    linear-gradient(var(--cc), var(--cc)) top right    / var(--cl) var(--cw) no-repeat,
+    linear-gradient(var(--cc), var(--cc)) top right    / var(--cw) var(--cl) no-repeat,
+    linear-gradient(var(--cc), var(--cc)) bottom left  / var(--cl) var(--cw) no-repeat,
+    linear-gradient(var(--cc), var(--cc)) bottom left  / var(--cw) var(--cl) no-repeat,
+    linear-gradient(var(--cc), var(--cc)) bottom right / var(--cl) var(--cw) no-repeat,
+    linear-gradient(var(--cc), var(--cc)) bottom right / var(--cw) var(--cl) no-repeat;
+}
+
+
+/* =====================================================================
+   2. THE TITLE
+   The pack name in carved bone: bright at the top, aged at the foot.
+   ===================================================================== */
+#main > h1 {
+  background: linear-gradient(180deg, var(--ivory) 0%, var(--bone-warm) 45%, var(--parchment) 70%, var(--ash) 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none !important;
+  filter: drop-shadow(0 3px 0 #000) drop-shadow(0 0 22px rgba(233, 223, 203, .22));
+}
+/* the ornament under it keeps its own solid colour */
+#main > h1::after {
+  -webkit-text-fill-color: var(--bone-warm);
+  background:
+    linear-gradient(90deg, transparent, var(--parchment) 70%, var(--bone-warm)) left center / 44% 1px no-repeat,
+    linear-gradient(90deg, var(--bone-warm), var(--parchment) 30%, transparent) right center / 44% 1px no-repeat !important;
+}
+
+
+/* =====================================================================
+   3. CAVES
+   A smoked-glass panel with a double engraved frame and a heavy drop
+   shadow; the title bar gets a polished-bone rule along its foot.
+   ===================================================================== */
+table.table[data-cave-key] {
+  background:
+    var(--corners),
+    radial-gradient(ellipse at 50% 0%, rgba(233, 223, 203, .06), transparent 60%),
+    linear-gradient(180deg, rgba(14, 13, 12, .72), rgba(4, 4, 4, .6)) !important;
+  border: 1px solid var(--slate) !important;
+  box-shadow: var(--frame), var(--deep-shadow) !important;
+  outline: 1px solid rgba(201, 191, 171, .08);
+  outline-offset: 5px;
+}
+table.table[data-cave-key] th.top {
+  background:
+    linear-gradient(180deg, rgba(58, 56, 53, .55), rgba(14, 13, 12, .85) 70%) !important;
+  box-shadow: var(--engrave);
+  border-bottom: 0 !important;
+}
+/* polished rule under the title bar */
+table.table[data-cave-key] > thead > tr {
+  background:
+    var(--sheen) bottom / 100% 1px no-repeat !important;
+}
+
+
+/* =====================================================================
+   4. WOLF CARDS
+   ===================================================================== */
+/* regular cards: dark gradient, bone hairline frame, lift on hover */
+.form-row.row-eq-height > div .card-body {
+  background: linear-gradient(180deg, var(--soot), var(--void)) !important;
+  border-color: var(--slate) !important;
+  box-shadow: var(--engrave), 0 6px 14px rgba(0, 0, 0, .55);
+  transition: border-color .25s, box-shadow .25s, transform .25s !important;
+}
+.form-row.row-eq-height > div .card-body:hover {
+  border-color: var(--parchment) !important;
+  box-shadow: var(--bone-glow), 0 10px 22px rgba(0, 0, 0, .7) !important;
+  transform: translateY(-2px);
+}
+/* name plate: a strip of dark bone with a bright rule above it */
+.form-row.row-eq-height > div .card-body > a:first-child > div {
+  background: linear-gradient(180deg, var(--slate), var(--void) 85%) !important;
+  border-top: 1px solid rgba(233, 223, 203, .22);
+}
+.form-row.row-eq-height > div .card-body > a:first-child > div small { color: var(--bone-warm) !important; }
+/* the round headshots: a two-tone ring */
+.form-row.row-eq-height > div.col-md-2 .card-body > a:first-child > img {
+  box-shadow: 0 0 0 1px var(--void), 0 0 0 3px var(--parchment), 0 0 0 4px var(--void), 0 6px 14px rgba(0, 0, 0, .7) !important;
+}
+
+/* featured cards keep the den's own frame; they pick up the shadow above */
+
+
+/* =====================================================================
+   5. DEN BUTTONS
+   Bone tablets: a vertical gradient like lit stone, an inner frame,
+   and a polished-bone face on hover.
+   ===================================================================== */
+#denCards .card {
+  --cl: 10px; --cw: 1px; --cc: var(--parchment);
+  background:
+    var(--corners),
+    radial-gradient(ellipse at 50% 0%, rgba(233, 223, 203, .1), transparent 70%),
+    linear-gradient(180deg, var(--slate), var(--soot)) !important;
+  border-color: var(--void) !important;
+  outline: 1px solid rgba(201, 191, 171, .25) !important;
+  outline-offset: -5px !important;
+  box-shadow: var(--engrave), 0 8px 18px rgba(0, 0, 0, .6) !important;
+}
+#denCards a:hover .card,
+#denCards a:focus-visible .card {
+  background: linear-gradient(180deg, var(--ivory), var(--bone-warm) 50%, var(--parchment)) !important;
+  outline-color: rgba(14, 13, 12, .35) !important;
+  box-shadow: 0 0 0 1px var(--parchment), 0 0 26px rgba(233, 223, 203, .35), 0 10px 20px rgba(0, 0, 0, .6) !important;
+}
+
+
+/* =====================================================================
+   6. SIDE CARDS
+   ===================================================================== */
+#sidebar .card {
+  --cl: 12px; --cw: 1px; --cc: var(--parchment);
+  background:
+    var(--corners),
+    linear-gradient(180deg, rgba(58, 56, 53, .35), transparent 120px),
+    linear-gradient(180deg, var(--soot), var(--void)) !important;
+  border-color: var(--slate) !important;
+  border-top: 2px solid transparent !important;
+  border-image: linear-gradient(90deg, var(--slate), var(--bone-warm), var(--slate)) 2 0 0 0 !important;
+  box-shadow: var(--engrave), var(--deep-shadow) !important;
+}
+#sidebar .card-title,
+#sidebar .card-body > h3 { text-shadow: 0 0 12px rgba(233, 223, 203, .2); }
+
+
+/* =====================================================================
+   7. BUTTONS, INPUTS, STAT BARS
+   ===================================================================== */
+/* buttons: polished bone with a bright top edge */
+#main .btn-success,
+#main .btn-info:not(.collapseCave),
+#main .btn-warning,
+#main .btn-danger:not(.btn-sm),
+#fra_chatContainer #btnChatSend {
+  background: linear-gradient(180deg, var(--ivory), var(--bone-warm) 45%, var(--parchment)) !important;
+  border: 1px solid var(--void) !important;
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0, 0, 0, .25), 0 0 0 1px rgba(233, 223, 203, .25), 0 4px 10px rgba(0, 0, 0, .55) !important;
+  transition: filter .2s, box-shadow .2s;
+}
+#main .btn-success:hover,
+#main .btn-info:not(.collapseCave):hover,
+#main .btn-warning:hover,
+#main .btn-danger:not(.btn-sm):hover,
+#fra_chatContainer #btnChatSend:hover {
+  filter: brightness(1.06);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px var(--bone-warm), 0 0 18px rgba(233, 223, 203, .35), 0 4px 10px rgba(0, 0, 0, .55) !important;
+}
+
+/* inputs: sunken wells */
+#main .form-control {
+  background: linear-gradient(180deg, var(--void), var(--soot)) !important;
+  border-color: var(--slate) !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, .8) !important;
+}
+#main .form-control:focus {
+  border-color: var(--parchment) !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, .8), 0 0 0 2px rgba(233, 223, 203, .15) !important;
+}
+
+/* stat bars: each a gradient in its own shade of bone or ash */
+.bg-warning.progress-bar { background: linear-gradient(90deg, var(--parchment), var(--ivory)) !important; }   /* energy   */
+.bg-primary.progress-bar { background: linear-gradient(90deg, var(--slate), var(--bone-cool)) !important; }  /* mood     */
+.bg-danger.progress-bar  { background: linear-gradient(90deg, var(--slate), var(--ash)) !important; }        /* hunger   */
+.bg-info.progress-bar    { background: linear-gradient(90deg, var(--ash), var(--bone-warm)) !important; }    /* hp       */
+.bg-success.progress-bar { background: linear-gradient(90deg, var(--parchment), var(--bone-cool)) !important; } /* exp, survival */
+#main .progress,
+#sidebar .progress { box-shadow: inset 0 1px 3px rgba(0, 0, 0, .8); }
+
+
+/* =====================================================================
+   8. MENU, HEADINGS, SCROLLBARS
+   ===================================================================== */
+/* the menu frieze: polished rules instead of plain double lines */
+@media (min-width: 992px) {
+  #header #main-menu {
+    border-top: 0 !important;
+    border-bottom: 0 !important;
+    background:
+      var(--sheen) top / 100% 1px no-repeat,
+      var(--sheen) top 3px left 0 / 100% 1px no-repeat,
+      var(--sheen) bottom / 100% 1px no-repeat,
+      var(--sheen) bottom 3px left 0 / 100% 1px no-repeat,
+      linear-gradient(90deg, transparent, rgba(0, 0, 0, .5) 15%, rgba(0, 0, 0, .5) 85%, transparent) !important;
+  }
+  #header #main-menu .nav-link:hover { color: var(--ivory) !important; text-shadow: 0 0 14px rgba(233, 223, 203, .55); }
+}
+
+/* section headings: a sheen underline instead of a flat one */
+#main > h2 {
+  border-bottom: 0 !important;
+  background: linear-gradient(90deg, var(--bone-warm), var(--slate) 60%, transparent) bottom left / 100% 1px no-repeat;
+}
+
+/* "The Nine Houses" heading */
+#denCards + form:has(table[data-cave-key])::before {
+  border-bottom: 0 !important;
+  background: var(--sheen) bottom / 100% 1px no-repeat;
+  color: var(--bone-warm) !important;
+}
+
+/* scrollbars: a bone gradient thumb */
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--bone-warm), var(--ash)) !important; }
