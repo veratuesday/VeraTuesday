@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 128">
+<defs>
+<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="80" height="128">
+  <!-- the coffin, solid -->
+  <path d="M24 2 H56 L77 34 L58 126 H22 L3 34 Z" fill="#fff"/>
+  <!-- the lid's edge, cut as a fine line -->
+  <path d="M27 10 H53 L68 35 L52.5 118 H27.5 L12 35 Z" fill="none" stroke="#000" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- the sword inside, point down, cut out of the lid -->
+  <circle cx="40" cy="21" r="4.2" fill="#000"/>
+  <rect x="37.4" y="24" width="5.2" height="9" fill="#000"/>
+  <path d="M25 33 H55 L53 38.5 H27 Z" fill="#000"/>
+  <path d="M35.6 38.5 H44.4 V95 L40 109 L35.6 95 Z" fill="#000"/>
+</mask>
+</defs>
+<rect width="80" height="128" fill="#f8f3eb" mask="url(#m)"/>
+</svg>
