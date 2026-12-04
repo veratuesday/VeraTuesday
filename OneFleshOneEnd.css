@@ -40,6 +40,7 @@
      24. Throne: two offset windows
      25. "Bones" box under the den buttons
      26. Rows-and-columns listing  (the "Standard listing" cave display)
+     28. Closed caves              (even space around the featured wolves)
    ===================================================================== */
 
 
@@ -1175,7 +1176,7 @@ table.table[data-cave-key="219674"] .row-eq-height > div .card-body::after {
   flex: 1 1 0 !important;
   max-width: 100% !important;
   min-width: 0;
-  margin-bottom: 22px !important;
+  margin-bottom: 8px !important;     /* small gap under the featured cards */
 
   & .card { overflow: visible; }
   & .card-body {
@@ -3152,3 +3153,12 @@ table[data-cave-key] > tbody[style*="none"]:has(> tr > td.subheader)::before { c
   }
   table[data-cave-key] > tbody:has(> tr > td.subheader) > tr .text-break:first-child::after { font-size: 12px; }
 }
+
+
+/* =====================================================================
+   28. CLOSED CAVES: EVEN SPACE AROUND THE FEATURED WOLVES
+   A closed cave shows only its featured cards; the space under them
+   matches the space above.
+   ===================================================================== */
+table[data-cave-key] > tbody[style*="none"] .form-row.row-eq-height > div { margin-bottom: 0 !important; }
+table[data-cave-key] > tbody[style*="none"] > tr > td:has(.row-eq-height) { padding-bottom: 12px !important; }
