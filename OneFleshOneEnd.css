@@ -2599,6 +2599,34 @@ table.border-none:has(#lblPackLeaderTitle) {
 .bones p { margin: 0 0 1em; }
 .bones a { color: var(--accent-hi) !important; text-decoration: underline; text-decoration-color: var(--bone-faint); }
 .bones img { max-width: 100%; height: auto; }
+/* lore pieces: an italic opening line, a cross divider, a signature */
+.bones .lede {
+  margin: 0 auto 1.1em;
+  max-width: 34em;
+  text-align: center;
+  font-style: italic;
+  font-size: 19px;
+  color: var(--accent-hi);
+}
+.bones .rule {
+  margin: 1.1em 0;
+  text-align: center;
+  font-size: 14px;
+  letter-spacing: 1.2em;
+  color: var(--bone-dim);
+  background:
+    linear-gradient(90deg, transparent, var(--bone-faint)) left center / 34% 1px no-repeat,
+    linear-gradient(90deg, var(--bone-faint), transparent) right center / 34% 1px no-repeat;
+}
+.bones .sig {
+  margin: 1.2em 0 0;
+  text-align: right;
+  font-family: var(--f-display);
+  font-size: 12px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
 
 @media (min-width: 1200px) {
   #denCards { anchor-name: --den-doors; }
