@@ -939,7 +939,7 @@ table.table[data-cave-key] td.bottom {
 :root {
   --sigil-sheet: url("https://veratuesday.github.io/VeraTuesday/sigilshouses.svg");
   --sigil-sun:   url("https://veratuesday.github.io/VeraTuesday/sigilsdominicus.svg");
-  --sigil-tomb:  url("https://veratuesday.github.io/VeraTuesday/sigilcoffin.svg");
+  --sigil-tomb:  url("https://veratuesday.github.io/VeraTuesday/sigilcoffin.svg?v=3");
   --sigil-icon:  .27;    /* size of the sigil beside a cave name   */
   --sigil-card:  .72;    /* size of the faint sigil inside each wolf card */
   --sigil-fade:  .11;    /* how visible it is (0 = invisible, 1 = solid)  */
