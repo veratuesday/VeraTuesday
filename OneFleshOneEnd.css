@@ -2613,7 +2613,7 @@ table.border-none:has(#lblPackLeaderTitle) {
 .bones::-webkit-scrollbar-track { background: transparent; }
 
 /* ---- the lore: its own scroll box in the top half of the bones box ----
-   <div class="lore-scroll" id="lore"> … </div>                          */
+   <div class="lore-scroll"> … </div>                                   */
 .bones .lore-scroll {
   max-height: var(--lore-h, 1000px);       /* about half the bones box */
   overflow-y: auto;
@@ -2665,41 +2665,35 @@ table.border-none:has(#lblPackLeaderTitle) {
 }
 .bones .gallery .art p a { color: var(--bone) !important; text-decoration: none; }
 
-/* ---- phones and tablets: the lore hides behind a button ----
-   <a href="#lore" class="lore-open">Lore</a> just before the lore box, and
-   <a href="#houses" class="lore-close">Close</a> as the first thing inside it
-   (the link text doesn't matter; the CSS writes the labels) */
-.lore-open, .lore-close { display: none; }
+/* ---- the lore sits in a Wolvden spoiler: <spoiler><div class="lore-scroll"> … </div></spoiler>
+   Computers: the spoiler button is hidden and the lore always shows.
+   Phones and tablets: the spoiler button opens and closes it.        */
+@media (min-width: 992px) {
+  #main .bones .btn-spoiler { display: none !important; }
+  #main .bones .btn-spoiler + * { display: block !important; }
+}
 @media (max-width: 991px) {
-  #lore.lore-scroll:not(:target) { display: none !important; }
-  #lore.lore-scroll { max-height: 70vh; scroll-margin-top: 12px; position: relative; }
-  .bones .lore-open,
-  #lore .lore-close {
-    display: block;
+  #main .bones .btn-spoiler {
+    display: block !important;
     width: max-content;
-    margin: 4px auto 22px;
-    padding: 8px 22px 9px;
-    border: 1px solid var(--bone-dim);
-    background: rgba(8, 8, 8, .85);
-    font-size: 0 !important;
-    text-decoration: none !important;
+    margin: 4px auto 22px !important;
+    padding: 8px 22px 9px !important;
+    border: 1px solid var(--bone-dim) !important;
+    border-radius: 0 !important;
+    background: rgba(8, 8, 8, .85) !important;
+    box-shadow: none !important;
+    font-size: 0 !important;                /* hide Wolvden's "Spoiler" label */
   }
-  .bones .lore-open::after,
-  #lore .lore-close::after {
+  #main .bones .btn-spoiler::after {
+    content: "\2720  The Houses  \25BE";     /* label while closed */
     font-family: var(--f-display);
     font-size: 12px;
     letter-spacing: .24em;
     text-transform: uppercase;
     color: var(--bone);
   }
-  .bones .lore-open::after { content: "\2720  The Houses  \25BE"; }
-  #lore .lore-close::after { content: "\2715  Close"; }
-  #lore .lore-close {
-    position: sticky; top: 0; z-index: 3;
-    margin: 0 0 12px auto;
-    padding: 5px 12px;
-  }
-  body:has(#lore:target) .bones .lore-open { display: none; }
+  #main .bones .btn-spoiler.active::after { content: "\2715  Close"; }   /* label while open */
+  .bones .lore-scroll { max-height: 70vh; }
 }
 /* lore pieces: an italic opening line, a cross divider, a signature */
 .bones .lede {
