@@ -2132,12 +2132,49 @@ table.table[data-cave-key] .collapseCave:hover::after {
   filter: drop-shadow(0 0 4px rgba(236, 231, 220, .6));
 }
 
-/* The Locked Tomb: the chained coffin is one piece (no jaw); it glows while the cave is open */
-table.table[data-cave-key="222782"] .collapseCave::before { clip-path: none; }
-table.table[data-cave-key="222782"] .collapseCave::after  { display: none; }
+/* The Locked Tomb: the button is two layers, like the skulls' cranium and
+   jaw - the coffin (::before) and its chains (::after). Opening the cave:
+   the coffin rattles as if something inside stirred, then the chains slip
+   loose and slide down. Closing it draws the chains back up. */
+table.table[data-cave-key="222782"] .collapseCave::before,
+table.table[data-cave-key="222782"] .collapseCave::after {
+  display: block !important;
+  clip-path: none !important;
+  background-position: 0 0 !important;
+  background-size: 100% 100% !important;
+}
+table.table[data-cave-key="222782"] .collapseCave::before { background-image: url("https://veratuesday.github.io/VeraTuesday/sigilcoffin-base.svg?v=1") !important; }
+table.table[data-cave-key="222782"] .collapseCave::after  { background-image: url("https://veratuesday.github.io/VeraTuesday/sigilcoffin-chains.svg?v=1") !important; }
 table.table[data-cave-key="222782"] .collapseCave { height: calc(var(--sh) * var(--skull-btn) * 1px) !important; }
-table.table[data-cave-key="222782"] .collapseCave:has(.fa-caret-up)::before { filter: drop-shadow(0 0 5px rgba(236, 231, 220, .55)); }
-table.table[data-cave-key="222782"] .collapseCave::before { transition: filter .4s; }
+
+/* closed: chains in place; they rise back up when the cave is shut */
+table.table[data-cave-key="222782"] .collapseCave::after {
+  transform-origin: 50% 30%;
+  transition: transform .45s cubic-bezier(.3, 1.4, .5, 1), opacity .35s ease, filter .2s !important;
+}
+/* open: the coffin rattles, then glows faintly ... */
+table.table[data-cave-key="222782"] .collapseCave:has(.fa-caret-up)::before {
+  animation: tomb-rattle .5s ease-in-out;
+  filter: drop-shadow(0 0 5px rgba(236, 231, 220, .45));
+}
+/* ... and once it settles, the chains slip loose and slide down */
+table.table[data-cave-key="222782"] .collapseCave:has(.fa-caret-up)::after {
+  transform: translateY(22%) rotate(-6deg);
+  opacity: .35;
+  transition: transform .6s cubic-bezier(.5, 0, .7, .4) .42s, opacity .6s ease .42s, filter .2s !important;
+}
+@keyframes tomb-rattle {
+  0%, 100% { transform: none; }
+  15% { transform: translateX(-1.5px) rotate(-4deg); }
+  30% { transform: translateX(1.5px) rotate(4deg); }
+  45% { transform: translateX(-1px) rotate(-3deg); }
+  60% { transform: translateX(1px) rotate(2deg); }
+  75% { transform: translateX(-.5px) rotate(-1deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  table.table[data-cave-key="222782"] .collapseCave::before,
+  table.table[data-cave-key="222782"] .collapseCave::after { animation: none !important; transition: none !important; }
+}
 
 /* button sits in the left of the title bar */
 table.table[data-cave-key] th.top .floatright { left: 18px !important; }
