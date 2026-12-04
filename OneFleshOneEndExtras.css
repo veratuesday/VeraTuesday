@@ -1,253 +1,379 @@
 /* =====================================================================
-   ONE FLESH, ONE END — EXTRAS
-   An optional layer on top of OneFleshOneEnd.css: gradients, engraved
-   frames, deeper shadows and a few new shades of bone and ash.
+   ONE FLESH, ONE END — EXTRAS: MIST
+   An optional layer on top of OneFleshOneEnd.css. Frosted-glass panels,
+   drifting fog, glowing bone text and feathered edges; hard lines are
+   traded for soft light and shadow.
    Add it as a SECOND CSS file on the den (after OneFleshOneEnd.css).
    Remove it and the den goes back to exactly how it was.
 
    CONTENTS
-     1. Extra shades
-     2. The title
-     3. Caves: engraved frames, gradient title bars
-     4. Wolf cards
-     5. Den buttons
-     6. Side cards
-     7. Buttons, inputs, stat bars
-     8. Menu, headings, scrollbars
+     1. Mist settings
+     2. Drifting fog over the page
+     3. The title
+     4. Menu, breadcrumb, headings
+     5. Caves
+     6. Wolf cards
+     7. Throne & den buttons
+     8. Side cards & chat
+     9. Buttons, inputs, stat bars, notices
+    10. Phones & reduced motion
    ===================================================================== */
 
 
 /* =====================================================================
-   1. EXTRA SHADES
-   Variants of the den's bone and charcoal. Change these to retune
-   everything in this file at once.
+   1. MIST SETTINGS
    ===================================================================== */
 :root {
-  --ivory:      #fbf8f1;   /* the brightest bone: highlights, sheen */
-  --bone-warm:  #e9dfcb;   /* yellowed bone */
-  --bone-cool:  #dedbd3;   /* grey bone */
-  --parchment:  #c9bfab;   /* aged, darker bone */
-  --ash:        #8b867d;   /* mid grey */
-  --slate:      #3a3835;   /* dark grey */
-  --soot:       #0e0d0c;   /* warm black */
-  --void:       #040404;   /* deepest black */
-
-  /* reusable pieces */
-  --sheen:      linear-gradient(90deg, transparent, var(--bone-dim) 20%, var(--ivory) 50%, var(--bone-dim) 80%, transparent);
-  --engrave:    inset 0 1px 0 rgba(251, 248, 241, .08), inset 0 -1px 0 rgba(0, 0, 0, .6);
-  --frame:      0 0 0 1px var(--void), 0 0 0 2px rgba(201, 191, 171, .18);
-  --deep-shadow: 0 18px 40px -10px rgba(0, 0, 0, .85), 0 4px 10px rgba(0, 0, 0, .5);
-  --bone-glow:  0 0 0 1px rgba(233, 223, 203, .35), 0 0 22px rgba(233, 223, 203, .18);
-
-  /* bone corner brackets, like the fittings on a reliquary.
-     --cl = arm length, --cw = thickness, --cc = colour */
-  --cl: 18px; --cw: 2px; --cc: var(--bone-warm);
-  --corners:
-    linear-gradient(var(--cc), var(--cc)) top left     / var(--cl) var(--cw) no-repeat,
-    linear-gradient(var(--cc), var(--cc)) top left     / var(--cw) var(--cl) no-repeat,
-    linear-gradient(var(--cc), var(--cc)) top right    / var(--cl) var(--cw) no-repeat,
-    linear-gradient(var(--cc), var(--cc)) top right    / var(--cw) var(--cl) no-repeat,
-    linear-gradient(var(--cc), var(--cc)) bottom left  / var(--cl) var(--cw) no-repeat,
-    linear-gradient(var(--cc), var(--cc)) bottom left  / var(--cw) var(--cl) no-repeat,
-    linear-gradient(var(--cc), var(--cc)) bottom right / var(--cl) var(--cw) no-repeat,
-    linear-gradient(var(--cc), var(--cc)) bottom right / var(--cw) var(--cl) no-repeat;
+  --mist:        236, 231, 220;            /* the bone colour as numbers, for glows */
+  --glass:       rgba(14, 14, 14, .42);    /* frosted panels */
+  --glass-deep:  rgba(6, 6, 6, .6);        /* frosted panels, darker */
+  --frost:       blur(9px) saturate(.7);   /* how frosted the glass is */
+  --glow-soft:   0 0 24px rgba(var(--mist), .16);
+  --glow:        0 0 10px rgba(var(--mist), .45), 0 0 34px rgba(var(--mist), .2);
+  --haze:        inset 0 0 60px rgba(var(--mist), .05), inset 0 0 2px rgba(var(--mist), .12);
+  --float:       0 24px 60px -18px rgba(0, 0, 0, .9);
+  --fog-speed:   90s;                      /* one full drift of the fog */
+  --fog-amount:  1;                        /* 0 = no fog, 1 = full */
 }
 
 
 /* =====================================================================
-   2. THE TITLE
-   The pack name in carved bone: bright at the top, aged at the foot.
+   2. DRIFTING FOG
+   Banks of pale mist that slowly roll across the whole page, behind
+   the content and over the background picture.
+   ===================================================================== */
+body > .container:not(#header):not(#footer)::before,
+body > .container:not(#header):not(#footer)::after {
+  content: "";
+  position: fixed;
+  inset: -30% -30%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--fog-amount);
+  mix-blend-mode: screen;
+}
+body > .container:not(#header):not(#footer)::before {
+  background:
+    radial-gradient(ellipse 38% 22% at 18% 78%, rgba(var(--mist), 0.221), transparent 70%),
+    radial-gradient(ellipse 30% 18% at 70% 88%, rgba(var(--mist), 0.187), transparent 70%),
+    radial-gradient(ellipse 45% 16% at 50% 100%, rgba(var(--mist), 0.272), transparent 70%),
+    radial-gradient(ellipse 26% 14% at 88% 60%, rgba(var(--mist), 0.119), transparent 70%);
+  filter: blur(18px);
+  animation: fog-drift var(--fog-speed) ease-in-out infinite alternate;
+}
+body > .container:not(#header):not(#footer)::after {
+  background:
+    radial-gradient(ellipse 34% 20% at 30% 40%, rgba(var(--mist), 0.102), transparent 70%),
+    radial-gradient(ellipse 40% 24% at 78% 22%, rgba(var(--mist), 0.119), transparent 70%),
+    radial-gradient(ellipse 28% 16% at 8% 18%, rgba(var(--mist), 0.085), transparent 70%);
+  filter: blur(24px);
+  animation: fog-drift-2 calc(var(--fog-speed) * 1.4) ease-in-out infinite alternate;
+}
+@keyframes fog-drift {
+  from { transform: translate3d(-6%, 1%, 0) scale(1); }
+  to   { transform: translate3d(7%, -2%, 0) scale(1.12); }
+}
+@keyframes fog-drift-2 {
+  from { transform: translate3d(5%, -1%, 0) scale(1.1); }
+  to   { transform: translate3d(-8%, 3%, 0) scale(1); }
+}
+
+
+/* =====================================================================
+   3. THE TITLE
+   Glowing bone that slowly breathes, like breath on cold air.
    ===================================================================== */
 #main > h1 {
-  background: linear-gradient(180deg, var(--ivory) 0%, var(--bone-warm) 45%, var(--parchment) 70%, var(--ash) 100%);
-  -webkit-background-clip: text;
-          background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: none !important;
-  filter: drop-shadow(0 3px 0 #000) drop-shadow(0 0 22px rgba(233, 223, 203, .22));
+  color: #f4efe4 !important;
+  text-shadow:
+    0 0 6px rgba(var(--mist), .55),
+    0 0 26px rgba(var(--mist), .35),
+    0 0 70px rgba(var(--mist), .22),
+    0 4px 18px rgba(0, 0, 0, .9) !important;
+  animation: breathe 7s ease-in-out infinite;
 }
-/* the ornament under it keeps its own solid colour */
+@keyframes breathe {
+  0%, 100% { filter: brightness(.92); }
+  50%      { filter: brightness(1.08); }
+}
+/* the ornament: the hard rules become fading wisps */
 #main > h1::after {
-  -webkit-text-fill-color: var(--bone-warm);
   background:
-    linear-gradient(90deg, transparent, var(--parchment) 70%, var(--bone-warm)) left center / 44% 1px no-repeat,
-    linear-gradient(90deg, var(--bone-warm), var(--parchment) 30%, transparent) right center / 44% 1px no-repeat !important;
+    radial-gradient(ellipse at right, rgba(var(--mist), .5), transparent 70%) left center / 44% 2px no-repeat,
+    radial-gradient(ellipse at left,  rgba(var(--mist), .5), transparent 70%) right center / 44% 2px no-repeat !important;
+  text-shadow: var(--glow) !important;
 }
 
 
 /* =====================================================================
-   3. CAVES
-   A smoked-glass panel with a double engraved frame and a heavy drop
-   shadow; the title bar gets a polished-bone rule along its foot.
+   4. MENU, BREADCRUMB, HEADINGS
+   ===================================================================== */
+@media (min-width: 992px) {
+  /* the menu frieze: no double rules, just a band of mist */
+  #header #main-menu {
+    border: 0 !important;
+    background: radial-gradient(ellipse 60% 100% at 50% 50%, rgba(var(--mist), .07), transparent 80%) !important;
+  }
+  #header #main-menu .nav-item + .nav-item::before { color: rgba(var(--mist), .25) !important; }
+  #header #main-menu .nav-link:hover { color: #fff !important; text-shadow: var(--glow) !important; }
+  #header #main-menu .nav-link::after {
+    height: 2px !important;
+    background: radial-gradient(ellipse, rgba(var(--mist), .9), transparent 70%) !important;
+  }
+}
+#header .breadcrumb a:hover { text-shadow: var(--glow); }
+
+/* section headings and tabs: glow instead of lines */
+#main > h2,
+#denCards + form:has(table[data-cave-key])::before {
+  border-bottom: 0 !important;
+  background: radial-gradient(ellipse 50% 100% at 50% 100%, rgba(var(--mist), .35), transparent 70%) bottom / 100% 1px no-repeat !important;
+  text-shadow: var(--glow-soft), 0 0 2px rgba(var(--mist), .4) !important;
+}
+#main .nav-tabs { border-bottom: 0 !important; background: radial-gradient(ellipse 50% 100% at 50% 100%, rgba(var(--mist), .3), transparent 70%) bottom / 100% 1px no-repeat; }
+#main .nav-tabs .nav-link.active {
+  background: var(--glass) !important;
+  -webkit-backdrop-filter: var(--frost); backdrop-filter: var(--frost);
+  border-color: transparent !important;
+  box-shadow: var(--haze), 0 -8px 24px -10px rgba(var(--mist), .25);
+  text-shadow: var(--glow-soft);
+}
+
+
+/* =====================================================================
+   5. CAVES
+   Frosted glass floating in the fog: no border, a soft haze inside the
+   edges, and a title bar that fades away instead of ending in a line.
    ===================================================================== */
 table.table[data-cave-key] {
-  background:
-    var(--corners),
-    radial-gradient(ellipse at 50% 0%, rgba(233, 223, 203, .06), transparent 60%),
-    linear-gradient(180deg, rgba(14, 13, 12, .72), rgba(4, 4, 4, .6)) !important;
-  border: 1px solid var(--slate) !important;
-  box-shadow: var(--frame), var(--deep-shadow) !important;
-  outline: 1px solid rgba(201, 191, 171, .08);
-  outline-offset: 5px;
+  background: var(--glass) !important;
+  -webkit-backdrop-filter: var(--frost); backdrop-filter: var(--frost);
+  border: 0 !important;
+  border-radius: 6px !important;
+  box-shadow: var(--haze), var(--float), 0 0 0 1px rgba(var(--mist), .05) !important;
+  overflow: hidden;
 }
 table.table[data-cave-key] th.top {
   background:
-    linear-gradient(180deg, rgba(58, 56, 53, .55), rgba(14, 13, 12, .85) 70%) !important;
-  box-shadow: var(--engrave);
+    radial-gradient(ellipse 70% 120% at 50% 0%, rgba(var(--mist), .1), transparent 70%),
+    linear-gradient(180deg, rgba(0, 0, 0, .35), transparent) !important;
   border-bottom: 0 !important;
 }
-/* polished rule under the title bar */
+table.table[data-cave-key] th.top a.h4 {
+  color: #f1ece2 !important;
+  text-shadow: 0 0 8px rgba(var(--mist), .5), 0 0 26px rgba(var(--mist), .25), 0 2px 8px #000 !important;
+}
+/* a wisp under each title instead of a line */
 table.table[data-cave-key] > thead > tr {
-  background:
-    var(--sheen) bottom / 100% 1px no-repeat !important;
+  background: radial-gradient(ellipse 50% 100% at 50% 100%, rgba(var(--mist), .28), transparent 70%) bottom / 100% 1px no-repeat !important;
+}
+/* skull buttons: a halo on hover */
+table.table[data-cave-key] .collapseCave:hover::before,
+table.table[data-cave-key] .collapseCave:hover::after {
+  filter: drop-shadow(0 0 6px rgba(var(--mist), .8)) drop-shadow(0 0 18px rgba(var(--mist), .4)) !important;
+}
+/* the sort bar at the bottom: no line above it */
+table.table[data-cave-key] td.bottom { border-top: 0 !important; background: linear-gradient(0deg, rgba(0, 0, 0, .3), transparent) !important; }
+/* rows-and-columns listing: rows divided by faint wisps */
+table.table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td {
+  border-bottom: 0 !important;
+  background-image: radial-gradient(ellipse 50% 100% at 50% 100%, rgba(var(--mist), .1), transparent 70%) !important;
+  background-size: 100% 1px !important;
+  background-position: bottom !important;
+  background-repeat: no-repeat !important;
 }
 
 
 /* =====================================================================
-   4. WOLF CARDS
+   6. WOLF CARDS
    ===================================================================== */
-/* regular cards: dark gradient, bone hairline frame, lift on hover */
+/* every card: a pane of frosted glass with soft corners */
 .form-row.row-eq-height > div .card-body {
-  background: linear-gradient(180deg, var(--soot), var(--void)) !important;
-  border-color: var(--slate) !important;
-  box-shadow: var(--engrave), 0 6px 14px rgba(0, 0, 0, .55);
-  transition: border-color .25s, box-shadow .25s, transform .25s !important;
+  background: var(--glass-deep) !important;
+  -webkit-backdrop-filter: var(--frost); backdrop-filter: var(--frost);
+  border-color: transparent !important;
+  outline-color: transparent !important;
+  border-radius: 6px !important;
+  box-shadow: var(--haze), 0 10px 26px -8px rgba(0, 0, 0, .85) !important;
+  transition: box-shadow .5s ease, transform .5s ease !important;
 }
 .form-row.row-eq-height > div .card-body:hover {
-  border-color: var(--parchment) !important;
-  box-shadow: var(--bone-glow), 0 10px 22px rgba(0, 0, 0, .7) !important;
-  transform: translateY(-2px);
-}
-/* name plate: a strip of dark bone with a bright rule above it */
-.form-row.row-eq-height > div .card-body > a:first-child > div {
-  background: linear-gradient(180deg, var(--slate), var(--void) 85%) !important;
-  border-top: 1px solid rgba(233, 223, 203, .22);
-}
-.form-row.row-eq-height > div .card-body > a:first-child > div small { color: var(--bone-warm) !important; }
-/* the round headshots: a two-tone ring */
-.form-row.row-eq-height > div.col-md-2 .card-body > a:first-child > img {
-  box-shadow: 0 0 0 1px var(--void), 0 0 0 3px var(--parchment), 0 0 0 4px var(--void), 0 6px 14px rgba(0, 0, 0, .7) !important;
+  box-shadow: var(--haze), 0 0 0 1px rgba(var(--mist), .18), 0 0 34px rgba(var(--mist), .2), 0 16px 34px -10px rgba(0, 0, 0, .9) !important;
+  transform: translateY(-3px);
 }
 
-/* featured cards keep the den's own frame; they pick up the shadow above */
+/* featured cards: the den's bone frame dissolves into a glow too
+   (written to outrank the featured-card rule in the den file) */
+.form-row.row-eq-height > div:has(> .card > .card-body > a:first-child > img) > .card > .card-body {
+  border-color: rgba(var(--mist), .1) !important;
+  outline-color: transparent !important;
+}
+.form-row.row-eq-height > div:has(> .card > .card-body > a:first-child > img) > .card > .card-body:hover {
+  border-color: rgba(var(--mist), .25) !important;
+}
+
+/* name plates fade up out of the dark instead of sitting in a box */
+.form-row.row-eq-height > div .card-body > a:first-child > div {
+  background: linear-gradient(180deg, rgba(0, 0, 0, .75), transparent) !important;
+  border: 0 !important;
+}
+.form-row.row-eq-height > div .card-body > a:first-child > div small {
+  text-shadow: 0 0 8px rgba(var(--mist), .45), 0 1px 3px #000;
+}
+/* pictures: feathered edges, so the art seems to emerge from fog */
+.form-row.row-eq-height > div .card-body > a:first-child > img {
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 100%);
+          mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 100%);
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+.form-row.row-eq-height > div.col-md-2 .card-body > a:first-child > img {
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 52%, transparent 71%);
+          mask-image: radial-gradient(circle at 50% 50%, #000 52%, transparent 71%);
+}
+/* stat bars on cards glow faintly */
+.form-row.row-eq-height .progress-bar { box-shadow: 0 0 6px rgba(var(--mist), .35); }
 
 
 /* =====================================================================
-   5. DEN BUTTONS
-   Bone tablets: a vertical gradient like lit stone, an inner frame,
-   and a polished-bone face on hover.
+   7. THRONE & DEN BUTTONS
    ===================================================================== */
-#denCards .card {
-  --cl: 10px; --cw: 1px; --cc: var(--parchment);
-  background:
-    var(--corners),
-    radial-gradient(ellipse at 50% 0%, rgba(233, 223, 203, .1), transparent 70%),
-    linear-gradient(180deg, var(--slate), var(--soot)) !important;
-  border-color: var(--void) !important;
-  outline: 1px solid rgba(201, 191, 171, .25) !important;
-  outline-offset: -5px !important;
-  box-shadow: var(--engrave), 0 8px 18px rgba(0, 0, 0, .6) !important;
+/* the throne's windows: frames dissolved into glow */
+table.border-none:has(#lblPackLeaderTitle) .card-img-top,
+table.border-none:has(#lblPackLeaderTitle) .featured-wolf a > img {
+  box-shadow: 0 0 0 1px rgba(var(--mist), .12), 0 0 40px rgba(var(--mist), .1), var(--float) !important;
+  border-color: transparent !important;
+  outline-color: transparent !important;
 }
+table.border-none:has(#lblPackLeaderTitle) > tbody > tr > th a,
+table.border-none:has(#lblPackLeaderTitle) .featured-wolf > a:not(:has(img)) {
+  text-shadow: 0 0 10px rgba(var(--mist), .5), 0 0 30px rgba(var(--mist), .25), 0 2px 8px #000 !important;
+}
+
+/* den buttons: glass tablets, glowing numerals, mist on hover */
+#denCards .card {
+  background: var(--glass) !important;
+  -webkit-backdrop-filter: var(--frost); backdrop-filter: var(--frost);
+  border-color: transparent !important;
+  outline-color: rgba(var(--mist), .08) !important;
+  border-radius: 6px !important;
+  box-shadow: var(--haze), 0 12px 28px -10px rgba(0, 0, 0, .85) !important;
+  transition: background .5s, box-shadow .5s, transform .5s !important;
+}
+#denCards .card-header::before { text-shadow: var(--glow); }
 #denCards a:hover .card,
 #denCards a:focus-visible .card {
-  background: linear-gradient(180deg, var(--ivory), var(--bone-warm) 50%, var(--parchment)) !important;
-  outline-color: rgba(14, 13, 12, .35) !important;
-  box-shadow: 0 0 0 1px var(--parchment), 0 0 26px rgba(233, 223, 203, .35), 0 10px 20px rgba(0, 0, 0, .6) !important;
+  background: radial-gradient(ellipse at 50% 40%, rgba(var(--mist), .32), rgba(var(--mist), .08) 75%) !important;
+  box-shadow: var(--haze), 0 0 40px rgba(var(--mist), .28), 0 14px 30px -10px rgba(0, 0, 0, .85) !important;
+  transform: translateY(-3px);
 }
+#denCards a:hover .card-header,
+#denCards a:hover .card-header b,
+#denCards a:hover .card-header::before { color: #fff !important; text-shadow: var(--glow); }
 
 
 /* =====================================================================
-   6. SIDE CARDS
+   8. SIDE CARDS & CHAT
    ===================================================================== */
 #sidebar .card {
-  --cl: 12px; --cw: 1px; --cc: var(--parchment);
-  background:
-    var(--corners),
-    linear-gradient(180deg, rgba(58, 56, 53, .35), transparent 120px),
-    linear-gradient(180deg, var(--soot), var(--void)) !important;
-  border-color: var(--slate) !important;
-  border-top: 2px solid transparent !important;
-  border-image: linear-gradient(90deg, var(--slate), var(--bone-warm), var(--slate)) 2 0 0 0 !important;
-  box-shadow: var(--engrave), var(--deep-shadow) !important;
+  background: var(--glass) !important;
+  -webkit-backdrop-filter: var(--frost); backdrop-filter: var(--frost);
+  border: 0 !important;
+  border-radius: 6px !important;
+  box-shadow: var(--haze), var(--float), inset 0 1px 0 rgba(var(--mist), .1) !important;
 }
 #sidebar .card-title,
-#sidebar .card-body > h3 { text-shadow: 0 0 12px rgba(233, 223, 203, .2); }
+#sidebar .card-body > h3,
+#sidebar a[href="/melvin"] > b { text-shadow: var(--glow-soft), 0 0 2px rgba(var(--mist), .35); }
+#sidebar .progress { border: 0 !important; background: rgba(0, 0, 0, .5) !important; }
+#sidebar .progress-bar { box-shadow: 0 0 8px rgba(var(--mist), .35); }
+
+/* the chat box itself (this file loads inside it too) */
+#fra_chatContainer {
+  & #label_currentChannel,
+  & #txtChatInput { border-color: rgba(var(--mist), .12) !important; border-radius: 4px !important; }
+  & .s-chat-message__pinned { border-left-color: rgba(var(--mist), .5) !important; box-shadow: -6px 0 18px -8px rgba(var(--mist), .4); }
+}
 
 
 /* =====================================================================
-   7. BUTTONS, INPUTS, STAT BARS
+   9. BUTTONS, INPUTS, STAT BARS, NOTICES
    ===================================================================== */
-/* buttons: polished bone with a bright top edge */
+/* buttons: lit from inside, a soft halo instead of an edge */
 #main .btn-success,
 #main .btn-info:not(.collapseCave),
 #main .btn-warning,
 #main .btn-danger:not(.btn-sm),
 #fra_chatContainer #btnChatSend {
-  background: linear-gradient(180deg, var(--ivory), var(--bone-warm) 45%, var(--parchment)) !important;
-  border: 1px solid var(--void) !important;
-  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0, 0, 0, .25), 0 0 0 1px rgba(233, 223, 203, .25), 0 4px 10px rgba(0, 0, 0, .55) !important;
-  transition: filter .2s, box-shadow .2s;
+  background: radial-gradient(ellipse at 50% 30%, #fbf8f1, #d6cfbf 70%) !important;
+  border-color: transparent !important;
+  border-radius: 4px !important;
+  box-shadow: 0 0 14px rgba(var(--mist), .3), 0 6px 14px rgba(0, 0, 0, .6) !important;
+  transition: box-shadow .4s !important;
 }
 #main .btn-success:hover,
 #main .btn-info:not(.collapseCave):hover,
 #main .btn-warning:hover,
 #main .btn-danger:not(.btn-sm):hover,
 #fra_chatContainer #btnChatSend:hover {
-  filter: brightness(1.06);
-  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px var(--bone-warm), 0 0 18px rgba(233, 223, 203, .35), 0 4px 10px rgba(0, 0, 0, .55) !important;
+  box-shadow: 0 0 26px rgba(var(--mist), .55), 0 0 60px rgba(var(--mist), .2), 0 6px 14px rgba(0, 0, 0, .6) !important;
 }
 
-/* inputs: sunken wells */
+/* inputs: dark glass */
 #main .form-control {
-  background: linear-gradient(180deg, var(--void), var(--soot)) !important;
-  border-color: var(--slate) !important;
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, .8) !important;
+  background: rgba(0, 0, 0, .5) !important;
+  -webkit-backdrop-filter: var(--frost); backdrop-filter: var(--frost);
+  border-color: rgba(var(--mist), .1) !important;
+  border-radius: 4px !important;
 }
-#main .form-control:focus {
-  border-color: var(--parchment) !important;
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, .8), 0 0 0 2px rgba(233, 223, 203, .15) !important;
+#main .form-control:focus { border-color: rgba(var(--mist), .3) !important; box-shadow: 0 0 18px rgba(var(--mist), .18) !important; }
+
+/* stat bars: bone light fading into the dark */
+.bg-warning.progress-bar { background: linear-gradient(90deg, rgba(var(--mist), .25), #f4efe4) !important; }
+.bg-primary.progress-bar { background: linear-gradient(90deg, rgba(var(--mist), .1), #b8b5ae) !important; }
+.bg-danger.progress-bar  { background: linear-gradient(90deg, rgba(var(--mist), .08), #8a857c) !important; }
+.bg-info.progress-bar    { background: linear-gradient(90deg, rgba(var(--mist), .15), #d6cfbf) !important; }
+.bg-success.progress-bar { background: linear-gradient(90deg, rgba(var(--mist), .2), #ece7dc) !important; }
+#main .progress { background: rgba(0, 0, 0, .45) !important; border-radius: 3px !important; }
+#main .progress-bar { border-radius: 3px !important; }
+
+/* notices: glass with a glowing left edge */
+#main .alert {
+  background: var(--glass) !important;
+  -webkit-backdrop-filter: var(--frost); backdrop-filter: var(--frost);
+  border: 0 !important;
+  border-radius: 6px !important;
+  box-shadow: var(--haze), inset 3px 0 0 rgba(var(--mist), .55), -4px 0 20px -6px rgba(var(--mist), .35), var(--float) !important;
 }
 
-/* stat bars: each a gradient in its own shade of bone or ash */
-.bg-warning.progress-bar { background: linear-gradient(90deg, var(--parchment), var(--ivory)) !important; }   /* energy   */
-.bg-primary.progress-bar { background: linear-gradient(90deg, var(--slate), var(--bone-cool)) !important; }  /* mood     */
-.bg-danger.progress-bar  { background: linear-gradient(90deg, var(--slate), var(--ash)) !important; }        /* hunger   */
-.bg-info.progress-bar    { background: linear-gradient(90deg, var(--ash), var(--bone-warm)) !important; }    /* hp       */
-.bg-success.progress-bar { background: linear-gradient(90deg, var(--parchment), var(--bone-cool)) !important; } /* exp, survival */
-#main .progress,
-#sidebar .progress { box-shadow: inset 0 1px 3px rgba(0, 0, 0, .8); }
+/* the sword divider above Den Options: a faint glow */
+#main hr.flowers::before,
+#main hr.flowers::after { filter: grayscale(1) contrast(1.8) brightness(.85) drop-shadow(0 0 8px rgba(var(--mist), .35)) !important; }
+
+/* the "bones" box: glass */
+.bones {
+  background: var(--glass) !important;
+  -webkit-backdrop-filter: var(--frost); backdrop-filter: var(--frost);
+  border-color: transparent !important;
+  outline-color: rgba(var(--mist), .08) !important;
+  border-radius: 6px;
+  box-shadow: var(--haze), var(--float);
+}
+
+/* scrollbars */
+::-webkit-scrollbar-thumb { background: rgba(var(--mist), .35) !important; border-radius: 6px !important; }
 
 
 /* =====================================================================
-   8. MENU, HEADINGS, SCROLLBARS
+   10. PHONES & REDUCED MOTION
    ===================================================================== */
-/* the menu frieze: polished rules instead of plain double lines */
-@media (min-width: 992px) {
-  #header #main-menu {
-    border-top: 0 !important;
-    border-bottom: 0 !important;
-    background:
-      var(--sheen) top / 100% 1px no-repeat,
-      var(--sheen) top 3px left 0 / 100% 1px no-repeat,
-      var(--sheen) bottom / 100% 1px no-repeat,
-      var(--sheen) bottom 3px left 0 / 100% 1px no-repeat,
-      linear-gradient(90deg, transparent, rgba(0, 0, 0, .5) 15%, rgba(0, 0, 0, .5) 85%, transparent) !important;
-  }
-  #header #main-menu .nav-link:hover { color: var(--ivory) !important; text-shadow: 0 0 14px rgba(233, 223, 203, .55); }
+@media (max-width: 767px) {
+  :root { --frost: blur(6px) saturate(.7); }
+  body > .container:not(#header):not(#footer)::after { display: none; }     /* one fog layer is plenty on a phone */
 }
-
-/* section headings: a sheen underline instead of a flat one */
-#main > h2 {
-  border-bottom: 0 !important;
-  background: linear-gradient(90deg, var(--bone-warm), var(--slate) 60%, transparent) bottom left / 100% 1px no-repeat;
+/* anyone who has asked their device for less motion gets still fog */
+@media (prefers-reduced-motion: reduce) {
+  body > .container:not(#header):not(#footer)::before,
+  body > .container:not(#header):not(#footer)::after,
+  #main > h1 { animation: none !important; }
 }
-
-/* "The Nine Houses" heading */
-#denCards + form:has(table[data-cave-key])::before {
-  border-bottom: 0 !important;
-  background: var(--sheen) bottom / 100% 1px no-repeat;
-  color: var(--bone-warm) !important;
-}
-
-/* scrollbars: a bone gradient thumb */
-::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--bone-warm), var(--ash)) !important; }
