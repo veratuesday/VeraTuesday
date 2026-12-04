@@ -3174,9 +3174,8 @@ table.border-none:has(#lblPackLeaderTitle) .featured-wolf a > img {
 table.border-none:has(#lblPackLeaderTitle) > tbody > tr > th,
 table.border-none:has(#lblPackLeaderTitle) .featured-wolf > a:not(:has(img)) { border-radius: var(--r-sm); }
 
-/* den buttons: no inner bone line */
+/* den buttons */
 #denCards .card {
-  outline: 0 !important;
   border: var(--black-edge) !important;
   border-radius: var(--r) !important;
   box-shadow: var(--lift-sm);
