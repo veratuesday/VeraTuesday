@@ -2662,7 +2662,7 @@ table.border-none:has(#lblPackLeaderTitle) {
   color: var(--accent-hi);
 }
 .bones .house .epithet { margin: 0 0 .6em; font-style: italic; color: var(--bone-dim); }
-.bones .house .who { margin: 0 0 .45em; line-height: 1.35; }
+.bones .house .who { margin: 0 0 .7em; line-height: 1.35; }
 .bones .house .who b { font-family: var(--f-heading); font-weight: 600; font-size: 18px; color: var(--bone); margin-right: 10px; }
 .bones .house .who span {
   font-family: var(--f-display);
@@ -2684,6 +2684,19 @@ table.border-none:has(#lblPackLeaderTitle) {
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .8));
 }
 @media (max-width: 575px) { .bones .house .who img.pix { --pix-h: 36px; } }
+/* titles sit on their own line under the name */
+.bones .house .who span { display: block; margin-top: 1px; }
+.bones .house .who b { margin-right: 0; }
+/* with a portrait: picture on the left, name and title stacked beside it */
+.bones .house .who:has(> img.pix) {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  align-items: center;
+}
+.bones .house .who:has(> img.pix) > img.pix { grid-row: 1 / span 2; margin: 0; }
+.bones .house .who:has(> img.pix) > b { align-self: end; }
+.bones .house .who:has(> img.pix) > span { align-self: start; }
 .bones .house .who.lead b { font-family: var(--f-display); font-weight: 400; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; }
 @media (max-width: 575px) {
   .bones .house { --s: .28; column-gap: 12px; }
