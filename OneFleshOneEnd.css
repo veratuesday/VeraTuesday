@@ -41,6 +41,7 @@
      25. "Bones" box under the den buttons
      26. Rows-and-columns listing  (the "Standard listing" cave display)
      28. Closed caves              (even space around the featured wolves)
+     29. Softer frames          (black edges, shadows, rounded corners)
    ===================================================================== */
 
 
@@ -3162,3 +3163,112 @@ table[data-cave-key] > tbody[style*="none"]:has(> tr > td.subheader)::before { c
    ===================================================================== */
 table[data-cave-key] > tbody[style*="none"] .form-row.row-eq-height > div { margin-bottom: 0 !important; }
 table[data-cave-key] > tbody[style*="none"] > tr > td:has(.row-eq-height) { padding-bottom: 12px !important; }
+
+
+/* =====================================================================
+   29. SOFTER FRAMES
+   Fewer bone-white outlines: panels and pictures get a thin black edge,
+   a soft shadow and the same rounded corners everywhere.
+   --r = corner rounding; --lift = the shadow under panels.
+   ===================================================================== */
+:root {
+  --r: 8px;
+  --r-sm: 6px;
+  --black-edge: 1px solid rgba(0, 0, 0, .85);
+  --lift: 0 10px 26px rgba(0, 0, 0, .55), 0 2px 6px rgba(0, 0, 0, .5);
+  --lift-sm: 0 6px 14px rgba(0, 0, 0, .55);
+  --hover-glow: 0 0 18px rgba(236, 231, 220, .22);
+}
+
+/* caves */
+table.table[data-cave-key] {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border: var(--black-edge) !important;
+  border-radius: var(--r) !important;
+  box-shadow: var(--lift) !important;
+}
+table.table[data-cave-key] th.top { border-radius: var(--r) var(--r) 0 0; }
+table.table[data-cave-key] td.bottom { border-radius: 0 0 var(--r) var(--r); }
+table.table[data-cave-key] > tbody[style*="none"] { border-radius: 0 0 var(--r) var(--r); }
+
+/* featured cards: no bone frame, just a black edge and a shadow */
+.form-row.row-eq-height > div:has(> .card > .card-body > a:first-child > img) > .card > .card-body {
+  border: var(--black-edge) !important;
+  outline: 0 !important;
+  border-radius: var(--r) !important;
+  box-shadow: var(--lift) !important;
+}
+.form-row.row-eq-height > div:has(> .card > .card-body > a:first-child > img) > .card > .card-body:hover {
+  box-shadow: var(--lift), var(--hover-glow) !important;
+}
+/* every wolf card: the outer wrapper's own square border goes, and the
+   card's contents follow its rounded corners */
+.form-row.row-eq-height > div > .card { border: 0 !important; border-radius: var(--r) !important; background: none !important; }
+.form-row.row-eq-height > div > .card > .card-body { border-radius: var(--r) !important; overflow: hidden; }
+/* the round headshots: a dark ring and a shadow instead of the bone ring */
+.form-row.row-eq-height > div.col-md-2 .card-body > a:first-child > img {
+  border: 1px solid rgba(0, 0, 0, .9) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .7) !important;
+}
+
+/* the throne: its panel and both windows */
+table.border-none:has(#lblPackLeaderTitle) > tbody {
+  outline: 0 !important;
+  border: var(--black-edge) !important;
+  border-radius: var(--r) !important;
+  box-shadow: var(--lift) !important;
+}
+table.border-none:has(#lblPackLeaderTitle) > tbody::after {
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: var(--r-sm) !important;
+}
+table.border-none:has(#lblPackLeaderTitle) .card-img-top,
+table.border-none:has(#lblPackLeaderTitle) .featured-wolf a > img {
+  border: var(--black-edge) !important;
+  outline: 0 !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: var(--lift) !important;
+}
+table.border-none:has(#lblPackLeaderTitle) > tbody > tr > th,
+table.border-none:has(#lblPackLeaderTitle) .featured-wolf > a:not(:has(img)) { border-radius: var(--r-sm); }
+
+/* den buttons: no inner bone line */
+#denCards .card {
+  outline: 0 !important;
+  border: var(--black-edge) !important;
+  border-radius: var(--r) !important;
+  box-shadow: var(--lift-sm);
+}
+
+/* side cards: no bone strip along the top */
+#sidebar .card {
+  border: var(--black-edge) !important;
+  border-radius: var(--r) !important;
+  box-shadow: var(--lift) !important;
+}
+
+/* the bones box and its gallery */
+.bones {
+  outline: 0 !important;
+  border: var(--black-edge) !important;
+  border-radius: var(--r) !important;
+  box-shadow: var(--lift);
+}
+.bones .gallery .art img {
+  outline: 0 !important;
+  border: var(--black-edge) !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: var(--lift-sm);
+}
+.bones .gallery .art a:hover img { box-shadow: var(--lift-sm), var(--hover-glow) !important; }
+
+/* notices */
+#main .alert { border-radius: var(--r) !important; box-shadow: var(--lift-sm); }
+
+/* rows-and-columns listing: featured headshots without the bone ring */
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
+  border: 1px solid rgba(0, 0, 0, .9) !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .7) !important;
+}
