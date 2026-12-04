@@ -2618,6 +2618,64 @@ table.border-none:has(#lblPackLeaderTitle) {
     linear-gradient(90deg, transparent, var(--bone-faint)) left center / 34% 1px no-repeat,
     linear-gradient(90deg, var(--bone-faint), transparent) right center / 34% 1px no-repeat;
 }
+/* ---- Dramatis Personae: one entry per House, its skull on the left ----
+   <div class="house house-2"> <h3>…</h3> <p class="epithet">…</p>
+   <p class="who"><b>Name</b> <span>title</span></p> … </div>        */
+.bones .dp-title { margin-bottom: .2em; font-size: 26px; letter-spacing: .2em; }
+.bones .dp-sub { margin: 0 0 1.6em; text-align: center; font-style: italic; color: var(--bone-dim); }
+.bones .house {
+  --s: .36;                                   /* size of the skull */
+  --sig-img: var(--sigil-sheet); --sig-iw: 518; --sig-ih: 800;
+  display: grid;
+  grid-template-columns: calc(112px * var(--s) + 6px) 1fr;
+  column-gap: 20px;
+  margin: 0 0 1.6em;
+}
+.bones .house::before {
+  content: "";
+  grid-row: 1 / span 20;
+  margin-top: 4px;
+  width:  calc(var(--sw) * var(--s) * 1px);
+  height: calc(var(--sh) * var(--s) * 1px);
+  justify-self: center;
+  background: var(--sig-img) no-repeat;
+  background-size: calc(var(--sig-iw) * var(--s) * 1px) calc(var(--sig-ih) * var(--s) * 1px);
+  background-position: calc(var(--sx) * var(--s) * -1px) calc(var(--sy) * var(--s) * -1px);
+}
+.bones .house.house-1 { --sx: 46;  --sy: 39;  --sw: 99;  --sh: 133; }
+.bones .house.house-2 { --sx: 206; --sy: 39;  --sw: 106; --sh: 133; }
+.bones .house.house-3 { --sx: 371; --sy: 38;  --sw: 100; --sh: 133; }
+.bones .house.house-4 { --sx: 39;  --sy: 286; --sw: 112; --sh: 145; }
+.bones .house.house-5 { --sx: 208; --sy: 298; --sw: 102; --sh: 133; }
+.bones .house.house-6 { --sx: 368; --sy: 298; --sw: 108; --sh: 133; }
+.bones .house.house-7 { --sx: 45;  --sy: 547; --sw: 105; --sh: 133; }
+.bones .house.house-8 { --sx: 207; --sy: 547; --sw: 104; --sh: 133; }
+.bones .house.house-9 { --sx: 372; --sy: 547; --sw: 99;  --sh: 104; }
+.bones .house.sun { --sig-img: var(--sigil-sun); --sig-iw: 100; --sig-ih: 100; --sx: 0; --sy: 0; --sw: 100; --sh: 100; }
+.bones .house h3 {
+  margin: 0 0 .15em;
+  text-align: left;
+  font-family: var(--f-heading);
+  font-size: 26px;
+  letter-spacing: .03em;
+  text-transform: none;
+  color: var(--accent-hi);
+}
+.bones .house .epithet { margin: 0 0 .6em; font-style: italic; color: var(--bone-dim); }
+.bones .house .who { margin: 0 0 .45em; line-height: 1.35; }
+.bones .house .who b { font-family: var(--f-heading); font-weight: 600; font-size: 18px; color: var(--bone); margin-right: 10px; }
+.bones .house .who span {
+  font-family: var(--f-display);
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+.bones .house .who.lead b { font-family: var(--f-display); font-weight: 400; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; }
+@media (max-width: 575px) {
+  .bones .house { --s: .28; column-gap: 12px; }
+  .bones .house h3 { font-size: 21px; }
+}
 .bones .sig {
   margin: 1.2em 0 0;
   text-align: right;
