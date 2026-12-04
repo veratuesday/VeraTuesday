@@ -2673,7 +2673,8 @@ table.border-none:has(#lblPackLeaderTitle) {
   /* whatever Wolvden wraps the spoiler content in, it stays open:
      every element between the bones box and the lore box is shown */
   #main .bones .btn-spoiler + *,
-  #main .bones :has(.lore-scroll) {
+  #main .bones :has(.lore-scroll),
+  #main .bones :has(.gallery) {
     display: block !important;
     visibility: visible !important;
     height: auto !important;
@@ -2704,6 +2705,13 @@ table.border-none:has(#lblPackLeaderTitle) {
   }
   #main .bones .btn-spoiler.active::after { content: "\2715  Close"; }   /* label while open */
   .bones .lore-scroll { max-height: 70vh; }
+  /* the second spoiler in the box is the gallery: its own label */
+  #main .bones .btn-spoiler[data-idx="spoiler_2"]::after,
+  #main .bones .btn-spoiler ~ .btn-spoiler::after { content: "\2720  Commissioned Art  \25BE"; }
+  #main .bones .btn-spoiler[data-idx="spoiler_2"].active::after,
+  #main .bones .btn-spoiler ~ .btn-spoiler.active::after { content: "\2715  Close"; }
+  #main .bones .btn-spoiler + * .gallery,
+  #main .bones .gallery { margin-top: 4px; }
 }
 /* lore pieces: an italic opening line, a cross divider, a signature */
 .bones .lede {
