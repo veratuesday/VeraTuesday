@@ -2583,7 +2583,7 @@ table.border-none:has(#lblPackLeaderTitle) {
   line-height: 1.55;
   text-align: left;
   overflow-wrap: break-word;
-  max-height: 2000px;
+  max-height: 2000px;                      /* tallest the box gets on computers; longer lore scrolls inside */
 }
 .bones h1, .bones h2, .bones h3, .bones h4 {
   margin: 0 0 .6em;
@@ -2602,9 +2602,7 @@ table.border-none:has(#lblPackLeaderTitle) {
 .bones img { max-width: 100%; height: auto; }
 
 /* ---- height limit: long lore scrolls inside the box ---- */
-:root { --bones-max: 900px; }              /* tallest the box gets on computers */
-.bones {
-  max-height: var(--bones-max);
+.bones {                                   /* (its max-height is set in the .bones rule above) */
   overflow-y: auto;
   overscroll-behavior: contain;            /* scrolling the box doesn't drag the page */
   scrollbar-width: thin;
