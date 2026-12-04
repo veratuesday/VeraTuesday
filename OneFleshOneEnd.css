@@ -2673,7 +2673,7 @@ table.border-none:has(#lblPackLeaderTitle) {
 }
 /* little pixel portraits before a name: <img class="pix" src="…" alt="…"> */
 .bones .house .who img.pix {
-  height: var(--pix-h, 44px);              /* how big the portraits are */
+  height: var(--pix-h, 56px);              /* how big the portraits are */
   width: auto;
   max-width: none;
   margin: -6px 10px -6px 0;
@@ -2683,7 +2683,7 @@ table.border-none:has(#lblPackLeaderTitle) {
   -ms-interpolation-mode: nearest-neighbor;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .8));
 }
-@media (max-width: 575px) { .bones .house .who img.pix { --pix-h: 36px; } }
+@media (max-width: 575px) { .bones .house .who img.pix { --pix-h: 44px; } }
 /* titles sit on their own line under the name */
 .bones .house .who span { display: block; margin-top: 1px; }
 .bones .house .who b { margin-right: 0; }
