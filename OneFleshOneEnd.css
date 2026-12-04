@@ -2671,6 +2671,19 @@ table.border-none:has(#lblPackLeaderTitle) {
   text-transform: uppercase;
   color: var(--bone-dim);
 }
+/* little pixel portraits before a name: <img class="pix" src="…" alt="…"> */
+.bones .house .who img.pix {
+  height: var(--pix-h, 44px);              /* how big the portraits are */
+  width: auto;
+  max-width: none;
+  margin: -6px 10px -6px 0;
+  vertical-align: middle;
+  image-rendering: pixelated;              /* crisp pixels, no blur */
+  image-rendering: crisp-edges;
+  -ms-interpolation-mode: nearest-neighbor;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .8));
+}
+@media (max-width: 575px) { .bones .house .who img.pix { --pix-h: 36px; } }
 .bones .house .who.lead b { font-family: var(--f-display); font-weight: 400; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; }
 @media (max-width: 575px) {
   .bones .house { --s: .28; column-gap: 12px; }
