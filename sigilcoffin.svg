@@ -1,44 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 94 128">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140">
 <defs>
-<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="94" height="128">
-  <!-- the coffin, solid, with the lid's edge cut as a fine line -->
-  <path d="M31 2 H63 L84 34 L65 126 H29 L10 34 Z" fill="#fff"/>
-  <path d="M34 10 H60 L75 35 L59.5 118 H34.5 L19 35 Z" fill="none" stroke="#000" stroke-width="2.4" stroke-linejoin="round"/>
-  <!-- two chains crossing in an X, each from a shoulder to the opposite foot;
-       the second passes over the first where they meet -->
-  <line x1="9" y1="30" x2="70" y2="116" stroke="#000" stroke-width="11" stroke-linecap="round"/>
-<ellipse cx="9.00" cy="30.00" rx="5.6" ry="3.6" transform="rotate(54.7 9.00 30.00)" fill="none" stroke="#fff" stroke-width="2.6"/>
-<rect x="8.36" y="34.64" width="10" height="3" rx="1.5" transform="rotate(54.7 13.36 36.14)" fill="#fff"/>
-<ellipse cx="17.71" cy="42.29" rx="5.6" ry="3.6" transform="rotate(54.7 17.71 42.29)" fill="none" stroke="#fff" stroke-width="2.6"/>
-<rect x="17.07" y="46.93" width="10" height="3" rx="1.5" transform="rotate(54.7 22.07 48.43)" fill="#fff"/>
-<ellipse cx="26.43" cy="54.57" rx="5.6" ry="3.6" transform="rotate(54.7 26.43 54.57)" fill="none" stroke="#fff" stroke-width="2.6"/>
-<rect x="25.79" y="59.21" width="10" height="3" rx="1.5" transform="rotate(54.7 30.79 60.71)" fill="#fff"/>
-<ellipse cx="35.14" cy="66.86" rx="5.6" ry="3.6" transform="rotate(54.7 35.14 66.86)" fill="none" stroke="#fff" stroke-width="2.6"/>
-<rect x="34.50" y="71.50" width="10" height="3" rx="1.5" transform="rotate(54.7 39.50 73.00)" fill="#fff"/>
-<ellipse cx="43.86" cy="79.14" rx="5.6" ry="3.6" transform="rotate(54.7 43.86 79.14)" fill="none" stroke="#fff" stroke-width="2.6"/>
-<rect x="43.21" y="83.79" width="10" height="3" rx="1.5" transform="rotate(54.7 48.21 85.29)" fill="#fff"/>
-<ellipse cx="52.57" cy="91.43" rx="5.6" ry="3.6" transform="rotate(54.7 52.57 91.43)" fill="none" stroke="#fff" stroke-width="2.6"/>
-<rect x="51.93" y="96.07" width="10" height="3" rx="1.5" transform="rotate(54.7 56.93 97.57)" fill="#fff"/>
-<ellipse cx="61.29" cy="103.71" rx="5.6" ry="3.6" transform="rotate(54.7 61.29 103.71)" fill="none" stroke="#fff" stroke-width="2.6"/>
-<rect x="60.64" y="108.36" width="10" height="3" rx="1.5" transform="rotate(54.7 65.64 109.86)" fill="#fff"/>
-<ellipse cx="70.00" cy="116.00" rx="5.6" ry="3.6" transform="rotate(54.7 70.00 116.00)" fill="none" stroke="#fff" stroke-width="2.6"/>
-  <line x1="85" y1="30" x2="24" y2="116" stroke="#000" stroke-width="11" stroke-linecap="round"/>
-<ellipse cx="85.00" cy="30.00" rx="5.6" ry="3.6" transform="rotate(125.3 85.00 30.00)" fill="none" stroke="#fff" stroke-width="2.6"/>
-<rect x="75.64" y="34.64" width="10" height="3" rx="1.5" transform="rotate(125.3 80.64 36.14)" fill="#fff"/>
-<ellipse cx="76.29" cy="42.29" rx="5.6" ry="3.6" transform="rotate(125.3 76.29 42.29)" fill="none" stroke="#fff" stroke-width="2.6"/>
-<rect x="66.93" y="46.93" width="10" height="3" rx="1.5" transform="rotate(125.3 71.93 48.43)" fill="#fff"/>
-<ellipse cx="67.57" cy="54.57" rx="5.6" ry="3.6" transform="rotate(125.3 67.57 54.57)" fill="none" stroke="#fff" stroke-width="2.6"/>
-<rect x="58.21" y="59.21" width="10" height="3" rx="1.5" transform="rotate(125.3 63.21 60.71)" fill="#fff"/>
-<ellipse cx="58.86" cy="66.86" rx="5.6" ry="3.6" transform="rotate(125.3 58.86 66.86)" fill="none" stroke="#fff" stroke-width="2.6"/>
-<rect x="49.50" y="71.50" width="10" height="3" rx="1.5" transform="rotate(125.3 54.50 73.00)" fill="#fff"/>
-<ellipse cx="50.14" cy="79.14" rx="5.6" ry="3.6" transform="rotate(125.3 50.14 79.14)" fill="none" stroke="#fff" stroke-width="2.6"/>
-<rect x="40.79" y="83.79" width="10" height="3" rx="1.5" transform="rotate(125.3 45.79 85.29)" fill="#fff"/>
-<ellipse cx="41.43" cy="91.43" rx="5.6" ry="3.6" transform="rotate(125.3 41.43 91.43)" fill="none" stroke="#fff" stroke-width="2.6"/>
-<rect x="32.07" y="96.07" width="10" height="3" rx="1.5" transform="rotate(125.3 37.07 97.57)" fill="#fff"/>
-<ellipse cx="32.71" cy="103.71" rx="5.6" ry="3.6" transform="rotate(125.3 32.71 103.71)" fill="none" stroke="#fff" stroke-width="2.6"/>
-<rect x="23.36" y="108.36" width="10" height="3" rx="1.5" transform="rotate(125.3 28.36 109.86)" fill="#fff"/>
-<ellipse cx="24.00" cy="116.00" rx="5.6" ry="3.6" transform="rotate(125.3 24.00 116.00)" fill="none" stroke="#fff" stroke-width="2.6"/>
+<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="140">
+  <!-- the coffin: a bold outline -->
+  <path d="M34 7 L66 7 L89 41 L70 133 L30 133 L11 41 Z" fill="none" stroke="#fff" stroke-width="6.5" stroke-linejoin="miter"/>
+  <!-- the first chain, shoulder to opposite side -->
+  <line x1="15.14" y1="34.88" x2="74.94" y2="109.08" stroke="#000" stroke-width="12" stroke-linecap="round"/>
+  <rect x="14.79" y="37.99" width="12" height="7.8" rx="3.9" transform="rotate(51.1 20.79 41.89)" fill="none" stroke="#fff" stroke-width="2.8"/>
+<rect x="21.65" y="47.81" width="10.4" height="3.2" rx="1.6" transform="rotate(51.1 26.85 49.41)" fill="#fff"/>
+<rect x="26.91" y="53.03" width="12" height="7.8" rx="3.9" transform="rotate(51.1 32.91 56.93)" fill="none" stroke="#fff" stroke-width="2.8"/>
+<rect x="33.78" y="62.86" width="10.4" height="3.2" rx="1.6" transform="rotate(51.1 38.98 64.46)" fill="#fff"/>
+<rect x="39.04" y="68.08" width="12" height="7.8" rx="3.9" transform="rotate(51.1 45.04 71.98)" fill="none" stroke="#fff" stroke-width="2.8"/>
+<rect x="45.90" y="77.90" width="10.4" height="3.2" rx="1.6" transform="rotate(51.1 51.10 79.50)" fill="#fff"/>
+<rect x="51.17" y="83.13" width="12" height="7.8" rx="3.9" transform="rotate(51.1 57.17 87.03)" fill="none" stroke="#fff" stroke-width="2.8"/>
+<rect x="58.03" y="92.95" width="10.4" height="3.2" rx="1.6" transform="rotate(51.1 63.23 94.55)" fill="#fff"/>
+<rect x="63.29" y="98.17" width="12" height="7.8" rx="3.9" transform="rotate(51.1 69.29 102.07)" fill="none" stroke="#fff" stroke-width="2.8"/>
+  <rect x="6.74" y="27.88" width="16.8" height="14" rx="2.2" transform="rotate(51.1 15.14 34.88)" fill="#000"/>
+<rect x="8.34" y="29.48" width="13.6" height="10.8" rx="1.6" transform="rotate(51.1 15.14 34.88)" fill="#fff"/>
+<line x1="15.14" y1="29.48" x2="15.14" y2="40.28" transform="rotate(51.1 15.14 34.88)" stroke="#000" stroke-width="1.4"/>
+<rect x="66.54" y="102.08" width="16.8" height="14" rx="2.2" transform="rotate(51.1 74.94 109.08)" fill="#000"/>
+<rect x="68.14" y="103.68" width="13.6" height="10.8" rx="1.6" transform="rotate(51.1 74.94 109.08)" fill="#fff"/>
+<line x1="74.94" y1="103.68" x2="74.94" y2="114.48" transform="rotate(51.1 74.94 109.08)" stroke="#000" stroke-width="1.4"/>
+  <!-- the second chain, passing over the first -->
+  <line x1="84.86" y1="34.88" x2="24.30" y2="105.40" stroke="#000" stroke-width="12" stroke-linecap="round"/>
+  <rect x="73.00" y="37.81" width="12" height="7.8" rx="3.9" transform="rotate(130.7 79.00 41.71)" fill="none" stroke="#fff" stroke-width="2.8"/>
+<rect x="67.69" y="47.22" width="10.4" height="3.2" rx="1.6" transform="rotate(130.7 72.89 48.82)" fill="#fff"/>
+<rect x="60.79" y="52.02" width="12" height="7.8" rx="3.9" transform="rotate(130.7 66.79 55.92)" fill="none" stroke="#fff" stroke-width="2.8"/>
+<rect x="55.48" y="61.43" width="10.4" height="3.2" rx="1.6" transform="rotate(130.7 60.68 63.03)" fill="#fff"/>
+<rect x="48.58" y="66.24" width="12" height="7.8" rx="3.9" transform="rotate(130.7 54.58 70.14)" fill="none" stroke="#fff" stroke-width="2.8"/>
+<rect x="43.28" y="75.65" width="10.4" height="3.2" rx="1.6" transform="rotate(130.7 48.48 77.25)" fill="#fff"/>
+<rect x="36.37" y="80.46" width="12" height="7.8" rx="3.9" transform="rotate(130.7 42.37 84.36)" fill="none" stroke="#fff" stroke-width="2.8"/>
+<rect x="31.07" y="89.86" width="10.4" height="3.2" rx="1.6" transform="rotate(130.7 36.27 91.46)" fill="#fff"/>
+<rect x="24.16" y="94.67" width="12" height="7.8" rx="3.9" transform="rotate(130.7 30.16 98.57)" fill="none" stroke="#fff" stroke-width="2.8"/>
+  <rect x="76.46" y="27.88" width="16.8" height="14" rx="2.2" transform="rotate(130.7 84.86 34.88)" fill="#000"/>
+<rect x="78.06" y="29.48" width="13.6" height="10.8" rx="1.6" transform="rotate(130.7 84.86 34.88)" fill="#fff"/>
+<line x1="84.86" y1="29.48" x2="84.86" y2="40.28" transform="rotate(130.7 84.86 34.88)" stroke="#000" stroke-width="1.4"/>
+<rect x="15.90" y="98.40" width="16.8" height="14" rx="2.2" transform="rotate(130.7 24.30 105.40)" fill="#000"/>
+<rect x="17.50" y="100.00" width="13.6" height="10.8" rx="1.6" transform="rotate(130.7 24.30 105.40)" fill="#fff"/>
+<line x1="24.30" y1="100.00" x2="24.30" y2="110.80" transform="rotate(130.7 24.30 105.40)" stroke="#000" stroke-width="1.4"/>
 </mask>
 </defs>
-<rect width="94" height="128" fill="#f8f3eb" mask="url(#m)"/>
+<rect width="100" height="140" fill="#f8f3eb" mask="url(#m)"/>
 </svg>

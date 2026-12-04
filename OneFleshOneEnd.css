@@ -939,7 +939,7 @@ table.table[data-cave-key] td.bottom {
 :root {
   --sigil-sheet: url("https://veratuesday.github.io/VeraTuesday/sigilshouses.svg");
   --sigil-sun:   url("https://veratuesday.github.io/VeraTuesday/sigilsdominicus.svg");
-  --sigil-tomb:  url("https://veratuesday.github.io/VeraTuesday/sigilcoffin.svg?v=3");
+  --sigil-tomb:  url("https://veratuesday.github.io/VeraTuesday/sigilcoffin.svg?v=4");
   --sigil-icon:  .27;    /* size of the sigil beside a cave name   */
   --sigil-card:  .72;    /* size of the faint sigil inside each wolf card */
   --sigil-fade:  .11;    /* how visible it is (0 = invisible, 1 = solid)  */
@@ -958,7 +958,7 @@ table.table[data-cave-key="229379"],
 table.table[data-cave-key="219674"] {
   --sig-img: var(--sigil-sheet); --sig-iw: 518; --sig-ih: 800;
 }
-table.table[data-cave-key="222782"] { --sig-img: var(--sigil-tomb);  --sig-iw: 94;  --sig-ih: 128; --sx: 0;   --sy: 0;   --sw: 94;  --sh: 128; }  /* The Locked Tomb: the coffin bound by crossed chains */
+table.table[data-cave-key="222782"] { --sig-img: var(--sigil-tomb);  --sig-iw: 100; --sig-ih: 140; --sx: 0;   --sy: 0;   --sw: 100; --sh: 140; }  /* The Locked Tomb: the coffin bound by crossed chains */
 table.table[data-cave-key="216924"] { --sx: 46; --sy: 39; --sw: 99; --sh: 133; }  /* The First House: I */
 table.table[data-cave-key="223784"] { --sx: 206; --sy: 39; --sw: 106; --sh: 133; }  /* House of the Second: II */
 table.table[data-cave-key="215556"] { --sx: 371; --sy: 38; --sw: 100; --sh: 133; }  /* House of the Third: III */
@@ -2863,8 +2863,8 @@ table.table[data-cave-key] th.top .floatright { transform: translateY(calc(-50% 
 
 /* The Locked Tomb: the chained coffin is a touch taller than the skulls and
    sits dead centre, since it has no jaw to make room for */
-table.table[data-cave-key="222782"] { --skull-btn: .34; }
-@media (max-width: 767px) { table.table[data-cave-key="222782"] { --skull-btn: .3; } }
+table.table[data-cave-key="222782"] { --skull-btn: .31; }
+@media (max-width: 767px) { table.table[data-cave-key="222782"] { --skull-btn: .27; } }
 table.table[data-cave-key="222782"] th.top .floatright { transform: translateY(-50%) !important; left: 6px !important; }
 table.table[data-cave-key="222782"] .collapseCave { display: block !important; }
 
