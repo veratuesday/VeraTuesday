@@ -1991,11 +1991,22 @@ body:has(#fra_chatContainer)::after { display: none !important; }
   & .s-chat-message_content a { color: var(--accent-hi) !important; text-decoration: underline 1px rgba(236, 231, 220, .35); text-underline-offset: 2px; }
   & .s-chat-message_content img { vertical-align: -3px; }
   & .s-chat-message_timestamp {
+    /* its own line under the message, so it never slides under the text */
+    display: block !important;
+    position: static !important;
+    float: none !important;
+    clear: both;
+    margin: 3px 0 0 !important;
+    transform: none !important;
+    line-height: 1.2 !important;
+    height: auto !important;
     font-family: var(--f-text);
     font-style: italic;
     font-size: 12.5px;
     color: #8a857c !important;
   }
+  /* the message text may grow as tall as it needs */
+  & .s-chat-message_content { height: auto !important; max-height: none !important; margin-bottom: 0 !important; }
   & .s-chat-message_menu { opacity: .55; filter: grayscale(1); color: var(--bone-dim) !important; }
   & .s-chat-message_menu:hover { opacity: 1; }
 
