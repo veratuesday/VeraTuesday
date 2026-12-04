@@ -1,6 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=EB+Garamond:wght@400;500&display=swap");
 
-/* custom title font (WOFF2 first, the original TTF as a fallback) */
+/* custom title font */
 @font-face {
   font-family: "We Do Bones";
   src: url("https://veratuesday.github.io/VeraTuesday/WeDoBones_Extended.woff2") format("woff2"),
@@ -8,50 +8,60 @@
   font-display: swap;
 }
 
-/* =====================================================================
+/* ==========================================================================
    ONE FLESH, ONE END
-   A monochrome bone-and-necromancy theme for THE EMPEROR's den.
+   Den theme for THE EMPEROR's pack.
 
-   Sections
-     1.  Palette & fonts        (change colours here)
-     2.  Page & background
-     3.  Top of the page        (logo, menu frieze, status, breadcrumb)
-     4.  Title & notices
-     5.  Wide layout + sidebar row (computers only)
-     6.  Sidebar cards
-     7.  The throne (pack leader)
-     8.  Den buttons
-     9.  Caves
-     9b. House sigils           (cave name + inside wolf cards)
-     10. Wolf cards
-     11. Featured wolves          (ID LISTS live here)
-     12. Collapsed caves keep their featured wolves
-     13. Pups section
-     14. Custom featured images   (one block per wolf)
-     15. Grove services, den options, footer
-     16. Two-column den         (wide computer screens)
-     17. Throne: picture on top, pack details underneath
-     18. Cave titles & den buttons in the title font
-     19. Compact wolf cards
-     20. Cave title art
-     21. Skull expand / collapse buttons
-     22. Featured wolf titles
-     23. Featured wolf order
-     24. Throne: two offset windows
-     25. "Bones" box under the den buttons
-     26. Rows-and-columns listing  (the "Standard listing" cave display)
-     28. Closed caves              (even space around the featured wolves)
-     29. Softer frames          (black edges, shadows, rounded corners)
-   ===================================================================== */
+    1. Palette & fonts
+    2. Page & background
+    3. Header
+    4. Title & notices
+    5. Layout & side card row
+    6. Side cards
+    7. Throne
+    8. Den buttons
+    9. Caves
+   10. House sigils
+   11. Wolf cards
+   12. Featured wolves (ID lists 1-2)
+   13. Closed caves (ID list 3)
+   14. Pups
+   15. Featured images
+   16. Grove, den options & footer
+   17. Two-column layout
+   18. Throne: layout
+   19. Cave & button titles
+   20. Compact wolf cards
+   21. Caves: title art
+   22. Den buttons: phones
+   23. Caves: long names
+   24. Chat box
+   25. Side cards: Report a Bug
+   26. Caves: skull buttons
+   27. Den options divider: rapier
+   28. Featured cards: name fade (ID lists 4-5)
+   29. Featured titles
+   30. Featured order
+   31. Caves: title alignment
+   32. Den options divider: swords
+   33. Throne: windows
+   34. Bones box: lore & gallery
+   35. Caves: transparent art
+   36. Caves: visitors & The Locked Tomb
+   37. Menu: phones
+   38. Listing view (ID list 6)
+   39. Closed caves: spacing
+   40. Softer frames
+   ========================================================================== */
 
 
-/* =====================================================================
-   1. PALETTE & FONTS
-   ===================================================================== */
+/* ==========================================================================
+   1. Palette & fonts
+   ========================================================================== */
 :root {
-  --feat-card-h: 200px;     /* height of featured wolf cards in the caves (phones: 150px) */
+  --feat-card-h: 200px;     /* featured card height (phones: 150px) */
 
-  /* monochrome: black and charcoal panels, accents in shades of bone */
+  /* monochrome: black panels, bone accents */
   --bone:        #ece7dc;   /* main text, outlines */
   --bone-dim:    #a8a399;   /* labels, quieter text */
   --bone-faint:  rgba(236, 231, 220, .16);  /* hairlines */
@@ -70,17 +80,15 @@
 }
 
 
-/* =====================================================================
-   2. PAGE & BACKGROUND
-   The arches, drained of colour, sunk deep in soft shadow,
-   held still behind the page under a heavy vignette.
-   ===================================================================== */
+/* ==========================================================================
+   2. Page & background
+   ========================================================================== */
 :root {
   --bg-image:  url("https://veratuesday.github.io/VeraTuesday/arches.jpg");
   --bg-bright:   .2;   /* brightness of the picture (1 = original, lower = darker) */
-  --bg-contrast: 1.1;  /* contrast (1 = original, higher = harsher lights/darks)   */
-  --bg-blur:     3px;  /* softness (0px = sharp)                                    */
-  --bg-veil:     .6;   /* extra black laid over it (0 = none, 1 = solid black)      */
+  --bg-contrast: 1.1;  /* contrast (1 = original, higher = harsher lights/darks) */
+  --bg-blur:     3px;  /* softness (0px = sharp) */
+  --bg-veil:     .6;   /* black veil (0 = none, 1 = solid) */
 }
 body {
   background: var(--ink) !important;
@@ -117,19 +125,16 @@ body::after {
 ::selection { background: var(--accent); color: var(--ink); }
 
 
-/* =====================================================================
-   3. TOP OF THE PAGE: LOGO, MENU, STATUS LINE, BREADCRUMB, TABS
-   The Wolvden logo stays as it is, centred on its own line. The menu
-   is a full-width frieze of large engraved names between double
-   rules. Everything sits on transparent bars over the arches.
-   ===================================================================== */
+/* ==========================================================================
+   3. Header
+   ========================================================================== */
 #header,
 #header .navbar-main,
 #header .navbar-status,
 #header .breadcrumb-nav,
 #header .breadcrumb { background: transparent !important; border: 0 !important; box-shadow: none !important; }
 
-/* a black fade at the very top so the header reads over the picture */
+/* dark fade behind the header */
 #header { position: relative; }
 #header::before {
   content: "";
@@ -140,7 +145,7 @@ body::after {
   pointer-events: none;
 }
 
-/* ---- logo + menu ---- */
+/* logo + menu */
 #header .navbar-main .nav-link {
   font-family: var(--f-display);
   color: var(--bone-dim) !important;
@@ -152,8 +157,7 @@ body::after {
 #header .navbar-toggler { border: 1px solid var(--bone-dim) !important; border-radius: 0 !important; }
 
 @media (min-width: 992px) {
-  /* Wolvden pins the logo and the status line in fixed spots; release
-     them so everything stacks: logo, menu frieze, status line, breadcrumb */
+  /* unpin the logo and status line so everything stacks */
   #header,
   #header .navbar-main,
   #header .navbar-status,
@@ -238,7 +242,7 @@ body::after {
   #header #main-menu .nav-link:hover::after { transform: scaleX(1); }
 }
 
-/* ---- status line: welcome on the left, purse and post on the right ---- */
+/* status line */
 #header .navbar-status {
   padding: 10px 6px 4px !important;
   font-family: var(--f-text);
@@ -268,7 +272,7 @@ body::after {
 #header .dropdown-item { color: var(--bone) !important; font-family: var(--f-text); font-size: 16px; }
 #header .dropdown-item:hover { background: var(--panel-2) !important; }
 
-/* ---- breadcrumb: a quiet centred line ---- */
+/* breadcrumb: a quiet centred line */
 #header .breadcrumb {
   justify-content: center;
   flex: 0 0 100%;
@@ -309,9 +313,9 @@ body::after {
 #main .nav-tabs .nav-link .fas { color: var(--accent-hi); }
 
 
-/* =====================================================================
-   4. TITLE & NOTICES
-   ===================================================================== */
+/* ==========================================================================
+   4. Title & notices
+   ========================================================================== */
 #main > h1 {
   margin: 22px 0 10px;
   text-align: center;
@@ -332,7 +336,7 @@ body::after {
 @media (max-width: 575px) {
   #main > h1 { font-size: clamp(22px, 7.6vw, 34px); letter-spacing: .06em; }
 }
-/* ornament under the title:  ——— ✠ ——— */
+/* ornament under the title: ——— ✠ ——— */
 #main > h1::after {
   content: "\2720";
   display: block;
@@ -361,10 +365,9 @@ body::after {
 #main .alert-danger .fas { color: var(--accent-hi); }
 
 
-/* =====================================================================
-   5. WIDE LAYOUT + SIDEBAR ROW (computers only, 992px and wider)
-   Phones keep Wolvden's normal layout (sidebar at the bottom).
-   ===================================================================== */
+/* ==========================================================================
+   5. Layout & side card row
+   ========================================================================== */
 @media (min-width: 992px) {
   body > .container { max-width: min(1700px, 94vw) !important; }
   body > .container > .row { flex-direction: column; }
@@ -373,10 +376,7 @@ body::after {
   #main    { order: 2 !important; }
   #header .breadcrumb { flex: 0 0 100%; max-width: 100%; }
 
-  /* one row: Melvin | (quests) | wolf | stats | bookmarks | chat | event+activity
-     The row is cut into equal thin slices and each card takes a number of
-     slices (--span), so it lays out the same whether or not the Melvin or
-     Current Quests cards are showing. */
+  /* one row of cards; each card spans --span slices */
   #sidebar {
     display: grid;
     grid-auto-flow: column;
@@ -417,11 +417,11 @@ body::after {
   #fraSidebarChat { flex: 1; min-height: 0; }
   #fraSidebarChat iframe { display: block; width: 100%; height: 100% !important; border: 0; }
 
-  /* Report a Bug: red text link in the corner of the Activity card */
+  /* Report a Bug: red link in the Activity card */
   #sidebar { position: relative; }
   #sidebar > .no-gutters > form {
     position: absolute; z-index: 2;
-    right: 29px; bottom: 10px;          /* bottom corner of the Activity card (15px is the sidebar padding) */
+    right: 29px; bottom: 10px;          /* bottom corner of the Activity card */
     margin: 0 !important;
   }
   #sidebar > .no-gutters > form .btn {
@@ -434,10 +434,7 @@ body::after {
 
   #sidebar #card-user .w-50 img[width="100"] { width: 70px; height: 70px; }
 
-  /* ---- drop-down: the cards stay folded away until the tab is clicked.
-     The tab is two links in the Den Page HTML:
-       <a href="#sidebar">Open</a> <a href="#close">Close</a>
-     (their text doesn't matter; the CSS writes the label) ---- */
+  /* Ledger tab: <a href="#sidebar">Open</a> <a href="#close">Close</a> in the Den HTML */
   #sidebar:not(:target) { display: none !important; }
   #sidebar:target { animation: ledger-drop .4s ease; }
   #sidebar { scroll-margin-top: 100vh; }   /* opening doesn't jump the page down */
@@ -479,9 +476,9 @@ body::after {
 }
 
 
-/* =====================================================================
-   6. SIDEBAR CARDS
-   ===================================================================== */
+/* ==========================================================================
+   6. Side cards
+   ========================================================================== */
 #sidebar .card {
   background: var(--panel) !important;
   border: 1px solid var(--edge) !important;
@@ -507,7 +504,7 @@ body::after {
 #sidebar .card small, #sidebar .small { color: var(--bone-dim); font-size: 14px; }
 #sidebar .bookmarks li { line-height: 1.55; }
 
-/* scroll bars inside the cards: thin bone line, no white track */
+/* card scrollbars */
 #sidebar .card,
 #sidebar .card * { scrollbar-width: thin; scrollbar-color: var(--bone-dim) transparent; }
 #sidebar ::-webkit-scrollbar { width: 6px; height: 6px; background: transparent; }
@@ -531,7 +528,7 @@ body::after {
   content: "Ledger of Tasks";
   font-size: 13px;
 }
-/* Melvin's mouse becomes the Dominicus sun */
+/* Ledger icon: the sun */
 #sidebar a[href="/melvin"] img,
 img[src$="melvinmouse.png"] {
   content: url("https://veratuesday.github.io/VeraTuesday/sigilsdominicus.svg");
@@ -542,20 +539,17 @@ img[src$="melvinmouse.png"] {
 }
 
 
-/* =====================================================================
-   7. THE THRONE  (pack leader + Cavalier Primary + pack details)
-   Name and title centred on top; THE EMPEROR framed in the middle with
-   the Cavalier Primary inset; pack details flank him, three a side.
-   On phones the details drop below the picture in two columns.
-   ===================================================================== */
+/* ==========================================================================
+   7. Throne
+   ========================================================================== */
 table.border-none:has(#lblPackLeaderTitle) {
   --lead-img: url("https://wolf.wolvden.com/f/42/bb/aa/42bbaa403788a9f7d701173fdd706d0771cb08f3.15782209.1796136565.png");
   --feat-img: url("https://wolf.wolvden.com/f/4e/62/29/4e6229dbd6b2ac250720641654453089c136d824.16908478.1796136616.png");
 
-  /* height of the framed picture: grows with the screen, 300px - 440px */
+  /* picture height */
   --throne-h: clamp(300px, 21vw, 440px);
 
-  /* Cavalier inset: width and the image's shape (width / height) */
+  /* Cavalier inset: width and shape */
   --feat-w: 170px;
   --feat-ratio: 1.333;
   --feat-h: calc(var(--feat-w) / var(--feat-ratio));
@@ -565,7 +559,7 @@ table.border-none:has(#lblPackLeaderTitle) {
   margin-top: 1.2rem !important;
   background: none !important;
 
-  /* ---- layout ---- */
+  /* layout */
   & > tbody {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2.8fr) minmax(0, 1fr);
@@ -592,7 +586,7 @@ table.border-none:has(#lblPackLeaderTitle) {
   & .featured-wolf form,
   & .floatright { display: none !important; }
 
-  /* ---- heading: title and name ---- */
+  /* heading: title and name */
   & > tbody > tr > th {
     grid-area: 1 / 1 / 2 / 4;
     padding: 16px 0 14px !important;
@@ -615,7 +609,7 @@ table.border-none:has(#lblPackLeaderTitle) {
   }
   & > tbody > tr > th > a { display: inline-block; }
 
-  /* ---- THE EMPEROR, framed in the middle (mirrored) ---- */
+  /* THE EMPEROR, framed in the middle (mirrored) */
   & .card-img-top {
     grid-area: 2 / 2 / 5 / 3; z-index: 1;
     width: 100%; height: var(--throne-h);
@@ -640,7 +634,7 @@ table.border-none:has(#lblPackLeaderTitle) {
   }
   & .card-body img { filter: grayscale(1) sepia(.3) brightness(1.15); }
 
-  /* ---- Cavalier Primary: outlined inset, bottom right of the picture ---- */
+  /* Cavalier inset */
   & .featured-wolf a:has(> img) {
     grid-area: 2 / 2 / 5 / 3; z-index: 3; align-self: end; justify-self: end;
     margin: 0 20px var(--feat-gap) 0;
@@ -680,7 +674,7 @@ table.border-none:has(#lblPackLeaderTitle) {
     content: ""; order: -1; flex: 1; height: 1px; background: var(--bone);
   }
 
-  /* ---- pack details flank the throne: 3 left, 3 right ---- */
+  /* pack details flank the throne: 3 left, 3 right */
   & table.striped tr {
     display: flex; flex-direction: column; justify-content: center;
     min-width: 0;
@@ -704,7 +698,7 @@ table.border-none:has(#lblPackLeaderTitle) {
   & table.striped a { color: var(--bone) !important; }
   & table.striped .text-success { color: var(--accent-hi) !important; }
 
-  /* ---- phones: picture full width, details in two columns below ---- */
+  /* phones */
   @media (max-width: 767px) {
     --throne-h: 250px;
     --feat-w: 110px;
@@ -738,17 +732,15 @@ table.border-none:has(#lblPackLeaderTitle) {
 }
 
 
-/* =====================================================================
-   8. DEN BUTTONS  (Pack Dynasty, Overview, Breeding, ...)
-   Engraved tablets with Roman numerals. Visitors only see the first
-   three; the others appear just for you.
-   ===================================================================== */
+/* ==========================================================================
+   8. Den buttons
+   ========================================================================== */
 #denCards {
   counter-reset: denbtn;
   row-gap: 10px;
   margin: 26px 0 34px;
 
-  /* force all six to show: one row on computers, two rows of three on phones */
+  /* all six buttons: one row on computers, two rows on phones */
   display: flex !important;
   flex-wrap: wrap !important;
   height: auto !important;
@@ -813,9 +805,9 @@ table.border-none:has(#lblPackLeaderTitle) {
 }
 
 
-/* =====================================================================
-   9. CAVES
-   ===================================================================== */
+/* ==========================================================================
+   9. Caves
+   ========================================================================== */
 table.table[data-cave-key] {
   margin-bottom: 26px;
   background: var(--char) !important;
@@ -930,24 +922,19 @@ table.table[data-cave-key] td.bottom {
 .form-row.row-eq-height { justify-content: center; }
 
 
-/* =====================================================================
-   9b. HOUSE SIGILS
-   Each cave shows its House's sigil beside its name, and every wolf
-   card carries it faintly in its background (it changes on its own
-   when a wolf moves to another cave). The sigils come from sigilshouses.svg
-   (one sheet holding all nine); each cave picks its skull by position.
-   The Locked Tomb uses the chained coffin (sigilcoffin.svg).
-   ===================================================================== */
+/* ==========================================================================
+   10. House sigils
+   ========================================================================== */
 :root {
   --sigil-sheet: url("https://veratuesday.github.io/VeraTuesday/sigilshouses.svg");
   --sigil-sun:   url("https://veratuesday.github.io/VeraTuesday/sigilsdominicus.svg");
   --sigil-tomb:  url("https://veratuesday.github.io/VeraTuesday/sigilcoffin.svg?v=4");
-  --sigil-icon:  .27;    /* size of the sigil beside a cave name   */
+  --sigil-icon:  .27;    /* size of the sigil beside a cave name */
   --sigil-card:  .72;    /* size of the faint sigil inside each wolf card */
-  --sigil-fade:  .11;    /* how visible it is (0 = invisible, 1 = solid)  */
+  --sigil-fade:  .11;    /* how visible it is (0 = invisible, 1 = solid) */
 }
 
-/* which sigil each cave uses: its position (x, y) and size (w, h) on the sheet */
+/* sigil positions on the sheet (x, y, w, h) */
 table.table[data-cave-key="222782"],
 table.table[data-cave-key="216924"],
 table.table[data-cave-key="223784"],
@@ -995,7 +982,7 @@ table.table[data-cave-key="219674"] th.top a.h4::before {
   filter: none;
 }
 
-/* faint sigil inside every wolf card (follows the wolf's current cave) */
+/* faint sigil inside each wolf card */
 table.table[data-cave-key] .row-eq-height > div .card-body { position: relative; }
 table.table[data-cave-key] .row-eq-height > div .card-body > * { position: relative; z-index: 1; }
 table.table[data-cave-key="222782"] .row-eq-height > div .card-body::after,
@@ -1024,9 +1011,9 @@ table.table[data-cave-key="219674"] .row-eq-height > div .card-body::after {
 }
 
 
-/* =====================================================================
-   10. WOLF CARDS
-   ===================================================================== */
+/* ==========================================================================
+   11. Wolf cards
+   ========================================================================== */
 .form-row.row-eq-height > div > .card {
   background: none !important;
 }
@@ -1085,10 +1072,10 @@ table.table[data-cave-key="219674"] .row-eq-height > div .card-body::after {
   border-radius: 0 !important;
 }
 #main .progress-bar { height: 5px !important; border-radius: 0 !important; }
-.bg-warning.progress-bar { background: #e2dbcb !important; }   /* energy   - bone */
-.bg-primary.progress-bar { background: #9c9c9c !important; }   /* mood     - grey */
-.bg-danger.progress-bar  { background: #6e6960 !important; }   /* hunger   - dark bone */
-.bg-info.progress-bar    { background: #bdb6a6 !important; }   /* hp       - aged bone */
+.bg-warning.progress-bar { background: #e2dbcb !important; }   /* energy - bone */
+.bg-primary.progress-bar { background: #9c9c9c !important; }   /* mood - grey */
+.bg-danger.progress-bar  { background: #6e6960 !important; }   /* hunger - dark bone */
+.bg-info.progress-bar    { background: #bdb6a6 !important; }   /* hp - aged bone */
 .bg-success.progress-bar { background: var(--bone) !important; } /* survival - bone */
 
 /* status icons in faded sepia */
@@ -1098,34 +1085,29 @@ table.table[data-cave-key="219674"] .row-eq-height > div .card-body::after {
 }
 
 
-/* =====================================================================
-   11. FEATURED WOLVES
-   Each featured wolf appears in SIX identical ID lists (ID LIST #1-#3,
-   two near the end of the file, and ID LIST #6 in section 26) and has one image block in
-   section 14, plus (optionally) a title line in section 22. Only its
-   background-position and title differ from the others.
+/* ==========================================================================
+   12. Featured wolves (ID lists 1-2)
+   ========================================================================== */
+/* featured wolves (keep all six ID lists in sync)
+   17938546 = Kiriona Gaia
+   17835026 = Saint of Devotion
+   17805612 = Lt. Dyas
+   17805818 = Cpt. Deuteros
+   18881104 = Coronabeth Tridentarius
+   18689422 = Ianthe Tridentarius
+   18868155 = Naberius Tern
+   17879620 = Camilla Hect
+   18868352 = Palamedes Sextus
+   18531674 = Isaac Tettares
+   18718497 = Jeannemary Chatur
+   18917246 = Abigail Pent
+   18905451 = Dulcinea Septimus
+   18917984 = Magnus Quinn
+   18868247 = Protesilaus Abdoma
+   18868061 = Colum Asht
+   18869935 = Silas Octakiseron */
 
-   Current:
-     17938546 = Kiriona Gaia
-     17835026 = Saint of Devotion
-     17805612 = Lt. Dyas
-     17805818 = Cpt. Deuteros
-     18881104 = Coronabeth Tridentarius
-     18689422 = Ianthe Tridentarius
-     18868155 = Naberius Tern
-     17879620 = Camilla Hect
-     18868352 = Palamedes Sextus
-     18531674 = Isaac Tettares
-     18718497 = Jeannemary Chatur
-     18917246 = Abigail Pent
-     18905451 = Dulcinea Septimus
-     18917984 = Magnus Quinn
-     18868247 = Protesilaus Abdoma
-     18868061 = Colum Asht
-     18869935 = Silas Octakiseron
-   ===================================================================== */
-
-/* ----- ID LIST #1: featured wolves get the first row to themselves ----- */
+/* ID LIST #1: featured wolves get the first row */
 .form-row.row-eq-height:has(
   a[href="/wolf/17938546"] > img,
   a[href="/wolf/17835026"] > img,
@@ -1151,7 +1133,7 @@ table.table[data-cave-key="219674"] .row-eq-height > div .card-body::after {
   height: 0;
 }
 
-/* ----- ID LIST #2: the featured cards ----- */
+/* ID LIST #2: the featured cards */
 .form-row.row-eq-height > div:has(
   a[href="/wolf/17938546"] > img,
   a[href="/wolf/17835026"] > img,
@@ -1197,7 +1179,7 @@ table.table[data-cave-key="219674"] .row-eq-height > div .card-body::after {
   & .card-body > a:first-child > img {
     display: block;
     width: 100%;
-    /* height follows the card's width (16:10), between 160px and 380px */
+    /* 16:10, 160px - 380px */
     height: auto;
     aspect-ratio: 16 / 10;
     min-height: 160px;
@@ -1210,7 +1192,7 @@ table.table[data-cave-key="219674"] .row-eq-height > div .card-body::after {
     transition: transform .6s ease;
   }
   & .card-body:hover > a:first-child > img { transform: scale(1.04); }
-  /* keep the full artwork (not the round headshot used on regular cards) */
+  /* full artwork, not the round headshot */
   & .card-body > a:first-child > img {
     width: 100% !important;
     /* one fixed height for every featured card, in every cave */
@@ -1242,11 +1224,11 @@ table.table[data-cave-key="219674"] .row-eq-height > div .card-body::after {
 }
 
 
-/* =====================================================================
-   12. COLLAPSED CAVES KEEP THEIR FEATURED WOLVES
-   ===================================================================== */
+/* ==========================================================================
+   13. Closed caves (ID list 3)
+   ========================================================================== */
 
-/* ----- ID LIST #3: collapsed caves that have featured wolves ----- */
+/* ID LIST #3: collapsed caves with featured wolves */
 table[data-cave-key] > tbody[style*="none"]:has(
   a[href="/wolf/17938546"] > img,
   a[href="/wolf/17835026"] > img,
@@ -1267,20 +1249,18 @@ table[data-cave-key] > tbody[style*="none"]:has(
   a[href="/wolf/18869935"] > img
 ) {
   display: table-row-group !important;
-  /* rows-and-columns listing: same grid as an open cave (section 26) */
+  /* listing view: same grid as an open cave */
   &:has(> tr > td.subheader) { display: grid !important; }
 }
-/* hide the rest of a collapsed cave (featured cards override this) */
+/* hide the rest of a collapsed cave */
 :where(table[data-cave-key] > tbody[style*="none"]) .row-eq-height > div { display: none; }
 table[data-cave-key] > tbody[style*="none"] > tr:has(> td.bottom) { display: none; }
 table[data-cave-key] > tbody[style*="none"] .row-eq-height::after { display: none; }
 
 
-/* =====================================================================
-   13. PUPS SECTION
-   Any wolf with a "Survival Chance" bar is a pup: pups move to the end
-   of their cave under their own heading. No upkeep needed.
-   ===================================================================== */
+/* ==========================================================================
+   14. Pups
+   ========================================================================== */
 .form-row.row-eq-height > div:has([data-original-title^="Survival Chance"]) { order: 2; }
 .form-row.row-eq-height:has([data-original-title^="Survival Chance"])::after {
   content: "\2720  Pups  \2720";
@@ -1298,11 +1278,9 @@ table[data-cave-key] > tbody[style*="none"] .row-eq-height::after { display: non
 }
 
 
-/* =====================================================================
-   14. CUSTOM FEATURED IMAGES
-   One block per wolf. "center 30%": lower % shows more of the top of
-   the picture, higher % more of the bottom.
-   ===================================================================== */
+/* ==========================================================================
+   15. Featured images
+   ========================================================================== */
 .form-row.row-eq-height > div:has(a[href="/wolf/17938546"] > img) .card-body > a:first-child > img {
   object-position: -99999px 0; background-position: center 30%;
   background-image: url("https://wolf.wolvden.com/f/d0/f0/bb/d0f0bbc5e3daa486d4c20aa61ffc3a5fbb94ea81.17938546.1796072431.png");
@@ -1373,9 +1351,9 @@ table[data-cave-key] > tbody[style*="none"] .row-eq-height::after { display: non
 }
 
 
-/* =====================================================================
-   15. GROVE SERVICES, DEN OPTIONS, FOOTER
-   ===================================================================== */
+/* ==========================================================================
+   16. Grove, den options & footer
+   ========================================================================== */
 #groveServices .card {
   background: var(--char) !important;
   border: 1px solid var(--edge) !important;
@@ -1474,13 +1452,9 @@ table[data-cave-key] > tbody[style*="none"] .row-eq-height::after { display: non
 #footer a:hover { color: var(--bone) !important; }
 
 
-/* =====================================================================
-   16. TWO-COLUMN DEN (wide computer screens only, 1200px and up)
-   Left:  den title, tabs, notices, the throne and the den buttons.
-   Right: the caves, grove services and den options.
-   The sidebar row stays across the top; phones and smaller screens
-   keep a single column.
-   ===================================================================== */
+/* ==========================================================================
+   17. Two-column layout
+   ========================================================================== */
 @media (min-width: 1200px) {
   #main {
     column-count: 2;
@@ -1489,19 +1463,19 @@ table[data-cave-key] > tbody[style*="none"] .row-eq-height::after { display: non
   }
   #main > * { break-inside: avoid; }
 
-  /* everything after the den buttons starts the right-hand column */
+  /* right column starts after the den buttons */
   #denCards + * { break-before: column; }
 
   /* left column: den buttons three to a row */
   #denCards > div { flex: 0 0 33.333% !important; max-width: 33.333% !important; }
 
-  /* right column: regular wolf cards four to a row (featured wolves keep their own row) */
+  /* regular cards four to a row */
   .form-row.row-eq-height > div.col-md-2 { flex: 0 0 25%; max-width: 25%; }
 
-  /* the cave tables start flush with the top of the right column */
+  /* caves flush with the top of the column */
   #denCards + form > table.table[data-cave-key] { margin-top: 0; }
 
-  /* left column is narrower: scale the title and the throne to fit */
+  /* narrower left column: smaller title and throne */
   #main > h1 { font-size: clamp(36px, 3.4vw, 66px); letter-spacing: .1em; }
   table.border-none:has(#lblPackLeaderTitle) {
     --throne-h: clamp(290px, 20vw, 420px);
@@ -1520,18 +1494,16 @@ table[data-cave-key] > tbody[style*="none"] .row-eq-height::after { display: non
   }
 }
 
-/* the ledger tab links are only for computers; phones always show the cards */
+/* Ledger tab: computers only */
 @media (max-width: 991px) {
   #fraDenHTML a[href="#sidebar"],
   #fraDenHTML a[href="#close"] { display: none !important; }
 }
 
 
-/* =====================================================================
-   17. THRONE: PICTURE ON TOP, PACK DETAILS UNDERNEATH (tablets and up)
-   THE EMPEROR spans the whole section with the Cavalier inset; the six
-   pack details sit below in a 3 x 2 register.
-   ===================================================================== */
+/* ==========================================================================
+   18. Throne: layout
+   ========================================================================== */
 @media (min-width: 768px) {
   table.border-none:has(#lblPackLeaderTitle) {
     --throne-h: clamp(340px, 27vw, 560px);
@@ -1543,7 +1515,7 @@ table[data-cave-key] > tbody[style*="none"] .row-eq-height::after { display: non
       grid-template-rows: auto auto auto auto;
       padding: 0 16px 18px !important;
     }
-    /* the picture and everything laid over it span all three columns */
+    /* picture spans all three columns */
     & .card-img-top,
     & > tbody::after,
     & .featured-wolf a:has(> img),
@@ -1584,7 +1556,7 @@ table[data-cave-key] > tbody[style*="none"] .row-eq-height::after { display: non
   }
 }
 
-/* ---- small details ---- */
+/* small details */
 /* the Cavalier's name centred under its frame */
 table.border-none:has(#lblPackLeaderTitle) .featured-wolf > a:not(:has(img)) {
   width: var(--feat-w);
@@ -1592,7 +1564,7 @@ table.border-none:has(#lblPackLeaderTitle) .featured-wolf > a:not(:has(img)) {
   justify-content: center;          /* longer names spill evenly to both sides */
   text-align: center;
 }
-/* smaller online dot by the player name, and smaller bullets in the Ledger of Tasks */
+/* smaller online dot and Ledger bullets */
 table.border-none:has(#lblPackLeaderTitle) .text-success .fa-circle,
 table.border-none:has(#lblPackLeaderTitle) .text-success i {
   font-size: 7px !important;
@@ -1608,11 +1580,9 @@ table.border-none:has(#lblPackLeaderTitle) .text-success i {
 }
 
 
-/* =====================================================================
-   18. CAVE TITLES & DEN BUTTONS IN THE TITLE FONT
-   Cave names centred between two House sigils; Expand / Collapse
-   reduced to an arrow.
-   ===================================================================== */
+/* ==========================================================================
+   19. Cave & button titles
+   ========================================================================== */
 /* den buttons */
 #denCards .card-header b {
   font-family: var(--f-heading) !important;
@@ -1684,10 +1654,9 @@ table.table[data-cave-key] .collapseCave:hover::after { color: var(--ink); }
 }
 
 
-/* =====================================================================
-   19. COMPACT WOLF CARDS (regular, non-featured wolves)
-   Narrower cards so more fit on a row, with a small round headshot.
-   ===================================================================== */
+/* ==========================================================================
+   20. Compact wolf cards
+   ========================================================================== */
 @media (min-width: 768px) {
   .form-row.row-eq-height > div.col-md-2 {
     flex: 0 0 clamp(126px, 8.6vw, 150px) !important;
@@ -1726,7 +1695,7 @@ table.table[data-cave-key] .row-eq-height > div.col-md-2 .card-body {
 
 @media (max-width: 767px) { :root { --feat-card-h: 150px; } }
 
-/* darker wolf cards on see-through caves (the arches show faintly behind) */
+/* darker cards on see-through caves */
 :root {
   --card-bg: #0b0b0b;                  /* wolf card background */
   --cave-bg: rgba(8, 8, 8, .55);       /* cave background (0 = clear, 1 = solid black) */
@@ -1736,13 +1705,9 @@ table.table[data-cave-key] { background: var(--cave-bg) !important; }
 .form-row.row-eq-height > div .card-body > a:first-child > div { background: #000 !important; }
 
 
-/* =====================================================================
-   20. CAVE TITLE ART (right-hand side of each title bar)
-   Black-background sketches; the black melts into the bar, leaving
-   only the white lines.
-     First - Eighth            -> cave-rapier.jpg
-     Ninth, the Locked Tomb    -> cave-longsword.png
-   ===================================================================== */
+/* ==========================================================================
+   21. Caves: title art
+   ========================================================================== */
 :root {
   --art-fade: .45;     /* how strong the art is (0 = hidden, 1 = full) */
   --art-width: 82%;    /* how much of the title bar the art stretches across */
@@ -1770,7 +1735,7 @@ table.table[data-cave-key] th.top::after {
   filter: grayscale(1) contrast(1.8) brightness(.85);  /* drop colour tint, crush greyish backgrounds to black */
   mix-blend-mode: screen;          /* black disappears, white lines remain */
   opacity: var(--art-fade);
-  /* fade the art out toward the middle so it never crowds the name */
+  /* fade toward the cave name */
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%);
           mask-image: linear-gradient(90deg, transparent, #000 22%);
   pointer-events: none;
@@ -1779,7 +1744,7 @@ table.table[data-cave-key] th.top::after {
 table.table[data-cave-key] th.top > * { position: relative; z-index: 1; }
 table.table[data-cave-key] th.top > .floatright { position: absolute !important; z-index: 2; }
 
-/* Expand / Collapse arrow moved to the left end of the title bar */
+/* expand/collapse on the left */
 table.table[data-cave-key] th.top .floatright {
   left: 14px !important;
   right: auto !important;
@@ -1796,10 +1761,7 @@ table.table[data-cave-key] .collapseCave::after { font-size: 18px; }
 table.table[data-cave-key] .collapseCave:hover { background: transparent !important; }
 table.table[data-cave-key] .collapseCave:hover::after { color: var(--accent-hi); text-shadow: 0 0 8px rgba(236, 231, 220, .6); }
 
-/* per-image fitting
-   sun:    natural shape (never stretched), enlarged, against the right edge
-   swords: whole sword visible, centred top-to-bottom, pushed right so the
-           pommel nearly touches the edge, only lightly stretched */
+/* per-image fitting */
 table.table[data-cave-key] th.top { --sword-len: 56%; }
 @media (max-width: 767px) {
   table.table[data-cave-key] th.top { --sword-len: 88%; }
@@ -1808,7 +1770,7 @@ table.table[data-cave-key="216924"] th.top::after, table.table[data-cave-key="22
 table.table[data-cave-key="215556"] th.top::after, table.table[data-cave-key="221025"] th.top::after,
 table.table[data-cave-key="215824"] th.top::after, table.table[data-cave-key="216282"] th.top::after,
 table.table[data-cave-key="215319"] th.top::after, table.table[data-cave-key="229379"] th.top::after {
-  /* rapier: the pommel sits 3.6% in from its image's right edge */
+  /* rapier: pommel 3.6% from the right */
   width: var(--sword-len);
   right: calc(6px - var(--sword-len) * .036);
   background-position: center;
@@ -1817,17 +1779,18 @@ table.table[data-cave-key="215319"] th.top::after, table.table[data-cave-key="22
 }
 table.table[data-cave-key="219674"] th.top::after,
 table.table[data-cave-key="222782"] th.top::after {
-  /* longsword: the pommel sits 8.5% in from its image's right edge */
+  /* longsword: pommel 8.5% from the right */
   width: var(--sword-len);
   right: calc(6px - var(--sword-len) * .085);
   background-position: center;
   background-size: 100% 100%;
   -webkit-mask-image: none; mask-image: none;
 }
-/* soften the sun's left edge so the image has no visible border */
+/* soft left edge */
 
-/* den buttons on phones: smaller labels that never break mid-word,
-   and every button the same height */
+/* ==========================================================================
+   22. Den buttons: phones
+   ========================================================================== */
 @media (max-width: 767px) {
   #denCards .card-header b {
     font-size: 12.5px !important;
@@ -1845,8 +1808,10 @@ table.table[data-cave-key="222782"] th.top::after {
   #denCards .card { flex: 1; min-height: 74px; justify-content: center; }
 }
 
-/* ---- cave names that wrap onto two lines: keep the sigil beside the
-   words instead of pinned to the far left of the bar ---- */
+/* ==========================================================================
+   23. Caves: long names
+   ========================================================================== */
+/* keep the sigil beside two-line names */
 table.table[data-cave-key] th.top a.h4 {
   display: inline !important;
   line-height: 1.5;
@@ -1857,10 +1822,10 @@ table.table[data-cave-key] th.top a.h4::before {
   margin: -4px 12px 0 0 !important;
 }
 
-/* ---- chat box ----
-   Wolvden also loads this stylesheet inside the chat box (a separate
-   little page). Everything here is aimed at #fra_chatContainer, which
-   only exists in that page. */
+/* ==========================================================================
+   24. Chat box
+   ========================================================================== */
+/* loaded inside the chat window too */
 body:has(#fra_chatContainer) {
   background: #0d0d0d !important;
   color: var(--bone);
@@ -1872,8 +1837,7 @@ body:has(#fra_chatContainer) ::-webkit-scrollbar { width: 6px; background: trans
 body:has(#fra_chatContainer) ::-webkit-scrollbar-thumb { background: var(--bone-dim); border-radius: 0; }
 body:has(#fra_chatContainer) ::-webkit-scrollbar-button { display: none; height: 0; }
 
-/* the side card's chat: fit the whole window, messages shrink so the
-   typing box always shows at the bottom */
+/* side card chat: fit the window, typing box always visible */
 body:has(#fra_chatContainer.s-chat-sidebar) { margin: 0 !important; overflow: hidden !important; }
 #fra_chatContainer.s-chat-sidebar {
   display: flex !important;
@@ -1890,7 +1854,7 @@ body:has(#fra_chatContainer.s-chat-sidebar) { margin: 0 !important; overflow: hi
     overflow-y: auto;
   }
 }
-/* no arches photo or vignette inside the small chat window */
+/* no background in the chat window */
 body:has(#fra_chatContainer)::before,
 body:has(#fra_chatContainer)::after { display: none !important; }
 
@@ -1993,7 +1957,7 @@ body:has(#fra_chatContainer)::after { display: none !important; }
   & .s-chat-message_content a { color: var(--accent-hi) !important; text-decoration: underline 1px rgba(236, 231, 220, .35); text-underline-offset: 2px; }
   & .s-chat-message_content img { vertical-align: -3px; }
   & .s-chat-message_timestamp {
-    /* its own line under the message, so it never slides under the text */
+    /* own line under the message */
     display: block !important;
     position: static !important;
     float: none !important;
@@ -2053,7 +2017,10 @@ body:has(#fra_chatContainer)::after { display: none !important; }
   & #btnChatSend:hover { background: var(--accent-hi) !important; }
 }
 
-/* ---- Report a Bug on phones: quiet red outline instead of a big red block ---- */
+/* ==========================================================================
+   25. Side cards: Report a Bug
+   ========================================================================== */
+/* phones: red outline */
 @media (max-width: 991px) {
   #sidebar > .no-gutters > form .btn {
     background: transparent !important;
@@ -2069,12 +2036,9 @@ body:has(#fra_chatContainer)::after { display: none !important; }
 }
 
 
-/* =====================================================================
-   21. SKULL EXPAND / COLLAPSE BUTTONS
-   The House skull is the button. Expanded caves: the jaw drops open.
-   Collapsed caves: the jaw is shut. The Locked Tomb's coffin glows instead.
-   Visitors (who get no button) still see the skull beside the name.
-   ===================================================================== */
+/* ==========================================================================
+   26. Caves: skull buttons
+   ========================================================================== */
 :root { --skull-btn: .34; }   /* size of the skull buttons */
 /* where each skull's mouth is (fraction of its height) */
 table.table[data-cave-key="216924"] { --jaw: 0.767; }
@@ -2087,7 +2051,7 @@ table.table[data-cave-key="215319"] { --jaw: 0.774; }
 table.table[data-cave-key="229379"] { --jaw: 0.767; }
 table.table[data-cave-key="219674"] { --jaw: 0.885; }
 
-/* no separate skull beside the name when the skull is the button */
+/* no extra skull when the skull is the button */
 table.table[data-cave-key] th.top:has(.collapseCave) a.h4::before { display: none !important; }
 
 table.table[data-cave-key] .collapseCave {
@@ -2101,7 +2065,7 @@ table.table[data-cave-key] .collapseCave {
   font-size: 0 !important;
   overflow: visible;
 }
-/* both halves draw the same skull; each is clipped to its part */
+/* cranium and jaw */
 table.table[data-cave-key] .collapseCave::before,
 table.table[data-cave-key] .collapseCave::after {
   content: "" !important;
@@ -2134,10 +2098,7 @@ table.table[data-cave-key] .collapseCave:hover::after {
   filter: drop-shadow(0 0 4px rgba(236, 231, 220, .6));
 }
 
-/* The Locked Tomb: the button is two layers, like the skulls' cranium and
-   jaw - the box (::before: black inside, an aged-bone edge) and the chained
-   lid on top (::after). Opening the cave: a short shake, then the lid slides
-   a little aside, showing a black slit. Closing slides it shut again. */
+/* The Locked Tomb: box (::before) and chained lid (::after) */
 table.table[data-cave-key="222782"] .collapseCave::before,
 table.table[data-cave-key="222782"] .collapseCave::after {
   display: block !important;
@@ -2179,7 +2140,7 @@ table.table[data-cave-key="222782"] .collapseCave:has(.fa-caret-up)::after {
 /* button sits in the left of the title bar */
 table.table[data-cave-key] th.top .floatright { left: 18px !important; }
 
-/* ---- skull buttons: smaller, further left, never clipped ---- */
+/* skull buttons: size and position */
 :root { --skull-btn: .27; }
 @media (max-width: 767px) { :root { --skull-btn: .24; } }
 table.table[data-cave-key] th.top .floatright { left: 8px !important; }
@@ -2196,7 +2157,9 @@ table.table[data-cave-key] th.top:has(.collapseCave) {
   }
 }
 
-/* divider above Den Options: your rapier instead of the skull symbol */
+/* ==========================================================================
+   27. Den options divider: rapier
+   ========================================================================== */
 #main hr.flowers {
   height: 46px !important;
   margin: 40px auto 14px !important;
@@ -2217,8 +2180,10 @@ table.table[data-cave-key] th.top:has(.collapseCave) {
           mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
 }
 
-/* featured cards: no grey box behind the name; just a fade over the art
-   (uses the featured ID list, section 11 - keep it in sync) */
+/* ==========================================================================
+   28. Featured cards: name fade (ID lists 4-5)
+   ========================================================================== */
+/* ID LIST #4: fade over the art instead of a grey box */
 .form-row.row-eq-height > div:has(
   a[href="/wolf/17938546"] > img,
   a[href="/wolf/17835026"] > img,
@@ -2241,6 +2206,7 @@ table.table[data-cave-key] th.top:has(.collapseCave) {
   background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .75)) !important;
   border: 0 !important;
 }
+/* ID LIST #5: no box behind the name text */
 .form-row.row-eq-height > div:has(
   a[href="/wolf/17938546"] > img,
   a[href="/wolf/17835026"] > img,
@@ -2262,11 +2228,9 @@ table.table[data-cave-key] th.top:has(.collapseCave) {
 ) .card-body > a:first-child > div small { background: transparent !important; }
 
 
-/* =====================================================================
-   22. FEATURED WOLF TITLES
-   A small italic title under each featured wolf's name. One line per
-   wolf; a wolf without a line simply shows no title.
-   ===================================================================== */
+/* ==========================================================================
+   29. Featured titles
+   ========================================================================== */
 .form-row.row-eq-height > div .card-body > a:first-child > div::after {
   display: block;
   margin-top: 1px;
@@ -2319,12 +2283,9 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/188
 }
 
 
-/* =====================================================================
-   23. FEATURED WOLF ORDER
-   Necromancers first, then anyone in between, then Cavaliers.
-   (Lower number = further left. Wolves not listed keep the cave's
-   own sort order, e.g. the First House and the Locked Tomb.)
-   ===================================================================== */
+/* ==========================================================================
+   30. Featured order
+   ========================================================================== */
 /* Necromancer Heirs */
 .form-row.row-eq-height > div:has(a[href="/wolf/17805818"] > img),
 table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/17805818"]) > td { order: -5 !important; }  /* Cpt. Deuteros */
@@ -2359,18 +2320,20 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/188
 .form-row.row-eq-height > div:has(a[href="/wolf/18868061"] > img),
 table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18868061"]) > td { order: -3 !important; }  /* Colum Asht */
 
-/* one-line cave names sit in the vertical middle of their title bar
-   (the site's tables align header cells to the bottom by default) */
+/* ==========================================================================
+   31. Caves: title alignment
+   ========================================================================== */
+/* one-line names centred vertically */
 table.table[data-cave-key] th.top {
   vertical-align: middle !important;
   padding-top: 12px !important;
   padding-bottom: 12px !important;
 }
 
-/* divider above Den Options: rapier and longsword, mirrored, pommels meeting
-   in the middle with the blades pointing outward. Each sword is sized from
-   its own image so both are the same length and sit the same distance
-   from the centre. --hw = length of one half. */
+/* ==========================================================================
+   32. Den options divider: swords
+   ========================================================================== */
+/* rapier and longsword, pommels meeting (--hw = one half) */
 #main hr.flowers {
   --hw: min(380px, 46%);
   position: relative;
@@ -2393,7 +2356,7 @@ table.table[data-cave-key] th.top {
   opacity: .7;
   -webkit-mask-image: none; mask-image: none;
 }
-/* left: the rapier as drawn; pommel 3.6% in from its image's right edge */
+/* left: rapier */
 #main hr.flowers::after {
   right: 50% !important; left: auto !important;
   width: var(--hw) !important;
@@ -2402,8 +2365,7 @@ table.table[data-cave-key] th.top {
   background-image: url("https://veratuesday.github.io/VeraTuesday/cave-rapier-t.png") !important;
   background-position: center !important;
 }
-/* right: the longsword, flipped; scaled 1.115x so its blade matches the
-   rapier's length, and shifted so its pommel mirrors the rapier's */
+/* right: longsword, flipped */
 #main hr.flowers::before {
   left: calc(50% - var(--hw) * .0588) !important;
   width: calc(var(--hw) * 1.115) !important;
@@ -2414,15 +2376,9 @@ table.table[data-cave-key] th.top {
 }
 
 
-/* =====================================================================
-   24. THRONE: TWO OFFSET WINDOWS
-   THE EMPEROR's window top-left, the featured wolf's window lower-right,
-   both the same size; three pack details beside each window; names
-   under the windows, titles hidden.
-     --win-h      height of both windows
-     --lead-pos   which part of the leader's art shows (x y)
-     --feat-pos   which part of the featured wolf's art shows
-   ===================================================================== */
+/* ==========================================================================
+   33. Throne: windows
+   ========================================================================== */
 table.border-none:has(#lblPackLeaderTitle) {
   --win-h: clamp(150px, 13vw, 230px);
   --lead-pos: center 40%;
@@ -2439,7 +2395,7 @@ table.border-none:has(#lblPackLeaderTitle) {
   & #lblPackLeaderTitle,
   & #lblFeaturedWolfTitle { display: none !important; }    /* titles hidden */
 
-  /* ---- the two windows ---- */
+  /* the two windows */
   & .card-img-top,
   & .featured-wolf a > img {
     width: 100% !important;
@@ -2475,7 +2431,7 @@ table.border-none:has(#lblPackLeaderTitle) {
     margin: 10px !important;
   }
 
-  /* ---- names under the windows ---- */
+  /* names under the windows */
   & > tbody > tr > th,
   & .featured-wolf > a:not(:has(img)) {
     display: block !important;
@@ -2500,7 +2456,7 @@ table.border-none:has(#lblPackLeaderTitle) {
     text-shadow: 0 2px 8px #000 !important;
   }
 
-  /* ---- pack details: 1-3 right of the leader, 4-6 left of the featured wolf ---- */
+  /* pack details: 1-3 beside the leader, 4-6 beside the featured wolf */
   & table.striped tr {
     display: flex !important;
     flex-direction: column !important;
@@ -2531,7 +2487,7 @@ table.border-none:has(#lblPackLeaderTitle) {
     & table.striped tr:nth-child(n+4)  { margin-right: 10px !important; }
     & table.striped td.b { font-size: 11px !important; }
     & table.striped td:not(.b) { font-size: 12.5px !important; letter-spacing: .02em !important; white-space: nowrap !important; }
-    /* phones: show just "VERA" (hide the #number) so the detail fits its row */
+    /* phones: hide the #number */
     & table.striped tr:first-child td:not(.b) { font-size: 0 !important; }
     & table.striped tr:first-child td:not(.b) > * { font-size: 12.5px !important; }
     & > tbody > tr > th a,
@@ -2555,13 +2511,13 @@ table.border-none:has(#lblPackLeaderTitle) {
   & .featured-wolf > a:not(:has(img)) { pointer-events: auto; }
   & > tbody > tr > th { grid-area: 1 / 1 / 4 / 3 !important; }
   & .featured-wolf > a:not(:has(img)) { grid-area: 6 / 2 / 9 / 4 !important; }
-  /* status icons move to the bottom-left of the leader's window */
+  /* status icons: bottom-left of the leader's window */
   & .card-body { grid-area: 3 / 1 !important; align-self: end !important; z-index: 6 !important; margin: 0 0 10px 10px !important; }
   /* the rows that used to hold the names collapse */
   & > tbody { grid-template-rows: repeat(3, calc(var(--win-h) / 3)) 0 18px repeat(3, calc(var(--win-h) / 3)) 0 !important; }
 }
 
-/* ---- windows: art the right way round, reframed, names in opposite corners ---- */
+/* windows: art, framing, names in opposite corners */
 table.border-none:has(#lblPackLeaderTitle) {
   --lead-pos: center 64%;    /* THE EMPEROR: lower % = he sits lower in the window */
   --feat-pos: center 30%;    /* the Blade: higher % = it sits higher in the window */
@@ -2587,7 +2543,7 @@ table.border-none:has(#lblPackLeaderTitle) {
     background: radial-gradient(ellipse at 100% 100%, rgba(0, 0, 0, .85), rgba(0, 0, 0, .4) 55%, transparent 75%) !important;
   }
 
-  /* ---- pack details: even rhythm, label tight above its value ---- */
+  /* pack details: spacing */
   & table.striped tr { justify-content: center !important; gap: 2px; }
   & table.striped td { line-height: 1.2 !important; }
   & table.striped td.b { margin: 0 !important; }
@@ -2595,13 +2551,10 @@ table.border-none:has(#lblPackLeaderTitle) {
 }
 
 
-/* =====================================================================
-   25. "BONES" BOX: your own content under the den buttons
-   Wrap anything in your Den Page HTML in <div class="bones"> ... </div>.
-   Wide computer screens (two columns): it hangs directly under the den
-   buttons in the left column, always lined up with them.
-   Everywhere else it stays in the normal flow of the page.
-   ===================================================================== */
+/* ==========================================================================
+   34. Bones box: lore & gallery
+   ========================================================================== */
+/* <div class="bones"> in the Den HTML */
 .bones {
   margin: 18px 0;
   padding: 22px 26px;
@@ -2615,7 +2568,7 @@ table.border-none:has(#lblPackLeaderTitle) {
   line-height: 1.55;
   text-align: left;
   overflow-wrap: break-word;
-  max-height: 2020px;                      /* tallest the box gets on computers; anything longer scrolls inside */
+  max-height: 2020px;                      /* tallest on computers; longer content scrolls */
 }
 .bones h1, .bones h2, .bones h3, .bones h4 {
   margin: 0 0 .6em;
@@ -2633,7 +2586,7 @@ table.border-none:has(#lblPackLeaderTitle) {
 .bones a { color: var(--accent-hi) !important; text-decoration: underline; text-decoration-color: var(--bone-faint); }
 .bones img { max-width: 100%; height: auto; }
 
-/* ---- height limit: long lore scrolls inside the box ---- */
+/* height limit: long lore scrolls inside the box */
 .bones {                                   /* (its max-height is set in the .bones rule above) */
   overflow-y: auto;
   scrollbar-width: thin;
@@ -2643,8 +2596,7 @@ table.border-none:has(#lblPackLeaderTitle) {
 .bones::-webkit-scrollbar-thumb { background: var(--bone-dim); }
 .bones::-webkit-scrollbar-track { background: transparent; }
 
-/* ---- the lore: its own scroll box in the top half of the bones box ----
-   <div class="lore-scroll"> … </div>                                   */
+/* lore scroll box: <div class="lore-scroll"> */
 .bones .lore-scroll {
   max-height: var(--lore-h, 1000px);       /* about half the bones box */
   overflow-y: auto;
@@ -2653,7 +2605,7 @@ table.border-none:has(#lblPackLeaderTitle) {
   border-bottom: 1px solid var(--bone-faint);
   scrollbar-width: thin;
   scrollbar-color: var(--bone-dim) transparent;
-  /* the bottom edge fades, hinting there's more to scroll */
+  /* fade at the bottom */
   -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 40px), transparent);
           mask-image: linear-gradient(180deg, #000 calc(100% - 40px), transparent);
   padding-bottom: 30px;
@@ -2661,9 +2613,7 @@ table.border-none:has(#lblPackLeaderTitle) {
 .bones .lore-scroll::-webkit-scrollbar { width: 6px; }
 .bones .lore-scroll::-webkit-scrollbar-thumb { background: var(--bone-dim); }
 
-/* ---- the gallery: commissioned art in two columns, credits beneath ----
-   <div class="gallery"> <div class="art"><a href="IMG"><img src="IMG"></a>
-   <p>Art by <a href="…">Name</a></p></div> … </div>                     */
+/* gallery: <div class="gallery"> with <div class="art"> entries */
 .bones .gallery {
   columns: 3 150px;                        /* up to three across; fewer on narrow screens */
   column-gap: 16px;
@@ -2695,13 +2645,10 @@ table.border-none:has(#lblPackLeaderTitle) {
 }
 .bones .gallery .art p a { color: var(--bone) !important; text-decoration: none; }
 
-/* ---- the lore sits in a Wolvden spoiler: <spoiler><div class="lore-scroll"> … </div></spoiler>
-   Computers: the spoiler button is hidden and the lore always shows.
-   Phones and tablets: the spoiler button opens and closes it.        */
+/* lore and gallery spoilers: open on computers, buttons on phones */
 @media (min-width: 992px) {
   #main .bones .btn-spoiler { display: none !important; }
-  /* whatever Wolvden wraps the spoiler content in, it stays open:
-     every element between the bones box and the lore box is shown */
+  /* keep the spoiler content open */
   #main .bones .btn-spoiler + *,
   #main .bones :has(.lore-scroll),
   #main .bones :has(.gallery) {
@@ -2735,7 +2682,7 @@ table.border-none:has(#lblPackLeaderTitle) {
   }
   #main .bones .btn-spoiler.active::after { content: "\2715  Close"; }   /* label while open */
   .bones .lore-scroll { max-height: 70vh; }
-  /* the second spoiler in the box is the gallery: its own label */
+  /* second spoiler: gallery */
   #main .bones .btn-spoiler[data-idx="spoiler_2"]::after,
   #main .bones .btn-spoiler ~ .btn-spoiler::after { content: "\2720  Commissioned Art  \25BE"; }
   #main .bones .btn-spoiler[data-idx="spoiler_2"].active::after,
@@ -2743,7 +2690,7 @@ table.border-none:has(#lblPackLeaderTitle) {
   #main .bones .btn-spoiler + * .gallery,
   #main .bones .gallery { margin-top: 4px; }
 }
-/* lore pieces: an italic opening line, a cross divider, a signature */
+/* lore pieces: lede, divider, signature */
 .bones .lede {
   margin: 0 auto 1.1em;
   max-width: 34em;
@@ -2762,9 +2709,7 @@ table.border-none:has(#lblPackLeaderTitle) {
     linear-gradient(90deg, transparent, var(--bone-faint)) left center / 34% 1px no-repeat,
     linear-gradient(90deg, var(--bone-faint), transparent) right center / 34% 1px no-repeat;
 }
-/* ---- Dramatis Personae: one entry per House, its skull on the left ----
-   <div class="house house-2"> <h3>…</h3> <p class="epithet">…</p>
-   <p class="who"><b>Name</b> <span>title</span></p> … </div>        */
+/* Dramatis Personae: <div class="house house-N"> */
 .bones .dp-title { margin-bottom: .2em; font-size: 26px; letter-spacing: .2em; }
 .bones .dp-sub { margin: 0 0 1.6em; text-align: center; font-style: italic; color: var(--bone-dim); }
 .bones .house {
@@ -2815,7 +2760,7 @@ table.border-none:has(#lblPackLeaderTitle) {
   text-transform: uppercase;
   color: var(--bone-dim);
 }
-/* little pixel portraits before a name: <img class="pix" src="…" alt="…"> */
+/* pixel portraits: <img class="pix"> */
 .bones .house .who img.pix {
   height: var(--pix-h, 56px);              /* how big the portraits are */
   width: auto;
@@ -2831,7 +2776,7 @@ table.border-none:has(#lblPackLeaderTitle) {
 /* titles sit on their own line under the name */
 .bones .house .who span { display: block; margin-top: 1px; }
 .bones .house .who b { margin-right: 0; }
-/* with a portrait: picture on the left, name and title stacked beside it */
+/* with a portrait: picture left, name and title stacked */
 .bones .house .who:has(> img.pix) {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -2871,8 +2816,10 @@ table.border-none:has(#lblPackLeaderTitle) {
   }
 }
 
-/* the art images now have transparent backgrounds (…-t.png), so no
-   blending is needed - this is what makes them work on iPhone/Safari */
+/* ==========================================================================
+   35. Caves: transparent art
+   ========================================================================== */
+/* no blending needed (iPhone/Safari) */
 table.table[data-cave-key] th.top::after,
 #main hr.flowers::before,
 #main hr.flowers::after {
@@ -2880,8 +2827,10 @@ table.table[data-cave-key] th.top::after,
   filter: none !important;
 }
 
-/* ---- visitors (no Expand/Collapse button): the House skull sits at the
-   left edge of the title bar too, vertically centred, same size ---- */
+/* ==========================================================================
+   36. Caves: visitors & The Locked Tomb
+   ========================================================================== */
+/* visitors: skull at the left of the title bar */
 table.table[data-cave-key] th.top:not(:has(.collapseCave)) {
   --sigil-icon: var(--skull-btn);
   height: 62px;
@@ -2906,17 +2855,19 @@ table.table[data-cave-key] th.top:not(:has(.collapseCave)) > a.h4::before {
   }
   table.table[data-cave-key] th.top:not(:has(.collapseCave)) > a.h4::before { left: -36px; }
 }
-/* centre the skull itself (not the extra jaw room below it) */
+/* centre the skull */
 table.table[data-cave-key] th.top .floatright { transform: translateY(calc(-50% + 4px)) !important; }
 
-/* The Locked Tomb: the chained coffin is a touch taller than the skulls and
-   sits dead centre, since it has no jaw to make room for */
+/* The Locked Tomb: coffin size, centred */
 table.table[data-cave-key="222782"] { --skull-btn: .31; }
 @media (max-width: 767px) { table.table[data-cave-key="222782"] { --skull-btn: .27; } }
 table.table[data-cave-key="222782"] th.top .floatright { transform: translateY(-50%) !important; left: 6px !important; }
 table.table[data-cave-key="222782"] .collapseCave { display: block !important; }
 
-/* ---- phone / tablet drop-down menu: no icons, bigger names ---- */
+/* ==========================================================================
+   37. Menu: phones
+   ========================================================================== */
+/* no icons, bigger names */
 @media (max-width: 991px) {
   #header #main-menu .nav-link .fa,
   #header #main-menu .nav-link .fas { display: none !important; }
@@ -2930,14 +2881,9 @@ table.table[data-cave-key="222782"] .collapseCave { display: block !important; }
 }
 
 
-/* =====================================================================
-   26. ROWS-AND-COLUMNS LISTING
-   For Den Options > Cave Display > "Standard listing" (rows instead of
-   cards). Same rules as the cards: featured wolves first (in the order
-   from section 23, with their titles from section 22), pups last under
-   their own heading, and a collapsed cave still shows its featured
-   wolves. Each cave becomes a grid so rows can be reordered.
-   ===================================================================== */
+/* ==========================================================================
+   38. Listing view (ID list 6)
+   ========================================================================== */
 table.table[data-cave-key]:has(> tbody > tr > td.subheader) {
   display: block;
   & > thead { display: block; }
@@ -3028,7 +2974,7 @@ table.table[data-cave-key] > tbody:has(> tr > td.subheader) {
   }
   & .fa-mars, & .fa-venus { color: var(--bone-dim); }
 
-  /* status icons: a small wrapped cluster, faded like the cards */
+  /* status icons */
   & > tr > td.text-right:not(.subheader) {
     flex-direction: row;
     flex-wrap: wrap;
@@ -3048,7 +2994,7 @@ table.table[data-cave-key] > tbody:has(> tr > td.subheader) {
   /* stat bars */
   & > tr > td:last-child:not(.bottom):not(.subheader) .progress { width: 100%; }
 
-  /* ---- pups: last, under their own heading ---- */
+  /* pups: last, under their own heading */
   & > tr:has([data-original-title^="Survival Chance"]) > td { order: 2; }
   & > tr:has([data-original-title^="Survival Chance"]) > td.p-0 img { width: 36px; height: 36px; }
   & > tr:has([data-original-title^="Survival Chance"]) .text-break:first-child a { font-size: 15px; }
@@ -3085,7 +3031,7 @@ table.table[data-cave-key] > tbody:has(> tr > td.subheader) {
   }
 }
 
-/* a featured wolf's title under its name (the words come from section 22) */
+/* featured title under the name (section 29) */
 table[data-cave-key] > tbody:has(> tr > td.subheader) > tr .text-break:first-child::after {
   display: block;
   margin-top: 2px;
@@ -3097,7 +3043,7 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr .text-break:first-chi
   opacity: .85;
 }
 
-/* ----- ID LIST #6: featured wolves in the listing ----- */
+/* ID LIST #6: featured wolves in the listing */
 table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(
   a[href="/wolf/17938546"],
   a[href="/wolf/17835026"],
@@ -3156,21 +3102,16 @@ table[data-cave-key] > tbody[style*="none"]:has(> tr > td.subheader)::before { c
 }
 
 
-/* =====================================================================
-   28. CLOSED CAVES: EVEN SPACE AROUND THE FEATURED WOLVES
-   A closed cave shows only its featured cards; the space under them
-   matches the space above.
-   ===================================================================== */
+/* ==========================================================================
+   39. Closed caves: spacing
+   ========================================================================== */
 table[data-cave-key] > tbody[style*="none"] .form-row.row-eq-height > div { margin-bottom: 0 !important; }
 table[data-cave-key] > tbody[style*="none"] > tr > td:has(.row-eq-height) { padding-bottom: 12px !important; }
 
 
-/* =====================================================================
-   29. SOFTER FRAMES
-   Fewer bone-white outlines: panels and pictures get a thin black edge,
-   a soft shadow and the same rounded corners everywhere.
-   --r = corner rounding; --lift = the shadow under panels.
-   ===================================================================== */
+/* ==========================================================================
+   40. Softer frames
+   ========================================================================== */
 :root {
   --r: 8px;
   --r-sm: 6px;
@@ -3192,7 +3133,7 @@ table.table[data-cave-key] th.top { border-radius: var(--r) var(--r) 0 0; }
 table.table[data-cave-key] td.bottom { border-radius: 0 0 var(--r) var(--r); }
 table.table[data-cave-key] > tbody[style*="none"] { border-radius: 0 0 var(--r) var(--r); }
 
-/* featured cards: no bone frame, just a black edge and a shadow */
+/* featured cards */
 .form-row.row-eq-height > div:has(> .card > .card-body > a:first-child > img) > .card > .card-body {
   border: var(--black-edge) !important;
   outline: 0 !important;
@@ -3202,11 +3143,10 @@ table.table[data-cave-key] > tbody[style*="none"] { border-radius: 0 0 var(--r) 
 .form-row.row-eq-height > div:has(> .card > .card-body > a:first-child > img) > .card > .card-body:hover {
   box-shadow: var(--lift), var(--hover-glow) !important;
 }
-/* every wolf card: the outer wrapper's own square border goes, and the
-   card's contents follow its rounded corners */
+/* wolf cards: no outer border, rounded */
 .form-row.row-eq-height > div > .card { border: 0 !important; border-radius: var(--r) !important; background: none !important; }
 .form-row.row-eq-height > div > .card > .card-body { border-radius: var(--r) !important; overflow: hidden; }
-/* the round headshots: a dark ring and a shadow instead of the bone ring */
+/* round headshots */
 .form-row.row-eq-height > div.col-md-2 .card-body > a:first-child > img {
   border: 1px solid rgba(0, 0, 0, .9) !important;
   box-shadow: 0 4px 12px rgba(0, 0, 0, .7) !important;
@@ -3267,7 +3207,7 @@ table.border-none:has(#lblPackLeaderTitle) .featured-wolf > a:not(:has(img)) { b
 /* notices */
 #main .alert { border-radius: var(--r) !important; box-shadow: var(--lift-sm); }
 
-/* rows-and-columns listing: featured headshots without the bone ring */
+/* listing view: featured headshots */
 table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
   border: 1px solid rgba(0, 0, 0, .9) !important;
   box-shadow: 0 4px 10px rgba(0, 0, 0, .7) !important;
