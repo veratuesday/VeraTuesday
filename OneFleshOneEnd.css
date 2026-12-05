@@ -53,6 +53,7 @@
    39. Closed caves: spacing
    40. Softer frames
    41. Event notices
+   42. Den options: fold away
    ========================================================================== */
 
 
@@ -3232,3 +3233,60 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
 #main .card:has(img[src*="gift.png"]) b { font-weight: 600; color: var(--accent-hi); }
 #main .card:has(img[src*="gift.png"]) .text-muted { color: var(--bone-dim) !important; font-style: italic; }
 #main .card:has(img[src*="gift.png"]) img { filter: grayscale(1) sepia(.35) brightness(1.1); vertical-align: -5px; }
+
+
+/* ==========================================================================
+   42. Den options: fold away
+   ========================================================================== */
+/* in the Den HTML: <a href="#frmSaveDisplay" class="opts-open">Den Options</a>
+   <a href="#opts" class="opts-close">Close</a> */
+.opts-open, .opts-close { display: none; }
+
+/* folded unless opened */
+#frmSaveDisplay:has(#txtDenHTML):not(:target),
+body:not(:has(#frmSaveDisplay:target)) #main > .row.mt-3:has([name="expandTerritory"], [name="addImmortalSlot"]) {
+  display: none !important;
+}
+#frmSaveDisplay:has(#txtDenHTML) { scroll-margin-top: 90px; }
+
+/* the heading is the button */
+#main > h2:has(+ #frmSaveDisplay #txtDenHTML) {
+  anchor-name: --den-opts;
+  position: relative;
+  padding: 12px 18px 11px !important;
+  background: var(--panel) !important;
+  border: var(--black-edge) !important;
+  border-radius: var(--r);
+  box-shadow: var(--lift-sm);
+  transition: background .2s;
+}
+#main > h2:has(+ #frmSaveDisplay #txtDenHTML) {
+  clear: both;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#main > h2:has(+ #frmSaveDisplay #txtDenHTML)::after {
+  content: "\25BE";
+  font-size: 16px;
+  letter-spacing: 0;
+  color: var(--bone-dim);
+}
+body:has(#frmSaveDisplay:target) #main > h2:has(+ #frmSaveDisplay #txtDenHTML)::after { content: "\25B4"; }
+#main > h2:has(+ #frmSaveDisplay #txtDenHTML):hover { background: var(--panel-2) !important; }
+
+/* the links sit invisibly over the heading */
+@supports (anchor-name: --a) {
+  body:has(#frmSaveDisplay #txtDenHTML) .opts-open,
+  body:has(#frmSaveDisplay:target) .opts-close {
+    display: block;
+    position: absolute;
+    position-anchor: --den-opts;
+    top: anchor(top); left: anchor(left);
+    width: anchor-size(width); height: anchor-size(height);
+    z-index: 3;
+    font-size: 0 !important;
+    cursor: pointer;
+  }
+  body:has(#frmSaveDisplay:target) .opts-open { display: none; }
+}
