@@ -192,7 +192,7 @@
 	/* TEXT */
 	* {
 		font-family: 'Norse', 'Noto Sans Yi', 'Noto Sans Runic', sans-serif;
-		font-size: 16px;
+		font-size: 14px;
 		color: var(--frost);
 		text-shadow: -1px 1px 1px #00121a;
 	}
@@ -223,7 +223,7 @@
 
 	#header .navbar-main .nav-link {
 		font-family: 'Norse' !important;
-		font-size: 30px !important;
+		font-size: 24px !important;
 		color: var(--frost) !important;
 		transition: color .6s ease, text-shadow .6s ease;
 	}
@@ -259,7 +259,7 @@
 
 	.btn-group-vertical > .btn,
 	.btn-group > .btn {
-		font-size: 16px;
+		font-size: 14px;
 		padding: 5px !important;
 	}
 
@@ -305,7 +305,7 @@
 	.breadcrumb.col-lg-9.ml-auto.text-break::after {
 		content: "CSS by #181677";
 		color: #adf8ff47;
-		font-size: 19px !important;
+		font-size: 16px !important;
 		position: absolute;
 		right: 4%;
 		z-index: 100;
@@ -340,7 +340,7 @@
 		border: solid 1px #3fd0c940 !important;
 		background-color: var(--slate);
 		color: var(--frost-dim);
-		font-size: 18px !important;
+		font-size: 15px !important;
 		clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%);
 		padding: 6px 24px;
 	}
@@ -547,6 +547,12 @@
 	#fra_chatContainer .channelMenu .channelSwitcher {
 		background-color: var(--slate) !important;
 		border: none !important;
+	}
+
+	/* chat: smaller so long lines fit */
+	#fra_chatContainer,
+	#fra_chatContainer * {
+		font-size: 13px !important;
 	}
 
 	#chatMessageContainer {
@@ -890,14 +896,14 @@
 
 	table.table.table-striped th.top a.h4 {
 		font-family: 'Mjolnir', 'Noto Sans Yi', serif;
-		font-size: 28px;
+		font-size: 20px;
 		color: var(--frost);
 		text-shadow: 0 0 12px #3fd0c999;
 	}
 
 	@media (max-width: 768px) {
 		table.table.table-striped th.top a.h4 {
-			font-size: 22px;
+			font-size: 17px;
 		}
 	}
 
@@ -910,7 +916,7 @@
 		background: none;
 		border: none;
 		color: var(--aurora-teal);
-		font-size: 16px;
+		font-size: 14px;
 	}
 
 	button.collapseCave.btn.btn-info.btn-sm:hover {
