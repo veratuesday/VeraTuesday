@@ -14,16 +14,13 @@
 	/* PALETTE */
 	:root {
 		--night: #050913;
-		--shell: rgba(4, 8, 24, .8);        /* outer frames: dark see-through blue */
-		--shell-lo: rgba(4, 8, 24, .68);
-		--slate: rgba(28, 44, 92, .94);      /* frosted ice, deep */
-		--stone: rgba(56, 82, 138, .92);     /* frosted ice */
-		--stone-hi: rgba(86, 116, 176, .94); /* frosted ice, raised */
-		--glass-blur: blur(12px) saturate(1.3);
-		--ice-sheen:
-			radial-gradient(ellipse 120% 70% at 50% 0%, rgba(225, 242, 255, .22), transparent 70%),
-			radial-gradient(circle at 1px 1px, rgba(255, 255, 255, .07) 1px, transparent 1.6px) 0 0 / 5px 5px;
-		--ice-edge: inset 0 1px 0 rgba(230, 245, 255, .5), inset 0 0 0 1px rgba(200, 230, 255, .16), inset 0 0 30px rgba(190, 225, 255, .12);
+		--shell: rgba(0, 2, 94, .5);         /* main cards: #00025E, see-through */
+		--shell-lo: rgba(0, 2, 94, .5);
+		--frosted: rgba(130, 130, 176, .55);  /* inner boxes: #8282B0, frosted */
+		--slate: rgba(130, 130, 176, .4);
+		--stone: rgba(130, 130, 176, .55);
+		--stone-hi: rgba(150, 150, 196, .7);
+		--glass-blur: blur(12px);
 		--frost: #e3f3f2;
 		--frost-dim: #9fb7b8;
 		--steel: #8e99a1;
@@ -34,7 +31,6 @@
 		--molten: #ff6a1f;
 		--rust: #c65a28;
 		--tan: #d9b48f;
-		--rune-cut: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
 		--chain:
 			radial-gradient(ellipse 7px 4px at 50% 50%, transparent 55%, var(--steel) 60%, var(--steel) 80%, transparent 85%) 0 50% / 22px 10px repeat-x,
 			linear-gradient(#5d6870, #5d6870) 11px 50% / 11px 3px repeat-x;
@@ -278,7 +274,7 @@
 		border: none !important;
 		position: relative;
 		margin-bottom: 26px;
-		clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px));
+		border-radius: 10px !important;
 	}
 
 	/* a chain hanging under the header */
@@ -328,8 +324,7 @@
 	/* MAIN */
 	#main {
 		background: linear-gradient(180deg, var(--shell), var(--shell-lo));
-		border-radius: 0;
-		clip-path: var(--rune-cut);
+		border-radius: 10px !important;
 		padding-top: 10px;
 	}
 
@@ -346,7 +341,7 @@
 		background-color: var(--slate);
 		color: var(--frost-dim);
 		font-size: 18px !important;
-		clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%);
+		border-radius: 10px !important;
 		padding: 6px 24px;
 	}
 
@@ -366,8 +361,7 @@
 	button.btn.btn-warning.btn-spoiler {
 		background: linear-gradient(180deg, var(--stone-hi), var(--stone));
 		border: solid 1px #3fd0c966;
-		border-radius: 0 !important;
-		clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%);
+		border-radius: 10px !important;
 		color: var(--frost);
 		padding: 6px 22px;
 	}
@@ -379,13 +373,12 @@
 
 	/* ALERTS AND BUTTONS */
 	.alert {
-		background: var(--ice-sheen), linear-gradient(90deg, var(--stone), var(--slate)) !important;
+		background: var(--frosted) !important;
 		backdrop-filter: var(--glass-blur);
 		border: none !important;
 		border-left: solid 3px var(--ember) !important;
-		border-radius: 0 !important;
-		clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
-		box-shadow: var(--ice-edge);
+		border-radius: 10px !important;
+		box-shadow: none;
 		text-align: center;
 		color: var(--frost) !important;
 	}
@@ -412,21 +405,24 @@
 
 	/* event notices */
 	#main .card:has(img[src*="gift.png"]) {
-		background: var(--ice-sheen), linear-gradient(90deg, var(--stone), var(--slate)) !important;
+		background: var(--frosted) !important;
 		border: none !important;
 		border-left: solid 3px var(--aurora-green) !important;
-		border-radius: 0 !important;
+		border-radius: 10px !important;
 	}
 
-	/* frosted edges on the inner boxes */
+	/* frosted inner boxes */
+	.alert,
 	#main .card:has(img[src*="gift.png"]),
 	.order-xl-9,
 	form table.table.table-striped,
+	#main .bg-light,
 	.col-md-6 div.card.text-center,
 	#fraProfileHTML,
 	#main table.table,
 	.col-3 div.card {
-		box-shadow: var(--ice-edge);
+		backdrop-filter: var(--glass-blur);
+		-webkit-backdrop-filter: var(--glass-blur);
 	}
 
 	/* SIDEBAR */
@@ -438,8 +434,7 @@
 		background: var(--shell) !important;
 		backdrop-filter: var(--glass-blur);
 		border: none !important;
-		border-radius: 0 !important;
-		clip-path: var(--rune-cut);
+		border-radius: 10px !important;
 		margin-bottom: 14px;
 		position: relative;
 	}
@@ -496,20 +491,20 @@
 	button.btn.btn-danger.mb-3 {
 		background: var(--stone);
 		border: solid 1px var(--rust);
-		border-radius: 0;
+		border-radius: 10px;
 		color: var(--ember);
 	}
 
 	/* STAT BARS */
 	.progress {
 		background-color: #050913cc !important;
-		border-radius: 0;
+		border-radius: 10px;
 		border: solid 1px #ffffff10;
 		height: 8px !important;
 	}
 
 	.progress-bar {
-		border-radius: 0;
+		border-radius: 10px;
 		box-shadow: 0 0 8px currentColor;
 	}
 
@@ -543,7 +538,7 @@
 	#fra_chatContainer #txtChatInput {
 		background-color: var(--stone) !important;
 		border: solid 1px #3fd0c955 !important;
-		border-radius: 0 !important;
+		border-radius: 10px !important;
 		color: var(--frost) !important;
 	}
 
@@ -589,15 +584,15 @@
 	button.btn-chat-connect.btn.btn-info {
 		background: linear-gradient(180deg, var(--rust), #8a3d1f) !important;
 		border: none !important;
-		border-radius: 0 !important;
+		border-radius: 10px !important;
 		color: var(--frost) !important;
 	}
 
 	/* PROFILE */
 	#fraProfileHTML {
-		background: var(--ice-sheen), linear-gradient(180deg, var(--stone), var(--slate));
+		background: var(--frosted);
 		backdrop-filter: var(--glass-blur);
-		clip-path: var(--rune-cut);
+		border-radius: 10px !important;
 		padding: 24px;
 		margin-bottom: 26px;
 		position: relative;
@@ -622,10 +617,10 @@
 	}
 
 	#main table.table {
-		background: var(--ice-sheen), linear-gradient(180deg, var(--stone), var(--slate));
+		background: var(--frosted);
 		backdrop-filter: var(--glass-blur);
 		border: none !important;
-		clip-path: var(--rune-cut);
+		border-radius: 10px !important;
 		margin-bottom: 26px;
 	}
 
@@ -689,7 +684,7 @@
 	}
 
 	img.user-tag {
-		border-radius: 0;
+		border-radius: 10px;
 		border: solid 3px var(--ember);
 		box-shadow: 0 0 0 6px var(--night), 0 0 0 8px var(--steel), 0 0 26px 8px #ff6a1f40;
 		outline: dashed 3px var(--steel);
@@ -718,7 +713,7 @@
 	}
 
 	.group-banner img {
-		clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%, 0 8px);
+		border-radius: 10px !important;
 		filter: grayscale(.6) brightness(.6) sepia(.3) hue-rotate(160deg);
 		transition: filter .8s ease;
 	}
@@ -733,10 +728,9 @@
 	}
 
 	.col-3 div.card {
-		background: var(--ice-sheen), linear-gradient(180deg, var(--stone), var(--slate)) !important;
+		background: var(--frosted) !important;
 		border: none;
-		border-radius: 0;
-		clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%, 0 8px);
+		border-radius: 10px !important;
 	}
 
 	.p-2 {
@@ -745,10 +739,9 @@
 	}
 
 	#main .bg-light {
-		background: var(--ice-sheen), linear-gradient(180deg, var(--stone), var(--slate)) !important;
+		background: var(--frosted) !important;
 		border: none !important;
-		border-radius: 0 !important;
-		clip-path: var(--rune-cut);
+		border-radius: 10px !important;
 	}
 
 	.custom-control-label {
@@ -759,7 +752,7 @@
 	.form-control {
 		background-color: #050913cc !important;
 		border: solid 1px #3fd0c955 !important;
-		border-radius: 0;
+		border-radius: 10px;
 		color: var(--frost) !important;
 	}
 
@@ -771,8 +764,7 @@
 	button.btn.btn-success {
 		background: linear-gradient(180deg, var(--rust), #8a3d1f);
 		border: none;
-		border-radius: 0;
-		clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%);
+		border-radius: 10px !important;
 		padding-left: 22px;
 		padding-right: 22px;
 	}
@@ -788,13 +780,13 @@
 	.btn.btn-htmlinput {
 		background-color: var(--stone-hi);
 		border: none;
-		border-radius: 0;
+		border-radius: 10px;
 	}
 
 	.btn-danger {
 		background-color: #8a3d1f;
 		border: none;
-		border-radius: 0;
+		border-radius: 10px;
 	}
 
 	textarea#txtProfileHTML.form-control {
@@ -805,7 +797,7 @@
 	.btn-info {
 		background-color: var(--stone-hi);
 		border: none;
-		border-radius: 0;
+		border-radius: 10px;
 	}
 
 	.btn-info:hover {
