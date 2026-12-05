@@ -890,13 +890,22 @@
 	}
 
 	#denCards img.card-img-top {
-		filter: grayscale(.6) brightness(.45) sepia(.3) hue-rotate(160deg);
+		aspect-ratio: 2 / 1;
+		object-fit: cover;
+		filter: brightness(.7);
 		transition: filter .8s ease;
 	}
 
 	#denCards .card:hover img.card-img-top {
-		filter: grayscale(.2) brightness(.7) sepia(.5) saturate(1.4);
+		filter: brightness(1);
 	}
+
+	#denCards > div:nth-child(1) img.card-img-top { content: url("https://veratuesday.github.io/VeraTuesday/c161051-dynasty.jpg"); }
+	#denCards > div:nth-child(2) img.card-img-top { content: url("https://veratuesday.github.io/VeraTuesday/c161051-overview.jpg"); }
+	#denCards > div:nth-child(3) img.card-img-top { content: url("https://veratuesday.github.io/VeraTuesday/c161051-breeding.jpg"); }
+	#denCards > div:nth-child(4) img.card-img-top { content: url("https://veratuesday.github.io/VeraTuesday/c161051-pupsitting.jpg"); }
+	#denCards > div:nth-child(5) img.card-img-top { content: url("https://veratuesday.github.io/VeraTuesday/c161051-nesting.jpg"); }
+	#denCards > div:nth-child(6) img.card-img-top { content: url("https://veratuesday.github.io/VeraTuesday/c161051-socializing.jpg"); }
 
 	/* runes */
 	#denCards .card::after {
