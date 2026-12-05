@@ -3239,44 +3239,42 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
    42. Den options: fold away
    ========================================================================== */
 /* in the Den HTML: <a href="#frmSaveDisplay" class="opts-open">Den Options</a>
-   <a href="#opts" class="opts-close">Close</a> */
+   <a href="#opts" class="opts-close">Close</a>
+   folds only when that link is on the page and the browser can place it */
 .opts-open, .opts-close { display: none; }
 
-/* folded unless opened */
-#frmSaveDisplay:has(#txtDenHTML):not(:target),
-body:not(:has(#frmSaveDisplay:target)) #main > .row.mt-3:has([name="expandTerritory"], [name="addImmortalSlot"]) {
-  display: none !important;
-}
-#frmSaveDisplay:has(#txtDenHTML) { scroll-margin-top: 90px; }
-
-/* the heading is the button */
-#main > h2:has(+ #frmSaveDisplay #txtDenHTML) {
-  anchor-name: --den-opts;
-  position: relative;
-  padding: 12px 18px 11px !important;
-  background: var(--panel) !important;
-  border: var(--black-edge) !important;
-  border-radius: var(--r);
-  box-shadow: var(--lift-sm);
-  transition: background .2s;
-}
-#main > h2:has(+ #frmSaveDisplay #txtDenHTML) {
-  clear: both;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-#main > h2:has(+ #frmSaveDisplay #txtDenHTML)::after {
-  content: "\25BE";
-  font-size: 16px;
-  letter-spacing: 0;
-  color: var(--bone-dim);
-}
-body:has(#frmSaveDisplay:target) #main > h2:has(+ #frmSaveDisplay #txtDenHTML)::after { content: "\25B4"; }
-#main > h2:has(+ #frmSaveDisplay #txtDenHTML):hover { background: var(--panel-2) !important; }
-
-/* the links sit invisibly over the heading */
 @supports (anchor-name: --a) {
+  /* folded unless opened */
+  body:has(#fraDenHTML .opts-open) #frmSaveDisplay:has(#txtDenHTML):not(:target),
+  body:has(#fraDenHTML .opts-open):not(:has(#frmSaveDisplay:target)) #main > .row.mt-3:has([name="expandTerritory"], [name="addImmortalSlot"]) {
+    display: none !important;
+  }
+
+  /* the heading is the button */
+  body:has(#fraDenHTML .opts-open) #main > h2:has(+ #frmSaveDisplay #txtDenHTML) {
+    anchor-name: --den-opts;
+    position: relative;
+    clear: both;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 18px 11px !important;
+    background: var(--panel) !important;
+    border: var(--black-edge) !important;
+    border-radius: var(--r);
+    box-shadow: var(--lift-sm);
+    transition: background .2s;
+  }
+  body:has(#fraDenHTML .opts-open) #main > h2:has(+ #frmSaveDisplay #txtDenHTML)::after {
+    content: "\25BE";
+    font-size: 16px;
+    letter-spacing: 0;
+    color: var(--bone-dim);
+  }
+  body:has(#fraDenHTML .opts-open):has(#frmSaveDisplay:target) #main > h2:has(+ #frmSaveDisplay #txtDenHTML)::after { content: "\25B4"; }
+  body:has(#fraDenHTML .opts-open) #main > h2:has(+ #frmSaveDisplay #txtDenHTML):hover { background: var(--panel-2) !important; }
+
+  /* the links sit invisibly over the heading */
   body:has(#frmSaveDisplay #txtDenHTML) .opts-open,
   body:has(#frmSaveDisplay:target) .opts-close {
     display: block;
@@ -3290,3 +3288,4 @@ body:has(#frmSaveDisplay:target) #main > h2:has(+ #frmSaveDisplay #txtDenHTML)::
   }
   body:has(#frmSaveDisplay:target) .opts-open { display: none; }
 }
+#frmSaveDisplay:has(#txtDenHTML) { scroll-margin-top: 90px; }
