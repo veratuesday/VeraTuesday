@@ -223,7 +223,7 @@
 
 	#header .navbar-main .nav-link {
 		font-family: 'Norse' !important;
-		font-size: 24px !important;
+		font-size: 32px !important;
 		color: var(--frost) !important;
 		transition: color .6s ease, text-shadow .6s ease;
 	}
@@ -247,6 +247,7 @@
 	#header .navbar-status a,
 	.navbar-text {
 		color: var(--aurora-teal) !important;
+		font-size: 17px !important;
 	}
 
 	#header .navbar-status a:hover {
@@ -259,7 +260,7 @@
 
 	.btn-group-vertical > .btn,
 	.btn-group > .btn {
-		font-size: 14px;
+		font-size: 17px;
 		padding: 5px !important;
 	}
 
@@ -696,7 +697,7 @@
 			top: 0;
 			left: 0;
 			width: 25%;
-			height: 112px;
+			height: 104px;
 			display: flex;
 			flex-direction: column;
 			justify-content: flex-end;
@@ -705,12 +706,12 @@
 
 		th.pt-1.pb-1 a,
 		.featured-wolf > a:last-of-type {
-			font-size: 24px !important;
+			font-size: 20px !important;
 			line-height: 1.1;
 		}
 
 		div.col-xl-3.col-sm-7.text-center {
-			margin-top: 112px !important;
+			margin-top: 104px !important;
 		}
 
 		span#lblFeaturedWolfTitle.b {
@@ -725,7 +726,7 @@
 		}
 
 		.featured-wolf > a:last-of-type {
-			height: 112px;
+			height: 104px;
 			display: flex;
 			flex-direction: column;
 			justify-content: flex-end;
@@ -734,7 +735,7 @@
 
 		.order-xl-9 {
 			align-self: flex-start;
-			margin-top: 112px !important;
+			margin-top: 40px !important;
 		}
 	}
 
