@@ -564,6 +564,18 @@
 		font-size: 13px !important;
 	}
 
+	/* phone text */
+	@media (max-width: 768px) {
+		* {
+			font-size: 17px;
+		}
+
+		#fra_chatContainer,
+		#fra_chatContainer * {
+			font-size: 15px !important;
+		}
+	}
+
 	#chatMessageContainer {
 		border: none !important;
 	}

@@ -564,6 +564,18 @@
 		font-size: 13px !important;
 	}
 
+	/* phone text */
+	@media (max-width: 768px) {
+		* {
+			font-size: 17px;
+		}
+
+		#fra_chatContainer,
+		#fra_chatContainer * {
+			font-size: 15px !important;
+		}
+	}
+
 	#chatMessageContainer {
 		border: none !important;
 	}
@@ -964,7 +976,7 @@
 
 	td.p-0 img {
 		border: solid 2px var(--ember) !important;
-		border-radius: 100px;
+		border-radius: 8px;
 		box-shadow: 0 0 0 3px var(--night), 0 0 0 4px var(--steel), 0 0 10px #ff6a1f55;
 		width: 50px;
 		margin: 6px !important;
@@ -1046,9 +1058,12 @@
 	.rounded-bottom,
 	.rounded-left {
 		margin: 8px auto 5px;
-		width: 96px;
-		max-width: calc(100% - 16px);
-		border-radius: 100px !important;
+		width: calc(100% - 20px) !important;
+		max-width: 150px;
+		padding: 0 !important;
+		aspect-ratio: 1;
+		object-fit: cover;
+		border-radius: 10px !important;
 		border: solid 2px var(--aurora-teal) !important;
 		box-shadow: 0 0 0 4px var(--night), 0 0 0 5px #8e99a199, 0 0 14px #3fd0c955;
 		transition: border-color .8s ease, box-shadow .8s ease;
@@ -1058,11 +1073,6 @@
 	#main .bg-light:hover .rounded-left {
 		border-color: var(--ember) !important;
 		box-shadow: 0 0 0 4px var(--night), 0 0 0 5px var(--steel), 0 0 18px #ff6a1f88;
-	}
-
-	img.rounded-bottom.pl-3.pr-3.pt-2.pb-1 {
-		padding: 0 !important;
-		width: 96px;
 	}
 
 	span.badge.badge-info {
