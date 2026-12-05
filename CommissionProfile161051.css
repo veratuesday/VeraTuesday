@@ -341,7 +341,7 @@
 		background-color: var(--slate);
 		color: var(--frost-dim);
 		font-size: 18px !important;
-		border-radius: 10px !important;
+		clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%);
 		padding: 6px 24px;
 	}
 
@@ -361,7 +361,8 @@
 	button.btn.btn-warning.btn-spoiler {
 		background: linear-gradient(180deg, var(--stone-hi), var(--stone));
 		border: solid 1px #3fd0c966;
-		border-radius: 10px !important;
+		border-radius: 0 !important;
+		clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%);
 		color: var(--frost);
 		padding: 6px 22px;
 	}
@@ -764,7 +765,8 @@
 	button.btn.btn-success {
 		background: linear-gradient(180deg, var(--rust), #8a3d1f);
 		border: none;
-		border-radius: 10px !important;
+		border-radius: 0;
+		clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%);
 		padding-left: 22px;
 		padding-right: 22px;
 	}
