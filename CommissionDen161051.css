@@ -647,9 +647,11 @@
 			0 0 0 11px var(--night),
 			0 0 26px 10px #ff6a1f40,
 			inset 0 0 20px #ff6a1f66;
-		outline: dashed 3px var(--steel);
-		outline-offset: 13px;
-		margin: 24px 0;
+		outline: dashed 2px var(--steel);
+		outline-offset: 12px;
+		width: 150px !important;
+		max-width: none;
+		margin: 22px 0;
 		transition: box-shadow 1s ease;
 	}
 
@@ -667,8 +669,23 @@
 		display: none;
 	}
 
-	/* three columns: the leader's name sits above the leader, and both
-	   portraits start at the same height */
+	/* featured: name above the portrait, like the leader */
+	.featured-wolf {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		position: relative;
+	}
+
+	.featured-wolf > a:last-of-type {
+		order: -1;
+	}
+
+	.featured-wolf > br {
+		display: none;
+	}
+
+	/* three columns, names above, portraits level */
 	@media (min-width: 1200px) {
 		table.table.table-striped.border-none.mt-3.mb-0 {
 			position: relative;
@@ -679,53 +696,70 @@
 			top: 0;
 			left: 0;
 			width: 25%;
-			height: 96px;
+			height: 112px;
 			display: flex;
 			flex-direction: column;
 			justify-content: flex-end;
 			padding: 0 0 4px !important;
 		}
 
-		th.pt-1.pb-1 a {
-			font-size: 32px !important;
+		th.pt-1.pb-1 a,
+		.featured-wolf > a:last-of-type {
+			font-size: 24px !important;
 			line-height: 1.1;
 		}
 
 		div.col-xl-3.col-sm-7.text-center {
-			margin-top: 96px !important;
+			margin-top: 112px !important;
 		}
 
 		span#lblFeaturedWolfTitle.b {
-			display: flex;
-			flex-direction: column;
-			justify-content: flex-end;
-			height: 96px;
-			padding-bottom: 4px;
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
 		}
 
 		.featured-wolf {
 			margin-top: 0 !important;
 		}
 
-		.featured-wolf > br:first-of-type {
-			display: none;
+		.featured-wolf > a:last-of-type {
+			height: 112px;
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-end;
+			padding-bottom: 4px;
 		}
 
-		div.card.mb-3 img,
-		.featured-wolf img {
-			margin: 24px 0 !important;
+		.order-xl-9 {
+			align-self: flex-start;
+			margin-top: 112px !important;
 		}
 	}
 
 	/* pack details: a carved runestone */
 	.order-xl-9 {
-		background: var(--frosted);
+		background:
+			radial-gradient(ellipse at 50% 0%, #3fd0c926, transparent 60%),
+			linear-gradient(180deg, rgba(10, 40, 56, .85), rgba(4, 20, 30, .9));
 		backdrop-filter: var(--glass-blur);
-		border-radius: 10px !important;
+		clip-path: polygon(50% 0, 100% 40px, 100% 100%, 0 100%, 0 40px);
+		box-shadow: inset 0 -3px 0 #3fd0c955, inset 0 0 30px #3fd0c91a;
 		margin-top: 20px;
 		margin-bottom: 20px;
-		padding: 18px 10px 10px;
+		padding: 30px 14px 8px;
 		position: relative;
+		overflow: hidden;
+	}
+
+	.order-xl-9 table.striped {
+		position: relative;
+		z-index: 1;
+	}
+
+	.order-xl-9 table.striped td {
+		padding: 5px 10px !important;
 	}
 
 	.order-xl-9::before {
@@ -758,10 +792,6 @@
 	i.fas.fa-question-circle,
 	button.btn.btn-link.btn-sm.text-danger {
 		display: none;
-	}
-
-	.featured-wolf img {
-		width: 200px !important;
 	}
 
 	.featured-wolf a {
