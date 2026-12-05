@@ -44,7 +44,7 @@
 		background: url("https://i.postimg.cc/0N12vF3F/vecteezy-lightning-strikes-across-the-dark-sky-47186493-ezgif-com-video-to-gif-converter.gif") repeat;
 		background-size: cover !important;
 		background-position: center;
-		opacity: .8;
+		opacity: .6;
 		mix-blend-mode: overlay;
 		animation: drift 120s linear infinite;
 		z-index: -1;
@@ -68,7 +68,7 @@
 		z-index: -1;
 		background: url('https://veratuesday.github.io/VeraTuesday/storm-lightning.webp') center / cover no-repeat;
 		mix-blend-mode: screen;
-		opacity: .9;
+		opacity: .55;
 		/* purple shifted to icy blue; remove this line to keep the purple */
 		filter: hue-rotate(-50deg) saturate(.85);
 	}
@@ -108,7 +108,8 @@
 	/* BG IMAGE */
 	body {
 		background-color: var(--night) !important;
-		background-image: url('https://i.postimg.cc/7Y5vDmXv/vecteezy-aurora-borealis-northern-lights-and-the-milky-way-74155426.webp') !important;
+		/* the first layer is a dark veil over the photo: raise .65 for darker, lower for brighter */
+		background-image: linear-gradient(rgba(5, 9, 19, .65), rgba(5, 9, 19, .65)), url('https://i.postimg.cc/7Y5vDmXv/vecteezy-aurora-borealis-northern-lights-and-the-milky-way-74155426.webp') !important;
 		background-size: cover;
 		background-attachment: fixed;
 	}
