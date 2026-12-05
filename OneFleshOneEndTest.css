@@ -1,0 +1,3377 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=EB+Garamond:wght@400;500&display=swap");
+
+/* custom title font */
+@font-face {
+  font-family: "We Do Bones";
+  src: url("https://veratuesday.github.io/VeraTuesday/WeDoBones_Extended.woff2") format("woff2"),
+       url("https://veratuesday.github.io/VeraTuesday/WeDoBones_Extended.ttf") format("truetype");
+  font-display: swap;
+}
+
+/* ==========================================================================
+   ONE FLESH, ONE END
+   Den theme for THE EMPEROR's pack.
+
+    1. Palette & fonts
+    2. Page & background
+    3. Header
+    4. Title & notices
+    5. Layout & side card row
+    6. Side cards
+    7. Throne
+    8. Den buttons
+    9. Caves
+   10. House sigils
+   11. Wolf cards
+   12. Featured wolves (ID lists 1-2)
+   13. Closed caves (ID list 3)
+   14. Pups
+   15. Featured images
+   16. Grove, den options & footer
+   17. Two-column layout
+   18. Throne: layout
+   19. Cave & button titles
+   20. Compact wolf cards
+   21. Caves: title art
+   22. Den buttons: phones
+   23. Caves: long names
+   24. Chat box
+   25. Side cards: Report a Bug
+   26. Caves: skull buttons
+   27. Den options divider: rapier
+   28. Featured cards: name fade (ID lists 4-5)
+   29. Featured titles
+   30. Featured order
+   31. Caves: title alignment
+   32. Den options divider: swords
+   33. Throne: windows
+   34. Bones box: lore & gallery
+   35. Caves: transparent art
+   36. Caves: visitors & The Locked Tomb
+   37. Menu: phones
+   38. Listing view (ID list 6)
+   39. Closed caves: spacing
+   40. Softer frames
+   41. Event notices
+   42. Den options: fold away
+   43. Dynasty wolves
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. Palette & fonts
+   ========================================================================== */
+:root {
+  --feat-card-h: 200px;     /* featured card height (phones: 150px) */
+
+  /* monochrome: black panels, bone accents */
+  --bone:        #ece7dc;   /* main text, outlines */
+  --bone-dim:    #a8a399;   /* labels, quieter text */
+  --bone-faint:  rgba(236, 231, 220, .16);  /* hairlines */
+  --ink:         #080808;   /* deepest black */
+  --char:        #121212;   /* page panels */
+  --panel:       #191919;   /* cards */
+  --panel-2:     #222222;   /* raised parts */
+  --edge:        #333333;   /* borders */
+  --accent:      #d6cfbf;   /* aged bone: buttons, crosses, numerals */
+  --accent-hi:   #f6f2ea;   /* bright bone: hovers, highlights */
+
+  --f-title:   "We Do Bones", "Cinzel", Georgia, serif;   /* the pack name */
+  --f-heading: "EB Garamond", Garamond, Georgia, serif;   /* cave names + den buttons */
+  --f-display: "Cinzel", "Trajan Pro", Georgia, serif;          /* engraved capitals */
+  --f-text:    "Cormorant Garamond", Garamond, Georgia, serif;   /* body text */
+}
+
+
+/* ==========================================================================
+   2. Page & background
+   ========================================================================== */
+:root {
+  --bg-image:  url("https://veratuesday.github.io/VeraTuesday/arches.jpg");
+  --bg-bright:   .2;   /* brightness of the picture (1 = original, lower = darker) */
+  --bg-contrast: 1.1;  /* contrast (1 = original, higher = harsher lights/darks) */
+  --bg-blur:     3px;  /* softness (0px = sharp) */
+  --bg-veil:     .6;   /* black veil (0 = none, 1 = solid) */
+}
+body {
+  background: var(--ink) !important;
+  color: var(--bone);
+  font-family: var(--f-text);
+}
+/* the picture */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20px;                       /* a little extra so blurred edges stay off-screen */
+  z-index: -2;
+  background: var(--bg-image) center / cover no-repeat;
+  filter: grayscale(1) contrast(var(--bg-contrast)) brightness(var(--bg-bright)) blur(var(--bg-blur));
+  pointer-events: none;
+}
+/* the veil and a heavy vignette on top of it */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 50% 45%, transparent 25%, rgba(0, 0, 0, .9) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, .55), transparent 30%, transparent 70%, rgba(0, 0, 0, .6)),
+    rgba(0, 0, 0, var(--bg-veil));
+  pointer-events: none;
+}
+#main, #sidebar { background: none !important; }
+
+#main a:not(.btn) { color: var(--bone); transition: color .2s, text-shadow .2s; }
+#main a:not(.btn):hover { color: #fff; text-decoration: none; text-shadow: 0 0 8px rgba(236, 231, 220, .45); }
+
+::selection { background: var(--accent); color: var(--ink); }
+
+
+/* ==========================================================================
+   3. Header
+   ========================================================================== */
+#header,
+#header .navbar-main,
+#header .navbar-status,
+#header .breadcrumb-nav,
+#header .breadcrumb { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+
+/* dark fade behind the header */
+#header { position: relative; }
+#header::before {
+  content: "";
+  position: absolute; left: 50%; top: 0; z-index: -1;
+  width: 100vw; height: 100%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, .92) 0%, rgba(0, 0, 0, .7) 55%, transparent 100%);
+  pointer-events: none;
+}
+
+/* logo + menu */
+#header .navbar-main .nav-link {
+  font-family: var(--f-display);
+  color: var(--bone-dim) !important;
+  text-transform: uppercase;
+  transition: color .25s, text-shadow .25s, background .25s;
+}
+#header .navbar-main .nav-link:hover { color: var(--accent-hi) !important; text-shadow: 0 0 12px rgba(236, 231, 220, .45); }
+#header .navbar-main .nav-link .fa { color: var(--accent); }
+#header .navbar-toggler { border: 1px solid var(--bone-dim) !important; border-radius: 0 !important; }
+
+@media (min-width: 992px) {
+  /* unpin the logo and status line so everything stacks */
+  #header,
+  #header .navbar-main,
+  #header .navbar-status,
+  #header .breadcrumb-nav {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+  #header .navbar-main,
+  #header .navbar-status,
+  #header .breadcrumb-nav {
+    position: relative !important;
+    top: auto !important; right: auto !important; bottom: auto !important; left: auto !important;
+    transform: none !important;
+    margin-left: 0 !important; margin-right: 0 !important;
+    width: 100% !important;
+  }
+  #header .navbar-status { display: flex !important; align-items: center; }
+
+  #header .navbar-main {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 22px 0 0 !important;
+  }
+  /* the logo, untouched, centred on its own line */
+  #header .navbar-brand {
+    position: relative !important;
+    top: auto !important; right: auto !important; bottom: auto !important; left: auto !important;
+    transform: none !important;
+    float: none !important;
+    margin: 0 auto 18px !important;
+  }
+
+  /* the frieze: full width, double rules above and below */
+  #header #main-menu {
+    display: flex !important;
+    flex: 0 0 100%;
+    border-top: 3px double var(--bone-faint);
+    border-bottom: 3px double var(--bone-faint);
+    background: linear-gradient(90deg, transparent, rgba(0, 0, 0, .45) 15%, rgba(0, 0, 0, .45) 85%, transparent) !important;
+  }
+  #header #main-menu .navbar-nav {
+    flex: 1 1 auto;
+    width: 100%;
+    margin: 0 !important;
+    justify-content: space-between;
+  }
+  #header #main-menu .nav-item {
+    flex: 1 1 auto;               /* longer names get a wider slot */
+    text-align: center;
+    position: relative;
+  }
+  /* small cross between names */
+  #header #main-menu .nav-item + .nav-item::before {
+    content: "\2720";
+    position: absolute; left: 0; top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 11px;
+    color: var(--bone-faint);
+    pointer-events: none;
+  }
+  #header #main-menu .nav-link {
+    display: block;
+    padding: 20px 4px 18px !important;
+    font-size: clamp(14px, 1.3vw, 23px);
+    letter-spacing: .16em;
+    line-height: 1;
+    position: relative;
+  }
+  /* no icons above the names (same as the phone menu) */
+  #header #main-menu .nav-link .fa,
+  #header #main-menu .nav-link .fas { display: none !important; }
+  /* hover: a bone line draws out beneath the name */
+  #header #main-menu .nav-link::after {
+    content: "";
+    position: absolute; left: 25%; right: 25%; bottom: 7px;
+    height: 1px;
+    background: var(--accent-hi);
+    transform: scaleX(0);
+    transition: transform .3s ease;
+  }
+  #header #main-menu .nav-link:hover::after { transform: scaleX(1); }
+}
+
+/* status line */
+#header .navbar-status {
+  padding: 10px 6px 4px !important;
+  font-family: var(--f-text);
+  font-size: 17px;
+}
+#header .navbar-status,
+#header .navbar-status a,
+#header .navbar-status .btn,
+#header .navbar-text { color: var(--bone) !important; }
+#header .navbar-text { font-style: italic; color: var(--bone-dim) !important; }
+#header .navbar-status .dropdown-toggle { font-family: var(--f-display); font-size: 15px; letter-spacing: .12em; text-transform: uppercase; }
+#header .navbar-status .navbar-nav .nav-link {
+  font-family: var(--f-display);
+  font-size: 13px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--bone-dim) !important;
+}
+#header .navbar-status .navbar-nav .nav-item + .nav-item { border-left: 1px solid var(--bone-faint); }
+#header .navbar-status .badge-warning {
+  background: var(--accent) !important;
+  color: var(--ink) !important;
+  border-radius: 0;
+  font-family: var(--f-display);
+}
+#header .dropdown-menu { background: var(--panel) !important; border: 1px solid var(--edge); border-radius: 0; }
+#header .dropdown-item { color: var(--bone) !important; font-family: var(--f-text); font-size: 16px; }
+#header .dropdown-item:hover { background: var(--panel-2) !important; }
+
+/* breadcrumb: a quiet centred line */
+#header .breadcrumb {
+  justify-content: center;
+  flex: 0 0 100%;
+  max-width: 100%;
+  margin: 0 !important;
+  padding: 6px 0 10px !important;
+  font-family: var(--f-display);
+  font-size: 11px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+#header .breadcrumb > li.ml-auto { margin-left: 18px !important; }
+#header .breadcrumb-item a { color: var(--bone-dim) !important; }
+#header .breadcrumb-item.active { color: var(--bone) !important; }
+#header .breadcrumb-item + .breadcrumb-item::before { content: "\2020"; color: var(--accent); }  /* † */
+#header #bookmarkPage { color: var(--accent) !important; }
+
+/* Den / Profile tabs */
+#main .nav-tabs {
+  border-bottom: 1px solid var(--edge);
+  justify-content: center;
+}
+#main .nav-tabs .nav-link {
+  font-family: var(--f-display);
+  font-size: 13px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--bone-dim) !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-bottom: 0 !important;
+}
+#main .nav-tabs .nav-link.active {
+  color: var(--bone) !important;
+  background: var(--panel) !important;
+  border-color: var(--edge) !important;
+}
+#main .nav-tabs .nav-link .fas { color: var(--accent-hi); }
+
+
+/* ==========================================================================
+   4. Title & notices
+   ========================================================================== */
+#main > h1 {
+  margin: 22px 0 10px;
+  text-align: center;
+  font-family: var(--f-title);
+  font-weight: 400;
+  font-size: clamp(40px, 5.6vw, 84px);
+  line-height: 1.05;
+  letter-spacing: .12em;
+  text-wrap: balance;              /* if it wraps, split it into even lines */
+  text-transform: uppercase;
+  color: var(--accent-hi);
+  text-shadow:
+    0 0 2px rgba(0, 0, 0, .9),
+    0 3px 0 #000,
+    0 0 26px rgba(236, 231, 220, .28),
+    0 0 60px rgba(236, 231, 220, .12);
+}
+@media (max-width: 575px) {
+  #main > h1 { font-size: clamp(22px, 7.6vw, 34px); letter-spacing: .06em; }
+}
+/* ornament under the title: ——— ✠ ——— */
+#main > h1::after {
+  content: "\2720";
+  display: block;
+  margin: 6px auto 0;
+  max-width: 420px;
+  font-size: 16px;
+  letter-spacing: 0;
+  color: var(--accent-hi);
+  text-shadow: none;
+  background:
+    linear-gradient(90deg, transparent, var(--bone-faint) 30%, var(--bone-faint)) left center / 44% 1px no-repeat,
+    linear-gradient(90deg, var(--bone-faint), var(--bone-faint) 70%, transparent) right center / 44% 1px no-repeat;
+}
+
+#main .alert {
+  background: var(--panel) !important;
+  color: var(--bone) !important;
+  border: 1px solid var(--edge) !important;
+  border-left: 3px solid var(--bone-dim) !important;
+  border-radius: 2px !important;
+  font-family: var(--f-text);
+  font-size: 17px;
+}
+#main .alert-danger { border-left-color: var(--accent-hi) !important; background: linear-gradient(90deg, rgba(236, 231, 220, .07), var(--panel) 60%) !important; }
+#main .alert-danger a { color: var(--accent-hi) !important; }
+#main .alert-danger .fas { color: var(--accent-hi); }
+
+
+/* ==========================================================================
+   5. Layout & side card row
+   ========================================================================== */
+@media (min-width: 992px) {
+  body > .container { max-width: min(1700px, 94vw) !important; }
+  body > .container > .row { flex-direction: column; }
+  #main, #sidebar { flex: 0 0 auto !important; width: 100% !important; max-width: 100% !important; }
+  #sidebar { order: 1 !important; }
+  #main    { order: 2 !important; }
+  #header .breadcrumb { flex: 0 0 100%; max-width: 100%; }
+
+  /* one row of cards; each card spans --span slices */
+  #sidebar {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: auto auto;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin: 14px 0 6px;
+  }
+  #sidebar .card { grid-column: span var(--span, 5); }   /* every card: 5 slices */
+  #sidebar #card-chat { --span: 12; }                      /* chat: 12 slices */
+  #sidebar > .multi-column,
+  #sidebar > .no-gutters { display: contents; }
+  #sidebar > .no-gutters > br { display: none; }
+
+  #sidebar .card {
+    grid-row: 1 / 3;
+    min-width: 0;
+    height: 370px;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  #sidebar .card > .card-body { overflow-y: auto; }
+  #sidebar .card.d-lg-none { display: none !important; }
+
+  /* Event Currency on top of Activity in the last column */
+  #sidebar .card:has(a[href="/event"])  { grid-row: 1; height: auto; order: 50; }
+  #sidebar .card:has(a[href="/online"]) { grid-row: 2; height: auto; order: 51; }
+  #sidebar:not(:has(a[href="/event"])) .card:has(a[href="/online"]) { grid-row: 1 / 3; height: 370px; }
+  #sidebar .card:has(a[href="/online"]) .card-body { padding-bottom: 28px !important; }
+
+  #sidebar #card-chat { order: 0 !important; }
+  /* the chat box fills its card, so the typing box shows */
+  #sidebar #card-chat #chatboxContainer { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  #sidebar #card-chat .card-body { overflow: hidden; flex: 1; min-height: 0; display: flex; flex-direction: column; padding-bottom: 6px !important; }
+  #sidebar #card-chat .card-title { margin-bottom: 6px; }
+  #fraSidebarChat { flex: 1; min-height: 0; }
+  #fraSidebarChat iframe { display: block; width: 100%; height: 100% !important; border: 0; }
+
+  /* Report a Bug: red link in the Activity card */
+  #sidebar { position: relative; }
+  #sidebar > .no-gutters > form {
+    position: absolute; z-index: 2;
+    right: 29px; bottom: 10px;          /* bottom corner of the Activity card */
+    margin: 0 !important;
+  }
+  #sidebar > .no-gutters > form .btn {
+    margin: 0 !important; padding: 0;
+    background: none !important; border: 0 !important; box-shadow: none !important;
+    font-family: var(--f-display); font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+    color: #ff6b6b !important;
+  }
+  #sidebar > .no-gutters > form .btn:hover { color: #ff9b9b !important; text-decoration: underline; }
+
+  #sidebar #card-user .w-50 img[width="100"] { width: 70px; height: 70px; }
+
+  /* Ledger tab: <a href="#sidebar">Open</a> <a href="#close">Close</a> in the Den HTML */
+  #sidebar:not(:target) { display: none !important; }
+  #sidebar:target { animation: ledger-drop .4s ease; }
+  #sidebar { scroll-margin-top: 100vh; }   /* opening doesn't jump the page down */
+  @keyframes ledger-drop {
+    from { opacity: 0; transform: translateY(-14px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  #main { position: relative; padding-top: 44px; }
+  #fraDenHTML a[href="#sidebar"],
+  #fraDenHTML a[href="#close"] {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    padding: 6px 22px 7px;
+    border: 1px solid var(--bone-faint);
+    border-top: 0;
+    background: rgba(8, 8, 8, .85);
+    font-size: 0 !important;                 /* hide whatever text was typed */
+    text-decoration: none !important;
+    transition: background .2s, border-color .2s;
+  }
+  #fraDenHTML a[href="#sidebar"]::after,
+  #fraDenHTML a[href="#close"]::after {
+    font-family: var(--f-display);
+    font-size: 11px;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+    color: var(--bone);
+  }
+  #fraDenHTML a[href="#sidebar"]::after { content: "\2720  The Ledger  \25BE"; }
+  #fraDenHTML a[href="#close"]::after   { content: "\2720  Fold Away  \25B4"; }
+  #fraDenHTML a[href="#sidebar"]:hover,
+  #fraDenHTML a[href="#close"]:hover { background: var(--panel-2); border-color: var(--bone-dim); }
+  /* show only the tab that makes sense */
+  body:has(#sidebar:target) #fraDenHTML a[href="#sidebar"],
+  body:not(:has(#sidebar:target)) #fraDenHTML a[href="#close"] { display: none !important; }
+}
+
+
+/* ==========================================================================
+   6. Side cards
+   ========================================================================== */
+#sidebar .card {
+  background: var(--panel) !important;
+  border: 1px solid var(--edge) !important;
+  border-top: 2px solid var(--bone-dim) !important;
+  border-radius: 2px !important;
+  color: var(--bone);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .45);
+}
+#sidebar .card-body { background: none !important; font-family: var(--f-text); font-size: 15px; }
+#sidebar .card-title,
+#sidebar .card-body > h3,
+#sidebar a[href="/melvin"] > b {
+  font-family: var(--f-display) !important;
+  font-weight: 400 !important;
+  font-size: 13px !important;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--bone) !important;
+}
+#sidebar #card-user h3 a { color: var(--bone) !important; overflow-wrap: normal; }
+#sidebar a { color: var(--bone-dim) !important; }
+#sidebar a:hover { color: var(--bone) !important; text-decoration: none; }
+#sidebar .card small, #sidebar .small { color: var(--bone-dim); font-size: 14px; }
+#sidebar .bookmarks li { line-height: 1.55; }
+
+/* card scrollbars */
+#sidebar .card,
+#sidebar .card * { scrollbar-width: thin; scrollbar-color: var(--bone-dim) transparent; }
+#sidebar ::-webkit-scrollbar { width: 6px; height: 6px; background: transparent; }
+#sidebar ::-webkit-scrollbar-track { background: rgba(236, 231, 220, .04); }
+#sidebar ::-webkit-scrollbar-thumb { background: var(--bone-dim); border-radius: 0; }
+#sidebar ::-webkit-scrollbar-thumb:hover { background: var(--bone); }
+#sidebar ::-webkit-scrollbar-button { display: none; height: 0; }
+#sidebar .bookmarks .fa { color: var(--accent-hi); }
+
+/* stat bars */
+#sidebar .progress { height: 7px; background: var(--ink) !important; border: 1px solid var(--edge); border-radius: 0 !important; }
+#sidebar .progress-bar { border-radius: 0 !important; }
+
+/* chat box */
+#sidebar #card-chat .card-title small,
+#sidebar #card-chat .card-title small a { font-family: var(--f-text); text-transform: none; letter-spacing: 0; font-size: 13px; }
+
+/* Melvin becomes "The Ledger of Tasks" */
+#sidebar a[href="/melvin"] b { font-size: 0 !important; }
+#sidebar a[href="/melvin"] b::after {
+  content: "Ledger of Tasks";
+  font-size: 13px;
+}
+/* Ledger icon: the sun */
+#sidebar a[href="/melvin"] img,
+img[src$="melvinmouse.png"] {
+  content: url("https://veratuesday.github.io/VeraTuesday/sigilsdominicus.svg");
+  width: 44px !important; height: 44px !important;
+  margin-top: -4px !important;
+  object-fit: contain;
+  filter: none; opacity: .9;
+}
+
+
+/* ==========================================================================
+   7. Throne
+   ========================================================================== */
+table.border-none:has(#lblPackLeaderTitle) {
+  --lead-img: url("https://wolf.wolvden.com/f/42/bb/aa/42bbaa403788a9f7d701173fdd706d0771cb08f3.15782209.1796136565.png");
+  --feat-img: url("https://wolf.wolvden.com/f/4e/62/29/4e6229dbd6b2ac250720641654453089c136d824.16908478.1796136616.png");
+
+  /* picture height */
+  --throne-h: clamp(300px, 21vw, 440px);
+
+  /* Cavalier inset: width and shape */
+  --feat-w: 170px;
+  --feat-ratio: 1.333;
+  --feat-h: calc(var(--feat-w) / var(--feat-ratio));
+  --feat-gap: 30px;
+
+  display: block;
+  margin-top: 1.2rem !important;
+  background: none !important;
+
+  /* layout */
+  & > tbody {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.8fr) minmax(0, 1fr);
+    grid-template-rows: auto repeat(3, minmax(0, 1fr));
+    padding: 0 18px 20px;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(236, 231, 220, .06), transparent 60%),
+      var(--char);
+    border: 1px solid var(--edge);
+    outline: 1px solid var(--bone-faint);
+    outline-offset: 4px;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, .6);
+  }
+  & > tbody > tr,
+  & > tbody > tr > td.row,
+  & td.row > div:first-child,
+  & td.row > div:last-child,
+  & table.striped,
+  & table.striped > tbody,
+  & .card,
+  & .card > a,
+  & .featured-wolf { display: contents; }
+  & .featured-wolf > br,
+  & .featured-wolf form,
+  & .floatright { display: none !important; }
+
+  /* heading: title and name */
+  & > tbody > tr > th {
+    grid-area: 1 / 1 / 2 / 4;
+    padding: 16px 0 14px !important;
+    border: 0 !important;
+    background: none !important;
+    text-align: center;
+  }
+  & #lblPackLeaderTitle { display: block; font-size: 0; margin-bottom: 4px; }
+  & #lblPackLeaderTitle::before {
+    content: "\2720  Leader of the Nine Houses  \2720";
+    font-family: var(--f-text); font-style: italic; font-weight: 600;
+    font-size: 18px; letter-spacing: .06em;
+    color: var(--bone-dim);
+  }
+  & > tbody > tr > th a {
+    font-family: var(--f-display); font-weight: 600;
+    font-size: clamp(28px, 3vw, 42px); letter-spacing: .16em;
+    color: var(--bone) !important;
+    text-shadow: 0 0 18px rgba(236, 231, 220, .35), 0 2px 0 #000;
+  }
+  & > tbody > tr > th > a { display: inline-block; }
+
+  /* THE EMPEROR, framed in the middle (mirrored) */
+  & .card-img-top {
+    grid-area: 2 / 2 / 5 / 3; z-index: 1;
+    width: 100%; height: var(--throne-h);
+    object-position: -99999px 0;
+    background: var(--ink) var(--lead-img) no-repeat center bottom / cover;
+    transform: scaleX(-1);
+  }
+  /* frame + vignette over the picture */
+  & > tbody::after {
+    content: ""; grid-area: 2 / 2 / 5 / 3; z-index: 2; pointer-events: none;
+    background:
+      radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(13, 11, 10, .6) 100%),
+      linear-gradient(180deg, transparent 60%, rgba(13, 11, 10, .75) 100%);
+    border: 1px solid var(--bone-dim);
+    outline: 1px solid var(--bone-faint); outline-offset: 5px;
+    box-shadow: inset 0 0 0 8px rgba(13, 11, 10, .5);
+  }
+  & .card-body {                         /* status icons */
+    grid-area: 2 / 2; z-index: 3; align-self: start; justify-self: start;
+    margin: 16px; padding: 0 !important;
+    background: none !important; border: 0;
+  }
+  & .card-body img { filter: grayscale(1) sepia(.3) brightness(1.15); }
+
+  /* Cavalier inset */
+  & .featured-wolf a:has(> img) {
+    grid-area: 2 / 2 / 5 / 3; z-index: 3; align-self: end; justify-self: end;
+    margin: 0 20px var(--feat-gap) 0;
+  }
+  & .featured-wolf a > img {
+    display: block;
+    width: var(--feat-w) !important; height: var(--feat-h);
+    object-position: -99999px 0;
+    background: var(--feat-img) no-repeat center / contain;
+    border: 1px solid var(--bone);
+    border-top: 0;
+    transform: scaleX(-1);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .55);
+  }
+  & .featured-wolf > a:not(:has(img)) {
+    grid-area: 2 / 2 / 5 / 3; z-index: 3; align-self: end; justify-self: end;
+    margin: 0 20px 9px 0; white-space: nowrap;
+    font-family: var(--f-display); font-size: 11px; letter-spacing: .14em;
+    color: var(--bone) !important; text-shadow: 0 1px 6px #000;
+  }
+  & #lblFeaturedWolfTitle {
+    grid-area: 2 / 2 / 5 / 3; z-index: 4; align-self: end; justify-self: end;
+    display: flex; align-items: center; gap: 5px;
+    width: var(--feat-w); height: 12px;
+    margin: 0 20px calc(var(--feat-gap) + var(--feat-h) - 6px) 0;
+    padding-right: 11px;
+    font-size: 0; line-height: 1;
+    background: linear-gradient(var(--bone), var(--bone)) no-repeat right center / 6px 1px;
+  }
+  & #lblFeaturedWolfTitle::before {
+    content: "Cavalier Primary";
+    font-family: var(--f-text); font-style: italic; font-weight: 600;
+    font-size: 13px; color: var(--bone); white-space: nowrap;
+    text-shadow: 0 1px 4px #000;
+  }
+  & #lblFeaturedWolfTitle::after {
+    content: ""; order: -1; flex: 1; height: 1px; background: var(--bone);
+  }
+
+  /* pack details flank the throne: 3 left, 3 right */
+  & table.striped tr {
+    display: flex; flex-direction: column; justify-content: center;
+    min-width: 0;
+    padding: 6px 26px;
+    background: none !important;
+  }
+  & table.striped tr:nth-child(-n+3) { grid-column: 1; text-align: right; border-right: 1px solid var(--bone-faint); margin-right: 22px; }
+  & table.striped tr:nth-child(n+4)  { grid-column: 3; text-align: left;  border-left:  1px solid var(--bone-faint); margin-left: 22px; }
+  & table.striped tr:nth-child(1), & table.striped tr:nth-child(4) { grid-row: 2; }
+  & table.striped tr:nth-child(2), & table.striped tr:nth-child(5) { grid-row: 3; }
+  & table.striped tr:nth-child(3), & table.striped tr:nth-child(6) { grid-row: 4; }
+  & table.striped td { display: block; width: auto !important; padding: 0 !important; border: 0; }
+  & table.striped td.b {
+    font-family: var(--f-text); font-weight: 600 !important; font-style: italic;
+    font-size: 15px; color: var(--bone-dim);
+  }
+  & table.striped td:not(.b) {
+    font-family: var(--f-display); font-size: 17px; letter-spacing: .08em;
+    color: var(--bone);
+  }
+  & table.striped a { color: var(--bone) !important; }
+  & table.striped .text-success { color: var(--accent-hi) !important; }
+
+  /* phones */
+  @media (max-width: 767px) {
+    --throne-h: 250px;
+    --feat-w: 110px;
+    --feat-gap: 26px;
+    & > tbody {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: auto auto repeat(3, auto);
+      padding: 0 12px 16px;
+      outline-offset: 2px;
+    }
+    & > tbody > tr > th { grid-area: 1 / 1 / 2 / 3; padding: 16px 0 12px !important; }
+    & #lblPackLeaderTitle::before { font-size: 14px; }
+    & .card-img-top,
+    & > tbody::after,
+    & .featured-wolf a:has(> img),
+    & .featured-wolf > a:not(:has(img)),
+    & #lblFeaturedWolfTitle { grid-area: 2 / 1 / 3 / 3; }
+    & .card-body { grid-area: 2 / 1; }
+    & .featured-wolf a:has(> img) { margin: 0 12px var(--feat-gap) 0; }
+    & .featured-wolf > a:not(:has(img)) { margin: 0 12px 8px 0; font-size: 9px; }
+    & #lblFeaturedWolfTitle { margin-right: 12px; }
+    & #lblFeaturedWolfTitle::before { font-size: 11px; }
+    & table.striped tr { padding: 8px 6px 2px; margin: 0 !important; border: 0 !important; text-align: center !important; }
+    & table.striped tr:nth-child(1), & table.striped tr:nth-child(4) { grid-row: 3; margin-top: 12px !important; }
+    & table.striped tr:nth-child(2), & table.striped tr:nth-child(5) { grid-row: 4; }
+    & table.striped tr:nth-child(3), & table.striped tr:nth-child(6) { grid-row: 5; }
+    & table.striped tr:nth-child(n+4) { grid-column: 2; }
+    & table.striped td.b { font-size: 13px; }
+    & table.striped td:not(.b) { font-size: 14px; }
+  }
+}
+
+
+/* ==========================================================================
+   8. Den buttons
+   ========================================================================== */
+#denCards {
+  counter-reset: denbtn;
+  row-gap: 10px;
+  margin: 26px 0 34px;
+
+  /* all six buttons: one row on computers, two rows on phones */
+  display: flex !important;
+  flex-wrap: wrap !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  & > div {
+    display: block !important;
+    flex: 1 1 0 !important;
+    max-width: none !important;
+    min-width: 0;
+  }
+  @media (max-width: 767px) {
+    & > div { flex: 0 0 33.333% !important; max-width: 33.333% !important; }
+  }
+
+  & a { display: block; text-decoration: none !important; }
+  & .card {
+    counter-increment: denbtn;
+    height: 100%;
+    margin: 0 !important;
+    background: linear-gradient(180deg, var(--panel-2), var(--panel)) !important;
+    border: 1px solid var(--edge) !important;
+    outline: 1px solid var(--bone-faint); outline-offset: -5px;
+    border-radius: 2px !important;
+    transition: background .25s, box-shadow .25s, transform .25s;
+  }
+  & .card-img-top { display: none !important; }
+  & .card-header {
+    position: static !important;
+    width: auto !important;
+    padding: 12px 8px 13px !important;
+    background: none !important; backdrop-filter: none !important;
+    border: 0 !important; border-radius: 0 !important;
+    text-align: center;
+    color: var(--bone);
+  }
+  & .card-header::before {
+    content: counter(denbtn, upper-roman);
+    display: block;
+    font-family: var(--f-text); font-style: italic; font-size: 15px;
+    color: var(--accent-hi);
+    margin-bottom: 1px;
+  }
+  & .card-header b {
+    display: block;
+    font-family: var(--f-display); font-weight: 400;
+    font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  @media (max-width: 767px) {
+    & .card-header b { white-space: normal !important; font-size: 11px; letter-spacing: .08em !important; }
+  }
+  & a:hover .card,
+  & a:focus-visible .card {
+    background: linear-gradient(180deg, var(--accent-hi), var(--accent)) !important;
+    box-shadow: 0 0 18px rgba(236, 231, 220, .45);
+    transform: translateY(-2px);
+  }
+  & a:hover .card-header,
+  & a:hover .card-header b,
+  & a:hover .card-header::before { color: var(--ink) !important; }
+}
+
+
+/* ==========================================================================
+   9. Caves
+   ========================================================================== */
+table.table[data-cave-key] {
+  margin-bottom: 26px;
+  background: var(--char) !important;
+  border: 1px solid var(--edge) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .45);
+  color: var(--bone);
+}
+table.table[data-cave-key] > tbody > tr,
+table.table[data-cave-key] > thead > tr { background: none !important; }
+table.table[data-cave-key] td { border-top: 0 !important; }
+
+/* "The Nine Houses" heading above the first cave */
+#denCards + form:has(table[data-cave-key])::before {
+  content: "\2720  The Nine Houses  \2720";
+  display: block;
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--bone-faint);
+  text-align: center;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(20px, 2vw, 28px);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--bone);
+  text-shadow: 0 0 14px rgba(236, 231, 220, .3);
+}
+
+/* cave title bar */
+table.table[data-cave-key] th.top {
+  padding: 14px 18px 12px !important;
+  background: linear-gradient(180deg, var(--panel-2), var(--char)) !important;
+  border-bottom: 1px solid var(--edge) !important;
+  text-align: left;
+}
+table.table[data-cave-key] th.top a.h4 {
+  font-family: var(--f-display) !important;
+  font-weight: 400;
+  font-size: 19px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--bone) !important;
+}
+table.table[data-cave-key] th.top a.h4::before {
+  content: "\2720";
+  margin-right: 10px;
+  font-size: 15px;
+  color: var(--accent-hi);
+}
+
+/* Expand / Collapse (forced visible, kept on the right) */
+table.table[data-cave-key] th.top .floatright {
+  display: block !important;
+  float: right !important;
+  visibility: visible !important;
+}
+table.table[data-cave-key] .collapseCave {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  background: transparent !important;
+  border: 1px solid var(--bone-dim) !important;
+  border-radius: 0 !important;
+  color: var(--bone) !important;
+  font-family: var(--f-display);
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  box-shadow: none !important;
+}
+table.table[data-cave-key] .collapseCave:hover { background: var(--accent) !important; border-color: var(--accent-hi) !important; color: var(--ink) !important; }
+table.table[data-cave-key] .collapseCave .fas { color: var(--accent-hi); }
+table.table[data-cave-key] .collapseCave:hover .fas { color: var(--ink); }
+
+/* sort bar */
+table.table[data-cave-key] td.bottom {
+  padding: 10px 16px 14px !important;
+  border-top: 1px solid var(--edge) !important;
+  background: none !important;
+}
+#main .form-control {
+  background: var(--ink) !important;
+  border: 1px solid var(--edge) !important;
+  border-radius: 0 !important;
+  color: var(--bone) !important;
+  font-family: var(--f-text);
+  font-size: 16px;
+}
+#main .form-control:focus { border-color: var(--bone-dim) !important; box-shadow: 0 0 0 2px rgba(236, 231, 220, .18) !important; }
+
+/* buttons (Update, Feed, Play, Save, ...) */
+#main .btn-success,
+#main .btn-info:not(.collapseCave),
+#main .btn-warning,
+#main .btn-danger:not(.btn-sm) {
+  background: var(--accent) !important;
+  border: 1px solid var(--accent-hi) !important;
+  border-radius: 0 !important;
+  color: var(--ink) !important;
+  font-family: var(--f-display);
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  box-shadow: none !important;
+}
+#main .btn-success:hover,
+#main .btn-info:not(.collapseCave):hover,
+#main .btn-warning:hover,
+#main .btn-danger:not(.btn-sm):hover { background: var(--accent-hi) !important; }
+
+/* center the wolves in every cave */
+.form-row.row-eq-height { justify-content: center; }
+
+
+/* ==========================================================================
+   10. House sigils
+   ========================================================================== */
+:root {
+  --sigil-sheet: url("https://veratuesday.github.io/VeraTuesday/sigilshouses.svg");
+  --sigil-sun:   url("https://veratuesday.github.io/VeraTuesday/sigilsdominicus.svg");
+  --sigil-tomb:  url("https://veratuesday.github.io/VeraTuesday/sigilcoffin.svg?v=4");
+  --sigil-icon:  .27;    /* size of the sigil beside a cave name */
+  --sigil-card:  .72;    /* size of the faint sigil inside each wolf card */
+  --sigil-fade:  .11;    /* how visible it is (0 = invisible, 1 = solid) */
+}
+
+/* sigil positions on the sheet (x, y, w, h) */
+table.table[data-cave-key="222782"],
+table.table[data-cave-key="216924"],
+table.table[data-cave-key="223784"],
+table.table[data-cave-key="215556"],
+table.table[data-cave-key="221025"],
+table.table[data-cave-key="215824"],
+table.table[data-cave-key="216282"],
+table.table[data-cave-key="215319"],
+table.table[data-cave-key="229379"],
+table.table[data-cave-key="219674"] {
+  --sig-img: var(--sigil-sheet); --sig-iw: 518; --sig-ih: 800;
+}
+table.table[data-cave-key="222782"] { --sig-img: var(--sigil-tomb);  --sig-iw: 100; --sig-ih: 140; --sx: 0;   --sy: 0;   --sw: 100; --sh: 140; }  /* The Locked Tomb: the coffin bound by crossed chains */
+table.table[data-cave-key="216924"] { --sx: 46; --sy: 39; --sw: 99; --sh: 133; }  /* The First House: I */
+table.table[data-cave-key="223784"] { --sx: 206; --sy: 39; --sw: 106; --sh: 133; }  /* House of the Second: II */
+table.table[data-cave-key="215556"] { --sx: 371; --sy: 38; --sw: 100; --sh: 133; }  /* House of the Third: III */
+table.table[data-cave-key="221025"] { --sx: 39; --sy: 286; --sw: 112; --sh: 145; }  /* House of the Fourth: IV */
+table.table[data-cave-key="215824"] { --sx: 208; --sy: 298; --sw: 102; --sh: 133; }  /* House of the Fifth: V */
+table.table[data-cave-key="216282"] { --sx: 368; --sy: 298; --sw: 108; --sh: 133; }  /* House of the Sixth: VI */
+table.table[data-cave-key="215319"] { --sx: 45; --sy: 547; --sw: 105; --sh: 133; }  /* House of the Seventh: VII */
+table.table[data-cave-key="229379"] { --sx: 207; --sy: 547; --sw: 104; --sh: 133; }  /* House of the Eighth: VIII */
+table.table[data-cave-key="219674"] { --sx: 372; --sy: 547; --sw: 99; --sh: 104; }  /* House of the Ninth: IX */
+
+/* beside the cave name (replaces the cross) */
+table.table[data-cave-key="222782"] th.top a.h4::before,
+table.table[data-cave-key="216924"] th.top a.h4::before,
+table.table[data-cave-key="223784"] th.top a.h4::before,
+table.table[data-cave-key="215556"] th.top a.h4::before,
+table.table[data-cave-key="221025"] th.top a.h4::before,
+table.table[data-cave-key="215824"] th.top a.h4::before,
+table.table[data-cave-key="216282"] th.top a.h4::before,
+table.table[data-cave-key="215319"] th.top a.h4::before,
+table.table[data-cave-key="229379"] th.top a.h4::before,
+table.table[data-cave-key="219674"] th.top a.h4::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  margin: -6px 12px 0 0;
+  width:  calc(var(--sw) * var(--sigil-icon) * 1px);
+  height: calc(var(--sh) * var(--sigil-icon) * 1px);
+  background-image: var(--sig-img);
+  background-repeat: no-repeat;
+  background-size: calc(var(--sig-iw) * var(--sigil-icon) * 1px) calc(var(--sig-ih) * var(--sigil-icon) * 1px);
+  background-position: calc(var(--sx) * var(--sigil-icon) * -1px) calc(var(--sy) * var(--sigil-icon) * -1px);
+  filter: none;
+}
+
+/* faint sigil inside each wolf card */
+table.table[data-cave-key] .row-eq-height > div .card-body { position: relative; }
+table.table[data-cave-key] .row-eq-height > div .card-body > * { position: relative; z-index: 1; }
+table.table[data-cave-key="222782"] .row-eq-height > div .card-body::after,
+table.table[data-cave-key="216924"] .row-eq-height > div .card-body::after,
+table.table[data-cave-key="223784"] .row-eq-height > div .card-body::after,
+table.table[data-cave-key="215556"] .row-eq-height > div .card-body::after,
+table.table[data-cave-key="221025"] .row-eq-height > div .card-body::after,
+table.table[data-cave-key="215824"] .row-eq-height > div .card-body::after,
+table.table[data-cave-key="216282"] .row-eq-height > div .card-body::after,
+table.table[data-cave-key="215319"] .row-eq-height > div .card-body::after,
+table.table[data-cave-key="229379"] .row-eq-height > div .card-body::after,
+table.table[data-cave-key="219674"] .row-eq-height > div .card-body::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 10px;
+  transform: translateX(-50%);
+  width:  calc(var(--sw) * var(--sigil-card) * 1px);
+  height: calc(var(--sh) * var(--sigil-card) * 1px);
+  background-image: var(--sig-img);
+  background-repeat: no-repeat;
+  background-size: calc(var(--sig-iw) * var(--sigil-card) * 1px) calc(var(--sig-ih) * var(--sigil-card) * 1px);
+  background-position: calc(var(--sx) * var(--sigil-card) * -1px) calc(var(--sy) * var(--sigil-card) * -1px);
+  opacity: var(--sigil-fade);
+  pointer-events: none;
+  z-index: 0;
+}
+
+
+/* ==========================================================================
+   11. Wolf cards
+   ========================================================================== */
+.form-row.row-eq-height > div > .card {
+  background: none !important;
+}
+.form-row.row-eq-height > div .card-body {
+  background: var(--panel) !important;
+  border: 1px solid var(--edge);
+  border-radius: 2px !important;
+  color: var(--bone);
+  transition: border-color .2s, box-shadow .2s;
+}
+.form-row.row-eq-height > div .card-body:hover {
+  border-color: var(--bone-dim);
+  box-shadow: 0 0 14px rgba(236, 231, 220, .25);
+}
+/* name plate */
+.form-row.row-eq-height > div .card-body > a:first-child > div {
+  background: var(--ink) !important;
+  border-bottom: 1px solid var(--edge);
+  border-radius: 0 !important;
+  padding-top: 3px; padding-bottom: 3px;
+}
+.form-row.row-eq-height > div .card-body > a:first-child > div small {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--bone) !important;
+}
+.form-row.row-eq-height > div .card-body > a:first-child > img { border-radius: 0 !important; max-width: 100%; }
+/* stats + age */
+.form-row.row-eq-height > div .card-body small { color: var(--bone-dim); font-family: var(--f-text); font-size: 14px; }
+.form-row.row-eq-height > div .card-body .fa-mars,
+.form-row.row-eq-height > div .card-body .fa-venus { color: var(--bone-dim); }
+/* footnote */
+.form-row.row-eq-height > div .card-body .text-wrap small {
+  font-style: italic;
+  color: var(--bone);
+}
+/* Nursing badge */
+.form-row.row-eq-height .badge-info {
+  background: transparent !important;
+  border: 1px solid var(--bone-dim);
+  border-radius: 0;
+  color: var(--bone) !important;
+  font-family: var(--f-display);
+  font-weight: 400;
+  letter-spacing: .1em;
+}
+
+/* stat bars: thin, in shades of bone and grey */
+#main .progress {
+  height: 5px !important;
+  margin: 3px 0;
+  background: var(--ink) !important;
+  border-radius: 0 !important;
+}
+#main .progress-bar { height: 5px !important; border-radius: 0 !important; }
+.bg-warning.progress-bar { background: #e2dbcb !important; }   /* energy - bone */
+.bg-primary.progress-bar { background: #9c9c9c !important; }   /* mood - grey */
+.bg-danger.progress-bar  { background: #6e6960 !important; }   /* hunger - dark bone */
+.bg-info.progress-bar    { background: #bdb6a6 !important; }   /* hp - aged bone */
+.bg-success.progress-bar { background: var(--bone) !important; } /* survival - bone */
+
+/* status icons in faded sepia */
+.form-row.row-eq-height img[alt]:not([alt=""]):not(.rounded-bottom) {
+  filter: grayscale(1) sepia(.45) brightness(1.1);
+  opacity: .9;
+}
+
+
+/* ==========================================================================
+   12. Featured wolves (ID lists 1-2)
+   ========================================================================== */
+/* featured wolves (keep all six ID lists in sync)
+   17938546 = Kiriona Gaia
+   17835026 = Saint of Devotion
+   17805612 = Lt. Dyas
+   17805818 = Cpt. Deuteros
+   18881104 = Coronabeth Tridentarius
+   18689422 = Ianthe Tridentarius
+   18868155 = Naberius Tern
+   17879620 = Camilla Hect
+   18868352 = Palamedes Sextus
+   18531674 = Isaac Tettares
+   18718497 = Jeannemary Chatur
+   18917246 = Abigail Pent
+   18905451 = Dulcinea Septimus
+   18917984 = Magnus Quinn
+   18868247 = Protesilaus Abdoma
+   18868061 = Colum Asht
+   18869935 = Silas Octakiseron */
+
+/* ID LIST #1: featured wolves get the first row */
+.form-row.row-eq-height:has(
+  a[href="/wolf/17938546"] > img,
+  a[href="/wolf/17835026"] > img,
+  a[href="/wolf/17805612"] > img,
+  a[href="/wolf/17805818"] > img,
+  a[href="/wolf/18881104"] > img,
+  a[href="/wolf/18689422"] > img,
+  a[href="/wolf/18868155"] > img,
+  a[href="/wolf/17879620"] > img,
+  a[href="/wolf/18868352"] > img,
+  a[href="/wolf/18531674"] > img,
+  a[href="/wolf/18718497"] > img,
+  a[href="/wolf/18917246"] > img,
+  a[href="/wolf/18905451"] > img,
+  a[href="/wolf/18917984"] > img,
+  a[href="/wolf/18868247"] > img,
+  a[href="/wolf/18868061"] > img,
+  a[href="/wolf/18869935"] > img
+)::before {
+  content: "";
+  order: -1;
+  flex-basis: 100%;
+  height: 0;
+}
+
+/* ID LIST #2: the featured cards */
+.form-row.row-eq-height > div:has(
+  a[href="/wolf/17938546"] > img,
+  a[href="/wolf/17835026"] > img,
+  a[href="/wolf/17805612"] > img,
+  a[href="/wolf/17805818"] > img,
+  a[href="/wolf/18881104"] > img,
+  a[href="/wolf/18689422"] > img,
+  a[href="/wolf/18868155"] > img,
+  a[href="/wolf/17879620"] > img,
+  a[href="/wolf/18868352"] > img,
+  a[href="/wolf/18531674"] > img,
+  a[href="/wolf/18718497"] > img,
+  a[href="/wolf/18917246"] > img,
+  a[href="/wolf/18905451"] > img,
+  a[href="/wolf/18917984"] > img,
+  a[href="/wolf/18868247"] > img,
+  a[href="/wolf/18868061"] > img,
+  a[href="/wolf/18869935"] > img
+) {
+  display: block;
+  order: -2;
+  /* featured wolves share the row between them */
+  flex: 1 1 0 !important;
+  max-width: 100% !important;
+  min-width: 0;
+  margin-bottom: 8px !important;     /* small gap under the featured cards */
+
+  & .card { overflow: visible; }
+  & .card-body {
+    position: relative;
+    padding: 0 !important;
+    background: var(--ink) !important;
+    border: 1px solid var(--bone-dim) !important;
+    outline: 1px solid var(--bone-faint); outline-offset: 4px;
+    overflow: hidden;
+  }
+  & .card-body:hover { box-shadow: 0 0 22px rgba(236, 231, 220, .35); }
+  & .card-body > :not(:first-child) { display: none !important; }
+  & .card-body::after { content: none !important; }   /* no sigil over featured art */
+
+  /* the picture fills the card */
+  & .card-body > a:first-child { display: block; position: relative; }
+  & .card-body > a:first-child > img {
+    display: block;
+    width: 100%;
+    /* 16:10, 160px - 380px */
+    height: auto;
+    aspect-ratio: 16 / 10;
+    min-height: 160px;
+    max-height: 380px;
+    padding: 0 !important;
+    object-fit: cover;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    transition: transform .6s ease;
+  }
+  & .card-body:hover > a:first-child > img { transform: scale(1.04); }
+  /* full artwork, not the round headshot */
+  & .card-body > a:first-child > img {
+    width: 100% !important;
+    /* one fixed height for every featured card, in every cave */
+    height: var(--feat-card-h) !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* name plate laid over the bottom of the picture */
+  & .card-body > a:first-child > div {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+    padding: 22px 10px 8px !important;
+    background: linear-gradient(180deg, transparent, rgba(13, 11, 10, .92)) !important;
+    border: 0 !important;
+    text-align: center;
+  }
+  & .card-body > a:first-child > div small {
+    font-family: var(--f-display);
+    font-size: 14px !important;
+    letter-spacing: .16em;
+    color: var(--bone) !important;
+    text-shadow: 0 1px 6px #000;
+  }
+}
+
+
+/* ==========================================================================
+   13. Closed caves (ID list 3)
+   ========================================================================== */
+
+/* ID LIST #3: collapsed caves with featured wolves */
+table[data-cave-key] > tbody[style*="none"]:has(
+  a[href="/wolf/17938546"] > img,
+  a[href="/wolf/17835026"] > img,
+  a[href="/wolf/17805612"] > img,
+  a[href="/wolf/17805818"] > img,
+  a[href="/wolf/18881104"] > img,
+  a[href="/wolf/18689422"] > img,
+  a[href="/wolf/18868155"] > img,
+  a[href="/wolf/17879620"] > img,
+  a[href="/wolf/18868352"] > img,
+  a[href="/wolf/18531674"] > img,
+  a[href="/wolf/18718497"] > img,
+  a[href="/wolf/18917246"] > img,
+  a[href="/wolf/18905451"] > img,
+  a[href="/wolf/18917984"] > img,
+  a[href="/wolf/18868247"] > img,
+  a[href="/wolf/18868061"] > img,
+  a[href="/wolf/18869935"] > img
+) {
+  display: table-row-group !important;
+  /* listing view: same grid as an open cave */
+  &:has(> tr > td.subheader) { display: grid !important; }
+}
+/* hide the rest of a collapsed cave */
+:where(table[data-cave-key] > tbody[style*="none"]) .row-eq-height > div { display: none; }
+table[data-cave-key] > tbody[style*="none"] > tr:has(> td.bottom) { display: none; }
+table[data-cave-key] > tbody[style*="none"] .row-eq-height::after { display: none; }
+
+
+/* ==========================================================================
+   14. Pups
+   ========================================================================== */
+.form-row.row-eq-height > div:has([data-original-title^="Survival Chance"]) { order: 2; }
+.form-row.row-eq-height:has([data-original-title^="Survival Chance"])::after {
+  content: "\2720  Pups  \2720";
+  order: 1;
+  flex: 0 0 100%;
+  margin: 8px 0 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--bone-faint);
+  text-align: center;
+  font-family: var(--f-display);
+  font-size: 12px;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+
+
+/* ==========================================================================
+   15. Featured images
+   ========================================================================== */
+.form-row.row-eq-height > div:has(a[href="/wolf/17938546"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 30%;
+  background-image: url("https://wolf.wolvden.com/f/d0/f0/bb/d0f0bbc5e3daa486d4c20aa61ffc3a5fbb94ea81.17938546.1796072431.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/17835026"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 50%;
+  background-image: url("https://wolf.wolvden.com/f/19/48/bf/1948bf8021277a088791e7c79ebf05d1320ab985.17835026.1796068240.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/17805612"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 20%;
+  background-image: url("https://wolf.wolvden.com/f/4f/d7/12/4fd712bd6dd3fd29f1b504f52ab25e5d61708b33.17805612.1796011547.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/17805818"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 50%;
+  background-image: url("https://wolf.wolvden.com/f/9f/42/58/9f4258f7a37693be4709e5d4fcdecd173f060cf1.17805818.1796041196.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/18881104"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 70%;
+  background-image: url("https://wolf.wolvden.com/f/bf/c4/9c/bfc49cb7f94f8b41f30422b402f84d160f57f558.18881104.1796100555.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/18689422"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 70%;
+  background-image: url("https://wolf.wolvden.com/f/3a/39/7e/3a397e3f313a629d5321381240ecc776ee44e768.18689422.1796098954.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/18868155"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 80%;
+  background-image: url("https://wolf.wolvden.com/f/f3/23/80/f323800f610f44f620737467fcff82dabc159573.18868155.1796098535.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/17879620"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 50%;
+  background-image: url("https://wolf.wolvden.com/f/97/0a/e4/970ae43085e320e6dadc7e46d200868443c2c971.17879620.1796096765.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/18868352"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 60%;
+  background-image: url("https://wolf.wolvden.com/f/b2/76/37/b276371e493d0379bf63413ea70609a5ad3e5f90.18868352.1796096807.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/18531674"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 30%;
+  background-image: url("https://wolf.wolvden.com/f/ed/4e/ad/ed4ead8e51db3ec9a8e4358cc42068fb32abc22e.18531674.1796146814.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/18718497"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 30%;
+  background-image: url("https://wolf.wolvden.com/f/81/46/b8/8146b87bc570ff04bb21a738181fe41031b73528.18718497.1796146952.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/18917246"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 50%;
+  background-image: url("https://wolf.wolvden.com/f/f1/c7/de/f1c7ded3bf78136e17af0d5a612a8b84e554da03.18917246.1796270494.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/18905451"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 50%;
+  background-image: url("https://wolf.wolvden.com/f/ad/89/e6/ad89e67534d41481dff9b83d63791afd8ec315d2.18905451.1796274628.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/18917984"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 50%;
+  background-image: url("https://wolf.wolvden.com/f/72/4f/8f/724f8f0a5a93ec75b0230d2bbbe2daf90c3f16eb.18917984.1796312393.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/18868247"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 50%;
+  background-image: url("https://wolf.wolvden.com/f/73/94/35/739435faa5d206502f67dba8d53a6edac4108623.18868247.1796310665.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/18868061"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 50%;
+  background-image: url("https://wolf.wolvden.com/f/de/bf/fc/debffcaca2506900b25a0b664d80304804c18f46.18868061.1796310215.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/18869935"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 50%;
+  background-image: url("https://wolf.wolvden.com/f/e7/52/56/e752565f8c46d90e96a44d3b38ea134fb56ba579.18869935.1796347535.png");
+}
+
+
+/* ==========================================================================
+   16. Grove, den options & footer
+   ========================================================================== */
+#groveServices .card {
+  background: var(--char) !important;
+  border: 1px solid var(--edge) !important;
+  border-radius: 0 !important;
+  color: var(--bone);
+}
+#groveServices .card + .card,
+#groveServices form + form .card,
+#groveServices .card + form .card { border-top: 0 !important; }
+#groveServices .card-header { background: none !important; border: 0 !important; }
+#groveServices h2 .btn-link {
+  font-family: var(--f-display);
+  font-size: 14px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--bone) !important;
+  text-decoration: none !important;
+}
+#groveServices h2 .btn-link .fas { color: var(--accent-hi); }
+#groveServices a.text-danger { color: var(--bone-dim) !important; font-family: var(--f-text); font-style: italic; font-size: 15px; }
+#groveServices .card-body { font-family: var(--f-text); font-size: 16px; color: var(--bone-dim); }
+
+/* the flower divider becomes a bone ornament */
+#main hr.flowers {
+  height: 24px;
+  margin: 36px auto 10px;
+  border: 0;
+  background:
+    linear-gradient(90deg, transparent, var(--bone-faint) 40%, transparent 49%, transparent 51%, var(--bone-faint) 60%, transparent) center / 100% 1px no-repeat !important;
+  text-align: center;
+  overflow: visible;
+}
+#main hr.flowers::after {
+  content: "\2620";                   /* skull */
+  position: relative; top: -2px;
+  font-size: 20px;
+  color: var(--bone-dim);
+}
+
+/* "View Member Profile" link */
+#main .floatright.b a {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--bone-dim) !important;
+}
+
+/* section headings like "Den Options" */
+#main > h2 {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--bone);
+  border-bottom: 1px solid var(--edge);
+  padding-bottom: 6px;
+}
+#main label.b, #main label {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+#main .bg-bar-input { background: var(--panel) !important; border: 1px solid var(--edge); border-bottom: 0; }
+#main .btn-htmlinput { background: var(--panel-2) !important; color: var(--bone) !important; border: 1px solid var(--edge) !important; border-radius: 0 !important; }
+
+/* Expand Territory / Add Immortal Slot */
+#main .row.mt-3 .card {
+  background: var(--char) !important;
+  border: 1px solid var(--edge) !important;
+  border-radius: 0 !important;
+  color: var(--bone);
+}
+#main .row.mt-3 .card-header {
+  background: var(--panel-2) !important;
+  border-bottom: 1px solid var(--edge) !important;
+  font-family: var(--f-display);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+#main .row.mt-3 .card-header b { font-weight: 400; font-size: 13px; }
+#main .row.mt-3 .card-body p { font-family: var(--f-text); font-size: 17px; color: var(--bone-dim); }
+
+#footer {
+  background: var(--ink) !important;
+  border-top: 1px solid var(--edge);
+  color: var(--bone-dim);
+  font-family: var(--f-text);
+}
+#footer a, #footer .nav-link { color: var(--bone-dim) !important; font-family: var(--f-display); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+#footer a:hover { color: var(--bone) !important; }
+
+
+/* ==========================================================================
+   17. Two-column layout
+   ========================================================================== */
+@media (min-width: 1200px) {
+  #main {
+    column-count: 2;
+    column-gap: 30px;
+    column-rule: 1px solid var(--bone-faint);
+  }
+  #main > * { break-inside: avoid; }
+
+  /* right column starts after the den buttons */
+  #denCards + * { break-before: column; }
+
+  /* left column: den buttons three to a row */
+  #denCards > div { flex: 0 0 33.333% !important; max-width: 33.333% !important; }
+
+  /* regular cards four to a row */
+  .form-row.row-eq-height > div.col-md-2 { flex: 0 0 25%; max-width: 25%; }
+
+  /* caves flush with the top of the column */
+  #denCards + form > table.table[data-cave-key] { margin-top: 0; }
+
+  /* narrower left column: smaller title and throne */
+  #main > h1 { font-size: clamp(36px, 3.4vw, 66px); letter-spacing: .1em; }
+  table.border-none:has(#lblPackLeaderTitle) {
+    --throne-h: clamp(290px, 20vw, 420px);
+    --feat-w: clamp(115px, 8.5vw, 165px);
+    --feat-gap: 28px;
+    & > tbody { padding: 0 10px 18px; grid-template-columns: minmax(0, .9fr) minmax(0, 2.9fr) minmax(0, .9fr); }
+    & > tbody > tr > th a { font-size: clamp(24px, 2.1vw, 36px); }
+    & #lblPackLeaderTitle::before { font-size: 15px; }
+    & table.striped tr { padding: 4px 10px; }
+    & table.striped tr:nth-child(-n+3) { margin-right: 10px; }
+    & table.striped tr:nth-child(n+4)  { margin-left: 10px; }
+    & table.striped td.b { font-size: 13px; }
+    & table.striped td:not(.b) { font-size: 14px; letter-spacing: .04em; }
+    & .featured-wolf > a:not(:has(img)) { font-size: 9px; }
+    & #lblFeaturedWolfTitle::before { font-size: 11px; }
+  }
+}
+
+/* Ledger tab: computers only */
+@media (max-width: 991px) {
+  #fraDenHTML a[href="#sidebar"],
+  #fraDenHTML a[href="#close"] { display: none !important; }
+}
+
+
+/* ==========================================================================
+   18. Throne: layout
+   ========================================================================== */
+@media (min-width: 768px) {
+  table.border-none:has(#lblPackLeaderTitle) {
+    --throne-h: clamp(340px, 27vw, 560px);
+    --feat-w: clamp(150px, 11vw, 220px);
+    --feat-gap: 32px;
+
+    & > tbody {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      grid-template-rows: auto auto auto auto;
+      padding: 0 16px 18px !important;
+    }
+    /* picture spans all three columns */
+    & .card-img-top,
+    & > tbody::after,
+    & .featured-wolf a:has(> img),
+    & .featured-wolf > a:not(:has(img)),
+    & #lblFeaturedWolfTitle { grid-area: 2 / 1 / 3 / 4 !important; }
+    & .card-body { grid-area: 2 / 1 !important; }
+    & .featured-wolf a:has(> img)       { margin: 0 22px var(--feat-gap) 0 !important; }
+    & .featured-wolf > a:not(:has(img)) { margin: 0 22px 10px 0 !important; font-size: 12px !important; }
+    & #lblFeaturedWolfTitle             { margin-right: 22px !important; }
+    & #lblFeaturedWolfTitle::before     { font-size: 13px !important; }
+
+    /* the register: three across, two rows, under the picture */
+    & table.striped tr {
+      margin: 0 !important;
+      padding: 12px 8px 10px !important;
+      text-align: center !important;
+      border: 0 !important;
+      border-bottom: 1px solid var(--bone-faint) !important;
+    }
+    & table.striped tr:nth-child(n) { grid-column: auto; }
+    & table.striped tr:nth-child(1) { grid-area: 3 / 1; }
+    & table.striped tr:nth-child(2) { grid-area: 3 / 2; }
+    & table.striped tr:nth-child(3) { grid-area: 3 / 3; }
+    & table.striped tr:nth-child(4) { grid-area: 4 / 1; }
+    & table.striped tr:nth-child(5) { grid-area: 4 / 2; }
+    & table.striped tr:nth-child(6) { grid-area: 4 / 3; }
+    & table.striped tr:nth-child(1),
+    & table.striped tr:nth-child(2),
+    & table.striped tr:nth-child(3) { margin-top: 14px !important; }
+    & table.striped tr:nth-child(2),
+    & table.striped tr:nth-child(5) {
+      border-left: 1px solid var(--bone-faint) !important;
+      border-right: 1px solid var(--bone-faint) !important;
+    }
+    & table.striped tr:nth-child(n+4) { border-bottom: 0 !important; }
+    & table.striped td.b { font-size: 14px !important; }
+    & table.striped td:not(.b) { font-size: 17px !important; letter-spacing: .08em !important; }
+  }
+}
+
+/* small details */
+/* the Cavalier's name centred under its frame */
+table.border-none:has(#lblPackLeaderTitle) .featured-wolf > a:not(:has(img)) {
+  width: var(--feat-w);
+  display: flex !important;
+  justify-content: center;          /* longer names spill evenly to both sides */
+  text-align: center;
+}
+/* smaller online dot and Ledger bullets */
+table.border-none:has(#lblPackLeaderTitle) .text-success .fa-circle,
+table.border-none:has(#lblPackLeaderTitle) .text-success i {
+  font-size: 7px !important;
+  vertical-align: middle;
+  position: relative; top: -2px;
+  margin-right: 3px;
+}
+#sidebar .fa-circle {
+  font-size: 6px !important;
+  vertical-align: middle;
+  position: relative; top: -1px;
+  margin-right: 4px;
+}
+
+
+/* ==========================================================================
+   19. Cave & button titles
+   ========================================================================== */
+/* den buttons */
+#denCards .card-header b {
+  font-family: var(--f-heading) !important;
+  font-size: 17px !important;
+  letter-spacing: .1em !important;
+}
+
+/* cave title bar: centred, arrow pinned to the right */
+table.table[data-cave-key] th.top {
+  position: relative;
+  text-align: center !important;
+  padding-left: 64px !important;
+  padding-right: 64px !important;
+}
+table.table[data-cave-key] th.top a.h4 {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-family: var(--f-heading) !important;
+  font-size: 18px !important;
+  letter-spacing: .08em !important;
+  text-wrap: balance;
+}
+table.table[data-cave-key="222782"] th.top a.h4::before,
+table.table[data-cave-key="216924"] th.top a.h4::before,
+table.table[data-cave-key="223784"] th.top a.h4::before,
+table.table[data-cave-key="215556"] th.top a.h4::before,
+table.table[data-cave-key="221025"] th.top a.h4::before,
+table.table[data-cave-key="215824"] th.top a.h4::before,
+table.table[data-cave-key="216282"] th.top a.h4::before,
+table.table[data-cave-key="215319"] th.top a.h4::before,
+table.table[data-cave-key="229379"] th.top a.h4::before,
+table.table[data-cave-key="219674"] th.top a.h4::before {
+  margin: 0 !important;
+  flex: none;
+}
+
+
+/* Expand / Collapse: just an arrow */
+table.table[data-cave-key] th.top .floatright {
+  position: absolute !important;
+  right: 14px; top: 50%;
+  transform: translateY(-50%);
+  float: none !important;
+}
+table.table[data-cave-key] .collapseCave {
+  font-size: 0 !important;
+  width: 34px; height: 34px;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center; justify-content: center;
+  border-radius: 50% !important;
+}
+table.table[data-cave-key] .collapseCave .fas { display: none !important; }
+table.table[data-cave-key] .collapseCave::after {
+  font-size: 15px;
+  line-height: 1;
+  color: var(--bone);
+  content: "\25BE";                                   /* ▾ expand */
+}
+table.table[data-cave-key] .collapseCave:has(.fa-caret-up)::after { content: "\25B4"; }   /* ▴ collapse */
+table.table[data-cave-key] .collapseCave:hover::after { color: var(--ink); }
+
+@media (max-width: 767px) {
+  table.table[data-cave-key] th.top { padding-left: 48px !important; padding-right: 48px !important; }
+  table.table[data-cave-key] th.top a.h4 { font-size: 15px !important; gap: 10px; }
+  table.table[data-cave-key] .collapseCave { width: 30px; height: 30px; }
+}
+
+
+/* ==========================================================================
+   20. Compact wolf cards
+   ========================================================================== */
+@media (min-width: 768px) {
+  .form-row.row-eq-height > div.col-md-2 {
+    flex: 0 0 clamp(126px, 8.6vw, 150px) !important;
+    max-width: clamp(126px, 8.6vw, 150px) !important;
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+    margin-bottom: 8px !important;
+  }
+}
+/* round headshot with a bone ring */
+.form-row.row-eq-height > div.col-md-2 .card-body > a:first-child > img {
+  display: block;
+  width: 100px !important;
+  height: 100px !important;
+  max-width: none;
+  margin: 10px auto 4px;
+  padding: 0 !important;
+  object-fit: cover;
+  border-radius: 50% !important;
+  border: 1px solid var(--bone-dim);
+  box-shadow: 0 0 0 3px var(--card-bg), 0 0 0 4px var(--bone-faint);
+}
+/* tighter text inside the card */
+.form-row.row-eq-height > div.col-md-2 .card-body > a:first-child > div small { font-size: 10px; letter-spacing: .08em; }
+.form-row.row-eq-height > div.col-md-2 .card-body small { font-size: 12.5px; }
+.form-row.row-eq-height > div.col-md-2 .card-body .pl-4 { padding-left: 12px !important; padding-right: 12px !important; }
+.form-row.row-eq-height > div.col-md-2 .card-body .text-wrap small { font-size: 12px; line-height: 1.2; }
+.form-row.row-eq-height > div.col-md-2 .card-body .badge-info { font-size: 10px; padding: 1px 5px; }
+.form-row.row-eq-height > div.col-md-2 .card-body img:not(.rounded-bottom) { width: 14px; height: auto; }
+/* the House sigil scaled to the smaller card */
+table.table[data-cave-key] .row-eq-height > div.col-md-2 .card-body {
+  --sigil-card: .95;
+  --sigil-fade: .09;
+  isolation: isolate;              /* keep the sigil drawn above the card's own background */
+}
+
+@media (max-width: 767px) { :root { --feat-card-h: 150px; } }
+
+/* darker cards on see-through caves */
+:root {
+  --card-bg: #0b0b0b;                  /* wolf card background */
+  --cave-bg: rgba(8, 8, 8, .55);       /* cave background (0 = clear, 1 = solid black) */
+}
+table.table[data-cave-key] { background: var(--cave-bg) !important; }
+.form-row.row-eq-height > div .card-body { background: var(--card-bg) !important; }
+.form-row.row-eq-height > div .card-body > a:first-child > div { background: #000 !important; }
+
+
+/* ==========================================================================
+   21. Caves: title art
+   ========================================================================== */
+:root {
+  --art-fade: .45;     /* how strong the art is (0 = hidden, 1 = full) */
+  --art-width: 82%;    /* how much of the title bar the art stretches across */
+}
+table.table[data-cave-key]                  { --cave-art: none; }
+table.table[data-cave-key="216924"],
+table.table[data-cave-key="223784"],
+table.table[data-cave-key="215556"],
+table.table[data-cave-key="221025"],
+table.table[data-cave-key="215824"],
+table.table[data-cave-key="216282"],
+table.table[data-cave-key="215319"],
+table.table[data-cave-key="229379"]         { --cave-art: url("https://veratuesday.github.io/VeraTuesday/cave-rapier-t.png"); }
+table.table[data-cave-key="219674"],
+table.table[data-cave-key="222782"]         { --cave-art: url("https://veratuesday.github.io/VeraTuesday/cave-longsword-t.png"); }  /* the Ninth and the Locked Tomb */
+
+table.table[data-cave-key] th.top { overflow: hidden; }
+table.table[data-cave-key] th.top::after {
+  content: "";
+  position: absolute;
+  top: 2px; bottom: 2px;
+  right: var(--art-right, 10px);
+  width: var(--art-w, var(--art-width));
+  background: var(--cave-art) var(--art-fit, right center / 100% 100%) no-repeat;
+  filter: grayscale(1) contrast(1.8) brightness(.85);  /* drop colour tint, crush greyish backgrounds to black */
+  mix-blend-mode: screen;          /* black disappears, white lines remain */
+  opacity: var(--art-fade);
+  /* fade toward the cave name */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%);
+          mask-image: linear-gradient(90deg, transparent, #000 22%);
+  pointer-events: none;
+  z-index: 0;
+}
+table.table[data-cave-key] th.top > * { position: relative; z-index: 1; }
+table.table[data-cave-key] th.top > .floatright { position: absolute !important; z-index: 2; }
+
+/* expand/collapse on the left */
+table.table[data-cave-key] th.top .floatright {
+  left: 14px !important;
+  right: auto !important;
+}
+/* keep cave names crisp over the art */
+table.table[data-cave-key] th.top a.h4 { text-shadow: 0 0 6px #000, 0 0 12px #000; }
+/* arrows without the circle */
+table.table[data-cave-key] .collapseCave {
+  border: 0 !important;
+  background: transparent !important;
+  width: 28px; height: 28px;
+}
+table.table[data-cave-key] .collapseCave::after { font-size: 18px; }
+table.table[data-cave-key] .collapseCave:hover { background: transparent !important; }
+table.table[data-cave-key] .collapseCave:hover::after { color: var(--accent-hi); text-shadow: 0 0 8px rgba(236, 231, 220, .6); }
+
+/* per-image fitting */
+table.table[data-cave-key] th.top { --sword-len: 56%; }
+@media (max-width: 767px) {
+  table.table[data-cave-key] th.top { --sword-len: 88%; }
+}
+table.table[data-cave-key="216924"] th.top::after, table.table[data-cave-key="223784"] th.top::after,
+table.table[data-cave-key="215556"] th.top::after, table.table[data-cave-key="221025"] th.top::after,
+table.table[data-cave-key="215824"] th.top::after, table.table[data-cave-key="216282"] th.top::after,
+table.table[data-cave-key="215319"] th.top::after, table.table[data-cave-key="229379"] th.top::after {
+  /* rapier: pommel 3.6% from the right */
+  width: var(--sword-len);
+  right: calc(6px - var(--sword-len) * .036);
+  background-position: center;
+  background-size: 100% 100%;
+  -webkit-mask-image: none; mask-image: none;
+}
+table.table[data-cave-key="219674"] th.top::after,
+table.table[data-cave-key="222782"] th.top::after {
+  /* longsword: pommel 8.5% from the right */
+  width: var(--sword-len);
+  right: calc(6px - var(--sword-len) * .085);
+  background-position: center;
+  background-size: 100% 100%;
+  -webkit-mask-image: none; mask-image: none;
+}
+/* soft left edge */
+
+/* ==========================================================================
+   22. Den buttons: phones
+   ========================================================================== */
+@media (max-width: 767px) {
+  #denCards .card-header b {
+    font-size: 12.5px !important;
+    letter-spacing: .05em !important;
+    white-space: normal !important;
+    overflow-wrap: normal !important;
+    word-break: keep-all !important;
+    hyphens: none !important;
+    line-height: 1.25;
+  }
+  #denCards .card-header { padding: 10px 4px 11px !important; }
+  #denCards .card-header::before { font-size: 13px; }
+  #denCards > div { display: flex !important; }
+  #denCards > div > a { flex: 1; display: flex !important; }
+  #denCards .card { flex: 1; min-height: 74px; justify-content: center; }
+}
+
+/* ==========================================================================
+   23. Caves: long names
+   ========================================================================== */
+/* keep the sigil beside two-line names */
+table.table[data-cave-key] th.top a.h4 {
+  display: inline !important;
+  line-height: 1.5;
+}
+table.table[data-cave-key] th.top a.h4::before {
+  display: inline-block !important;
+  vertical-align: middle;
+  margin: -4px 12px 0 0 !important;
+}
+
+/* ==========================================================================
+   24. Chat box
+   ========================================================================== */
+/* loaded inside the chat window too */
+body:has(#fra_chatContainer) {
+  background: #0d0d0d !important;
+  color: var(--bone);
+  font-family: var(--f-text);
+  scrollbar-width: thin;
+  scrollbar-color: var(--bone-dim) transparent;
+}
+body:has(#fra_chatContainer) ::-webkit-scrollbar { width: 6px; background: transparent; }
+body:has(#fra_chatContainer) ::-webkit-scrollbar-thumb { background: var(--bone-dim); border-radius: 0; }
+body:has(#fra_chatContainer) ::-webkit-scrollbar-button { display: none; height: 0; }
+
+/* side card chat: fit the window, typing box always visible */
+body:has(#fra_chatContainer.s-chat-sidebar) { margin: 0 !important; overflow: hidden !important; }
+#fra_chatContainer.s-chat-sidebar {
+  display: flex !important;
+  flex-direction: column;
+  height: 100vh;
+  box-sizing: border-box;
+  & > * { flex: none !important; }
+  & > div:first-child > .channelMenu { margin-bottom: 8px !important; }
+  & > #chatMessageContainer {
+    flex: 1 1 0 !important;
+    min-height: 40px;
+    height: auto !important;
+    max-height: none !important;
+    overflow-y: auto;
+  }
+}
+/* no background in the chat window */
+body:has(#fra_chatContainer)::before,
+body:has(#fra_chatContainer)::after { display: none !important; }
+
+#fra_chatContainer {
+  background: transparent !important;
+  color: var(--bone);
+  font-family: var(--f-text);
+  font-variant-numeric: lining-nums;
+
+  /* channel picker ("Sales", "Main", ...) */
+  & #label_currentChannel {
+    padding: 4px 26px 4px 10px;
+    background: #0b0b0b !important;
+    border: 1px solid var(--edge) !important;
+    border-radius: 0 !important;
+    color: var(--bone) !important;
+    font-family: var(--f-display);
+    font-size: 12px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    position: relative;
+  }
+  & #label_currentChannel::after {
+    content: "\25BE";
+    position: absolute; right: 9px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--bone-dim);
+    font-size: 11px;
+  }
+  & #label_currentChannel:hover { border-color: var(--bone-dim) !important; }
+
+  /* drop-down menus (channels and settings) */
+  & .chatMenu-container {
+    background: #0b0b0b !important;
+    border: 1px solid var(--edge) !important;
+    border-radius: 0 !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .7) !important;
+    color: var(--bone) !important;
+  }
+  & .chatMenu-container button,
+  & .chatMenu-container label {
+    background: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    color: var(--bone-dim) !important;
+    font-family: var(--f-text);
+    font-size: 15px;
+  }
+  & .chatMenu-container button:hover,
+  & .chatMenu-container label:hover { background: var(--panel-2) !important; color: var(--accent-hi) !important; }
+  & .channelSwitcher.active { color: var(--accent-hi) !important; box-shadow: inset 2px 0 0 var(--bone); }
+  & .chatMenu-container hr { border-color: var(--edge); }
+  & input[type="checkbox"] { accent-color: var(--bone); }
+
+  /* settings cog + refresh */
+  & .btn-icon, & .btn-icon .fa { color: var(--bone-dim) !important; background: none !important; }
+  & .btn-icon:hover .fa { color: var(--accent-hi) !important; }
+
+  /* the pinned news line at the top */
+  & .s-chat-message__pinned {
+    margin-bottom: 8px;
+    padding: 7px 10px !important;
+    background: #141414 !important;
+    border: 1px solid var(--edge) !important;
+    border-left: 3px solid var(--bone-dim) !important;
+    border-radius: 0 !important;
+    color: var(--bone) !important;
+    font-family: var(--f-display);
+    font-size: 11.5px;
+    letter-spacing: .08em;
+  }
+  & #channelMessage { background: #141414 !important; border: 1px solid var(--edge) !important; border-radius: 0 !important; color: var(--bone) !important; }
+
+  /* messages */
+  & .s-chat-message {
+    position: relative;
+    padding: 7px 22px 7px 0 !important;
+    background: none !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(236, 231, 220, .07) !important;
+    border-radius: 0 !important;
+  }
+  & .s-chat-message:hover { background: rgba(236, 231, 220, .03) !important; }
+  & .s-chat__username {
+    font-family: var(--f-heading);
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--bone) !important;
+  }
+  & .s-chat__username:hover { color: var(--accent-hi) !important; }
+  & .s-chat-message[data-staff="1"] .s-chat__username { color: var(--accent-hi) !important; text-decoration: underline 1px var(--bone-dim); text-underline-offset: 3px; }
+  & .s-chat-message_content {
+    display: block;
+    font-family: var(--f-text);
+    font-size: 15px;
+    line-height: 1.3;
+    color: #cfcac0 !important;
+    overflow-wrap: anywhere;
+  }
+  & .s-chat-message_content a { color: var(--accent-hi) !important; text-decoration: underline 1px rgba(236, 231, 220, .35); text-underline-offset: 2px; }
+  & .s-chat-message_content img { vertical-align: -3px; }
+  & .s-chat-message_timestamp {
+    /* own line under the message */
+    display: block !important;
+    position: static !important;
+    float: none !important;
+    clear: both;
+    margin: 3px 0 0 !important;
+    transform: none !important;
+    line-height: 1.2 !important;
+    height: auto !important;
+    font-family: var(--f-text);
+    font-style: italic;
+    font-size: 12.5px;
+    color: #8a857c !important;
+  }
+  /* the message text may grow as tall as it needs */
+  & .s-chat-message_content { height: auto !important; max-height: none !important; margin-bottom: 0 !important; }
+  & .s-chat-message_menu { opacity: .55; filter: grayscale(1); color: var(--bone-dim) !important; }
+  & .s-chat-message_menu:hover { opacity: 1; }
+
+  /* typing box */
+  & #txtChatInput {
+    height: 32px;
+    padding: 4px 34px 4px 8px;
+    background: #0b0b0b !important;
+    border: 1px solid var(--edge) !important;
+    border-radius: 0 !important;
+    color: var(--bone) !important;
+    font-family: var(--f-text);
+    font-size: 16px;
+    outline: none;
+  }
+  & #txtChatInput:focus { border-color: var(--bone-dim) !important; box-shadow: 0 0 0 2px rgba(236, 231, 220, .15); }
+  & .emoteInput { filter: grayscale(1) brightness(1.3); opacity: .8; }
+  & .emoteInput:hover { opacity: 1; }
+  & .emoteList {
+    background: #0b0b0b !important;
+    border: 1px solid var(--edge) !important;
+    border-radius: 0 !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .7);
+  }
+  & #lblCharacterCounter, & #fraInputNotice { color: #8a857c !important; font-family: var(--f-text); font-size: 13px; }
+  & #txtChatContainer a { color: var(--bone-dim) !important; font-family: var(--f-text); font-size: 13px; font-style: italic; }
+  & #txtChatContainer a:hover { color: var(--accent-hi) !important; }
+
+  /* Growl! */
+  & #btnChatSend {
+    padding: 4px 16px;
+    background: var(--accent) !important;
+    border: 1px solid var(--accent-hi) !important;
+    border-radius: 0 !important;
+    color: var(--ink) !important;
+    font-family: var(--f-display);
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    box-shadow: none !important;
+  }
+  & #btnChatSend:hover { background: var(--accent-hi) !important; }
+}
+
+/* ==========================================================================
+   25. Side cards: Report a Bug
+   ========================================================================== */
+/* phones: red outline */
+@media (max-width: 991px) {
+  #sidebar > .no-gutters > form .btn {
+    background: transparent !important;
+    border: 1px solid #ff6b6b !important;
+    border-radius: 0 !important;
+    color: #ff6b6b !important;
+    font-family: var(--f-display);
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    box-shadow: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   26. Caves: skull buttons
+   ========================================================================== */
+:root { --skull-btn: .34; }   /* size of the skull buttons */
+/* where each skull's mouth is (fraction of its height) */
+table.table[data-cave-key="216924"] { --jaw: 0.767; }
+table.table[data-cave-key="223784"] { --jaw: 0.767; }
+table.table[data-cave-key="215556"] { --jaw: 0.774; }
+table.table[data-cave-key="221025"] { --jaw: 0.793; }
+table.table[data-cave-key="215824"] { --jaw: 0.774; }
+table.table[data-cave-key="216282"] { --jaw: 0.774; }
+table.table[data-cave-key="215319"] { --jaw: 0.774; }
+table.table[data-cave-key="229379"] { --jaw: 0.767; }
+table.table[data-cave-key="219674"] { --jaw: 0.885; }
+
+/* no extra skull when the skull is the button */
+table.table[data-cave-key] th.top:has(.collapseCave) a.h4::before { display: none !important; }
+
+table.table[data-cave-key] .collapseCave {
+  position: relative;
+  width:  calc(var(--sw) * var(--skull-btn) * 1px) !important;
+  height: calc(var(--sh) * var(--skull-btn) * 1px + 8px) !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  font-size: 0 !important;
+  overflow: visible;
+}
+/* cranium and jaw */
+table.table[data-cave-key] .collapseCave::before,
+table.table[data-cave-key] .collapseCave::after {
+  content: "" !important;
+  position: absolute;
+  left: 0; top: 0;
+  width:  calc(var(--sw) * var(--skull-btn) * 1px);
+  height: calc(var(--sh) * var(--skull-btn) * 1px);
+  background-image: var(--sig-img);
+  background-repeat: no-repeat;
+  background-size: calc(var(--sig-iw) * var(--skull-btn) * 1px) calc(var(--sig-ih) * var(--skull-btn) * 1px);
+  background-position: calc(var(--sx) * var(--skull-btn) * -1px) calc(var(--sy) * var(--skull-btn) * -1px);
+  transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), filter .2s;
+  text-shadow: none !important;
+}
+/* cranium */
+table.table[data-cave-key] .collapseCave::before {
+  clip-path: inset(0 0 calc((1 - var(--jaw, .77)) * 100%) 0);
+}
+/* jaw, hinged at the back so it swings open */
+table.table[data-cave-key] .collapseCave::after {
+  clip-path: inset(calc(var(--jaw, .77) * 100%) 0 0 0);
+  transform-origin: 85% calc(var(--jaw, .77) * 100%);
+}
+/* expanded: jaw drops */
+table.table[data-cave-key] .collapseCave:has(.fa-caret-up)::after {
+  transform: translateY(5px) rotate(-14deg);
+}
+table.table[data-cave-key] .collapseCave:hover::before,
+table.table[data-cave-key] .collapseCave:hover::after {
+  filter: drop-shadow(0 0 4px rgba(236, 231, 220, .6));
+}
+
+/* The Locked Tomb: box (::before) and chained lid (::after) */
+table.table[data-cave-key="222782"] .collapseCave::before,
+table.table[data-cave-key="222782"] .collapseCave::after {
+  display: block !important;
+  clip-path: none !important;
+  background-position: 0 0 !important;
+  background-size: 100% 100% !important;
+}
+table.table[data-cave-key="222782"] .collapseCave::before { background-image: url("https://veratuesday.github.io/VeraTuesday/sigilcoffin-box.svg?v=1") !important; }
+table.table[data-cave-key="222782"] .collapseCave::after  { background-image: url("https://veratuesday.github.io/VeraTuesday/sigilcoffin-lid.svg?v=1") !important; }
+table.table[data-cave-key="222782"] .collapseCave { height: calc(var(--sh) * var(--skull-btn) * 1px) !important; }
+
+/* shut: the lid slides back into place */
+table.table[data-cave-key="222782"] .collapseCave::after {
+  transform-origin: 30% 85%;
+  transition: transform .4s cubic-bezier(.4, 0, .2, 1), filter .2s !important;
+}
+/* opening: the whole coffin shakes ... */
+table.table[data-cave-key="222782"] .collapseCave:has(.fa-caret-up) {
+  animation: tomb-shake .38s ease-in-out;
+}
+/* ... then the lid slides a little aside */
+table.table[data-cave-key="222782"] .collapseCave:has(.fa-caret-up)::after {
+  transform: translate(8%, -4%) rotate(4deg);
+  transition: transform .55s cubic-bezier(.3, 1.2, .5, 1) .36s, filter .2s !important;
+}
+@keyframes tomb-shake {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  20% { translate: -1.5px 0; rotate: -3deg; }
+  40% { translate: 1.5px 0;  rotate: 3deg; }
+  60% { translate: -1px 0;   rotate: -2deg; }
+  80% { translate: 1px 0;    rotate: 1deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  table.table[data-cave-key="222782"] .collapseCave,
+  table.table[data-cave-key="222782"] .collapseCave::after { animation: none !important; transition: none !important; }
+}
+
+
+/* button sits in the left of the title bar */
+table.table[data-cave-key] th.top .floatright { left: 18px !important; }
+
+/* skull buttons: size and position */
+:root { --skull-btn: .27; }
+@media (max-width: 767px) { :root { --skull-btn: .24; } }
+table.table[data-cave-key] th.top .floatright { left: 8px !important; }
+table.table[data-cave-key] th.top:has(.collapseCave) {
+  height: 62px;                         /* tall enough for a skull with its jaw open */
+  padding-left: 54px !important;        /* keep names clear of the skull, still centred */
+  padding-right: 54px !important;
+}
+@media (max-width: 767px) {
+  table.table[data-cave-key] th.top:has(.collapseCave) {
+    height: 56px;
+    padding-left: 44px !important;
+    padding-right: 44px !important;
+  }
+}
+
+/* ==========================================================================
+   27. Den options divider: rapier
+   ========================================================================== */
+#main hr.flowers {
+  height: 46px !important;
+  margin: 40px auto 14px !important;
+  background: none !important;
+}
+#main hr.flowers::after {
+  content: "" !important;
+  display: block;
+  width: min(520px, 90%);
+  height: 46px;
+  margin: 0 auto;
+  top: 0;
+  background: url("https://veratuesday.github.io/VeraTuesday/cave-rapier-t.png") center / contain no-repeat;
+  filter: grayscale(1) contrast(1.8) brightness(.85);
+  mix-blend-mode: screen;          /* black disappears, only the sword shows */
+  opacity: .7;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+}
+
+/* ==========================================================================
+   28. Featured cards: name fade (ID lists 4-5)
+   ========================================================================== */
+/* ID LIST #4: fade over the art instead of a grey box */
+.form-row.row-eq-height > div:has(
+  a[href="/wolf/17938546"] > img,
+  a[href="/wolf/17835026"] > img,
+  a[href="/wolf/17805612"] > img,
+  a[href="/wolf/17805818"] > img,
+  a[href="/wolf/18881104"] > img,
+  a[href="/wolf/18689422"] > img,
+  a[href="/wolf/18868155"] > img,
+  a[href="/wolf/17879620"] > img,
+  a[href="/wolf/18868352"] > img,
+  a[href="/wolf/18531674"] > img,
+  a[href="/wolf/18718497"] > img,
+  a[href="/wolf/18917246"] > img,
+  a[href="/wolf/18905451"] > img,
+  a[href="/wolf/18917984"] > img,
+  a[href="/wolf/18868247"] > img,
+  a[href="/wolf/18868061"] > img,
+  a[href="/wolf/18869935"] > img
+) .card-body > a:first-child > div {
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .75)) !important;
+  border: 0 !important;
+}
+/* ID LIST #5: no box behind the name text */
+.form-row.row-eq-height > div:has(
+  a[href="/wolf/17938546"] > img,
+  a[href="/wolf/17835026"] > img,
+  a[href="/wolf/17805612"] > img,
+  a[href="/wolf/17805818"] > img,
+  a[href="/wolf/18881104"] > img,
+  a[href="/wolf/18689422"] > img,
+  a[href="/wolf/18868155"] > img,
+  a[href="/wolf/17879620"] > img,
+  a[href="/wolf/18868352"] > img,
+  a[href="/wolf/18531674"] > img,
+  a[href="/wolf/18718497"] > img,
+  a[href="/wolf/18917246"] > img,
+  a[href="/wolf/18905451"] > img,
+  a[href="/wolf/18917984"] > img,
+  a[href="/wolf/18868247"] > img,
+  a[href="/wolf/18868061"] > img,
+  a[href="/wolf/18869935"] > img
+) .card-body > a:first-child > div small { background: transparent !important; }
+
+
+/* ==========================================================================
+   29. Featured titles
+   ========================================================================== */
+.form-row.row-eq-height > div .card-body > a:first-child > div::after {
+  display: block;
+  margin-top: 1px;
+  font-family: var(--f-text);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: .04em;
+  text-transform: none;
+  color: var(--bone);
+  opacity: .85;
+  text-shadow: 0 1px 6px #000, 0 0 2px #000;
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/17938546"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/17938546"]) .text-break:first-child::after { content: "Crown Prince"; }  /* Kiriona Gaia */
+.form-row.row-eq-height > div:has(a[href="/wolf/17835026"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/17835026"]) .text-break:first-child::after { content: "Harrowhark the First"; }  /* Saint of Devotion */
+.form-row.row-eq-height > div:has(a[href="/wolf/17805612"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/17805612"]) .text-break:first-child::after { content: "Cavalier Primary"; }  /* Lt. Dyas */
+.form-row.row-eq-height > div:has(a[href="/wolf/17805818"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/17805818"]) .text-break:first-child::after { content: "Necromancer Heir"; }  /* Cpt. Deuteros */
+.form-row.row-eq-height > div:has(a[href="/wolf/18689422"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18689422"]) .text-break:first-child::after { content: "Necromancer Heir"; }  /* Ianthe Tridentarius */
+.form-row.row-eq-height > div:has(a[href="/wolf/18881104"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18881104"]) .text-break:first-child::after { content: "Princess of Ida"; }  /* Coronabeth Tridentarius */
+.form-row.row-eq-height > div:has(a[href="/wolf/18868155"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18868155"]) .text-break:first-child::after { content: "Cavalier Primary"; }  /* Naberius Tern */
+.form-row.row-eq-height > div:has(a[href="/wolf/17879620"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/17879620"]) .text-break:first-child::after { content: "Cavalier Primary"; }  /* Camilla Hect */
+.form-row.row-eq-height > div:has(a[href="/wolf/18868352"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18868352"]) .text-break:first-child::after { content: "Necromancer Heir"; }  /* Palamedes Sextus */
+.form-row.row-eq-height > div:has(a[href="/wolf/18531674"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18531674"]) .text-break:first-child::after { content: "Necromancer Heir"; }  /* Isaac Tettares */
+.form-row.row-eq-height > div:has(a[href="/wolf/18718497"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18718497"]) .text-break:first-child::after { content: "Cavalier Primary"; }  /* Jeannemary Chatur */
+.form-row.row-eq-height > div:has(a[href="/wolf/18917246"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18917246"]) .text-break:first-child::after { content: "Necromancer Heir"; }  /* Abigail Pent */
+.form-row.row-eq-height > div:has(a[href="/wolf/18905451"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18905451"]) .text-break:first-child::after { content: "Necromancer Heir"; }  /* Dulcinea Septimus */
+.form-row.row-eq-height > div:has(a[href="/wolf/18917984"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18917984"]) .text-break:first-child::after { content: "Cavalier Primary"; }  /* Magnus Quinn */
+.form-row.row-eq-height > div:has(a[href="/wolf/18868247"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18868247"]) .text-break:first-child::after { content: "Cavalier Primary"; }  /* Protesilaus Abdoma */
+.form-row.row-eq-height > div:has(a[href="/wolf/18868061"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18868061"]) .text-break:first-child::after { content: "Cavalier Primary"; }  /* Colum Asht */
+.form-row.row-eq-height > div:has(a[href="/wolf/18869935"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18869935"]) .text-break:first-child::after { content: "Necromancer Heir"; }  /* Silas Octakiseron */
+@media (max-width: 767px) {
+  .form-row.row-eq-height > div .card-body > a:first-child > div::after { font-size: 11px; }
+}
+
+
+/* ==========================================================================
+   30. Featured order
+   ========================================================================== */
+/* Necromancer Heirs */
+.form-row.row-eq-height > div:has(a[href="/wolf/17805818"] > img),
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/17805818"]) > td { order: -5 !important; }  /* Cpt. Deuteros */
+.form-row.row-eq-height > div:has(a[href="/wolf/18689422"] > img),
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18689422"]) > td { order: -5 !important; }  /* Ianthe Tridentarius */
+.form-row.row-eq-height > div:has(a[href="/wolf/18868352"] > img),
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18868352"]) > td { order: -5 !important; }  /* Palamedes Sextus */
+.form-row.row-eq-height > div:has(a[href="/wolf/18531674"] > img),
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18531674"]) > td { order: -5 !important; }  /* Isaac Tettares */
+.form-row.row-eq-height > div:has(a[href="/wolf/18917246"] > img),
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18917246"]) > td { order: -5 !important; }  /* Abigail Pent */
+.form-row.row-eq-height > div:has(a[href="/wolf/18905451"] > img),
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18905451"]) > td { order: -5 !important; }  /* Dulcinea Septimus */
+.form-row.row-eq-height > div:has(a[href="/wolf/18869935"] > img),
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18869935"]) > td { order: -5 !important; }  /* Silas Octakiseron */
+/* in between (Princess of Ida) */
+.form-row.row-eq-height > div:has(a[href="/wolf/18881104"] > img),
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18881104"]) > td { order: -4 !important; }  /* Coronabeth Tridentarius */
+/* Cavaliers Primary */
+.form-row.row-eq-height > div:has(a[href="/wolf/17805612"] > img),
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/17805612"]) > td { order: -3 !important; }  /* Lt. Dyas */
+.form-row.row-eq-height > div:has(a[href="/wolf/18868155"] > img),
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18868155"]) > td { order: -3 !important; }  /* Naberius Tern */
+.form-row.row-eq-height > div:has(a[href="/wolf/17879620"] > img),
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/17879620"]) > td { order: -3 !important; }  /* Camilla Hect */
+.form-row.row-eq-height > div:has(a[href="/wolf/18718497"] > img),
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18718497"]) > td { order: -3 !important; }  /* Jeannemary Chatur */
+.form-row.row-eq-height > div:has(a[href="/wolf/18917984"] > img),
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18917984"]) > td { order: -3 !important; }  /* Magnus Quinn */
+.form-row.row-eq-height > div:has(a[href="/wolf/18868247"] > img),
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18868247"]) > td { order: -3 !important; }  /* Protesilaus Abdoma */
+.form-row.row-eq-height > div:has(a[href="/wolf/18868061"] > img),
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18868061"]) > td { order: -3 !important; }  /* Colum Asht */
+
+/* ==========================================================================
+   31. Caves: title alignment
+   ========================================================================== */
+/* one-line names centred vertically */
+table.table[data-cave-key] th.top {
+  vertical-align: middle !important;
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+}
+
+/* ==========================================================================
+   32. Den options divider: swords
+   ========================================================================== */
+/* rapier and longsword, pommels meeting (--hw = one half) */
+#main hr.flowers {
+  --hw: min(380px, 46%);
+  position: relative;
+  overflow: visible;
+  height: 100px !important;
+  margin: 30px auto 6px !important;
+}
+@media (max-width: 767px) { #main hr.flowers { height: 54px !important; } }
+#main hr.flowers::before,
+#main hr.flowers::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 50% !important;
+  height: auto !important;
+  margin: 0 !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  filter: grayscale(1) contrast(1.8) brightness(.85);
+  mix-blend-mode: screen;
+  opacity: .7;
+  -webkit-mask-image: none; mask-image: none;
+}
+/* left: rapier */
+#main hr.flowers::after {
+  right: 50% !important; left: auto !important;
+  width: var(--hw) !important;
+  aspect-ratio: 800 / 199;
+  transform: translateY(-50%);
+  background-image: url("https://veratuesday.github.io/VeraTuesday/cave-rapier-t.png") !important;
+  background-position: center !important;
+}
+/* right: longsword, flipped */
+#main hr.flowers::before {
+  left: calc(50% - var(--hw) * .0588) !important;
+  width: calc(var(--hw) * 1.115) !important;
+  aspect-ratio: 846 / 123;
+  transform: translateY(-50%) scaleX(-1);
+  background-image: url("https://veratuesday.github.io/VeraTuesday/cave-longsword-t.png") !important;
+  background-position: center !important;
+}
+
+
+/* ==========================================================================
+   33. Throne: windows
+   ========================================================================== */
+table.border-none:has(#lblPackLeaderTitle) {
+  --win-h: clamp(150px, 13vw, 230px);
+  --lead-pos: center 40%;
+  --feat-pos: center 45%;
+
+  & > tbody {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr) !important;
+    grid-template-rows: repeat(3, calc(var(--win-h) / 3)) auto 10px repeat(3, calc(var(--win-h) / 3)) auto !important;
+    row-gap: 0 !important;
+    column-gap: 0 !important;
+    padding: 22px 18px 20px !important;
+  }
+  & > tbody::after { display: none !important; }          /* old frame overlay */
+  & #lblPackLeaderTitle,
+  & #lblFeaturedWolfTitle { display: none !important; }    /* titles hidden */
+
+  /* the two windows */
+  & .card-img-top,
+  & .featured-wolf a > img {
+    width: 100% !important;
+    height: var(--win-h) !important;
+    max-width: none !important;
+    margin: 0 !important;
+    object-position: -99999px 0 !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    border: 1px solid var(--bone-dim) !important;
+    outline: 1px solid var(--bone-faint) !important;
+    outline-offset: 4px !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .6) !important;
+    border-radius: 0 !important;
+  }
+  & .card-img-top {
+    grid-area: 1 / 1 / 4 / 3 !important;
+    background-image: var(--lead-img) !important;
+    background-position: var(--lead-pos) !important;
+  }
+  & .featured-wolf a:has(> img) {
+    grid-area: 6 / 2 / 9 / 4 !important;
+    align-self: stretch !important; justify-self: stretch !important;
+    margin: 0 !important;
+  }
+  & .featured-wolf a > img {
+    display: block !important;
+    background-image: var(--feat-img) !important;
+    background-position: var(--feat-pos) !important;
+  }
+  & .card-body {                                            /* status icons on the leader's window */
+    grid-area: 1 / 1 !important;
+    margin: 10px !important;
+  }
+
+  /* names under the windows */
+  & > tbody > tr > th,
+  & .featured-wolf > a:not(:has(img)) {
+    display: block !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 12px 0 0 !important;
+    text-align: center !important;
+    align-self: start !important;
+    justify-self: stretch !important;
+    white-space: normal !important;
+  }
+  & > tbody > tr > th { grid-area: 4 / 1 / 5 / 3 !important; }
+  & .featured-wolf > a:not(:has(img)) { grid-area: 9 / 2 / 10 / 4 !important; }
+  & > tbody > tr > th a,
+  & .featured-wolf > a:not(:has(img)) {
+    font-family: var(--f-display) !important;
+    font-weight: 400 !important;
+    font-size: clamp(14px, 1.15vw, 19px) !important;
+    letter-spacing: .18em !important;
+    text-transform: uppercase;
+    color: var(--bone) !important;
+    text-shadow: 0 2px 8px #000 !important;
+  }
+
+  /* pack details: 1-3 beside the leader, 4-6 beside the featured wolf */
+  & table.striped tr {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 2px 16px !important;
+    border: 0 !important;
+  }
+  & table.striped tr:nth-child(-n+3) { grid-column: 3 !important; text-align: left !important;  border-left: 1px solid var(--bone-faint) !important; border-right: 0 !important; margin-left: 18px !important; margin-right: 0 !important; }
+  & table.striped tr:nth-child(n+4)  { grid-column: 1 !important; text-align: right !important; border-right: 1px solid var(--bone-faint) !important; border-left: 0 !important; margin-right: 18px !important; margin-left: 0 !important; }
+  & table.striped tr:nth-child(1) { grid-row: 1 !important; }
+  & table.striped tr:nth-child(2) { grid-row: 2 !important; }
+  & table.striped tr:nth-child(3) { grid-row: 3 !important; }
+  & table.striped tr:nth-child(4) { grid-row: 6 !important; }
+  & table.striped tr:nth-child(5) { grid-row: 7 !important; }
+  & table.striped tr:nth-child(6) { grid-row: 8 !important; }
+  & table.striped td.b { font-size: 13px !important; }
+  & table.striped td:not(.b) { font-size: 15px !important; letter-spacing: .06em !important; white-space: nowrap; }
+
+  @media (max-width: 767px) {
+    --win-h: 132px;
+    & > tbody {
+      grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr) minmax(0, .85fr) !important;
+      padding: 16px 10px 16px !important;
+    }
+    & table.striped tr { padding: 1px 8px !important; }
+    & table.striped tr:nth-child(-n+3) { margin-left: 10px !important; }
+    & table.striped tr:nth-child(n+4)  { margin-right: 10px !important; }
+    & table.striped td.b { font-size: 11px !important; }
+    & table.striped td:not(.b) { font-size: 12.5px !important; letter-spacing: .02em !important; white-space: nowrap !important; }
+    /* phones: hide the #number */
+    & table.striped tr:first-child td:not(.b) { font-size: 0 !important; }
+    & table.striped tr:first-child td:not(.b) > * { font-size: 12.5px !important; }
+    & > tbody > tr > th a,
+    & .featured-wolf > a:not(:has(img)) { font-size: 12px !important; letter-spacing: .12em !important; }
+  }
+}
+
+/* names laid over the top of each window, on a dark fade */
+table.border-none:has(#lblPackLeaderTitle) {
+  & > tbody > tr > th,
+  & .featured-wolf > a:not(:has(img)) {
+    position: relative;
+    z-index: 6 !important;
+    align-self: start !important;
+    margin: 1px 1px 0 !important;
+    padding: 9px 10px 26px !important;
+    background: linear-gradient(180deg, rgba(0, 0, 0, .85), rgba(0, 0, 0, .45) 55%, transparent) !important;
+    pointer-events: none;
+  }
+  & > tbody > tr > th a { pointer-events: auto; }
+  & .featured-wolf > a:not(:has(img)) { pointer-events: auto; }
+  & > tbody > tr > th { grid-area: 1 / 1 / 4 / 3 !important; }
+  & .featured-wolf > a:not(:has(img)) { grid-area: 6 / 2 / 9 / 4 !important; }
+  /* status icons: bottom-left of the leader's window */
+  & .card-body { grid-area: 3 / 1 !important; align-self: end !important; z-index: 6 !important; margin: 0 0 10px 10px !important; }
+  /* the rows that used to hold the names collapse */
+  & > tbody { grid-template-rows: repeat(3, calc(var(--win-h) / 3)) 0 18px repeat(3, calc(var(--win-h) / 3)) 0 !important; }
+}
+
+/* windows: art, framing, names in opposite corners */
+table.border-none:has(#lblPackLeaderTitle) {
+  --lead-pos: center 64%;    /* THE EMPEROR: lower % = he sits lower in the window */
+  --feat-pos: center 30%;    /* the Blade: higher % = it sits higher in the window */
+
+  & .card-img-top,
+  & .featured-wolf a > img { transform: none !important; }
+
+  /* THE EMPEROR: top-left corner */
+  & > tbody > tr > th {
+    align-self: start !important;
+    justify-self: start !important;
+    text-align: left !important;
+    padding: 10px 60px 30px 14px !important;
+    background: radial-gradient(ellipse at 0% 0%, rgba(0, 0, 0, .85), rgba(0, 0, 0, .4) 55%, transparent 75%) !important;
+  }
+  /* THE EMPEROR'S BLADE: bottom-right corner */
+  & .featured-wolf > a:not(:has(img)) {
+    align-self: end !important;
+    justify-self: end !important;
+    text-align: right !important;
+    margin: 0 1px 1px 0 !important;
+    padding: 30px 14px 10px 60px !important;
+    background: radial-gradient(ellipse at 100% 100%, rgba(0, 0, 0, .85), rgba(0, 0, 0, .4) 55%, transparent 75%) !important;
+  }
+
+  /* pack details: spacing */
+  & table.striped tr { justify-content: center !important; gap: 2px; }
+  & table.striped td { line-height: 1.2 !important; }
+  & table.striped td.b { margin: 0 !important; }
+  & table.striped td:not(.b) { margin: 0 !important; }
+}
+
+
+/* ==========================================================================
+   34. Bones box: lore & gallery
+   ========================================================================== */
+/* <div class="bones"> in the Den HTML */
+.bones {
+  margin: 18px 0;
+  padding: 22px 26px;
+  background: rgba(8, 8, 8, .78);
+  border: 1px solid var(--edge);
+  outline: 1px solid var(--bone-faint);
+  outline-offset: 4px;
+  color: var(--bone);
+  font-family: var(--f-text);
+  font-size: 17px;
+  line-height: 1.55;
+  text-align: left;
+  overflow-wrap: break-word;
+  max-height: 2020px;                      /* tallest on computers; longer content scrolls */
+}
+.bones h1, .bones h2, .bones h3, .bones h4 {
+  margin: 0 0 .6em;
+  font-family: var(--f-display);
+  font-weight: 400;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--bone);
+  text-align: center;
+}
+.bones h1 { font-size: 24px; }
+.bones h2 { font-size: 20px; }
+.bones h3 { font-size: 17px; }
+.bones p { margin: 0 0 1em; }
+.bones a { color: var(--accent-hi) !important; text-decoration: underline; text-decoration-color: var(--bone-faint); }
+.bones img { max-width: 100%; height: auto; }
+
+/* height limit: long lore scrolls inside the box */
+.bones {                                   /* (its max-height is set in the .bones rule above) */
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bone-dim) transparent;
+}
+.bones::-webkit-scrollbar { width: 6px; }
+.bones::-webkit-scrollbar-thumb { background: var(--bone-dim); }
+.bones::-webkit-scrollbar-track { background: transparent; }
+
+/* lore scroll box: <div class="lore-scroll"> */
+.bones .lore-scroll {
+  max-height: var(--lore-h, 1000px);       /* about half the bones box */
+  overflow-y: auto;
+  margin: 0 -10px 28px 0;
+  padding: 4px 14px 4px 0;
+  border-bottom: 1px solid var(--bone-faint);
+  scrollbar-width: thin;
+  scrollbar-color: var(--bone-dim) transparent;
+  /* fade at the bottom */
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 40px), transparent);
+          mask-image: linear-gradient(180deg, #000 calc(100% - 40px), transparent);
+  padding-bottom: 30px;
+}
+.bones .lore-scroll::-webkit-scrollbar { width: 6px; }
+.bones .lore-scroll::-webkit-scrollbar-thumb { background: var(--bone-dim); }
+
+/* gallery: <div class="gallery"> with <div class="art"> entries */
+.bones .gallery {
+  columns: 3 150px;                        /* up to three across; fewer on narrow screens */
+  column-gap: 16px;
+}
+.bones .gallery > h2,
+.bones .gallery > .dp-title { column-span: all; }
+.bones .gallery .art {
+  break-inside: avoid;
+  margin: 0 0 16px;
+  text-align: center;
+}
+.bones .gallery .art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--edge);
+  outline: 1px solid var(--bone-faint);
+  outline-offset: 3px;
+  transition: border-color .25s, box-shadow .25s;
+}
+.bones .gallery .art a:hover img { border-color: var(--bone-dim); box-shadow: 0 0 18px rgba(236, 231, 220, .25); }
+.bones .gallery .art p {
+  margin: 8px 0 0;
+  font-family: var(--f-display);
+  font-size: 10.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+.bones .gallery .art p a { color: var(--bone) !important; text-decoration: none; }
+
+/* lore and gallery spoilers: open on computers, buttons on phones */
+@media (min-width: 992px) {
+  #main .bones .btn-spoiler { display: none !important; }
+  /* keep the spoiler content open */
+  #main .bones .btn-spoiler + *,
+  #main .bones :has(.lore-scroll),
+  #main .bones :has(.gallery) {
+    display: block !important;
+    visibility: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    opacity: 1 !important;
+    overflow: visible !important;
+  }
+}
+@media (max-width: 991px) {
+  #main .bones .btn-spoiler {
+    display: block !important;
+    width: max-content;
+    margin: 4px auto 22px !important;
+    padding: 8px 22px 9px !important;
+    border: 1px solid var(--bone-dim) !important;
+    border-radius: 0 !important;
+    background: rgba(8, 8, 8, .85) !important;
+    box-shadow: none !important;
+    font-size: 0 !important;                /* hide Wolvden's "Spoiler" label */
+  }
+  #main .bones .btn-spoiler::after {
+    content: "\2720  The Houses  \25BE";     /* label while closed */
+    font-family: var(--f-display);
+    font-size: 12px;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: var(--bone);
+  }
+  #main .bones .btn-spoiler.active::after { content: "\2715  Close"; }   /* label while open */
+  .bones .lore-scroll { max-height: 70vh; }
+  /* second spoiler: gallery */
+  #main .bones .btn-spoiler[data-idx="spoiler_2"]::after,
+  #main .bones .btn-spoiler ~ .btn-spoiler::after { content: "\2720  Commissioned Art  \25BE"; }
+  #main .bones .btn-spoiler[data-idx="spoiler_2"].active::after,
+  #main .bones .btn-spoiler ~ .btn-spoiler.active::after { content: "\2715  Close"; }
+  #main .bones .btn-spoiler + * .gallery,
+  #main .bones .gallery { margin-top: 4px; }
+}
+/* lore pieces: lede, divider, signature */
+.bones .lede {
+  margin: 0 auto 1.1em;
+  max-width: 34em;
+  text-align: center;
+  font-style: italic;
+  font-size: 19px;
+  color: var(--accent-hi);
+}
+.bones .rule {
+  margin: 1.1em 0;
+  text-align: center;
+  font-size: 14px;
+  letter-spacing: 1.2em;
+  color: var(--bone-dim);
+  background:
+    linear-gradient(90deg, transparent, var(--bone-faint)) left center / 34% 1px no-repeat,
+    linear-gradient(90deg, var(--bone-faint), transparent) right center / 34% 1px no-repeat;
+}
+/* Dramatis Personae: <div class="house house-N"> */
+.bones .dp-title { margin-bottom: .2em; font-size: 26px; letter-spacing: .2em; }
+.bones .dp-sub { margin: 0 0 1.6em; text-align: center; font-style: italic; color: var(--bone-dim); }
+.bones .house {
+  --s: .36;                                   /* size of the skull */
+  --sig-img: var(--sigil-sheet); --sig-iw: 518; --sig-ih: 800;
+  display: grid;
+  grid-template-columns: calc(112px * var(--s) + 6px) 1fr;
+  column-gap: 20px;
+  margin: 0 0 1.6em;
+}
+.bones .house::before {
+  content: "";
+  grid-row: 1 / span 20;
+  margin-top: 4px;
+  width:  calc(var(--sw) * var(--s) * 1px);
+  height: calc(var(--sh) * var(--s) * 1px);
+  justify-self: center;
+  background: var(--sig-img) no-repeat;
+  background-size: calc(var(--sig-iw) * var(--s) * 1px) calc(var(--sig-ih) * var(--s) * 1px);
+  background-position: calc(var(--sx) * var(--s) * -1px) calc(var(--sy) * var(--s) * -1px);
+}
+.bones .house.house-1 { --sx: 46;  --sy: 39;  --sw: 99;  --sh: 133; }
+.bones .house.house-2 { --sx: 206; --sy: 39;  --sw: 106; --sh: 133; }
+.bones .house.house-3 { --sx: 371; --sy: 38;  --sw: 100; --sh: 133; }
+.bones .house.house-4 { --sx: 39;  --sy: 286; --sw: 112; --sh: 145; }
+.bones .house.house-5 { --sx: 208; --sy: 298; --sw: 102; --sh: 133; }
+.bones .house.house-6 { --sx: 368; --sy: 298; --sw: 108; --sh: 133; }
+.bones .house.house-7 { --sx: 45;  --sy: 547; --sw: 105; --sh: 133; }
+.bones .house.house-8 { --sx: 207; --sy: 547; --sw: 104; --sh: 133; }
+.bones .house.house-9 { --sx: 372; --sy: 547; --sw: 99;  --sh: 104; }
+.bones .house.sun { --sig-img: var(--sigil-sun); --sig-iw: 100; --sig-ih: 100; --sx: 0; --sy: 0; --sw: 100; --sh: 100; }
+.bones .house h3 {
+  margin: 0 0 .15em;
+  text-align: left;
+  font-family: var(--f-heading);
+  font-size: 26px;
+  letter-spacing: .03em;
+  text-transform: none;
+  color: var(--accent-hi);
+}
+.bones .house .epithet { margin: 0 0 .6em; font-style: italic; color: var(--bone-dim); }
+.bones .house .who { margin: 0 0 .7em; line-height: 1.35; }
+.bones .house .who b { font-family: var(--f-heading); font-weight: 600; font-size: 18px; color: var(--bone); margin-right: 10px; }
+.bones .house .who span {
+  font-family: var(--f-display);
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+/* pixel portraits: <img class="pix"> */
+.bones .house .who img.pix {
+  height: var(--pix-h, 56px);              /* how big the portraits are */
+  width: auto;
+  max-width: none;
+  margin: -6px 10px -6px 0;
+  vertical-align: middle;
+  image-rendering: pixelated;              /* crisp pixels, no blur */
+  image-rendering: crisp-edges;
+  -ms-interpolation-mode: nearest-neighbor;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .8));
+}
+@media (max-width: 575px) { .bones .house .who img.pix { --pix-h: 44px; } }
+/* titles sit on their own line under the name */
+.bones .house .who span { display: block; margin-top: 1px; }
+.bones .house .who b { margin-right: 0; }
+/* with a portrait: picture left, name and title stacked */
+.bones .house .who:has(> img.pix) {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  align-items: center;
+}
+.bones .house .who:has(> img.pix) > img.pix { grid-row: 1 / span 2; margin: 0; }
+.bones .house .who:has(> img.pix) > b { align-self: end; }
+.bones .house .who:has(> img.pix) > span { align-self: start; }
+.bones .house .who.lead b { font-family: var(--f-display); font-weight: 400; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; }
+@media (max-width: 575px) {
+  .bones .house { --s: .28; column-gap: 12px; }
+  .bones .house h3 { font-size: 21px; }
+}
+.bones .sig {
+  margin: 1.2em 0 0;
+  text-align: right;
+  font-family: var(--f-display);
+  font-size: 12px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+
+@media (min-width: 1200px) {
+  #denCards { anchor-name: --den-doors; }
+  @supports (anchor-name: --a) {
+    .bones {
+      position: absolute;
+      position-anchor: --den-doors;
+      top: calc(anchor(bottom) + 30px);
+      left: anchor(left);
+      width: anchor-size(width);
+      margin: 0;
+      z-index: 2;
+    }
+  }
+}
+
+/* ==========================================================================
+   35. Caves: transparent art
+   ========================================================================== */
+/* no blending needed (iPhone/Safari) */
+table.table[data-cave-key] th.top::after,
+#main hr.flowers::before,
+#main hr.flowers::after {
+  mix-blend-mode: normal !important;
+  filter: none !important;
+}
+
+/* ==========================================================================
+   36. Caves: visitors & The Locked Tomb
+   ========================================================================== */
+/* visitors: skull at the left of the title bar */
+table.table[data-cave-key] th.top:not(:has(.collapseCave)) {
+  --sigil-icon: var(--skull-btn);
+  height: 62px;
+  padding-left: 54px !important;
+  padding-right: 54px !important;
+}
+table.table[data-cave-key] th.top:not(:has(.collapseCave)) > a.h4 {
+  display: block !important;
+}
+table.table[data-cave-key] th.top:not(:has(.collapseCave)) > a.h4::before {
+  position: absolute !important;
+  left: -46px;                       /* 8px from the bar's left edge */
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0 !important;
+}
+@media (max-width: 767px) {
+  table.table[data-cave-key] th.top:not(:has(.collapseCave)) {
+    height: 56px;
+    padding-left: 44px !important;
+    padding-right: 44px !important;
+  }
+  table.table[data-cave-key] th.top:not(:has(.collapseCave)) > a.h4::before { left: -36px; }
+}
+/* centre the skull */
+table.table[data-cave-key] th.top .floatright { transform: translateY(calc(-50% + 4px)) !important; }
+
+/* The Locked Tomb: coffin size, centred */
+table.table[data-cave-key="222782"] { --skull-btn: .31; }
+@media (max-width: 767px) { table.table[data-cave-key="222782"] { --skull-btn: .27; } }
+table.table[data-cave-key="222782"] th.top .floatright { transform: translateY(-50%) !important; left: 6px !important; }
+table.table[data-cave-key="222782"] .collapseCave { display: block !important; }
+
+/* ==========================================================================
+   37. Menu: phones
+   ========================================================================== */
+/* no icons, bigger names */
+@media (max-width: 991px) {
+  #header #main-menu .nav-link .fa,
+  #header #main-menu .nav-link .fas { display: none !important; }
+  #header #main-menu .nav-link {
+    font-family: var(--f-display) !important;
+    font-size: 22px !important;
+    letter-spacing: .16em !important;
+    padding: 10px 6px !important;
+  }
+  #header #main-menu .nav-item + .nav-item { border-top: 1px solid var(--bone-faint); }
+}
+
+
+/* ==========================================================================
+   38. Listing view (ID list 6)
+   ========================================================================== */
+table.table[data-cave-key]:has(> tbody > tr > td.subheader) {
+  display: block;
+  & > thead { display: block; }
+  & > thead > tr { display: table; width: 100%; }
+}
+table.table[data-cave-key] > tbody:has(> tr > td.subheader) {
+  display: grid;            /* a closed cave's own display:none still wins */
+  grid-template-columns: 62px minmax(150px, 1fr) auto auto auto 88px;
+  position: relative;
+  /* "without headshots": no picture column */
+  &:not(:has(> tr > td.p-0)) { grid-template-columns: 0 minmax(150px, 1fr) auto auto auto 88px; }  /* name spans the empty picture column */
+
+  & > tr { display: contents; }
+  & > tr > td {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 9px 12px !important;
+    border-bottom: 1px solid rgba(236, 231, 220, .07) !important;
+    background: none;
+    color: var(--bone);
+    position: relative;
+    z-index: 1;
+  }
+  & > tr > td[colspan="2"] { grid-column: span 2; }
+  & > tr > td[colspan="6"],
+  & > tr > td.bottom { grid-column: 1 / -1; order: 3; }
+  & > tr:hover > td:not(.subheader):not(.bottom) { background: rgba(236, 231, 220, .035); }
+
+  /* column headings */
+  & > tr > td.subheader {
+    order: -10;
+    padding-top: 10px !important; padding-bottom: 8px !important;
+    background: rgba(0, 0, 0, .3);
+    border-bottom: 1px solid var(--edge) !important;
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--bone-dim);
+  }
+  & > tr > td.subheader.text-right { align-items: flex-end; }
+
+  /* headshot */
+  & > tr > td.p-0 { align-items: center; padding: 6px 4px 6px 12px !important; background-color: transparent !important; }
+  & > tr > td.p-0 > a { display: block; line-height: 0; background: none !important; }
+  & > tr > td.p-0 img {
+    display: block;
+    width: 46px; height: 46px;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    object-fit: cover;
+    border: 1px solid var(--edge) !important;
+    border-radius: 50%;
+    background: var(--ink);
+    transition: border-color .2s, box-shadow .2s;
+  }
+  & > tr:hover > td.p-0 img { border-color: var(--bone-dim) !important; box-shadow: 0 0 10px rgba(236, 231, 220, .25); }
+
+  /* name + footnote */
+  & > tr > td .text-break:first-child a {
+    font-family: var(--f-heading);
+    font-size: 17px;
+    line-height: 1.2;
+    color: var(--bone) !important;
+  }
+  & > tr > td .text-break:first-child a:hover { color: var(--accent-hi) !important; }
+  & > tr > td .text-break + .text-break small {
+    font-family: var(--f-text);
+    font-variant-numeric: lining-nums;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--bone-dim);
+  }
+  & > tr > td .text-break + .text-break:has(small:empty) { display: none; }
+  & .fa-mars.text-danger { color: var(--accent-hi) !important; }   /* breeding male */
+
+  /* stats + level/age */
+  & > tr > td > small {
+    font-family: var(--f-text);
+    font-variant-numeric: lining-nums;
+    font-size: 15px;
+    line-height: 1.25;
+    color: var(--bone-dim);
+  }
+  & .fa-mars, & .fa-venus { color: var(--bone-dim); }
+
+  /* status icons */
+  & > tr > td.text-right:not(.subheader) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: flex-end;
+    gap: 4px;
+    max-width: 124px;
+  }
+  & > tr > td.text-right img {
+    width: 26px !important; height: 26px !important;
+    object-fit: contain;
+    margin-top: 0 !important;
+    filter: grayscale(1) sepia(.45) brightness(1.1);
+    opacity: .9;
+  }
+
+  /* stat bars */
+  & > tr > td:last-child:not(.bottom):not(.subheader) .progress { width: 100%; }
+
+  /* pups: last, under their own heading */
+  & > tr:has([data-original-title^="Survival Chance"]) > td { order: 2; }
+  & > tr:has([data-original-title^="Survival Chance"]) > td.p-0 img { width: 36px; height: 36px; }
+  & > tr:has([data-original-title^="Survival Chance"]) .text-break:first-child a { font-size: 15px; }
+  & > tr > td > .ml-3 { margin-left: 6px !important; }
+  &:has([data-original-title^="Survival Chance"])::before {
+    content: "\2720  Pups  \2720";
+    order: 1;
+    grid-column: 1 / -1;
+    padding: 12px 0 8px;
+    border-bottom: 1px solid rgba(236, 231, 220, .07);
+    text-align: center;
+    font-family: var(--f-display);
+    font-size: 12px;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--bone-dim);
+  }
+
+  /* faint House sigil behind the rows */
+  &::after {
+    content: "";
+    position: absolute;
+    right: 28px; top: 50%;
+    transform: translateY(-50%);
+    width:  calc(var(--sw) * 1px);
+    height: calc(var(--sh) * 1px);
+    background-image: var(--sig-img);
+    background-repeat: no-repeat;
+    background-size: calc(var(--sig-iw) * 1px) calc(var(--sig-ih) * 1px);
+    background-position: calc(var(--sx) * -1px) calc(var(--sy) * -1px);
+    opacity: .05;
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+
+/* featured title under the name (section 29) */
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr .text-break:first-child::after {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--f-text);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--bone);
+  opacity: .85;
+}
+
+/* ID LIST #6: featured wolves in the listing */
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(
+  a[href="/wolf/17938546"],
+  a[href="/wolf/17835026"],
+  a[href="/wolf/17805612"],
+  a[href="/wolf/17805818"],
+  a[href="/wolf/18881104"],
+  a[href="/wolf/18689422"],
+  a[href="/wolf/18868155"],
+  a[href="/wolf/17879620"],
+  a[href="/wolf/18868352"],
+  a[href="/wolf/18531674"],
+  a[href="/wolf/18718497"],
+  a[href="/wolf/18917246"],
+  a[href="/wolf/18905451"],
+  a[href="/wolf/18917984"],
+  a[href="/wolf/18868247"],
+  a[href="/wolf/18868061"],
+  a[href="/wolf/18869935"]
+) > td {
+  display: flex !important;          /* stays visible in a closed cave */
+  order: -2;
+  background: rgba(236, 231, 220, .055) !important;
+  &:first-child { box-shadow: inset 2px 0 0 var(--bone-dim); }
+  &.p-0 img {
+    width: var(--feat-hs, 54px) !important; height: var(--feat-hs, 54px) !important;
+    border: 2px solid var(--bone-dim) !important;   /* one clean ring */
+  }
+  & .text-break:first-child a { color: var(--accent-hi) !important; font-size: var(--feat-name, 18px); }
+}
+
+/* a closed cave: only its featured wolves stay out */
+table[data-cave-key] > tbody[style*="none"]:has(> tr > td.subheader) > tr > td { display: none !important; }
+table[data-cave-key] > tbody[style*="none"]:has(> tr > td.subheader)::before { content: none !important; }
+
+/* phones */
+@media (max-width: 767px) {
+  table.table[data-cave-key] > tbody:has(> tr > td.subheader) {
+    grid-template-columns: 48px minmax(104px, 1fr) auto auto auto 58px;
+    &:not(:has(> tr > td.p-0)) { grid-template-columns: 0 minmax(104px, 1fr) auto auto auto 58px; }
+    & > tr > td { padding: 7px 6px !important; }
+    & > tr > td.p-0 { padding: 5px 2px 5px 8px !important; }
+    & > tr > td.p-0 img { width: 38px; height: 38px; }
+    & > tr:has([data-original-title^="Survival Chance"]) > td.p-0 img { width: 30px; height: 30px; }
+    & > tr > td.subheader { font-size: 9.5px; letter-spacing: .12em; }
+    & > tr > td .text-break:first-child a { font-size: 15px; }
+    & > tr > td .text-break + .text-break small { font-size: 12.5px; }
+    & > tr > td > small { font-size: 13px; }
+    & > tr > td.text-right:not(.subheader) { max-width: 60px; gap: 3px; }
+    & > tr > td.text-right img { width: 22px !important; height: 22px !important; }
+    & > tr > td:last-child:not(.bottom) { padding-right: 10px !important; }
+    &::after { right: 10px; opacity: .04; }
+    --feat-hs: 44px;
+    --feat-name: 16px;
+  }
+  table[data-cave-key] > tbody:has(> tr > td.subheader) > tr .text-break:first-child::after { font-size: 12px; }
+}
+
+
+/* ==========================================================================
+   39. Closed caves: spacing
+   ========================================================================== */
+table[data-cave-key] > tbody[style*="none"] .form-row.row-eq-height > div { margin-bottom: 0 !important; }
+table[data-cave-key] > tbody[style*="none"] > tr > td:has(.row-eq-height) { padding-bottom: 12px !important; }
+
+
+/* ==========================================================================
+   40. Softer frames
+   ========================================================================== */
+:root {
+  --r: 8px;
+  --r-sm: 6px;
+  --black-edge: 1px solid rgba(0, 0, 0, .85);
+  --lift: 0 10px 26px rgba(0, 0, 0, .55), 0 2px 6px rgba(0, 0, 0, .5);
+  --lift-sm: 0 6px 14px rgba(0, 0, 0, .55);
+  --hover-glow: 0 0 18px rgba(236, 231, 220, .22);
+}
+
+/* caves */
+table.table[data-cave-key] {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border: var(--black-edge) !important;
+  border-radius: var(--r) !important;
+  box-shadow: var(--lift) !important;
+}
+table.table[data-cave-key] th.top { border-radius: var(--r) var(--r) 0 0; }
+table.table[data-cave-key] td.bottom { border-radius: 0 0 var(--r) var(--r); }
+table.table[data-cave-key] > tbody[style*="none"] { border-radius: 0 0 var(--r) var(--r); }
+
+/* featured cards */
+.form-row.row-eq-height > div:has(> .card > .card-body > a:first-child > img) > .card > .card-body {
+  border: var(--black-edge) !important;
+  outline: 0 !important;
+  border-radius: var(--r) !important;
+  box-shadow: var(--lift) !important;
+}
+.form-row.row-eq-height > div:has(> .card > .card-body > a:first-child > img) > .card > .card-body:hover {
+  box-shadow: var(--lift), var(--hover-glow) !important;
+}
+/* wolf cards: no outer border, rounded */
+.form-row.row-eq-height > div > .card { border: 0 !important; border-radius: var(--r) !important; background: none !important; }
+.form-row.row-eq-height > div > .card > .card-body { border-radius: var(--r) !important; overflow: hidden; }
+/* round headshots */
+.form-row.row-eq-height > div.col-md-2 .card-body > a:first-child > img {
+  border: 1px solid rgba(0, 0, 0, .9) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .7) !important;
+}
+
+/* the throne: its panel and both windows */
+table.border-none:has(#lblPackLeaderTitle) > tbody {
+  outline: 0 !important;
+  border: var(--black-edge) !important;
+  border-radius: var(--r) !important;
+  box-shadow: var(--lift) !important;
+}
+table.border-none:has(#lblPackLeaderTitle) > tbody::after {
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: var(--r-sm) !important;
+}
+table.border-none:has(#lblPackLeaderTitle) .card-img-top,
+table.border-none:has(#lblPackLeaderTitle) .featured-wolf a > img {
+  border: var(--black-edge) !important;
+  outline: 0 !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: var(--lift) !important;
+}
+table.border-none:has(#lblPackLeaderTitle) > tbody > tr > th,
+table.border-none:has(#lblPackLeaderTitle) .featured-wolf > a:not(:has(img)) { border-radius: var(--r-sm); }
+
+/* den buttons */
+#denCards .card {
+  border: var(--black-edge) !important;
+  border-radius: var(--r) !important;
+  box-shadow: var(--lift-sm);
+}
+
+/* side cards: no bone strip along the top */
+#sidebar .card {
+  border: var(--black-edge) !important;
+  border-radius: var(--r) !important;
+  box-shadow: var(--lift) !important;
+}
+
+/* the bones box and its gallery */
+.bones {
+  outline: 0 !important;
+  border: var(--black-edge) !important;
+  border-radius: var(--r) !important;
+  box-shadow: var(--lift);
+}
+.bones .gallery .art img {
+  outline: 0 !important;
+  border: var(--black-edge) !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: var(--lift-sm);
+}
+.bones .gallery .art a:hover img { box-shadow: var(--lift-sm), var(--hover-glow) !important; }
+
+/* notices */
+#main .alert { border-radius: var(--r) !important; box-shadow: var(--lift-sm); }
+
+/* listing view: featured headshots */
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
+  border: 1px solid rgba(0, 0, 0, .9) !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .7) !important;
+}
+
+
+/* ==========================================================================
+   41. Event notices
+   ========================================================================== */
+/* holiday gifts banner, styled like the other notices */
+#main .card:has(img[src*="gift.png"]) {
+  background: var(--panel) !important;
+  border: var(--black-edge) !important;
+  border-left: 3px solid var(--bone-dim) !important;
+  border-radius: var(--r) !important;
+  box-shadow: var(--lift-sm);
+  color: var(--bone) !important;
+  font-family: var(--f-text);
+  font-size: 17px;
+}
+#main .card:has(img[src*="gift.png"]) .card-body { background: none !important; padding: 14px 18px !important; }
+#main .card:has(img[src*="gift.png"]) b { font-weight: 600; color: var(--accent-hi); }
+#main .card:has(img[src*="gift.png"]) .text-muted { color: var(--bone-dim) !important; font-style: italic; }
+#main .card:has(img[src*="gift.png"]) img { filter: grayscale(1) sepia(.35) brightness(1.1); vertical-align: -5px; }
+
+
+/* ==========================================================================
+   42. Den options: fold away
+   ========================================================================== */
+/* in the Den HTML: <a href="#frmSaveDisplay" class="opts-open">Den Options</a>
+   <a href="#opts" class="opts-close">Close</a>
+   folds only when that link is on the page and the browser can place it */
+.opts-open, .opts-close { display: none; }
+
+@supports (anchor-name: --a) {
+  /* folded unless opened */
+  body:has(#fraDenHTML .opts-open) #frmSaveDisplay:has(#txtDenHTML):not(:target),
+  body:has(#fraDenHTML .opts-open):not(:has(#frmSaveDisplay:target)) #main > .row.mt-3:has([name="expandTerritory"], [name="addImmortalSlot"]) {
+    display: none !important;
+  }
+
+  /* the heading is the button */
+  body:has(#fraDenHTML .opts-open) #main > h2:has(+ #frmSaveDisplay #txtDenHTML) {
+    anchor-name: --den-opts;
+    position: relative;
+    clear: both;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 18px 11px !important;
+    background: var(--panel) !important;
+    border: var(--black-edge) !important;
+    border-radius: var(--r);
+    box-shadow: var(--lift-sm);
+    transition: background .2s;
+  }
+  body:has(#fraDenHTML .opts-open) #main > h2:has(+ #frmSaveDisplay #txtDenHTML)::after {
+    content: "\25BE";
+    font-size: 16px;
+    letter-spacing: 0;
+    color: var(--bone-dim);
+  }
+  body:has(#fraDenHTML .opts-open):has(#frmSaveDisplay:target) #main > h2:has(+ #frmSaveDisplay #txtDenHTML)::after { content: "\25B4"; }
+  body:has(#fraDenHTML .opts-open) #main > h2:has(+ #frmSaveDisplay #txtDenHTML):hover { background: var(--panel-2) !important; }
+
+  /* the links sit invisibly over the heading */
+  body:has(#frmSaveDisplay #txtDenHTML) .opts-open,
+  body:has(#frmSaveDisplay:target) .opts-close {
+    display: block;
+    position: absolute;
+    position-anchor: --den-opts;
+    top: anchor(top); left: anchor(left);
+    width: anchor-size(width); height: anchor-size(height);
+    z-index: 3;
+    font-size: 0 !important;
+    cursor: pointer;
+  }
+  body:has(#frmSaveDisplay:target) .opts-open { display: none; }
+}
+#frmSaveDisplay:has(#txtDenHTML) { scroll-margin-top: 90px; }
+
+
+/* ==========================================================================
+   43. Dynasty wolves
+   ========================================================================== */
+/* cards from the Den HTML shown as featured wolves in the Ninth */
+.dynasty { display: none; }
+
+@supports (anchor-name: --a) {
+  table.table[data-cave-key="219674"] tbody .form-row.row-eq-height {
+    anchor-name: --ninth;
+    padding-top: calc(var(--feat-card-h) + 16px);
+  }
+
+  body:has(table.table[data-cave-key="219674"] tbody:not([style*="none"]) .form-row.row-eq-height) .dynasty {
+    display: flex;
+    gap: 10px;
+    position: fixed;
+    position-anchor: --ninth;
+    top: calc(anchor(top) + 4px);
+    left: calc(anchor(left) + 5px);
+    right: calc(anchor(right) + 5px);
+    height: var(--feat-card-h);
+    z-index: 3;
+  }
+
+  .dynasty > a {
+    flex: 1 1 0;
+    min-width: 0;
+    position: relative;
+    display: block;
+    background: var(--ink);
+    border: 1px solid var(--bone-dim);
+    outline: 1px solid var(--bone-faint);
+    outline-offset: 4px;
+    overflow: hidden;
+  }
+
+  .dynasty > a:hover { box-shadow: 0 0 22px rgba(236, 231, 220, .35); }
+
+  .dynasty img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+  }
+
+  .dynasty > a:hover img { transform: scale(1.04); }
+
+  /* name plate */
+  .dynasty span {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 22px 10px 8px;
+    background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .75));
+    text-align: center;
+  }
+
+  .dynasty b {
+    display: block;
+    font-family: var(--f-display);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--bone);
+    text-shadow: 0 1px 6px #000;
+  }
+
+  .dynasty i {
+    display: block;
+    margin-top: 1px;
+    font-family: var(--f-text);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: .04em;
+    color: var(--bone);
+    opacity: .85;
+    text-shadow: 0 1px 6px #000, 0 0 2px #000;
+  }
+
+  @media (max-width: 767px) {
+    .dynasty i { font-size: 11px; }
+  }
+}
