@@ -59,6 +59,20 @@
 		}
 	}
 
+	/* STORM */
+	body::after {
+		content: "";
+		position: fixed;
+		inset: 0;
+		pointer-events: none;
+		z-index: -1;
+		background: url('https://veratuesday.github.io/VeraTuesday/storm-lightning.webp') center / cover no-repeat;
+		mix-blend-mode: screen;
+		opacity: .9;
+		/* purple shifted to icy blue; remove this line to keep the purple */
+		filter: hue-rotate(-50deg) saturate(.85);
+	}
+
 	/* SNOW */
 	body::before {
 		content: "";
