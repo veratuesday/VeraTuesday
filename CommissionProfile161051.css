@@ -14,9 +14,10 @@
 	/* PALETTE */
 	:root {
 		--night: #050913;
-		--slate: #121a22;
-		--stone: #1b252e;
-		--stone-hi: #2a3640;
+		--slate: rgba(12, 18, 58, .6);       /* royal blue glass, dark */
+		--stone: rgba(28, 40, 104, .5);      /* royal blue glass */
+		--stone-hi: rgba(48, 66, 150, .55);  /* royal blue glass, raised */
+		--glass-blur: blur(6px);
 		--frost: #e3f3f2;
 		--frost-dim: #9fb7b8;
 		--steel: #8e99a1;
@@ -189,7 +190,7 @@
 	/* TEXT */
 	* {
 		font-family: 'Norse', 'Noto Sans Yi', 'Noto Sans Runic', sans-serif;
-		font-size: 20px;
+		font-size: 16px;
 		color: var(--frost);
 		text-shadow: -1px 1px 1px #00121a;
 	}
@@ -213,15 +214,14 @@
 	}
 
 	#header.container .navbar.navbar-main.navbar-dark.navbar-expand-lg {
-		background: linear-gradient(180deg, #121a22e6, #0a1018d9);
+		background: linear-gradient(180deg, rgba(10, 16, 48, .8), rgba(10, 16, 48, .7));
 		border-top: solid 2px transparent;
 		border-image: linear-gradient(90deg, transparent, var(--aurora-green), var(--aurora-teal), var(--aurora-blue), transparent) 1;
-		clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%, 0 14px);
 	}
 
 	#header .navbar-main .nav-link {
 		font-family: 'Norse' !important;
-		font-size: 42px !important;
+		font-size: 30px !important;
 		color: var(--frost) !important;
 		transition: color .6s ease, text-shadow .6s ease;
 	}
@@ -236,7 +236,7 @@
 	}
 
 	#header.container .navbar.navbar-status.navbar-expand {
-		background-color: #0a1018d9;
+		background-color: rgba(10, 16, 48, .75);
 		border: none !important;
 	}
 
@@ -257,18 +257,18 @@
 
 	.btn-group-vertical > .btn,
 	.btn-group > .btn {
-		font-size: 20px;
+		font-size: 16px;
 		padding: 5px !important;
 	}
 
 	.dropdown-menu.show,
 	a.dropdown-item {
-		background-color: var(--slate);
+		background-color: #0c1238;
 		border: none;
 	}
 
 	#header.container .breadcrumb-nav {
-		background-color: #0a1018d9;
+		background-color: rgba(10, 16, 48, .75);
 		border: none !important;
 		position: relative;
 		margin-bottom: 26px;
@@ -320,7 +320,7 @@
 
 	/* MAIN */
 	#main {
-		background: linear-gradient(180deg, #0a1018b3, #0a101866);
+		background: linear-gradient(180deg, rgba(10, 16, 48, .45), rgba(10, 16, 48, .25));
 		border-radius: 0;
 		clip-path: var(--rune-cut);
 		padding-top: 10px;
@@ -336,7 +336,7 @@
 
 	.nav-tabs .nav-link {
 		border: solid 1px #3fd0c940 !important;
-		background-color: #121a22b3;
+		background-color: var(--slate);
 		color: var(--frost-dim);
 		font-size: 18px !important;
 		clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%);
@@ -372,7 +372,8 @@
 
 	/* ALERTS AND BUTTONS */
 	.alert {
-		background: linear-gradient(90deg, #1b252ee6, #121a22cc) !important;
+		background: linear-gradient(90deg, var(--stone), var(--slate)) !important;
+		backdrop-filter: var(--glass-blur);
 		border: none !important;
 		border-left: solid 3px var(--ember) !important;
 		border-radius: 0 !important;
@@ -404,7 +405,7 @@
 
 	/* event notices */
 	#main .card:has(img[src*="gift.png"]) {
-		background: linear-gradient(90deg, #1b252ee6, #121a22cc) !important;
+		background: linear-gradient(90deg, var(--stone), var(--slate)) !important;
 		border: none !important;
 		border-left: solid 3px var(--aurora-green) !important;
 		border-radius: 0 !important;
@@ -417,6 +418,7 @@
 
 	#sidebar div.card {
 		background: linear-gradient(180deg, var(--stone), var(--slate)) !important;
+		backdrop-filter: var(--glass-blur);
 		border: none !important;
 		border-radius: 0 !important;
 		clip-path: var(--rune-cut);
@@ -545,11 +547,11 @@
 	}
 
 	.s-chat-message:nth-child(odd) {
-		background-color: #121a22cc !important;
+		background-color: var(--slate) !important;
 	}
 
 	.s-chat-message:nth-child(even) {
-		background-color: #1b252ecc !important;
+		background-color: var(--stone) !important;
 	}
 
 	a.s-chat__username {
@@ -576,6 +578,7 @@
 	/* PROFILE */
 	#fraProfileHTML {
 		background: linear-gradient(180deg, var(--stone), var(--slate));
+		backdrop-filter: var(--glass-blur);
 		clip-path: var(--rune-cut);
 		padding: 24px;
 		margin-bottom: 26px;
@@ -601,7 +604,8 @@
 	}
 
 	#main table.table {
-		background: linear-gradient(180deg, #1b252ef2, #121a22e6);
+		background: linear-gradient(180deg, var(--stone), var(--slate));
+		backdrop-filter: var(--glass-blur);
 		border: none !important;
 		clip-path: var(--rune-cut);
 		margin-bottom: 26px;
@@ -617,11 +621,11 @@
 	th.top {
 		position: relative;
 		text-align: center !important;
-		background: linear-gradient(180deg, #2a3640, #1b252e00) !important;
+		background: linear-gradient(180deg, var(--stone-hi), transparent) !important;
 		border: none !important;
 		padding-bottom: 22px !important;
 		font-family: 'Mjolnir', 'Noto Sans Yi', serif;
-		font-size: 34px;
+		font-size: 26px;
 		font-weight: normal;
 		color: var(--frost);
 		text-shadow: 0 0 12px #3fd0c999, -2px 2px 2px #00121a;
