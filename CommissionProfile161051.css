@@ -14,9 +14,9 @@
 	/* PALETTE */
 	:root {
 		--night: #050913;
-		--shell: rgba(1, 1, 3, .58);         /* main cards */
+		--shell: rgba(1, 1, 3, .58);
 		--shell-lo: rgba(1, 1, 3, .58);
-		--frosted: rgba(17, 68, 90, .47);     /* inner boxes */
+		--frosted: rgba(17, 68, 90, .47);
 		--slate: rgba(17, 68, 90, .35);
 		--stone: rgba(17, 68, 90, .47);
 		--stone-hi: rgba(30, 100, 128, .6);
@@ -72,7 +72,6 @@
 		background: url('https://veratuesday.github.io/VeraTuesday/storm-lightning.webp') center / cover no-repeat;
 		mix-blend-mode: screen;
 		opacity: .55;
-		/* purple shifted to icy blue; remove this line to keep the purple */
 		filter: hue-rotate(-50deg) saturate(.85);
 	}
 
@@ -109,8 +108,6 @@
 	}
 
 	/* BG IMAGE */
-	/* the storm clouds are the base; the first layer is a dark veil over them:
-	   raise .35 for darker, lower for brighter */
 	body {
 		background-color: var(--night) !important;
 		background-image: linear-gradient(rgba(5, 9, 19, .35), rgba(5, 9, 19, .35)), url('https://veratuesday.github.io/VeraTuesday/storm-clouds.jpg') !important;
@@ -120,8 +117,6 @@
 	}
 
 	/* AURORA */
-	/* the aurora is laid over the clouds and peeks through the dark parts;
-	   raise .45 for more aurora, lower for less */
 	html::before {
 		content: "";
 		position: fixed;
@@ -228,7 +223,7 @@
 		transition: color .6s ease, text-shadow .6s ease;
 	}
 
-	/* spread the links across the whole bar */
+	/* nav spacing */
 	@media (min-width: 992px) {
 		#header .navbar-main .navbar-collapse {
 			flex-grow: 1;
@@ -291,7 +286,7 @@
 		border-radius: 10px !important;
 	}
 
-	/* a chain hanging under the header */
+	/* header chain */
 	#header.container::after {
 		content: "";
 		display: block;
@@ -426,7 +421,7 @@
 		border-radius: 10px !important;
 	}
 
-	/* frosted inner boxes */
+	/* FROSTED BOXES */
 	.alert,
 	#main .card:has(img[src*="gift.png"]),
 	.order-xl-9,
@@ -454,7 +449,7 @@
 		position: relative;
 	}
 
-	/* an aurora ribbon along the top of each card */
+	/* card ribbon */
 	#sidebar div.card::before {
 		content: "";
 		position: absolute;
@@ -563,7 +558,7 @@
 		border: none !important;
 	}
 
-	/* chat: smaller so long lines fit */
+	/* chat text */
 	#fra_chatContainer,
 	#fra_chatContainer * {
 		font-size: 13px !important;
@@ -812,7 +807,7 @@
 		background-color: #0000;
 	}
 
-	/* no storm gif on the profile */
+	/* no storm */
 	body::after {
 		content: none;
 	}
