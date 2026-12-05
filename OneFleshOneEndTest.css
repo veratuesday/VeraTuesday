@@ -3304,7 +3304,10 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
     padding-top: calc(var(--feat-card-h) + 16px);
   }
 
-  body:has(table.table[data-cave-key="219674"] tbody:not([style*="none"]) .form-row.row-eq-height) .dynasty {
+  /* stays open when collapsed, like caves with featured wolves */
+  table[data-cave-key="219674"] > tbody[style*="none"] { display: table-row-group !important; }
+
+  body:has(table.table[data-cave-key="219674"] tbody .form-row.row-eq-height) .dynasty {
     display: flex;
     gap: 10px;
     position: fixed;
@@ -3322,13 +3325,13 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
     position: relative;
     display: block;
     background: var(--ink);
-    border: 1px solid var(--bone-dim);
-    outline: 1px solid var(--bone-faint);
-    outline-offset: 4px;
+    border: var(--black-edge);
+    border-radius: var(--r);
+    box-shadow: var(--lift);
     overflow: hidden;
   }
 
-  .dynasty > a:hover { box-shadow: 0 0 22px rgba(236, 231, 220, .35); }
+  .dynasty > a:hover { box-shadow: var(--lift), var(--hover-glow); }
 
   .dynasty img {
     display: block;
