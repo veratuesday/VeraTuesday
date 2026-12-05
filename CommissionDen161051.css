@@ -875,34 +875,24 @@
 		backdrop-filter: var(--glass-blur);
 		border: none !important;
 		border-radius: 10px !important;
+		border-collapse: separate;
+		border-spacing: 0;
 		margin-bottom: 26px;
 	}
 
 	table.table.table-striped th.top {
 		position: relative;
 		text-align: center !important;
-		background: linear-gradient(180deg, var(--stone-hi), transparent) !important;
+		background: rgba(4, 22, 32, .8) !important;
 		border: none !important;
-		padding-bottom: 22px !important;
-	}
-
-	/* the chain under each cave name */
-	table.table.table-striped th.top::after {
-		content: "";
-		position: absolute;
-		left: 24px;
-		right: 24px;
-		bottom: 6px;
-		height: 10px;
-		background: var(--chain);
-		opacity: .75;
+		border-radius: 10px;
 	}
 
 	table.table.table-striped th.top a.h4 {
 		font-family: 'Mjolnir', 'Noto Sans Yi', serif;
 		font-size: 28px;
 		color: var(--frost);
-		text-shadow: 0 0 12px #3fd0c999, -2px 2px 2px #00121a;
+		text-shadow: 0 0 12px #3fd0c999;
 	}
 
 	@media (max-width: 768px) {
