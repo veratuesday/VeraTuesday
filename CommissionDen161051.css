@@ -106,12 +106,28 @@
 	}
 
 	/* BG IMAGE */
+	/* the storm clouds are the base; the first layer is a dark veil over them:
+	   raise .35 for darker, lower for brighter */
 	body {
 		background-color: var(--night) !important;
-		/* the first layer is a dark veil over the photo: raise .65 for darker, lower for brighter */
-		background-image: linear-gradient(rgba(5, 9, 19, .65), rgba(5, 9, 19, .65)), url('https://i.postimg.cc/7Y5vDmXv/vecteezy-aurora-borealis-northern-lights-and-the-milky-way-74155426.webp') !important;
+		background-image: linear-gradient(rgba(5, 9, 19, .35), rgba(5, 9, 19, .35)), url('https://veratuesday.github.io/VeraTuesday/storm-clouds.jpg') !important;
 		background-size: cover;
+		background-position: center;
 		background-attachment: fixed;
+	}
+
+	/* AURORA */
+	/* the aurora is laid over the clouds and peeks through the dark parts;
+	   raise .45 for more aurora, lower for less */
+	html::before {
+		content: "";
+		position: fixed;
+		inset: 0;
+		pointer-events: none;
+		z-index: -1;
+		background: url('https://i.postimg.cc/7Y5vDmXv/vecteezy-aurora-borealis-northern-lights-and-the-milky-way-74155426.webp') center / cover no-repeat;
+		mix-blend-mode: screen;
+		opacity: .45;
 	}
 
 	/* SCROLLBAR */
