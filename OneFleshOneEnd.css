@@ -52,6 +52,7 @@
    38. Listing view (ID list 6)
    39. Closed caves: spacing
    40. Softer frames
+   41. Event notices
    ========================================================================== */
 
 
@@ -3211,3 +3212,23 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
   border: 1px solid rgba(0, 0, 0, .9) !important;
   box-shadow: 0 4px 10px rgba(0, 0, 0, .7) !important;
 }
+
+
+/* ==========================================================================
+   41. Event notices
+   ========================================================================== */
+/* holiday gifts banner, styled like the other notices */
+#main .card:has(img[src*="gift.png"]) {
+  background: var(--panel) !important;
+  border: var(--black-edge) !important;
+  border-left: 3px solid var(--bone-dim) !important;
+  border-radius: var(--r) !important;
+  box-shadow: var(--lift-sm);
+  color: var(--bone) !important;
+  font-family: var(--f-text);
+  font-size: 17px;
+}
+#main .card:has(img[src*="gift.png"]) .card-body { background: none !important; padding: 14px 18px !important; }
+#main .card:has(img[src*="gift.png"]) b { font-weight: 600; color: var(--accent-hi); }
+#main .card:has(img[src*="gift.png"]) .text-muted { color: var(--bone-dim) !important; font-style: italic; }
+#main .card:has(img[src*="gift.png"]) img { filter: grayscale(1) sepia(.35) brightness(1.1); vertical-align: -5px; }
