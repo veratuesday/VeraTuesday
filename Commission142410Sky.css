@@ -22,13 +22,13 @@
 
 	/* SKY */
 	body {
-		background-color: #2e3333 !important;
+		background-color: #202126 !important;
 		background-image:
 			linear-gradient(rgba(12, 15, 20, .15), rgba(12, 15, 20, .15)),
-			url('https://veratuesday.github.io/VeraTuesday/c142410-sky.jpg?v=5') !important;
+			url('https://veratuesday.github.io/VeraTuesday/c142410-sky.jpg?v=6') !important;
 		background-attachment: fixed !important;
 		background-repeat: no-repeat !important;
-		background-position: center top !important;
+		background-position: center !important;
 		background-size: 100% 100%, 100% auto !important;
 	}
 
@@ -36,7 +36,7 @@
 	@media (max-aspect-ratio: 3/2) {
 		body {
 			background-size: 100% 100%, cover !important;
-			background-position: 60% top !important;
+			background-position: 62% 30% !important;
 		}
 	}
 
