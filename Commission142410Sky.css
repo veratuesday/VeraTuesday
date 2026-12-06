@@ -692,8 +692,8 @@
 
 	#main .table div.card.mb-3 > a::before,
 	#main .table div.card.mb-3 > a::after {
-		width: 230%;
-		height: 150%;
+		width: 180%;
+		height: 122%;
 		border: none;
 		border-radius: 0;
 		outline: none;
@@ -704,8 +704,68 @@
 		animation: ring-pulse 5s ease-in-out infinite alternate;
 	}
 
+	/* back half above the line, front half below: no overlap */
+	#main .table div.card.mb-3 > a::before {
+		clip-path: none;
+		-webkit-mask-image: linear-gradient(174deg, #000 54%, transparent 72%);
+		mask-image: linear-gradient(174deg, #000 54%, transparent 72%);
+	}
+
 	#main .table div.card.mb-3 > a::after {
-		clip-path: polygon(-10% 55%, 110% 40%, 110% 110%, -10% 110%);
+		clip-path: none;
+		-webkit-mask-image: linear-gradient(174deg, transparent 54%, #000 72%);
+		mask-image: linear-gradient(174deg, transparent 54%, #000 72%);
+	}
+
+	/* featured: a shooting star */
+	#main .featured-wolf > a:first-of-type::before,
+	#main .featured-wolf > a:first-of-type::after {
+		border: none;
+		border-radius: 0;
+		outline: none;
+		box-shadow: none;
+		clip-path: none;
+		pointer-events: none;
+	}
+
+	/* the trail */
+	#main .featured-wolf > a:first-of-type::before {
+		left: -32.5%;
+		top: -12.5%;
+		width: 165%;
+		height: 125%;
+		z-index: 2;
+		transform: rotate(-12deg);
+		background:
+			radial-gradient(ellipse closest-side, transparent 92.5%, #fffaf0 95%, rgba(255, 240, 210, .9) 96.5%, transparent 98.5%),
+			radial-gradient(ellipse closest-side, transparent 87%, rgba(236, 214, 187, .75) 88.5%, transparent 90%),
+			radial-gradient(ellipse closest-side, transparent 84%, rgba(236, 190, 130, .45) 92%, transparent 100%);
+		-webkit-mask-image: conic-gradient(transparent 0 118deg, #000 123deg, rgba(0, 0, 0, .85) 200deg, rgba(0, 0, 0, .4) 260deg, transparent 320deg);
+		mask-image: conic-gradient(transparent 0 118deg, #000 123deg, rgba(0, 0, 0, .85) 200deg, rgba(0, 0, 0, .4) 260deg, transparent 320deg);
+		filter: drop-shadow(0 0 5px rgba(241, 223, 174, .9)) drop-shadow(0 0 12px rgba(236, 190, 130, .5));
+		animation: none;
+	}
+
+	/* the star */
+	#main .featured-wolf > a:first-of-type::after {
+		left: calc(122% - 60px);
+		top: calc(67% - 60px);
+		width: 120px;
+		height: 120px;
+		z-index: 3;
+		transform: none;
+		background:
+			radial-gradient(circle, #fff 0 6px, rgba(255, 244, 220, .95) 9px, rgba(241, 210, 150, .5) 20px, transparent 42px),
+			repeating-conic-gradient(from 8deg, rgba(255, 236, 200, .7) 0 1.5deg, transparent 1.5deg 30deg),
+			repeating-conic-gradient(from 23deg, rgba(255, 236, 200, .35) 0 1deg, transparent 1deg 30deg);
+		-webkit-mask-image: radial-gradient(circle, #000 18%, transparent 68%);
+		mask-image: radial-gradient(circle, #000 18%, transparent 68%);
+		animation: star-twinkle 2.6s ease-in-out infinite alternate;
+	}
+
+	@keyframes star-twinkle {
+		from { opacity: .75; transform: scale(.88) rotate(0deg); }
+		to { opacity: 1; transform: scale(1.08) rotate(8deg); }
 	}
 
 	@keyframes ring-pulse {
