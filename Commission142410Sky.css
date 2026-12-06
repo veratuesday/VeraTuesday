@@ -174,8 +174,16 @@
 		font-size: 19px !important;
 		font-weight: bold !important;
 		margin: 0 6px;
+		line-height: 1.2 !important;
+		padding-top: 8px !important;
+		padding-bottom: 8px !important;
 		color: var(--silver-dim);
 		transition: 1s ease;
+	}
+
+	#header .navbar-main,
+	#header .navbar-main .navbar-nav {
+		align-items: center !important;
 	}
 
 	#header .navbar-main .nav-link .fa {
