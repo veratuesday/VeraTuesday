@@ -27,13 +27,22 @@
 
 	/* SKY */
 	body {
-		background-color: var(--night) !important;
+		background-color: #23232c !important;
 		background-image:
 			linear-gradient(rgba(5, 8, 23, .15), rgba(5, 8, 23, .15)),
 			url('https://veratuesday.github.io/VeraTuesday/c142410-sky.jpg?v=4') !important;
 		background-attachment: fixed !important;
-		background-position: center !important;
-		background-size: cover !important;
+		background-repeat: no-repeat !important;
+		background-position: center bottom !important;
+		background-size: 100% 100%, 100% auto !important;
+	}
+
+	/* tall screens: fill the height instead */
+	@media (max-aspect-ratio: 3/2) {
+		body {
+			background-size: 100% 100%, cover !important;
+			background-position: 70% bottom !important;
+		}
 	}
 
 	/* stars */
