@@ -54,6 +54,7 @@
    40. Softer frames
    41. Event notices
    42. Den options: fold away
+   43. Gift & trade lists
    ========================================================================== */
 
 
@@ -3289,3 +3290,61 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
   body:has(#frmSaveDisplay:target) .opts-open { display: none; }
 }
 #frmSaveDisplay:has(#txtDenHTML) { scroll-margin-top: 90px; }
+
+
+/* ==========================================================================
+   43. Gift & trade lists
+   ========================================================================== */
+/* panels */
+.combo-selection-container {
+  background: rgba(8, 8, 8, .75) !important;
+  border: var(--black-edge) !important;
+  border-radius: var(--r) !important;
+  box-shadow: var(--lift-sm);
+  scrollbar-width: thin;
+  scrollbar-color: var(--bone-dim) transparent;
+}
+.combo-select-row {
+  background: none !important;
+  border-bottom: 1px solid var(--bone-faint);
+  transition: background .2s;
+}
+.combo-select-row:hover { background: rgba(236, 231, 220, .05) !important; }
+.combo-select-row.selected,
+.combo-select-row.active,
+.block-row.selected,
+.block-row.active {
+  background: rgba(236, 231, 220, .1) !important;
+  box-shadow: inset 3px 0 0 var(--bone);
+}
+.block-row .name {
+  font-family: var(--f-heading);
+  color: var(--bone) !important;
+}
+
+/* use counts */
+.badge.uses {
+  background: transparent !important;
+  border: 1px solid var(--bone-dim);
+  border-radius: var(--r-sm);
+  color: var(--bone-dim) !important;
+  font-family: var(--f-text);
+  font-weight: 500;
+}
+
+/* buttons */
+#main .btn-dark,
+#main .btn-secondary {
+  background: var(--panel) !important;
+  border: var(--black-edge) !important;
+  color: var(--bone) !important;
+  font-family: var(--f-display);
+  letter-spacing: .08em;
+}
+#main .btn-dark:hover,
+#main .btn-secondary:hover,
+#main .btn-dark.active,
+#main .btn-secondary.active {
+  background: var(--panel-2) !important;
+  color: var(--accent-hi) !important;
+}
