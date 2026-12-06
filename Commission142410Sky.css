@@ -173,6 +173,7 @@
 		font-family: 'Zaslia' !important;
 		font-size: 17px !important;
 		font-weight: bold !important;
+		margin: 0 6px;
 		color: var(--silver-dim);
 		transition: 1s ease;
 	}
