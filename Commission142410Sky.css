@@ -833,6 +833,32 @@
 		padding-top: 10px;
 	}
 
+	/* desktop: the panel stops above the featured name */
+	@media (min-width: 1200px) {
+		table.table.table-striped.border-none.mt-3.mb-0 td.row {
+			background: none !important;
+			backdrop-filter: none;
+			-webkit-backdrop-filter: none;
+			position: relative;
+			isolation: isolate;
+		}
+
+		table.table.table-striped.border-none.mt-3.mb-0 td.row::before {
+			content: "";
+			position: absolute;
+			left: 0;
+			right: 0;
+			top: 0;
+			height: 244px;
+			z-index: -1;
+			background: rgba(20, 24, 31, .25);
+			backdrop-filter: blur(10px);
+			-webkit-backdrop-filter: blur(10px);
+			border-radius: 15px;
+			pointer-events: none;
+		}
+	}
+
 	.order-xl-9 {
 		max-width: 420px;
 		border-radius: 15px;
