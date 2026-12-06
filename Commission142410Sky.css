@@ -854,9 +854,8 @@
 		}
 	}
 
-	/* moon phases */
+	/* card panels */
 	#denCards img.card-img-top {
-		--phase: 999px;
 		height: 55px;
 		object-fit: none;
 		object-position: -9999px 0;
@@ -864,9 +863,6 @@
 		border: solid 1px rgba(207, 203, 208, .45);
 		background-color: #1d1c24;
 		background-image:
-			radial-gradient(circle at calc(100% - 22px + var(--phase)) 50%, #1d1c24 0 11px, transparent 12px),
-			radial-gradient(circle at calc(100% - 22px) 50%, #f6efd9 0 11px, transparent 12px),
-			radial-gradient(circle at calc(100% - 22px) 50%, rgba(236, 214, 187, .35), transparent 30px),
 			radial-gradient(1px 1px at 12% 30%, #fff, transparent),
 			radial-gradient(1px 1px at 24% 72%, #fff, transparent),
 			radial-gradient(1px 1px at 36% 20%, #e8e2ee, transparent),
@@ -883,13 +879,6 @@
 		box-shadow: 0 0 10px 2px rgba(236, 214, 187, .45);
 	}
 
-	#denCards > div:nth-child(1) img.card-img-top { --phase: 5px; }
-	#denCards > div:nth-child(2) img.card-img-top { --phase: 9px; }
-	#denCards > div:nth-child(3) img.card-img-top { --phase: 13px; }
-	#denCards > div:nth-child(4) img.card-img-top { --phase: 18px; }
-	#denCards > div:nth-child(5) img.card-img-top { --phase: 21px; }
-	#denCards > div:nth-child(6) img.card-img-top { --phase: 999px; }
-
 	@media (max-width: 768px) {
 		#denCards img.card-img-top {
 			height: 50px !important;
@@ -905,14 +894,14 @@
 
 	table.table.table-striped th.top a.h4 {
 		font-family: 'Zaslia' !important;
-		font-size: 38px !important;
+		font-size: 33px !important;
 		color: #fffbf0;
 		text-shadow: 0 0 5px var(--gold), 0 0 14px rgba(154, 163, 196, .4);
 	}
 
 	@media (max-width: 768px) {
 		table.table.table-striped th.top a.h4 {
-			font-size: 18px !important;
+			font-size: 16px !important;
 			font-weight: bold;
 		}
 	}
