@@ -851,7 +851,11 @@
 		}
 
 		table.table.table-striped.border-none.mt-3.mb-0 td.row {
-			padding-bottom: 8px;
+			padding-bottom: 14px;
+		}
+
+		table.table.table-striped.border-none.mt-3.mb-0 {
+			margin-bottom: 12px !important;
 		}
 
 		th.pt-1.pb-1,
@@ -866,7 +870,7 @@
 			left: 0;
 			right: 0;
 			top: -52px;
-			height: 296px;
+			bottom: 0;
 			z-index: -1;
 			background: rgba(20, 24, 31, .25);
 			backdrop-filter: blur(10px);
