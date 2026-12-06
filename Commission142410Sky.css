@@ -699,7 +699,7 @@
 		outline: none;
 		box-shadow: none;
 		background: url('https://veratuesday.github.io/VeraTuesday/c142410-ring.png') center / contain no-repeat;
-		transform: translate(-50%, -48%) scaleX(-1);
+		transform: translate(-50%, -36%) scaleX(-1);
 		filter: drop-shadow(0 0 6px rgba(236, 214, 187, .45));
 		animation: ring-pulse 5s ease-in-out infinite alternate;
 	}
@@ -718,6 +718,11 @@
 	}
 
 	/* featured: a shooting star */
+	div.col-xl-3.col-sm-5.order-xl-12.order-4.text-center.text-break.featured-wolf {
+		position: relative;
+		z-index: 2;
+	}
+
 	#main .featured-wolf > a:first-of-type::before,
 	#main .featured-wolf > a:first-of-type::after {
 		border: none;
@@ -730,10 +735,10 @@
 
 	/* the trail */
 	#main .featured-wolf > a:first-of-type::before {
-		left: -32.5%;
-		top: -12.5%;
-		width: 165%;
-		height: 125%;
+		left: -15%;
+		top: -15%;
+		width: 130%;
+		height: 130%;
 		z-index: 2;
 		transform: rotate(-12deg);
 		background:
@@ -748,8 +753,8 @@
 
 	/* the star */
 	#main .featured-wolf > a:first-of-type::after {
-		left: calc(122% - 60px);
-		top: calc(67% - 60px);
+		left: calc(108% - 60px);
+		top: calc(71% - 60px);
 		width: 120px;
 		height: 120px;
 		z-index: 3;
