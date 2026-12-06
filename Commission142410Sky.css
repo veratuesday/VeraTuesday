@@ -96,7 +96,7 @@
 		background: url('https://veratuesday.github.io/VeraTuesday/c142410-fog.webp') center bottom / cover no-repeat;
 		mix-blend-mode: screen;
 		opacity: .35;
-		filter: sepia(1) hue-rotate(180deg) saturate(1.6) brightness(.85);
+		filter: sepia(1) hue-rotate(185deg) saturate(3.2) brightness(.8);
 		-webkit-mask-image: linear-gradient(to top, #000 55%, transparent);
 		mask-image: linear-gradient(to top, #000 55%, transparent);
 	}
@@ -1253,6 +1253,17 @@
 	}
 
 	/* GIFT AND TRADE LISTS */
+	#main .card:has(.combo-selection-container) {
+		background-color: rgba(31, 40, 56, .88) !important;
+		border: solid 1px rgba(205, 210, 216, .2) !important;
+		border-radius: 10px;
+	}
+
+	#main .card:has(.combo-selection-container) .card-header {
+		background: rgba(40, 52, 72, .6) !important;
+		border-bottom: solid 1px rgba(205, 210, 216, .15) !important;
+	}
+
 	.combo-selection-container {
 		background: #232a35 !important;
 		border: solid 1px rgba(205, 210, 216, .25) !important;
