@@ -22,10 +22,10 @@
 
 	/* SKY */
 	body {
-		background-color: #23232c !important;
+		background-color: #2e3333 !important;
 		background-image:
 			linear-gradient(rgba(12, 15, 20, .15), rgba(12, 15, 20, .15)),
-			url('https://veratuesday.github.io/VeraTuesday/c142410-sky.jpg?v=4') !important;
+			url('https://veratuesday.github.io/VeraTuesday/c142410-sky.jpg?v=5') !important;
 		background-attachment: fixed !important;
 		background-repeat: no-repeat !important;
 		background-position: center bottom !important;
