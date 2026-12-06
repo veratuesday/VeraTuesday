@@ -29,8 +29,8 @@
 	body {
 		background-color: var(--night) !important;
 		background-image:
-			linear-gradient(rgba(5, 8, 23, .35), rgba(5, 8, 23, .35)),
-			url('https://veratuesday.github.io/VeraTuesday/c142410-sky.jpg') !important;
+			linear-gradient(rgba(5, 8, 23, .15), rgba(5, 8, 23, .15)),
+			url('https://veratuesday.github.io/VeraTuesday/c142410-sky.jpg?v=2') !important;
 		background-attachment: fixed !important;
 		background-position: center !important;
 		background-size: cover !important;
