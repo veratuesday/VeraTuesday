@@ -37,7 +37,7 @@
 		background-size: 100% 100%, 100% auto !important;
 	}
 
-	/* tall screens: fill the height instead */
+	/* tall screens */
 	@media (max-aspect-ratio: 3/2) {
 		body {
 			background-size: 100% 100%, cover !important;
@@ -461,7 +461,7 @@
 		background-color: #6e5f57 !important;
 	}
 
-	/* chat window (loads this file too) */
+	/* chat window */
 	body:has(#fra_chatContainer) {
 		background: transparent !important;
 		scrollbar-width: thin;
@@ -623,7 +623,7 @@
 		display: none;
 	}
 
-	/* saturn rings */
+	/* RINGS */
 	#main .table div.card.mb-3 > a,
 	#main .featured-wolf > a:first-of-type {
 		display: block;
@@ -666,13 +666,13 @@
 		animation: ring-glow 5s ease-in-out infinite alternate;
 	}
 
-	/* the back of the ring sits behind the wolf */
+	/* ring back */
 	#main .table div.card.mb-3 > a::before,
 	#main .featured-wolf > a:first-of-type::before {
 		z-index: 0;
 	}
 
-	/* the front of the ring passes over the wolf */
+	/* ring front */
 	#main .table div.card.mb-3 > a::after,
 	#main .featured-wolf > a:first-of-type::after {
 		z-index: 2;
@@ -684,7 +684,7 @@
 		transform: translate(-50%, -50%) rotate(18deg);
 	}
 
-	/* lead: the client's ring */
+	/* lead ring */
 	div.col-xl-3.col-sm-7.text-center {
 		position: relative;
 		z-index: 2;
@@ -704,7 +704,7 @@
 		animation: ring-pulse 5s ease-in-out infinite alternate;
 	}
 
-	/* back half above the line, front half below: no overlap */
+	/* ring halves */
 	#main .table div.card.mb-3 > a::before {
 		clip-path: none;
 		-webkit-mask-image: linear-gradient(174deg, #000 54%, transparent 72%);
@@ -717,7 +717,7 @@
 		mask-image: linear-gradient(174deg, transparent 54%, #000 72%);
 	}
 
-	/* featured: a shooting star */
+	/* SHOOTING STAR */
 	div.col-xl-3.col-sm-5.order-xl-12.order-4.text-center.text-break.featured-wolf {
 		position: relative;
 		z-index: 2;
@@ -733,7 +733,7 @@
 		pointer-events: none;
 	}
 
-	/* the trail */
+	/* trail */
 	#main .featured-wolf > a:first-of-type::before {
 		left: -19%;
 		top: -70%;
@@ -751,7 +751,7 @@
 		animation: none;
 	}
 
-	/* the star */
+	/* star */
 	#main .featured-wolf > a:first-of-type::after {
 		left: calc(77.5% - 60px);
 		top: calc(103.5% - 60px);
@@ -948,7 +948,7 @@
 		}
 	}
 
-	/* card panels */
+	/* panels */
 	#denCards img.card-img-top {
 		height: 55px;
 		object-fit: none;
