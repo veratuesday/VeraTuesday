@@ -736,7 +736,7 @@
 	/* the trail */
 	#main .featured-wolf > a:first-of-type::before {
 		left: -19%;
-		top: -79%;
+		top: -70%;
 		width: 178%;
 		height: 178%;
 		z-index: 2;
@@ -745,8 +745,8 @@
 			radial-gradient(ellipse closest-side, transparent 92.5%, #fffaf0 95%, rgba(255, 240, 210, .9) 96.5%, transparent 98.5%),
 			radial-gradient(ellipse closest-side, transparent 87%, rgba(236, 214, 187, .75) 88.5%, transparent 90%),
 			radial-gradient(ellipse closest-side, transparent 84%, rgba(236, 190, 130, .45) 92%, transparent 100%);
-		-webkit-mask-image: conic-gradient(transparent 0 171deg, #000 176deg, rgba(0, 0, 0, .85) 220deg, rgba(0, 0, 0, .4) 262deg, transparent 300deg);
-		mask-image: conic-gradient(transparent 0 171deg, #000 176deg, rgba(0, 0, 0, .85) 220deg, rgba(0, 0, 0, .4) 262deg, transparent 300deg);
+		-webkit-mask-image: conic-gradient(transparent 0 171deg, #000 176deg, rgba(0, 0, 0, .8) 210deg, rgba(0, 0, 0, .35) 240deg, transparent 266deg);
+		mask-image: conic-gradient(transparent 0 171deg, #000 176deg, rgba(0, 0, 0, .8) 210deg, rgba(0, 0, 0, .35) 240deg, transparent 266deg);
 		filter: drop-shadow(0 0 5px rgba(241, 223, 174, .9)) drop-shadow(0 0 12px rgba(236, 190, 130, .5));
 		animation: none;
 	}
@@ -754,7 +754,7 @@
 	/* the star */
 	#main .featured-wolf > a:first-of-type::after {
 		left: calc(77.5% - 60px);
-		top: calc(94.5% - 60px);
+		top: calc(103.5% - 60px);
 		width: 120px;
 		height: 120px;
 		z-index: 3;
