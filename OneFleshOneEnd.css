@@ -55,6 +55,7 @@
    41. Event notices
    42. Den options: fold away
    43. Gift & trade lists
+   44. Title shimmer
    ========================================================================== */
 
 
@@ -3349,4 +3350,25 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
 #main .btn-secondary.active {
   background: var(--panel-2) !important;
   color: var(--accent-hi) !important;
+}
+
+
+/* ==========================================================================
+   44. Title shimmer
+   ========================================================================== */
+#main > h1 {
+  color: transparent;
+  text-shadow: none;
+  background: linear-gradient(100deg, #8f8a80 0%, var(--bone) 40%, #fff 50%, var(--bone) 60%, #8f8a80 100%) 0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 3px 0 #000) drop-shadow(0 0 18px rgba(236, 231, 220, .25));
+  animation: title-shimmer 9s ease-in-out infinite;
+}
+@keyframes title-shimmer {
+  0% { background-position: 100% 0; }
+  70%, 100% { background-position: -50% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #main > h1 { animation: none; background-position: 50% 0; }
 }
