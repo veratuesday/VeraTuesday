@@ -699,15 +699,13 @@
 		outline: none;
 		box-shadow: none;
 		background: url('https://veratuesday.github.io/VeraTuesday/c142410-ring.png') center / contain no-repeat;
-		transform: translate(-50%, -48%);
+		transform: translate(-50%, -48%) scaleX(-1);
 		filter: drop-shadow(0 0 6px rgba(236, 214, 187, .45));
 		animation: ring-pulse 5s ease-in-out infinite alternate;
 	}
 
 	#main .table div.card.mb-3 > a::after {
 		clip-path: polygon(-10% 55%, 110% 40%, 110% 110%, -10% 110%);
-		-webkit-mask-image: radial-gradient(circle 98px at 50% 48%, rgba(0, 0, 0, .3) 85%, #000 100%);
-		mask-image: radial-gradient(circle 98px at 50% 48%, rgba(0, 0, 0, .3) 85%, #000 100%);
 	}
 
 	@keyframes ring-pulse {
