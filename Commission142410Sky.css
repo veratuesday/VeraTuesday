@@ -29,8 +29,6 @@
 	body {
 		background-color: var(--night) !important;
 		background-image:
-			radial-gradient(circle at 91% 11%, #fbf8ee 0 30px, #f3ecd8 31px, transparent 33px),
-			radial-gradient(circle at 91% 11%, rgba(243, 236, 216, .35) 0, rgba(156, 196, 238, .12) 90px, transparent 220px),
 			linear-gradient(115deg, transparent 30%, rgba(170, 160, 220, .07) 42%, rgba(230, 210, 230, .09) 48%, rgba(170, 160, 220, .07) 54%, transparent 66%),
 			linear-gradient(to bottom, #050817 0%, #0b1230 40%, #18224a 75%, #2a3560 100%) !important;
 		background-attachment: fixed !important;
