@@ -170,16 +170,16 @@
 	}
 
 	#header .navbar-main .nav-link {
-		font-family: 'Cormorant' !important;
+		font-family: 'Zaslia' !important;
 		font-size: 17px !important;
-		font-weight: 600 !important;
+		font-weight: bold !important;
 		color: var(--silver-dim);
 		transition: 1s ease;
 	}
 
 	#header .navbar-main .nav-link .fa {
 		font-size: 15px !important;
-		color: var(--gold);
+		visibility: hidden;
 	}
 
 	#header.container .navbar.navbar-status.navbar-expand {
