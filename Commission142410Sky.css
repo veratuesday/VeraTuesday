@@ -95,8 +95,8 @@
 		z-index: -1;
 		background: url('https://veratuesday.github.io/VeraTuesday/c142410-fog.webp') center bottom / cover no-repeat;
 		mix-blend-mode: screen;
-		opacity: .45;
-		filter: sepia(.6) saturate(.9) brightness(.8);
+		opacity: .35;
+		filter: sepia(.15) hue-rotate(170deg) saturate(.5) brightness(.8);
 		-webkit-mask-image: linear-gradient(to top, #000 55%, transparent);
 		mask-image: linear-gradient(to top, #000 55%, transparent);
 	}
