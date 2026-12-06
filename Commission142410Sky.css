@@ -169,22 +169,17 @@
 		background: none;
 	}
 
-	@media (min-width: 992px) {
-		#header .navbar-main .navbar-collapse {
-			justify-content: center;
-		}
-	}
-
 	#header .navbar-main .nav-link {
-		font-family: 'Zaslia' !important;
-		font-size: 21px !important;
-		font-weight: bold !important;
+		font-family: 'Cormorant' !important;
+		font-size: 17px !important;
+		font-weight: 600 !important;
 		color: var(--silver-dim);
 		transition: 1s ease;
 	}
 
 	#header .navbar-main .nav-link .fa {
-		display: none;
+		font-size: 15px !important;
+		color: var(--gold);
 	}
 
 	#header.container .navbar.navbar-status.navbar-expand {
