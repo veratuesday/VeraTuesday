@@ -28,7 +28,7 @@
 			url('https://veratuesday.github.io/VeraTuesday/c142410-sky.jpg?v=5') !important;
 		background-attachment: fixed !important;
 		background-repeat: no-repeat !important;
-		background-position: center bottom !important;
+		background-position: center top !important;
 		background-size: 100% 100%, 100% auto !important;
 	}
 
@@ -36,7 +36,7 @@
 	@media (max-aspect-ratio: 3/2) {
 		body {
 			background-size: 100% 100%, cover !important;
-			background-position: 70% bottom !important;
+			background-position: 60% top !important;
 		}
 	}
 
