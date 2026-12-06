@@ -1128,15 +1128,30 @@
 
 	/* GIFT AND TRADE LISTS */
 	.combo-selection-container {
-		background: rgba(15, 14, 18, .55) !important;
+		background: #2a2832 !important;
 		border: solid 1px rgba(207, 203, 208, .25) !important;
 		border-radius: 8px;
 		scrollbar-width: thin;
 		scrollbar-color: var(--silver-dim) transparent;
 	}
 
+	.combo-selection-container::-webkit-scrollbar {
+		width: 6px;
+		background: transparent;
+	}
+
 	.combo-selection-container::-webkit-scrollbar-track {
 		background: transparent;
+	}
+
+	.combo-selection-container::-webkit-scrollbar-thumb {
+		background: var(--silver-dim);
+		border-radius: 3px;
+	}
+
+	.combo-selection-container::-webkit-scrollbar-button {
+		display: none;
+		height: 0;
 	}
 
 	.combo-select-row {
@@ -1162,9 +1177,10 @@
 	}
 
 	.badge.uses {
-		background: rgba(201, 169, 138, .2) !important;
-		border: solid 1px rgba(201, 169, 138, .5);
-		color: var(--gold-hi) !important;
+		background: none !important;
+		border: none !important;
+		padding: 0 !important;
+		color: var(--silver-dim) !important;
 		font-weight: normal;
 	}
 
