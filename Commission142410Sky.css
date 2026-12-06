@@ -838,7 +838,7 @@
 		padding-top: 10px;
 	}
 
-	/* desktop: the panel stops above the featured name */
+	/* panel */
 	@media (min-width: 1200px) {
 		table.table.table-striped.border-none.mt-3.mb-0 td.row {
 			background: none !important;
