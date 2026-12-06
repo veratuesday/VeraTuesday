@@ -2,7 +2,7 @@
 
 /* ==========================================================================
    DUCK
-   Salmon pond den theme.
+   Pond den theme.
 
     1. Palette & fonts
     2. Page & background
@@ -10,32 +10,30 @@
     4. Title & notices
     5. Layout & side card row
     6. Side cards
-    7. Throne
-    8. Den buttons
-    9. Caves
-   10. Wolf cards
-   11. Pups
-   12. Grove, den options & footer
-   13. Two-column layout
-   14. Throne: layout
-   15. Cave & button titles
-   16. Compact wolf cards
-   17. Den buttons: phones
-   18. Caves: long names
-   19. Chat box
-   20. Side cards: Report a Bug
-   21. Caves: title alignment
-   22. Throne: windows
-   23. Caves: transparent art
-   24. Menu: phones
-   25. Listing view
-   26. Closed caves: spacing
-   27. Softer frames
-   28. Event notices
-   29. Gift & trade lists
-   30. The pond
-   31. Mirrored layout & sidebar drawer
-   32. Pack name
+    7. Den buttons
+    8. Caves
+    9. Wolf cards
+   10. Pups
+   11. Grove, den options & footer
+   12. Two-column layout
+   13. Cave & button titles
+   14. Compact wolf cards
+   15. Den buttons: phones
+   16. Caves: long names
+   17. Chat box
+   18. Side cards: Report a Bug
+   19. Caves: title alignment
+   20. Caves: transparent art
+   21. Menu: phones
+   22. Listing view
+   23. Closed caves: spacing
+   24. Softer frames
+   25. Event notices
+   26. Gift & trade lists
+   27. The pond
+   28. Mirrored layout & sidebar drawer
+   29. Pack name
+   30. Leader & featured
    ========================================================================== */
 
 
@@ -508,211 +506,10 @@ html, body { overflow-x: clip; }
 #sidebar #card-chat .card-title small,
 #sidebar #card-chat .card-title small a { font-family: var(--f-text); text-transform: none; letter-spacing: 0; font-size: 13px; }
 
-/* Melvin's icon: a mallard */
-#sidebar a[href="/melvin"] img,
-img[src$="melvinmouse.png"] {
-  content: url("https://veratuesday.github.io/VeraTuesday/duck-mallard.svg");
-  width: 44px !important; height: 44px !important;
-  margin-top: -4px !important;
-  object-fit: contain;
-}
 
 
 /* ==========================================================================
-   7. Throne
-   ========================================================================== */
-table.border-none:has(#lblPackLeaderTitle) {
-  --lead-img: url("https://wolf.wolvden.com/f/42/bb/aa/42bbaa403788a9f7d701173fdd706d0771cb08f3.15782209.1796136565.png");
-  --feat-img: url("https://wolf.wolvden.com/f/4e/62/29/4e6229dbd6b2ac250720641654453089c136d824.16908478.1796136616.png");
-
-  /* picture height */
-  --throne-h: clamp(300px, 21vw, 440px);
-
-  /* featured wolf inset: width and shape */
-  --feat-w: 170px;
-  --feat-ratio: 1.333;
-  --feat-h: calc(var(--feat-w) / var(--feat-ratio));
-  --feat-gap: 30px;
-
-  display: block;
-  margin-top: 1.2rem !important;
-  background: none !important;
-
-  /* layout */
-  & > tbody {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2.8fr) minmax(0, 1fr);
-    grid-template-rows: auto repeat(3, minmax(0, 1fr));
-    padding: 0 18px 20px;
-    background:
-      radial-gradient(ellipse at 50% 0%, rgba(246, 231, 212, .06), transparent 60%),
-      var(--char);
-    border: 1px solid var(--edge);
-    outline: 1px solid var(--bone-faint);
-    outline-offset: 4px;
-    box-shadow: 0 14px 40px rgba(0, 0, 0, .6);
-  }
-  & > tbody > tr,
-  & > tbody > tr > td.row,
-  & td.row > div:first-child,
-  & td.row > div:last-child,
-  & table.striped,
-  & table.striped > tbody,
-  & .card,
-  & .card > a,
-  & .featured-wolf { display: contents; }
-  & .featured-wolf > br,
-  & .featured-wolf form,
-  & .floatright { display: none !important; }
-
-  /* heading: title and name */
-  & > tbody > tr > th {
-    grid-area: 1 / 1 / 2 / 4;
-    padding: 16px 0 14px !important;
-    border: 0 !important;
-    background: none !important;
-    text-align: center;
-  }
-  & #lblPackLeaderTitle { display: block; font-size: 0; margin-bottom: 4px; }
-  & #lblPackLeaderTitle::before {
-    content: "\224B  Pack Leader  \224B";
-    font-family: var(--f-text); font-style: italic; font-weight: 600;
-    font-size: 18px; letter-spacing: .06em;
-    color: var(--bone-dim);
-  }
-  & > tbody > tr > th a {
-    font-family: var(--f-display); font-weight: 600;
-    font-size: clamp(28px, 3vw, 42px); letter-spacing: .16em;
-    color: var(--bone) !important;
-    text-shadow: 0 0 18px rgba(246, 231, 212, .35), 0 2px 0 #000;
-  }
-  & > tbody > tr > th > a { display: inline-block; }
-
-  /* the leader, framed in the middle (mirrored) */
-  & .card-img-top {
-    grid-area: 2 / 2 / 5 / 3; z-index: 1;
-    width: 100%; height: var(--throne-h);
-    object-position: -99999px 0;
-    background: var(--ink) var(--lead-img) no-repeat center bottom / cover;
-    transform: scaleX(-1);
-  }
-  /* frame + vignette over the picture */
-  & > tbody::after {
-    content: ""; grid-area: 2 / 2 / 5 / 3; z-index: 2; pointer-events: none;
-    background:
-      radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(13, 11, 10, .6) 100%),
-      linear-gradient(180deg, transparent 60%, rgba(13, 11, 10, .75) 100%);
-    border: 1px solid var(--bone-dim);
-    outline: 1px solid var(--bone-faint); outline-offset: 5px;
-    box-shadow: inset 0 0 0 8px rgba(13, 11, 10, .5);
-  }
-  & .card-body {                         /* status icons */
-    grid-area: 2 / 2; z-index: 3; align-self: start; justify-self: start;
-    margin: 16px; padding: 0 !important;
-    background: none !important; border: 0;
-  }
-  & .card-body img { filter: grayscale(1) sepia(.3) brightness(1.15); }
-
-  /* featured wolf inset */
-  & .featured-wolf a:has(> img) {
-    grid-area: 2 / 2 / 5 / 3; z-index: 3; align-self: end; justify-self: end;
-    margin: 0 20px var(--feat-gap) 0;
-  }
-  & .featured-wolf a > img {
-    display: block;
-    width: var(--feat-w) !important; height: var(--feat-h);
-    object-position: -99999px 0;
-    background: var(--feat-img) no-repeat center / contain;
-    border: 1px solid var(--bone);
-    border-top: 0;
-    transform: scaleX(-1);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, .55);
-  }
-  & .featured-wolf > a:not(:has(img)) {
-    grid-area: 2 / 2 / 5 / 3; z-index: 3; align-self: end; justify-self: end;
-    margin: 0 20px 9px 0; white-space: nowrap;
-    font-family: var(--f-display); font-size: 11px; letter-spacing: .14em;
-    color: var(--bone) !important; text-shadow: 0 1px 6px #000;
-  }
-  & #lblFeaturedWolfTitle {
-    grid-area: 2 / 2 / 5 / 3; z-index: 4; align-self: end; justify-self: end;
-    display: flex; align-items: center; gap: 5px;
-    width: var(--feat-w); height: 12px;
-    margin: 0 20px calc(var(--feat-gap) + var(--feat-h) - 6px) 0;
-    padding-right: 11px;
-    font-size: 0; line-height: 1;
-    background: linear-gradient(var(--bone), var(--bone)) no-repeat right center / 6px 1px;
-  }
-  & #lblFeaturedWolfTitle::before {
-    content: "Featured";
-    font-family: var(--f-text); font-style: italic; font-weight: 600;
-    font-size: 13px; color: var(--bone); white-space: nowrap;
-    text-shadow: 0 1px 4px #000;
-  }
-  & #lblFeaturedWolfTitle::after {
-    content: ""; order: -1; flex: 1; height: 1px; background: var(--bone);
-  }
-
-  /* pack details flank the throne: 3 left, 3 right */
-  & table.striped tr {
-    display: flex; flex-direction: column; justify-content: center;
-    min-width: 0;
-    padding: 6px 26px;
-    background: none !important;
-  }
-  & table.striped tr:nth-child(-n+3) { grid-column: 1; text-align: right; border-right: 1px solid var(--bone-faint); margin-right: 22px; }
-  & table.striped tr:nth-child(n+4)  { grid-column: 3; text-align: left;  border-left:  1px solid var(--bone-faint); margin-left: 22px; }
-  & table.striped tr:nth-child(1), & table.striped tr:nth-child(4) { grid-row: 2; }
-  & table.striped tr:nth-child(2), & table.striped tr:nth-child(5) { grid-row: 3; }
-  & table.striped tr:nth-child(3), & table.striped tr:nth-child(6) { grid-row: 4; }
-  & table.striped td { display: block; width: auto !important; padding: 0 !important; border: 0; }
-  & table.striped td.b {
-    font-family: var(--f-text); font-weight: 600 !important; font-style: italic;
-    font-size: 15px; color: var(--bone-dim);
-  }
-  & table.striped td:not(.b) {
-    font-family: var(--f-display); font-size: 17px; letter-spacing: .08em;
-    color: var(--bone);
-  }
-  & table.striped a { color: var(--bone) !important; }
-  & table.striped .text-success { color: var(--accent-hi) !important; }
-
-  /* phones */
-  @media (max-width: 767px) {
-    --throne-h: 250px;
-    --feat-w: 110px;
-    --feat-gap: 26px;
-    & > tbody {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      grid-template-rows: auto auto repeat(3, auto);
-      padding: 0 12px 16px;
-      outline-offset: 2px;
-    }
-    & > tbody > tr > th { grid-area: 1 / 1 / 2 / 3; padding: 16px 0 12px !important; }
-    & #lblPackLeaderTitle::before { font-size: 14px; }
-    & .card-img-top,
-    & > tbody::after,
-    & .featured-wolf a:has(> img),
-    & .featured-wolf > a:not(:has(img)),
-    & #lblFeaturedWolfTitle { grid-area: 2 / 1 / 3 / 3; }
-    & .card-body { grid-area: 2 / 1; }
-    & .featured-wolf a:has(> img) { margin: 0 12px var(--feat-gap) 0; }
-    & .featured-wolf > a:not(:has(img)) { margin: 0 12px 8px 0; font-size: 9px; }
-    & #lblFeaturedWolfTitle { margin-right: 12px; }
-    & #lblFeaturedWolfTitle::before { font-size: 11px; }
-    & table.striped tr { padding: 8px 6px 2px; margin: 0 !important; border: 0 !important; text-align: center !important; }
-    & table.striped tr:nth-child(1), & table.striped tr:nth-child(4) { grid-row: 3; margin-top: 12px !important; }
-    & table.striped tr:nth-child(2), & table.striped tr:nth-child(5) { grid-row: 4; }
-    & table.striped tr:nth-child(3), & table.striped tr:nth-child(6) { grid-row: 5; }
-    & table.striped tr:nth-child(n+4) { grid-column: 2; }
-    & table.striped td.b { font-size: 13px; }
-    & table.striped td:not(.b) { font-size: 14px; }
-  }
-}
-
-
-/* ==========================================================================
-   8. Den buttons
+   7. Den buttons
    ========================================================================== */
 #denCards {
   counter-reset: denbtn;
@@ -785,7 +582,7 @@ table.border-none:has(#lblPackLeaderTitle) {
 
 
 /* ==========================================================================
-   9. Caves
+   8. Caves
    ========================================================================== */
 table.table[data-cave-key] {
   margin-bottom: 26px;
@@ -902,7 +699,7 @@ table.table[data-cave-key] td.bottom {
 
 
 /* ==========================================================================
-   10. Wolf cards
+   9. Wolf cards
    ========================================================================== */
 .form-row.row-eq-height > div > .card {
   background: none !important;
@@ -970,13 +767,12 @@ table.table[data-cave-key] td.bottom {
 
 /* status icons in faded sepia */
 .form-row.row-eq-height img[alt]:not([alt=""]):not(.rounded-bottom) {
-  filter: grayscale(1) sepia(.45) brightness(1.1);
-  opacity: .9;
+    opacity: .9;
 }
 
 
 /* ==========================================================================
-   11. Pups
+   10. Pups
    ========================================================================== */
 .form-row.row-eq-height > div:has([data-original-title^="Survival Chance"]) { order: 2; }
 .form-row.row-eq-height:has([data-original-title^="Survival Chance"])::after {
@@ -996,7 +792,7 @@ table.table[data-cave-key] td.bottom {
 
 
 /* ==========================================================================
-   12. Grove, den options & footer
+   11. Grove, den options & footer
    ========================================================================== */
 #groveServices .card {
   background: var(--char) !important;
@@ -1097,7 +893,7 @@ table.table[data-cave-key] td.bottom {
 
 
 /* ==========================================================================
-   13. Two-column layout
+   12. Two-column layout
    ========================================================================== */
 @media (min-width: 1200px) {
   #main {
@@ -1119,23 +915,8 @@ table.table[data-cave-key] td.bottom {
   /* caves flush with the top of the column */
   #denCards + form > table.table[data-cave-key] { margin-top: 0; }
 
-  /* narrower left column: smaller title and throne */
+  /* narrower column: smaller title */
   #main > h1 { font-size: clamp(36px, 3.4vw, 66px); letter-spacing: .1em; }
-  table.border-none:has(#lblPackLeaderTitle) {
-    --throne-h: clamp(290px, 20vw, 420px);
-    --feat-w: clamp(115px, 8.5vw, 165px);
-    --feat-gap: 28px;
-    & > tbody { padding: 0 10px 18px; grid-template-columns: minmax(0, .9fr) minmax(0, 2.9fr) minmax(0, .9fr); }
-    & > tbody > tr > th a { font-size: clamp(24px, 2.1vw, 36px); }
-    & #lblPackLeaderTitle::before { font-size: 15px; }
-    & table.striped tr { padding: 4px 10px; }
-    & table.striped tr:nth-child(-n+3) { margin-right: 10px; }
-    & table.striped tr:nth-child(n+4)  { margin-left: 10px; }
-    & table.striped td.b { font-size: 13px; }
-    & table.striped td:not(.b) { font-size: 14px; letter-spacing: .04em; }
-    & .featured-wolf > a:not(:has(img)) { font-size: 9px; }
-    & #lblFeaturedWolfTitle::before { font-size: 11px; }
-  }
 }
 
 /* sidebar tab: computers only */
@@ -1146,86 +927,7 @@ table.table[data-cave-key] td.bottom {
 
 
 /* ==========================================================================
-   14. Throne: layout
-   ========================================================================== */
-@media (min-width: 768px) {
-  table.border-none:has(#lblPackLeaderTitle) {
-    --throne-h: clamp(340px, 27vw, 560px);
-    --feat-w: clamp(150px, 11vw, 220px);
-    --feat-gap: 32px;
-
-    & > tbody {
-      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-      grid-template-rows: auto auto auto auto;
-      padding: 0 16px 18px !important;
-    }
-    /* picture spans all three columns */
-    & .card-img-top,
-    & > tbody::after,
-    & .featured-wolf a:has(> img),
-    & .featured-wolf > a:not(:has(img)),
-    & #lblFeaturedWolfTitle { grid-area: 2 / 1 / 3 / 4 !important; }
-    & .card-body { grid-area: 2 / 1 !important; }
-    & .featured-wolf a:has(> img)       { margin: 0 22px var(--feat-gap) 0 !important; }
-    & .featured-wolf > a:not(:has(img)) { margin: 0 22px 10px 0 !important; font-size: 12px !important; }
-    & #lblFeaturedWolfTitle             { margin-right: 22px !important; }
-    & #lblFeaturedWolfTitle::before     { font-size: 13px !important; }
-
-    /* the register: three across, two rows, under the picture */
-    & table.striped tr {
-      margin: 0 !important;
-      padding: 12px 8px 10px !important;
-      text-align: center !important;
-      border: 0 !important;
-      border-bottom: 1px solid var(--bone-faint) !important;
-    }
-    & table.striped tr:nth-child(n) { grid-column: auto; }
-    & table.striped tr:nth-child(1) { grid-area: 3 / 1; }
-    & table.striped tr:nth-child(2) { grid-area: 3 / 2; }
-    & table.striped tr:nth-child(3) { grid-area: 3 / 3; }
-    & table.striped tr:nth-child(4) { grid-area: 4 / 1; }
-    & table.striped tr:nth-child(5) { grid-area: 4 / 2; }
-    & table.striped tr:nth-child(6) { grid-area: 4 / 3; }
-    & table.striped tr:nth-child(1),
-    & table.striped tr:nth-child(2),
-    & table.striped tr:nth-child(3) { margin-top: 14px !important; }
-    & table.striped tr:nth-child(2),
-    & table.striped tr:nth-child(5) {
-      border-left: 1px solid var(--bone-faint) !important;
-      border-right: 1px solid var(--bone-faint) !important;
-    }
-    & table.striped tr:nth-child(n+4) { border-bottom: 0 !important; }
-    & table.striped td.b { font-size: 14px !important; }
-    & table.striped td:not(.b) { font-size: 17px !important; letter-spacing: .08em !important; }
-  }
-}
-
-/* small details */
-/* the featured wolf's name centred under its frame */
-table.border-none:has(#lblPackLeaderTitle) .featured-wolf > a:not(:has(img)) {
-  width: var(--feat-w);
-  display: flex !important;
-  justify-content: center;          /* longer names spill evenly to both sides */
-  text-align: center;
-}
-/* smaller online dot and sidebar bullets */
-table.border-none:has(#lblPackLeaderTitle) .text-success .fa-circle,
-table.border-none:has(#lblPackLeaderTitle) .text-success i {
-  font-size: 7px !important;
-  vertical-align: middle;
-  position: relative; top: -2px;
-  margin-right: 3px;
-}
-#sidebar .fa-circle {
-  font-size: 6px !important;
-  vertical-align: middle;
-  position: relative; top: -1px;
-  margin-right: 4px;
-}
-
-
-/* ==========================================================================
-   15. Cave & button titles
+   13. Cave & button titles
    ========================================================================== */
 /* den buttons */
 #denCards .card-header b {
@@ -1290,7 +992,7 @@ table.table[data-cave-key] .collapseCave:hover::after { color: var(--ink); }
 
 
 /* ==========================================================================
-   16. Compact wolf cards
+   14. Compact wolf cards
    ========================================================================== */
 @media (min-width: 768px) {
   .form-row.row-eq-height > div.col-md-2 {
@@ -1341,7 +1043,7 @@ table.table[data-cave-key] { background: var(--cave-bg) !important; }
 
 
 /* ==========================================================================
-   17. Den buttons: phones
+   15. Den buttons: phones
    ========================================================================== */
 @media (max-width: 767px) {
   #denCards .card-header b {
@@ -1361,7 +1063,7 @@ table.table[data-cave-key] { background: var(--cave-bg) !important; }
 }
 
 /* ==========================================================================
-   18. Caves: long names
+   16. Caves: long names
    ========================================================================== */
 /* keep the icon beside two-line names */
 table.table[data-cave-key] th.top a.h4 {
@@ -1375,7 +1077,7 @@ table.table[data-cave-key] th.top a.h4::before {
 }
 
 /* ==========================================================================
-   19. Chat box
+   17. Chat box
    ========================================================================== */
 /* loaded inside the chat window too */
 body:has(#fra_chatContainer) {
@@ -1570,7 +1272,7 @@ body:has(#fra_chatContainer)::after { display: none !important; }
 }
 
 /* ==========================================================================
-   20. Side cards: Report a Bug
+   18. Side cards: Report a Bug
    ========================================================================== */
 /* phones: red outline */
 @media (max-width: 991px) {
@@ -1589,7 +1291,7 @@ body:has(#fra_chatContainer)::after { display: none !important; }
 
 
 /* ==========================================================================
-   21. Caves: title alignment
+   19. Caves: title alignment
    ========================================================================== */
 /* one-line names centred vertically */
 table.table[data-cave-key] th.top {
@@ -1599,182 +1301,7 @@ table.table[data-cave-key] th.top {
 }
 
 /* ==========================================================================
-   22. Throne: windows
-   ========================================================================== */
-table.border-none:has(#lblPackLeaderTitle) {
-  --win-h: clamp(150px, 13vw, 230px);
-  --lead-pos: center 40%;
-  --feat-pos: center 45%;
-
-  & > tbody {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr) !important;
-    grid-template-rows: repeat(3, calc(var(--win-h) / 3)) auto 10px repeat(3, calc(var(--win-h) / 3)) auto !important;
-    row-gap: 0 !important;
-    column-gap: 0 !important;
-    padding: 22px 18px 20px !important;
-  }
-  & > tbody::after { display: none !important; }          /* old frame overlay */
-  & #lblPackLeaderTitle,
-  & #lblFeaturedWolfTitle { display: none !important; }    /* titles hidden */
-
-  /* the two windows */
-  & .card-img-top,
-  & .featured-wolf a > img {
-    width: 100% !important;
-    height: var(--win-h) !important;
-    max-width: none !important;
-    margin: 0 !important;
-    object-position: -99999px 0 !important;
-    background-size: cover !important;
-    background-repeat: no-repeat !important;
-    border: 1px solid var(--bone-dim) !important;
-    outline: 1px solid var(--bone-faint) !important;
-    outline-offset: 4px !important;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, .6) !important;
-    border-radius: 0 !important;
-  }
-  & .card-img-top {
-    grid-area: 1 / 1 / 4 / 3 !important;
-    background-image: var(--lead-img) !important;
-    background-position: var(--lead-pos) !important;
-  }
-  & .featured-wolf a:has(> img) {
-    grid-area: 6 / 2 / 9 / 4 !important;
-    align-self: stretch !important; justify-self: stretch !important;
-    margin: 0 !important;
-  }
-  & .featured-wolf a > img {
-    display: block !important;
-    background-image: var(--feat-img) !important;
-    background-position: var(--feat-pos) !important;
-  }
-  & .card-body {                                            /* status icons on the leader's window */
-    grid-area: 1 / 1 !important;
-    margin: 10px !important;
-  }
-
-  /* names under the windows */
-  & > tbody > tr > th,
-  & .featured-wolf > a:not(:has(img)) {
-    display: block !important;
-    width: auto !important;
-    margin: 0 !important;
-    padding: 12px 0 0 !important;
-    text-align: center !important;
-    align-self: start !important;
-    justify-self: stretch !important;
-    white-space: normal !important;
-  }
-  & > tbody > tr > th { grid-area: 4 / 1 / 5 / 3 !important; }
-  & .featured-wolf > a:not(:has(img)) { grid-area: 9 / 2 / 10 / 4 !important; }
-  & > tbody > tr > th a,
-  & .featured-wolf > a:not(:has(img)) {
-    font-family: var(--f-display) !important;
-    font-weight: 400 !important;
-    font-size: clamp(14px, 1.15vw, 19px) !important;
-    letter-spacing: .18em !important;
-    text-transform: uppercase;
-    color: var(--bone) !important;
-    text-shadow: 0 2px 8px #000 !important;
-  }
-
-  /* pack details: 1-3 beside the leader, 4-6 beside the featured wolf */
-  & table.striped tr {
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
-    margin: 0 !important;
-    padding: 2px 16px !important;
-    border: 0 !important;
-  }
-  & table.striped tr:nth-child(-n+3) { grid-column: 3 !important; text-align: left !important;  border-left: 1px solid var(--bone-faint) !important; border-right: 0 !important; margin-left: 18px !important; margin-right: 0 !important; }
-  & table.striped tr:nth-child(n+4)  { grid-column: 1 !important; text-align: right !important; border-right: 1px solid var(--bone-faint) !important; border-left: 0 !important; margin-right: 18px !important; margin-left: 0 !important; }
-  & table.striped tr:nth-child(1) { grid-row: 1 !important; }
-  & table.striped tr:nth-child(2) { grid-row: 2 !important; }
-  & table.striped tr:nth-child(3) { grid-row: 3 !important; }
-  & table.striped tr:nth-child(4) { grid-row: 6 !important; }
-  & table.striped tr:nth-child(5) { grid-row: 7 !important; }
-  & table.striped tr:nth-child(6) { grid-row: 8 !important; }
-  & table.striped td.b { font-size: 13px !important; }
-  & table.striped td:not(.b) { font-size: 15px !important; letter-spacing: .06em !important; white-space: nowrap; }
-
-  @media (max-width: 767px) {
-    --win-h: 132px;
-    & > tbody {
-      grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr) minmax(0, .85fr) !important;
-      padding: 16px 10px 16px !important;
-    }
-    & table.striped tr { padding: 1px 8px !important; }
-    & table.striped tr:nth-child(-n+3) { margin-left: 10px !important; }
-    & table.striped tr:nth-child(n+4)  { margin-right: 10px !important; }
-    & table.striped td.b { font-size: 11px !important; }
-    & table.striped td:not(.b) { font-size: 12.5px !important; letter-spacing: .02em !important; white-space: nowrap !important; }
-    /* phones: hide the #number */
-    & table.striped tr:first-child td:not(.b) { font-size: 0 !important; }
-    & table.striped tr:first-child td:not(.b) > * { font-size: 12.5px !important; }
-    & > tbody > tr > th a,
-    & .featured-wolf > a:not(:has(img)) { font-size: 12px !important; letter-spacing: .12em !important; }
-  }
-}
-
-/* names laid over the top of each window, on a dark fade */
-table.border-none:has(#lblPackLeaderTitle) {
-  & > tbody > tr > th,
-  & .featured-wolf > a:not(:has(img)) {
-    position: relative;
-    z-index: 6 !important;
-    align-self: start !important;
-    margin: 1px 1px 0 !important;
-    padding: 9px 10px 26px !important;
-    background: linear-gradient(180deg, rgba(0, 0, 0, .85), rgba(0, 0, 0, .45) 55%, transparent) !important;
-    pointer-events: none;
-  }
-  & > tbody > tr > th a { pointer-events: auto; }
-  & .featured-wolf > a:not(:has(img)) { pointer-events: auto; }
-  & > tbody > tr > th { grid-area: 1 / 1 / 4 / 3 !important; }
-  & .featured-wolf > a:not(:has(img)) { grid-area: 6 / 2 / 9 / 4 !important; }
-  /* status icons: bottom-left of the leader's window */
-  & .card-body { grid-area: 3 / 1 !important; align-self: end !important; z-index: 6 !important; margin: 0 0 10px 10px !important; }
-  /* the rows that used to hold the names collapse */
-  & > tbody { grid-template-rows: repeat(3, calc(var(--win-h) / 3)) 0 18px repeat(3, calc(var(--win-h) / 3)) 0 !important; }
-}
-
-/* windows: art, framing, names in opposite corners */
-table.border-none:has(#lblPackLeaderTitle) {
-  --lead-pos: center 64%;    /* the leader: lower % = he sits lower in the window */
-  --feat-pos: center 30%;    /* the Blade: higher % = it sits higher in the window */
-
-  & .card-img-top,
-  & .featured-wolf a > img { transform: none !important; }
-
-  /* the leader: top-left corner */
-  & > tbody > tr > th {
-    align-self: start !important;
-    justify-self: start !important;
-    text-align: left !important;
-    padding: 10px 60px 30px 14px !important;
-    background: radial-gradient(ellipse at 0% 0%, rgba(0, 0, 0, .85), rgba(0, 0, 0, .4) 55%, transparent 75%) !important;
-  }
-  /* the featured wolf: bottom-right corner */
-  & .featured-wolf > a:not(:has(img)) {
-    align-self: end !important;
-    justify-self: end !important;
-    text-align: right !important;
-    margin: 0 1px 1px 0 !important;
-    padding: 30px 14px 10px 60px !important;
-    background: radial-gradient(ellipse at 100% 100%, rgba(0, 0, 0, .85), rgba(0, 0, 0, .4) 55%, transparent 75%) !important;
-  }
-
-  /* pack details: spacing */
-  & table.striped tr { justify-content: center !important; gap: 2px; }
-  & table.striped td { line-height: 1.2 !important; }
-  & table.striped td.b { margin: 0 !important; }
-  & table.striped td:not(.b) { margin: 0 !important; }
-}
-
-
-/* ==========================================================================
-   23. Caves: transparent art
+   20. Caves: transparent art
    ========================================================================== */
 /* no blending needed (iPhone/Safari) */
 table.table[data-cave-key] th.top::after,
@@ -1785,7 +1312,7 @@ table.table[data-cave-key] th.top::after,
 }
 
 /* ==========================================================================
-   24. Menu: phones
+   21. Menu: phones
    ========================================================================== */
 /* no icons, bigger names */
 @media (max-width: 991px) {
@@ -1802,7 +1329,7 @@ table.table[data-cave-key] th.top::after,
 
 
 /* ==========================================================================
-   25. Listing view
+   22. Listing view
    ========================================================================== */
 table.table[data-cave-key]:has(> tbody > tr > td.subheader) {
   display: block;
@@ -1907,8 +1434,7 @@ table.table[data-cave-key] > tbody:has(> tr > td.subheader) {
     width: 26px !important; height: 26px !important;
     object-fit: contain;
     margin-top: 0 !important;
-    filter: grayscale(1) sepia(.45) brightness(1.1);
-    opacity: .9;
+        opacity: .9;
   }
 
   /* stat bars */
@@ -1966,14 +1492,14 @@ table[data-cave-key] > tbody[style*="none"]:has(> tr > td.subheader)::before { c
 
 
 /* ==========================================================================
-   26. Closed caves: spacing
+   23. Closed caves: spacing
    ========================================================================== */
 table[data-cave-key] > tbody[style*="none"] .form-row.row-eq-height > div { margin-bottom: 0 !important; }
 table[data-cave-key] > tbody[style*="none"] > tr > td:has(.row-eq-height) { padding-bottom: 12px !important; }
 
 
 /* ==========================================================================
-   27. Softer frames
+   24. Softer frames
    ========================================================================== */
 :root {
   --r: 8px;
@@ -2016,26 +1542,6 @@ table.table[data-cave-key] > tbody[style*="none"] { border-radius: 0 0 var(--r) 
 }
 
 /* the throne: its panel and both windows */
-table.border-none:has(#lblPackLeaderTitle) > tbody {
-  outline: 0 !important;
-  border: var(--black-edge) !important;
-  border-radius: var(--r) !important;
-  box-shadow: var(--lift) !important;
-}
-table.border-none:has(#lblPackLeaderTitle) > tbody::after {
-  border: 0 !important;
-  outline: 0 !important;
-  border-radius: var(--r-sm) !important;
-}
-table.border-none:has(#lblPackLeaderTitle) .card-img-top,
-table.border-none:has(#lblPackLeaderTitle) .featured-wolf a > img {
-  border: var(--black-edge) !important;
-  outline: 0 !important;
-  border-radius: var(--r-sm) !important;
-  box-shadow: var(--lift) !important;
-}
-table.border-none:has(#lblPackLeaderTitle) > tbody > tr > th,
-table.border-none:has(#lblPackLeaderTitle) .featured-wolf > a:not(:has(img)) { border-radius: var(--r-sm); }
 
 /* den buttons */
 #denCards .card {
@@ -2077,7 +1583,7 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
 
 
 /* ==========================================================================
-   28. Event notices
+   25. Event notices
    ========================================================================== */
 /* holiday gifts banner, styled like the other notices */
 #main .card:has(img[src*="gift.png"]) {
@@ -2097,7 +1603,7 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
 
 
 /* ==========================================================================
-   29. Gift & trade lists
+   26. Gift & trade lists
    ========================================================================== */
 /* panels */
 .combo-selection-container {
@@ -2155,28 +1661,17 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
 
 
 /* ==========================================================================
-   30. The pond
+   27. The pond
    ========================================================================== */
-/* water, ripples and salmon */
+/* water and ripples */
 body::before {
   inset: 0;
   background:
-    url("https://veratuesday.github.io/VeraTuesday/duck-salmon.svg") 0 0 / 190px auto no-repeat,
-    url("https://veratuesday.github.io/VeraTuesday/duck-salmon-left.svg") 0 0 / 140px auto no-repeat,
-    url("https://veratuesday.github.io/VeraTuesday/duck-salmon.svg") 0 0 / 160px auto no-repeat,
     repeating-radial-gradient(circle at 22% 78%, transparent 0 38px, rgba(246, 231, 212, .035) 39px 40px, transparent 41px 80px),
     repeating-radial-gradient(circle at 80% 24%, transparent 0 46px, rgba(246, 231, 212, .03) 47px 48px, transparent 49px 96px),
     radial-gradient(ellipse at 50% 30%, #1a2f33 0%, #0d1d21 45%, #070d0f 100%);
   filter: none !important;
   opacity: .9;
-  animation: koi-swim 70s linear infinite;
-}
-@keyframes koi-swim {
-  0%   { background-position: -12vw 22vh, 112vw 64vh, -20vw 84vh, 0 0, 0 0, 0 0; }
-  100% { background-position: 112vw 30vh, -12vw 58vh, 115vw 76vh, 0 0, 0 0, 0 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  body::before { animation: none; background-position: 12vw 22vh, 78vw 64vh, 40vw 84vh, 0 0, 0 0, 0 0; }
 }
 /* softer veil so the water shows */
 body::after {
@@ -2185,41 +1680,25 @@ body::after {
     rgba(2, 8, 10, .35) !important;
 }
 
-/* title ornament: a salmon */
-#main > h1::after {
-  content: url("https://veratuesday.github.io/VeraTuesday/duck-salmon.svg");
-  display: block;
-  width: 72px;
-  height: 30px;
-  margin: 8px auto 0;
-  max-width: none;
-  line-height: 0;
-  background: none;
-}
-
-/* divider above den options: a mallard on the water */
+/* divider above den options */
 #main hr.flowers {
-  position: relative;
-  height: 60px !important;
+  height: 30px !important;
   margin: 30px auto 10px !important;
   border: 0 !important;
   background:
-    linear-gradient(90deg, transparent, var(--bone-faint) 25%, var(--bone-faint) 75%, transparent) center 44px / 70% 1px no-repeat !important;
-  overflow: visible;
+    linear-gradient(90deg, transparent, var(--bone-faint) 25%, var(--bone-faint) 75%, transparent) center / 70% 1px no-repeat !important;
 }
 #main hr.flowers::before { content: none !important; }
 #main hr.flowers::after {
-  content: "" !important;
-  position: absolute;
-  left: 50%; top: 0;
-  width: 86px; height: 60px;
-  transform: translateX(-50%);
-  background: url("https://veratuesday.github.io/VeraTuesday/duck-mallard.svg") center / contain no-repeat !important;
-  animation: duck-bob 3.5s ease-in-out infinite;
-}
-@keyframes duck-bob {
-  0%, 100% { transform: translate(-50%, 0) rotate(-3deg); }
-  50%      { transform: translate(-50%, -4px) rotate(3deg); }
+  content: "\224B" !important;
+  display: block;
+  width: 40px;
+  margin: 0 auto;
+  background: var(--ink) !important;
+  text-align: center;
+  font-size: 18px;
+  line-height: 30px;
+  color: var(--accent-hi);
 }
 
 /* more orange */
@@ -2255,7 +1734,7 @@ table.table[data-cave-key] th.top a.h4::before { color: var(--accent) !important
 
 
 /* ==========================================================================
-   31. Mirrored layout & sidebar drawer
+   28. Mirrored layout & sidebar drawer
    ========================================================================== */
 /* title, leader and html on the right, caves on the left */
 @media (min-width: 1200px) {
@@ -2322,7 +1801,7 @@ table.table[data-cave-key] th.top a.h4::before { color: var(--accent) !important
 
 
 /* ==========================================================================
-   32. Pack name
+   29. Pack name
    ========================================================================== */
 /* sunset orange flowing through the letters, bobbing like it's afloat */
 #main > h1 {
@@ -2344,4 +1823,193 @@ table.table[data-cave-key] th.top a.h4::before { color: var(--accent) !important
 }
 @media (prefers-reduced-motion: reduce) {
   #main > h1 { animation: none; }
+}
+
+
+/* ==========================================================================
+   30. Leader & featured
+   ========================================================================== */
+table.border-none:has(#lblPackLeaderTitle) {
+  display: block;
+  margin: 18px 0 26px !important;
+  padding: 22px 22px 18px;
+  background:
+    radial-gradient(ellipse at 50% 120%, rgba(242, 140, 56, .28), transparent 60%),
+    linear-gradient(180deg, rgba(24, 48, 56, .92), rgba(10, 22, 26, .95)) !important;
+  border: 1px solid rgba(242, 140, 56, .45) !important;
+  border-radius: 22px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 179, 106, .25);
+  color: var(--bone);
+}
+table.border-none:has(#lblPackLeaderTitle) > tbody,
+table.border-none:has(#lblPackLeaderTitle) > tbody > tr { display: block; background: none !important; }
+
+/* name across the top */
+table.border-none:has(#lblPackLeaderTitle) th {
+  display: block;
+  padding: 0 0 14px !important;
+  border: 0 !important;
+  background: none !important;
+  text-align: center;
+}
+#lblPackLeaderTitle {
+  display: block;
+  font-size: 0;
+}
+#lblPackLeaderTitle::before {
+  content: "Pack Leader";
+  font-family: var(--f-text);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--bone-dim);
+}
+table.border-none:has(#lblPackLeaderTitle) th > a {
+  font-family: var(--f-display);
+  font-size: clamp(24px, 2.4vw, 34px) !important;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent-hi) !important;
+  text-shadow: 0 0 18px rgba(242, 140, 56, .45);
+}
+
+/* two portraits side by side, details underneath */
+table.border-none:has(#lblPackLeaderTitle) td.row {
+  display: grid !important;
+  grid-template-columns: 1.2fr 1fr;
+  grid-template-areas: "lead feat" "info info";
+  align-items: center;
+  gap: 10px 20px;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+table.border-none:has(#lblPackLeaderTitle) td.row > div {
+  max-width: none !important;
+  width: auto !important;
+  padding: 0 !important;
+}
+table.border-none:has(#lblPackLeaderTitle) .col-xl-3:not(.featured-wolf) { grid-area: lead; }
+table.border-none:has(#lblPackLeaderTitle) .featured-wolf { grid-area: feat; }
+table.border-none:has(#lblPackLeaderTitle) .order-xl-9 { grid-area: info; }
+
+/* round portraits in orange rings with ripples */
+table.border-none:has(#lblPackLeaderTitle) .card.mb-3 {
+  max-width: none !important;
+  background: none !important;
+  border: 0 !important;
+}
+table.border-none:has(#lblPackLeaderTitle) .card-img-top,
+table.border-none:has(#lblPackLeaderTitle) .featured-wolf img {
+  display: block;
+  margin: 18px auto !important;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50% !important;
+  border: 3px solid var(--accent) !important;
+  box-shadow:
+    0 0 0 8px rgba(242, 140, 56, .12),
+    0 0 0 18px rgba(242, 140, 56, .06),
+    0 0 30px rgba(242, 140, 56, .45);
+  transition: box-shadow .4s, transform .4s;
+}
+table.border-none:has(#lblPackLeaderTitle) .card-img-top { width: min(190px, 100%) !important; }
+table.border-none:has(#lblPackLeaderTitle) .featured-wolf img { width: min(150px, 100%) !important; }
+table.border-none:has(#lblPackLeaderTitle) .card-img-top:hover,
+table.border-none:has(#lblPackLeaderTitle) .featured-wolf img:hover {
+  transform: scale(1.03);
+  box-shadow:
+    0 0 0 10px rgba(242, 140, 56, .16),
+    0 0 0 22px rgba(242, 140, 56, .08),
+    0 0 40px rgba(255, 179, 106, .6);
+}
+
+/* status icons under the leader */
+table.border-none:has(#lblPackLeaderTitle) .card.mb-3 .card-body {
+  display: flex !important;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 !important;
+  background: none !important;
+}
+
+/* featured wolf */
+table.border-none:has(#lblPackLeaderTitle) .featured-wolf {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+table.border-none:has(#lblPackLeaderTitle) .featured-wolf > br,
+table.border-none:has(#lblPackLeaderTitle) .featured-wolf > form { display: none; }
+#lblFeaturedWolfTitle { order: -1; font-size: 0 !important; }
+#lblFeaturedWolfTitle::before {
+  content: "Featured";
+  font-family: var(--f-text);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--bone-dim);
+}
+table.border-none:has(#lblPackLeaderTitle) .featured-wolf > a:not(:has(img)) {
+  font-family: var(--f-display);
+  font-size: 14px !important;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent-hi) !important;
+}
+
+/* pack details as little tiles */
+table.border-none:has(#lblPackLeaderTitle) table.striped,
+table.border-none:has(#lblPackLeaderTitle) table.striped > tbody {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 100% !important;
+  margin-top: 8px;
+}
+table.border-none:has(#lblPackLeaderTitle) table.striped > tbody { grid-column: 1 / -1; }
+table.border-none:has(#lblPackLeaderTitle) table.striped tr {
+  display: flex !important;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 6px 9px;
+  background: rgba(6, 16, 19, .55) !important;
+  border: 1px solid rgba(242, 140, 56, .25) !important;
+  border-top: 2px solid var(--accent) !important;
+  border-radius: 10px;
+  text-align: center;
+}
+table.border-none:has(#lblPackLeaderTitle) table.striped td {
+  display: block;
+  width: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  text-align: center !important;
+}
+table.border-none:has(#lblPackLeaderTitle) table.striped td.b {
+  margin-top: 3px;
+  font-family: var(--f-text);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--bone-dim);
+}
+table.border-none:has(#lblPackLeaderTitle) table.striped td:not(.b) {
+  font-family: var(--f-display);
+  font-size: 15px;
+  letter-spacing: .06em;
+  color: var(--bone);
+}
+table.border-none:has(#lblPackLeaderTitle) table.striped .floatright { display: none; }
+table.border-none:has(#lblPackLeaderTitle) .text-success i { color: #7fd38a; font-size: 9px; font-style: normal; }
+
+@media (max-width: 575px) {
+  table.border-none:has(#lblPackLeaderTitle) { padding: 18px 12px 14px; }
+  table.border-none:has(#lblPackLeaderTitle) td.row {
+    grid-template-columns: 1fr;
+    grid-template-areas: "lead" "feat" "info";
+  }
+  table.border-none:has(#lblPackLeaderTitle) table.striped,
+  table.border-none:has(#lblPackLeaderTitle) table.striped > tbody { grid-template-columns: repeat(2, 1fr); }
 }
