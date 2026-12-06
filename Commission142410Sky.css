@@ -844,6 +844,20 @@
 			isolation: isolate;
 		}
 
+		.order-xl-9 {
+			margin-bottom: 10px !important;
+		}
+
+		.featured-wolf > br:nth-of-type(n+2),
+		.featured-wolf > form,
+		table.table.table-striped.border-none.mt-3.mb-0 + br {
+			display: none;
+		}
+
+		table.table.table-striped.border-none.mt-3.mb-0 td.row {
+			padding-bottom: 8px;
+		}
+
 		table.table.table-striped.border-none.mt-3.mb-0 td.row::before {
 			content: "";
 			position: absolute;
