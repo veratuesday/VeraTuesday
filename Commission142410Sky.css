@@ -89,41 +89,21 @@
 	}
 
 	/* fog */
-	body::before,
-	body::after {
+	body::before {
 		content: "";
 		position: fixed;
 		left: 0;
-		width: 200vw;
+		right: 0;
+		bottom: 0;
+		height: 42vh;
 		pointer-events: none;
 		z-index: -1;
-		background-image:
-			radial-gradient(ellipse 22vw 10vh at 10% 70%, rgba(200, 190, 184, .2), transparent 70%),
-			radial-gradient(ellipse 30vw 12vh at 38% 80%, rgba(200, 190, 184, .16), transparent 70%),
-			radial-gradient(ellipse 20vw 9vh at 66% 65%, rgba(200, 190, 184, .18), transparent 70%),
-			radial-gradient(ellipse 26vw 11vh at 90% 78%, rgba(200, 190, 184, .15), transparent 70%),
-			linear-gradient(to bottom, transparent, rgba(190, 180, 175, .12));
-		background-size: 100vw 100%;
-		background-repeat: repeat-x;
-		filter: blur(12px);
-	}
-
-	body::before {
-		bottom: -4vh;
-		height: 38vh;
-		animation: fog 90s linear infinite;
-	}
-
-	body::after {
-		bottom: -10vh;
-		height: 30vh;
-		opacity: .8;
-		animation: fog 140s linear infinite reverse;
-	}
-
-	@keyframes fog {
-		from { transform: translateX(0); }
-		to { transform: translateX(-100vw); }
+		background: url('https://veratuesday.github.io/VeraTuesday/c142410-fog.webp') center bottom / cover no-repeat;
+		mix-blend-mode: screen;
+		opacity: .75;
+		filter: sepia(.25) saturate(.8);
+		-webkit-mask-image: linear-gradient(to top, #000 55%, transparent);
+		mask-image: linear-gradient(to top, #000 55%, transparent);
 	}
 
 	.snow {
