@@ -894,7 +894,7 @@
 
 	table.table.table-striped th.top a.h4 {
 		font-family: 'Zaslia' !important;
-		font-size: 33px !important;
+		font-size: 30px !important;
 		color: #fffbf0;
 		text-shadow: 0 0 5px var(--gold), 0 0 14px rgba(154, 163, 196, .4);
 	}
