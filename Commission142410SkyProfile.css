@@ -186,6 +186,13 @@
 		align-items: center !important;
 	}
 
+	@media (min-width: 992px) {
+		#header .navbar-main .navbar-nav,
+		#header .navbar-status {
+			transform: translateY(-10px);
+		}
+	}
+
 	#header .navbar-main .nav-link .fa {
 		font-size: 15px !important;
 		visibility: hidden;
