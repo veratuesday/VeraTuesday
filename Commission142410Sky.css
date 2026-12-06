@@ -177,6 +177,7 @@
 
 	#header .navbar-main .nav-link {
 		font-family: 'Zaslia' !important;
+		font-size: 21px !important;
 		font-weight: bold !important;
 		color: var(--silver-dim);
 		transition: 1s ease;
