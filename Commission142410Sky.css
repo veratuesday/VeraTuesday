@@ -854,13 +854,19 @@
 			padding-bottom: 8px;
 		}
 
+		th.pt-1.pb-1,
+		span#lblFeaturedWolfTitle.b {
+			position: relative;
+			z-index: 2;
+		}
+
 		table.table.table-striped.border-none.mt-3.mb-0 td.row::before {
 			content: "";
 			position: absolute;
 			left: 0;
 			right: 0;
-			top: 0;
-			height: 244px;
+			top: -52px;
+			height: 296px;
 			z-index: -1;
 			background: rgba(20, 24, 31, .25);
 			backdrop-filter: blur(10px);
