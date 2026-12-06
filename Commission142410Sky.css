@@ -401,6 +401,12 @@
 		border: solid 3px var(--cream);
 	}
 
+	#sidebar #card-user h3.mb-3,
+	#sidebar #card-user h3.mb-3 a {
+		font-size: 22px !important;
+		line-height: 1.2;
+	}
+
 	/* STAT BARS */
 	.progress {
 		background-color: rgba(12, 15, 20, .45) !important;
