@@ -2,7 +2,7 @@
 
 /* ==========================================================================
    DUCK
-   Koi pond den theme.
+   Salmon pond den theme.
 
     1. Palette & fonts
     2. Page & background
@@ -33,9 +33,9 @@
    27. Softer frames
    28. Event notices
    29. Gift & trade lists
-   30. Title veil
-   31. Koi pond
-   32. Mirrored layout & sidebar drawer
+   30. The pond
+   31. Mirrored layout & sidebar drawer
+   32. Pack name
    ========================================================================== */
 
 
@@ -508,10 +508,10 @@ html, body { overflow-x: clip; }
 #sidebar #card-chat .card-title small,
 #sidebar #card-chat .card-title small a { font-family: var(--f-text); text-transform: none; letter-spacing: 0; font-size: 13px; }
 
-/* Melvin's icon: a duck */
+/* Melvin's icon: a mallard */
 #sidebar a[href="/melvin"] img,
 img[src$="melvinmouse.png"] {
-  content: url("https://veratuesday.github.io/VeraTuesday/duck-duck.svg");
+  content: url("https://veratuesday.github.io/VeraTuesday/duck-mallard.svg");
   width: 44px !important; height: 44px !important;
   margin-top: -4px !important;
   object-fit: contain;
@@ -2155,37 +2155,18 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
 
 
 /* ==========================================================================
-   30. Title veil
+   30. The pond
    ========================================================================== */
-#main > h1 {
-  -webkit-mask-image: linear-gradient(90deg, #000 30%, rgba(0, 0, 0, .25) 50%, #000 70%);
-  mask-image: linear-gradient(90deg, #000 30%, rgba(0, 0, 0, .25) 50%, #000 70%);
-  -webkit-mask-size: 300% 100%;
-  mask-size: 300% 100%;
-  animation: title-veil 12s linear infinite;
-}
-@keyframes title-veil {
-  from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
-  to { -webkit-mask-position: 0 0; mask-position: 0 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  #main > h1 { animation: none; -webkit-mask-image: none; mask-image: none; }
-}
-
-
-/* ==========================================================================
-   31. Koi pond
-   ========================================================================== */
-/* water, ripples and drifting koi */
+/* water, ripples and salmon */
 body::before {
   inset: 0;
   background:
-    url("https://veratuesday.github.io/VeraTuesday/duck-koi.svg") 0 0 / 150px auto no-repeat,
-    url("https://veratuesday.github.io/VeraTuesday/duck-koi.svg") 0 0 / 110px auto no-repeat,
-    url("https://veratuesday.github.io/VeraTuesday/duck-koi.svg") 0 0 / 130px auto no-repeat,
+    url("https://veratuesday.github.io/VeraTuesday/duck-salmon.svg") 0 0 / 190px auto no-repeat,
+    url("https://veratuesday.github.io/VeraTuesday/duck-salmon-left.svg") 0 0 / 140px auto no-repeat,
+    url("https://veratuesday.github.io/VeraTuesday/duck-salmon.svg") 0 0 / 160px auto no-repeat,
     repeating-radial-gradient(circle at 22% 78%, transparent 0 38px, rgba(246, 231, 212, .035) 39px 40px, transparent 41px 80px),
     repeating-radial-gradient(circle at 80% 24%, transparent 0 46px, rgba(246, 231, 212, .03) 47px 48px, transparent 49px 96px),
-    radial-gradient(ellipse at 50% 30%, #12343b 0%, #0a1f24 45%, #050d10 100%);
+    radial-gradient(ellipse at 50% 30%, #1a2f33 0%, #0d1d21 45%, #070d0f 100%);
   filter: none !important;
   opacity: .9;
   animation: koi-swim 70s linear infinite;
@@ -2204,20 +2185,19 @@ body::after {
     rgba(2, 8, 10, .35) !important;
 }
 
-/* title ornament: a koi */
+/* title ornament: a salmon */
 #main > h1::after {
-  content: url("https://veratuesday.github.io/VeraTuesday/duck-koi.svg");
+  content: url("https://veratuesday.github.io/VeraTuesday/duck-salmon.svg");
   display: block;
-  width: 46px;
-  height: 23px;
+  width: 72px;
+  height: 30px;
   margin: 8px auto 0;
   max-width: none;
   line-height: 0;
   background: none;
 }
-#main > h1 { color: var(--bone); }
 
-/* divider above den options: a little duck on the water */
+/* divider above den options: a mallard on the water */
 #main hr.flowers {
   position: relative;
   height: 60px !important;
@@ -2232,15 +2212,36 @@ body::after {
   content: "" !important;
   position: absolute;
   left: 50%; top: 0;
-  width: 54px; height: 54px;
+  width: 86px; height: 60px;
   transform: translateX(-50%);
-  background: url("https://veratuesday.github.io/VeraTuesday/duck-duck.svg") center / contain no-repeat !important;
+  background: url("https://veratuesday.github.io/VeraTuesday/duck-mallard.svg") center / contain no-repeat !important;
   animation: duck-bob 3.5s ease-in-out infinite;
 }
 @keyframes duck-bob {
   0%, 100% { transform: translate(-50%, 0) rotate(-3deg); }
   50%      { transform: translate(-50%, -4px) rotate(3deg); }
 }
+
+/* more orange */
+:root {
+  --bone-faint: rgba(242, 140, 56, .32);
+  --edge: #4a3424;
+}
+#sidebar .card { border-top-color: var(--accent) !important; }
+#sidebar .card-title,
+#sidebar .card-body > h3,
+#sidebar a[href="/melvin"] > b,
+#sidebar #card-user h3 a { color: var(--accent-hi) !important; }
+#denCards + form:has(table[data-cave-key])::before { color: var(--accent-hi); text-shadow: 0 0 16px rgba(242, 140, 56, .45); }
+table.table[data-cave-key] { border-color: rgba(242, 140, 56, .4) !important; }
+table.table[data-cave-key] th.top { border-bottom-color: rgba(242, 140, 56, .5) !important; }
+table.table[data-cave-key] th.top a.h4 { color: var(--accent-hi) !important; }
+table.table[data-cave-key] th.top a.h4::before { color: var(--accent) !important; }
+#denCards .card-header b { color: var(--accent-hi); }
+#denCards .card-header::before { color: var(--accent) !important; }
+#main .alert { border-left-color: var(--accent) !important; }
+#header .navbar-main .nav-link:hover { color: var(--accent-hi) !important; }
+.form-row.row-eq-height .card-body > a:first-child > div small { color: var(--accent-hi) !important; }
 
 /* stat bars */
 .progress-bar.bg-warning { background: #ffb36a !important; }   /* energy */
@@ -2254,7 +2255,7 @@ body::after {
 
 
 /* ==========================================================================
-   32. Mirrored layout & sidebar drawer
+   31. Mirrored layout & sidebar drawer
    ========================================================================== */
 /* title, leader and html on the right, caves on the left */
 @media (min-width: 1200px) {
@@ -2317,4 +2318,30 @@ body::after {
   #fraDenHTML a[href="#close"] { left: 330px; }
   #fraDenHTML a[href="#sidebar"]:hover,
   #fraDenHTML a[href="#close"]:hover { background: var(--panel-2); border-color: var(--accent); }
+}
+
+
+/* ==========================================================================
+   32. Pack name
+   ========================================================================== */
+/* sunset orange flowing through the letters, bobbing like it's afloat */
+#main > h1 {
+  color: transparent;
+  text-shadow: none;
+  background: linear-gradient(90deg, #ff6a1f, #ffb36a, #ffe0b8, #ffb36a, #f28c38, #ff6a1f) 0 0 / 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 3px 0 #000) drop-shadow(0 0 22px rgba(242, 140, 56, .4));
+  animation: name-flow 10s linear infinite, name-float 4s ease-in-out infinite;
+}
+@keyframes name-flow {
+  from { background-position: 0% 0; }
+  to   { background-position: 300% 0; }
+}
+@keyframes name-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #main > h1 { animation: none; }
 }
