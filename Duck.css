@@ -1673,6 +1673,66 @@ body::before {
   filter: none !important;
   opacity: .9;
 }
+
+/* salmon swimming, a duck flying over */
+html::before,
+html::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: no-repeat;
+}
+html::before {
+  inset: 0;
+  background-image:
+    url("https://veratuesday.github.io/VeraTuesday/duck-salmon-right.png"),
+    url("https://veratuesday.github.io/VeraTuesday/duck-salmon.png"),
+    url("https://veratuesday.github.io/VeraTuesday/duck-salmon-right.png");
+  background-size: 170px auto, 130px auto, 150px auto;
+  opacity: .55;
+  animation: salmon-swim 60s linear infinite;
+}
+html::after {
+  left: 0; top: 0;
+  width: 110px; height: 120px;
+  background: url("https://veratuesday.github.io/VeraTuesday/duck-duck.png") center / contain no-repeat;
+  opacity: .8;
+  animation: duck-fly 38s linear infinite;
+}
+@keyframes salmon-swim {
+  0%   { background-position: -15vw 30vh, 110vw 62vh, -25vw 84vh; }
+  100% { background-position: 112vw 26vh, -15vw 58vh, 108vw 80vh; }
+}
+@keyframes duck-fly {
+  0%   { transform: translate(108vw, 18vh); }
+  60%  { transform: translate(-15vw, 6vh); }
+  100% { transform: translate(-15vw, 6vh); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html::before, html::after { animation: none; }
+  html::after { display: none; }
+}
+
+/* salmon under the pack name */
+#main > h1::after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 35px;
+  margin: 10px auto 0;
+  max-width: none;
+  background: url("https://veratuesday.github.io/VeraTuesday/duck-salmon.png") center / contain no-repeat;
+  -webkit-text-fill-color: initial;
+}
+
+/* Melvin: the duck */
+#sidebar a[href="/melvin"] img,
+img[src$="melvinmouse.png"] {
+  content: url("https://veratuesday.github.io/VeraTuesday/duck-duck.png");
+  width: 44px !important; height: 44px !important;
+  object-fit: contain;
+}
 /* softer veil so the water shows */
 body::after {
   background:
@@ -1682,23 +1742,20 @@ body::after {
 
 /* divider above den options */
 #main hr.flowers {
-  height: 30px !important;
-  margin: 30px auto 10px !important;
+  height: 44px !important;
+  margin: 40px auto 10px !important;
   border: 0 !important;
   background:
     linear-gradient(90deg, transparent, var(--bone-faint) 25%, var(--bone-faint) 75%, transparent) center / 70% 1px no-repeat !important;
 }
 #main hr.flowers::before { content: none !important; }
 #main hr.flowers::after {
-  content: "\224B" !important;
+  content: "" !important;
   display: block;
-  width: 40px;
-  margin: 0 auto;
-  background: var(--ink) !important;
-  text-align: center;
-  font-size: 18px;
-  line-height: 30px;
-  color: var(--accent-hi);
+  width: 56px;
+  height: 60px;
+  margin: -16px auto 0;
+  background: url("https://veratuesday.github.io/VeraTuesday/duck-duck.png") center / contain no-repeat !important;
 }
 
 /* more orange */
