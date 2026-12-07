@@ -3507,24 +3507,6 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
   to   { background-position: 40px 300px, 40px 300px, 40px 300px, 40px 300px, -30px 380px, -30px 380px, -30px 380px; }
 }
 
-/* a candle either side of the quote */
-#fraDenHTML { position: relative; }
-#fraDenHTML:has(.bones > i:first-child)::before,
-#fraDenHTML:has(.bones > i:first-child)::after {
-  content: "";
-  position: absolute;
-  top: 34px;
-  width: 34px;
-  height: 76px;
-  background: url("https://veratuesday.github.io/VeraTuesday/candle.svg") center / contain no-repeat;
-  pointer-events: none;
-  z-index: 2;
-}
-#fraDenHTML:has(.bones > i:first-child)::before { left: 8px; }
-#fraDenHTML:has(.bones > i:first-child)::after  { right: 8px; }
-.bones > i:first-child,
-.bones > i:first-child + p { padding: 0 22px; }
-
 /* gallery: art lifts on hover and the credit slides in */
 .bones .gallery .art a:has(img) {
   display: block;
