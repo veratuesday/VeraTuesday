@@ -3554,15 +3554,7 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
   line-height: 1.1;
   margin-bottom: .3em;
 }
-#main .bones .lore-scroll > input[type="checkbox"] + .house,
 #main .bones .lore-scroll > input[type="checkbox"] + .house h3 { text-align: center; }
-#main .bones .lore-scroll > input[type="checkbox"] + .house .who:has(> img.pix) {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-#main .bones .lore-scroll > input[type="checkbox"] + .house .who > * { align-self: center !important; }
-#main .bones .lore-scroll > input[type="checkbox"] + .house .who > img.pix { margin: 0 0 4px; }
 @media (max-width: 575px) {
   #main .bones .lore-scroll > input[type="checkbox"] + .house { --s: 1; }
   #main .bones .lore-scroll > input[type="checkbox"] + .house h3 { font-size: 26px; }
