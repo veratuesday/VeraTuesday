@@ -57,7 +57,7 @@
    43. Gift & trade lists
    44. Title veil
    45. HTML box: effects
-   46. Dramatis: House cards
+   46. Dramatis: House tabs
    ========================================================================== */
 
 
@@ -3444,117 +3444,91 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
 
 
 /* ==========================================================================
-   46. Dramatis: House cards
+   46. Dramatis: House tabs
    ========================================================================== */
-/* the Houses as cards: four across, the Ninth centred below */
-.bones .lore-scroll {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 14px;
-  align-items: stretch;
-}
-.bones .lore-scroll > :not(.house) { grid-column: 1 / -1; }
-.bones .lore-scroll > .house {
-  --s: .3;
-  grid-column: span 2;
+/* each House is a <spoiler>; the buttons become a row of skull tabs */
+#main .bones .lore-scroll {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 0;
-  padding: 14px 10px 12px;
-  text-align: center;
-  background: linear-gradient(180deg, rgba(34, 34, 34, .55), rgba(8, 8, 8, .6));
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+#main .bones .lore-scroll > * { order: 3; flex: 0 0 100%; }
+#main .bones .lore-scroll > .dp-title,
+#main .bones .lore-scroll > .dp-sub { order: 0; }
+/* the tabs */
+#main .bones .lore-scroll > .btn-spoiler {
+  --s: .34;
+  order: 1;
+  flex: 0 0 auto;
+  display: block !important;
+  width: 56px !important;
+  height: 64px;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 0 !important;
+  background-color: rgba(8, 8, 8, .6) !important;
+  background-image: var(--sigil-sheet) !important;
+  background-repeat: no-repeat !important;
+  background-size: calc(518px * var(--s)) calc(800px * var(--s)) !important;
+  background-position: calc(50% + (259 - var(--sx) - var(--sw) / 2) * var(--s) * 1px) calc(50% + (400 - var(--sy) - var(--sh) / 2) * var(--s) * 1px) !important;
+  border: var(--black-edge) !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: var(--r-sm) var(--r-sm) 0 0 !important;
+  box-shadow: none !important;
+  opacity: .55;
+  transition: opacity .2s, background-color .2s, border-color .2s;
+}
+#main .bones .lore-scroll > .btn-spoiler::after { content: none !important; }
+#main .bones .lore-scroll > .btn-spoiler:hover { opacity: .85; }
+#main .bones .lore-scroll > .btn-spoiler.active {
+  opacity: 1;
+  background-color: rgba(34, 34, 34, .8) !important;
+  border-bottom-color: var(--bone) !important;
+}
+#main .bones .lore-scroll > .btn-spoiler:nth-of-type(1) { --sx: 46;  --sy: 39;  --sw: 99;  --sh: 133; }
+#main .bones .lore-scroll > .btn-spoiler:nth-of-type(2) { --sx: 206; --sy: 39;  --sw: 106; --sh: 133; }
+#main .bones .lore-scroll > .btn-spoiler:nth-of-type(3) { --sx: 371; --sy: 38;  --sw: 100; --sh: 133; }
+#main .bones .lore-scroll > .btn-spoiler:nth-of-type(4) { --sx: 39;  --sy: 286; --sw: 112; --sh: 145; }
+#main .bones .lore-scroll > .btn-spoiler:nth-of-type(5) { --sx: 208; --sy: 298; --sw: 102; --sh: 133; }
+#main .bones .lore-scroll > .btn-spoiler:nth-of-type(6) { --sx: 368; --sy: 298; --sw: 108; --sh: 133; }
+#main .bones .lore-scroll > .btn-spoiler:nth-of-type(7) { --sx: 45;  --sy: 547; --sw: 105; --sh: 133; }
+#main .bones .lore-scroll > .btn-spoiler:nth-of-type(8) { --sx: 207; --sy: 547; --sw: 104; --sh: 133; }
+#main .bones .lore-scroll > .btn-spoiler:nth-of-type(9) { --sx: 372; --sy: 547; --sw: 99;  --sh: 104; }
+/* the box: only the open House shows */
+#main .bones .lore-scroll > .btn-spoiler + * {
+  order: 2;
+  display: none !important;
+  padding: 22px 20px 6px;
+  background: rgba(34, 34, 34, .45);
   border: var(--black-edge);
-  border-top: 2px solid var(--bone-dim);
   border-radius: var(--r);
   box-shadow: var(--lift-sm);
-  transition: box-shadow .3s, transform .3s;
 }
-.bones .lore-scroll > .house:hover { box-shadow: var(--lift-sm), var(--hover-glow); }
-.bones .lore-scroll > .house-9 { grid-column: 4 / span 2; }
-.bones .lore-scroll > .house::before { margin: 0 0 8px; }
-.bones .lore-scroll > .house h3 {
-  margin: 0 0 .25em;
+#main .bones .lore-scroll > .btn-spoiler.active + * { display: block !important; animation: house-in .35s ease; }
+@keyframes house-in { from { opacity: 0; transform: translateY(6px); } }
+#main .bones .lore-scroll > .btn-spoiler + * .house { margin: 0; }
+/* before a House is chosen */
+#main .bones .lore-scroll:not(:has(> .btn-spoiler.active))::after {
+  content: "Choose a House above";
+  order: 2;
+  flex: 0 0 100%;
+  padding: 40px 0;
   text-align: center;
-  font-size: 19px;
-  line-height: 1.15;
+  font-style: italic;
+  color: var(--bone-dim);
+  border: var(--black-edge);
+  border-radius: var(--r);
+  background: rgba(34, 34, 34, .3);
 }
-.bones .lore-scroll > .house .epithet {
-  margin: 0 0 .9em;
-  padding-bottom: .8em;
-  border-bottom: 1px solid var(--bone-faint);
-  font-size: 13px;
-  line-height: 1.3;
-}
-.bones .lore-scroll > .house .who {
-  display: flex !important;
-  flex-direction: column;
-  align-items: center;
-  margin: 0 0 .9em;
-}
-.bones .lore-scroll > .house .who > img.pix { margin: 0 0 4px !important; --pix-h: 52px; }
-.bones .lore-scroll > .house .who > * { align-self: center !important; }
-.bones .lore-scroll > .house .who b { font-size: 15px; line-height: 1.2; }
-.bones .lore-scroll > .house .who span { font-size: 9.5px; letter-spacing: .08em; line-height: 1.35; }
-.bones .lore-scroll > .house .who.lead { margin: .2em 0 .5em; }
-.bones .lore-scroll > .house .who.lead b { font-size: 11px; color: var(--bone-dim); }
-/* narrower screens: two across, the Ninth centred */
-@media (min-width: 992px) and (max-width: 1199px), (max-width: 767px) {
-  .bones .lore-scroll > .house { grid-column: span 4; }
-  .bones .lore-scroll > .house-9 { grid-column: 3 / span 4; }
-}
-@media (min-width: 992px) and (max-width: 1199px) {
-  .bones .lore-scroll > .house { grid-column: span 2; }
-  .bones .lore-scroll > .house-9 { grid-column: 4 / span 2; }
+/* no fade at the bottom now that it's shorter */
+#main .bones .lore-scroll {
+  -webkit-mask-image: none;
+          mask-image: none;
+  padding-bottom: 4px;
 }
 @media (max-width: 575px) {
-  .bones .lore-scroll { gap: 10px; }
-  .bones .lore-scroll > .house { padding: 12px 6px 10px; }
-  .bones .lore-scroll > .house h3 { font-size: 16px; }
-}
-
-/* cards flip on hover: front shows the House, back shows its members */
-.bones .lore-scroll > .house {
-  position: relative;
-  height: auto;
-  min-height: 320px;
-  justify-content: center;
-  overflow: hidden;
-  cursor: pointer;
-  transform: perspective(1000px) rotateY(0);
-  transition: transform .6s ease, box-shadow .3s;
-}
-.bones .lore-scroll > .house:hover { transform: perspective(1000px) rotateY(180deg); }
-/* front */
-.bones .lore-scroll > .house::before,
-.bones .lore-scroll > .house > h3,
-.bones .lore-scroll > .house > .epithet {
-  position: absolute;
-  left: 10px; right: 10px;
-  margin: 0 auto !important;
-  transition: opacity 0s linear .3s;
-}
-.bones .lore-scroll > .house::before { top: 34px; justify-self: auto; --s: .42; }
-.bones .lore-scroll > .house > h3 { top: 104px; }
-.bones .lore-scroll > .house > .epithet { top: 164px; border-bottom: 0; }
-.bones .lore-scroll > .house:hover::before,
-.bones .lore-scroll > .house:hover > h3,
-.bones .lore-scroll > .house:hover > .epithet { opacity: 0; }
-/* back: mirrored so it reads the right way once flipped */
-.bones .lore-scroll > .house > .who {
-  transform: scaleX(-1);
-  opacity: 0;
-  transition: opacity 0s linear .3s;
-}
-.bones .lore-scroll > .house:hover > .who { opacity: 1; }
-.bones .lore-scroll > .house .who > img.pix { --pix-h: 40px; }
-.bones .lore-scroll > .house .who { margin: 0 0 .6em; }
-@media (max-width: 575px) {
-  .bones .lore-scroll > .house { min-height: 300px; }
-  .bones .lore-scroll > .house::before { --s: .34; top: 24px; }
-  .bones .lore-scroll > .house > h3 { top: 84px; }
-  .bones .lore-scroll > .house > .epithet { top: 138px; font-size: 12px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .bones .lore-scroll > .house { transition: none; }
+  #main .bones .lore-scroll { gap: 3px; }
+  #main .bones .lore-scroll > .btn-spoiler { --s: .21; flex: 1 1 0; min-width: 0; width: auto !important; height: 42px; }
+  #main .bones .lore-scroll > .btn-spoiler + * { margin-top: 5px; }
 }
