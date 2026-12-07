@@ -57,6 +57,7 @@
    43. Dynasty wolves
    44. Gift & trade lists
    45. Title veil
+   46. HTML box: effects
    ========================================================================== */
 
 
@@ -3458,4 +3459,91 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
 }
 @media (prefers-reduced-motion: reduce) {
   #main > h1 { animation: none; -webkit-mask-image: none; mask-image: none; }
+}
+
+
+/* ==========================================================================
+   46. HTML box: effects
+   ========================================================================== */
+/* the opening quote writes itself in, line by line */
+.bones > i:first-child {
+  display: block;
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 1.6em), transparent);
+          mask-image: linear-gradient(180deg, #000 calc(100% - 1.6em), transparent);
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 0;
+          mask-size: 100% 0;
+  animation: quote-write 7s ease-out .6s forwards;
+}
+@keyframes quote-write {
+  to { -webkit-mask-size: 100% calc(100% + 1.6em); mask-size: 100% calc(100% + 1.6em); }
+}
+.bones > i:first-child + p {
+  opacity: 0;
+  animation: quote-sign 1.6s ease 6.6s forwards;
+}
+@keyframes quote-sign {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* falling ash inside the box */
+.bones {
+  background-color: rgba(8, 8, 8, .78) !important;
+  background-image:
+    radial-gradient(1.4px 1.4px at 12% 18%, rgba(236, 231, 220, .45), transparent),
+    radial-gradient(1px 1px at 38% 62%, rgba(236, 231, 220, .35), transparent),
+    radial-gradient(1.6px 1.6px at 71% 34%, rgba(236, 231, 220, .4), transparent),
+    radial-gradient(1px 1px at 88% 80%, rgba(236, 231, 220, .3), transparent),
+    radial-gradient(1.2px 1.2px at 22% 76%, rgba(200, 190, 175, .35), transparent),
+    radial-gradient(1px 1px at 56% 8%, rgba(200, 190, 175, .3), transparent),
+    radial-gradient(1.3px 1.3px at 92% 44%, rgba(200, 190, 175, .35), transparent);
+  background-size: 260px 300px, 260px 300px, 260px 300px, 260px 300px, 340px 380px, 340px 380px, 340px 380px;
+  animation: ash-fall 26s linear infinite;
+}
+@keyframes ash-fall {
+  from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+  to   { background-position: 40px 300px, 40px 300px, 40px 300px, 40px 300px, -30px 380px, -30px 380px, -30px 380px; }
+}
+
+/* a candle either side of the quote */
+#fraDenHTML { position: relative; }
+#fraDenHTML:has(.bones > i:first-child)::before,
+#fraDenHTML:has(.bones > i:first-child)::after {
+  content: "";
+  position: absolute;
+  top: 34px;
+  width: 34px;
+  height: 76px;
+  background: url("https://veratuesday.github.io/VeraTuesday/candle.svg") center / contain no-repeat;
+  pointer-events: none;
+  z-index: 2;
+}
+#fraDenHTML:has(.bones > i:first-child)::before { left: 8px; }
+#fraDenHTML:has(.bones > i:first-child)::after  { right: 8px; }
+.bones > i:first-child,
+.bones > i:first-child + p { padding: 0 22px; }
+
+/* gallery: art lifts on hover and the credit slides in */
+.bones .gallery .art a:has(img) {
+  display: block;
+  transition: transform .35s ease;
+}
+.bones .gallery .art img { transition: border-color .25s, box-shadow .35s, filter .35s; }
+@media (hover: hover) {
+  .bones .gallery .art a:has(img):hover { transform: translateY(-6px) scale(1.05); position: relative; z-index: 1; }
+  .bones .gallery .art a:has(img):hover img { filter: brightness(1.08); }
+  .bones .gallery .art p {
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity .35s ease, transform .35s ease;
+  }
+  .bones .gallery .art:hover p { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bones > i:first-child { animation: none; -webkit-mask-image: none; mask-image: none; }
+  .bones > i:first-child + p { animation: none; opacity: 1; }
+  .bones { animation: none; }
 }
