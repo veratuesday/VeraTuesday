@@ -3446,7 +3446,7 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
 /* ==========================================================================
    46. Dramatis: House tabs
    ========================================================================== */
-/* each House is a <spoiler>; the buttons become a row of skull tabs */
+/* <input type="checkbox"> before each House: the checkboxes become a row of skull tabs */
 #main .bones .lore-scroll {
   display: flex;
   flex-wrap: wrap;
@@ -3457,7 +3457,7 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
 #main .bones .lore-scroll > .dp-title,
 #main .bones .lore-scroll > .dp-sub { order: 0; }
 /* the tabs */
-#main .bones .lore-scroll > .btn-spoiler {
+#main .bones .lore-scroll > input[type="checkbox"] {
   --s: .34;
   order: 1;
   flex: 0 0 auto;
@@ -3479,37 +3479,37 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
   opacity: .55;
   transition: opacity .2s, background-color .2s, border-color .2s;
 }
-#main .bones .lore-scroll > .btn-spoiler::after { content: none !important; }
-#main .bones .lore-scroll > .btn-spoiler:hover { opacity: .85; }
-#main .bones .lore-scroll > .btn-spoiler.active {
+#main .bones .lore-scroll > input[type="checkbox"] { -webkit-appearance: none; appearance: none; cursor: pointer; outline: none; }
+#main .bones .lore-scroll > input[type="checkbox"]:hover { opacity: .85; }
+#main .bones .lore-scroll > input[type="checkbox"]:checked {
   opacity: 1;
   background-color: rgba(34, 34, 34, .8) !important;
   border-bottom-color: var(--bone) !important;
 }
-#main .bones .lore-scroll > .btn-spoiler:nth-of-type(1) { --sx: 46;  --sy: 39;  --sw: 99;  --sh: 133; }
-#main .bones .lore-scroll > .btn-spoiler:nth-of-type(2) { --sx: 206; --sy: 39;  --sw: 106; --sh: 133; }
-#main .bones .lore-scroll > .btn-spoiler:nth-of-type(3) { --sx: 371; --sy: 38;  --sw: 100; --sh: 133; }
-#main .bones .lore-scroll > .btn-spoiler:nth-of-type(4) { --sx: 39;  --sy: 286; --sw: 112; --sh: 145; }
-#main .bones .lore-scroll > .btn-spoiler:nth-of-type(5) { --sx: 208; --sy: 298; --sw: 102; --sh: 133; }
-#main .bones .lore-scroll > .btn-spoiler:nth-of-type(6) { --sx: 368; --sy: 298; --sw: 108; --sh: 133; }
-#main .bones .lore-scroll > .btn-spoiler:nth-of-type(7) { --sx: 45;  --sy: 547; --sw: 105; --sh: 133; }
-#main .bones .lore-scroll > .btn-spoiler:nth-of-type(8) { --sx: 207; --sy: 547; --sw: 104; --sh: 133; }
-#main .bones .lore-scroll > .btn-spoiler:nth-of-type(9) { --sx: 372; --sy: 547; --sw: 99;  --sh: 104; }
+#main .bones .lore-scroll > input[type="checkbox"]:nth-of-type(1) { --sx: 46;  --sy: 39;  --sw: 99;  --sh: 133; }
+#main .bones .lore-scroll > input[type="checkbox"]:nth-of-type(2) { --sx: 206; --sy: 39;  --sw: 106; --sh: 133; }
+#main .bones .lore-scroll > input[type="checkbox"]:nth-of-type(3) { --sx: 371; --sy: 38;  --sw: 100; --sh: 133; }
+#main .bones .lore-scroll > input[type="checkbox"]:nth-of-type(4) { --sx: 39;  --sy: 286; --sw: 112; --sh: 145; }
+#main .bones .lore-scroll > input[type="checkbox"]:nth-of-type(5) { --sx: 208; --sy: 298; --sw: 102; --sh: 133; }
+#main .bones .lore-scroll > input[type="checkbox"]:nth-of-type(6) { --sx: 368; --sy: 298; --sw: 108; --sh: 133; }
+#main .bones .lore-scroll > input[type="checkbox"]:nth-of-type(7) { --sx: 45;  --sy: 547; --sw: 105; --sh: 133; }
+#main .bones .lore-scroll > input[type="checkbox"]:nth-of-type(8) { --sx: 207; --sy: 547; --sw: 104; --sh: 133; }
+#main .bones .lore-scroll > input[type="checkbox"]:nth-of-type(9) { --sx: 372; --sy: 547; --sw: 99;  --sh: 104; }
 /* the box: only the open House shows */
-#main .bones .lore-scroll > .btn-spoiler + * {
+#main .bones .lore-scroll > input[type="checkbox"] + .house {
   order: 2;
   display: none !important;
+  margin: 0;
   padding: 22px 20px 6px;
   background: rgba(34, 34, 34, .45);
   border: var(--black-edge);
   border-radius: var(--r);
   box-shadow: var(--lift-sm);
 }
-#main .bones .lore-scroll > .btn-spoiler.active + * { display: block !important; animation: house-in .35s ease; }
+#main .bones .lore-scroll > input[type="checkbox"]:checked + .house { display: grid !important; animation: house-in .35s ease; }
 @keyframes house-in { from { opacity: 0; transform: translateY(6px); } }
-#main .bones .lore-scroll > .btn-spoiler + * .house { margin: 0; }
 /* before a House is chosen */
-#main .bones .lore-scroll:not(:has(> .btn-spoiler.active))::after {
+#main .bones .lore-scroll:not(:has(> input[type="checkbox"]:checked))::after {
   content: "Choose a House above";
   order: 2;
   flex: 0 0 100%;
@@ -3529,6 +3529,6 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
 }
 @media (max-width: 575px) {
   #main .bones .lore-scroll { gap: 3px; }
-  #main .bones .lore-scroll > .btn-spoiler { --s: .21; flex: 1 1 0; min-width: 0; width: auto !important; height: 42px; }
-  #main .bones .lore-scroll > .btn-spoiler + * { margin-top: 5px; }
+  #main .bones .lore-scroll > input[type="checkbox"] { --s: .21; flex: 1 1 0; min-width: 0; width: auto !important; height: 42px; }
+  #main .bones .lore-scroll > input[type="checkbox"] + .house { margin-top: 5px; }
 }
