@@ -1291,11 +1291,11 @@ table[data-cave-key] > tbody[style*="none"] .row-eq-height::after { display: non
    15. Featured images
    ========================================================================== */
 .form-row.row-eq-height > div:has(a[href="/wolf/17938546"] > img) .card-body > a:first-child > img {
-  object-position: -99999px 0; background-position: center 30%;
+  object-position: -99999px 0; background-position: center 40%;
   background-image: url("https://wolf.wolvden.com/f/d0/f0/bb/d0f0bbc5e3daa486d4c20aa61ffc3a5fbb94ea81.17938546.1796072431.png");
 }
 .form-row.row-eq-height > div:has(a[href="/wolf/17835026"] > img) .card-body > a:first-child > img {
-  object-position: -99999px 0; background-position: center 50%;
+  object-position: -99999px 0; background-position: center 60%;
   background-image: url("https://wolf.wolvden.com/f/19/48/bf/1948bf8021277a088791e7c79ebf05d1320ab985.17835026.1796068240.png");
 }
 .form-row.row-eq-height > div:has(a[href="/wolf/17805612"] > img) .card-body > a:first-child > img {
@@ -1311,7 +1311,7 @@ table[data-cave-key] > tbody[style*="none"] .row-eq-height::after { display: non
   background-image: url("https://wolf.wolvden.com/f/bf/c4/9c/bfc49cb7f94f8b41f30422b402f84d160f57f558.18881104.1796100555.png");
 }
 .form-row.row-eq-height > div:has(a[href="/wolf/18689422"] > img) .card-body > a:first-child > img {
-  object-position: -99999px 0; background-position: center 70%;
+  object-position: -99999px 0; background-position: center 95%;
   background-image: url("https://wolf.wolvden.com/f/3a/39/7e/3a397e3f313a629d5321381240ecc776ee44e768.18689422.1796098954.png");
 }
 .form-row.row-eq-height > div:has(a[href="/wolf/18868155"] > img) .card-body > a:first-child > img {
@@ -1323,7 +1323,7 @@ table[data-cave-key] > tbody[style*="none"] .row-eq-height::after { display: non
   background-image: url("https://wolf.wolvden.com/f/97/0a/e4/970ae43085e320e6dadc7e46d200868443c2c971.17879620.1796096765.png");
 }
 .form-row.row-eq-height > div:has(a[href="/wolf/18868352"] > img) .card-body > a:first-child > img {
-  object-position: -99999px 0; background-position: center 60%;
+  object-position: -99999px 0; background-position: center 85%;
   background-image: url("https://wolf.wolvden.com/f/b2/76/37/b276371e493d0379bf63413ea70609a5ad3e5f90.18868352.1796096807.png");
 }
 .form-row.row-eq-height > div:has(a[href="/wolf/18531674"] > img) .card-body > a:first-child > img {
