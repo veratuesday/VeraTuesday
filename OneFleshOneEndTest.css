@@ -3643,7 +3643,6 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
   line-height: 1.1;
   margin-bottom: .3em;
 }
-#main .bones .lore-scroll > input[type="checkbox"] + .house h3 { text-align: center; }
 @media (max-width: 575px) {
   #main .bones .lore-scroll > input[type="checkbox"] + .house { --s: 1; }
   #main .bones .lore-scroll > input[type="checkbox"] + .house h3 { font-size: 26px; }
