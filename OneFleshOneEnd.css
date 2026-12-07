@@ -1290,11 +1290,11 @@ table[data-cave-key] > tbody[style*="none"] .row-eq-height::after { display: non
    15. Featured images
    ========================================================================== */
 .form-row.row-eq-height > div:has(a[href="/wolf/17938546"] > img) .card-body > a:first-child > img {
-  object-position: -99999px 0; background-position: center 40%;
+  object-position: -99999px 0; background-position: center 30%;
   background-image: url("https://wolf.wolvden.com/f/d0/f0/bb/d0f0bbc5e3daa486d4c20aa61ffc3a5fbb94ea81.17938546.1796072431.png");
 }
 .form-row.row-eq-height > div:has(a[href="/wolf/17835026"] > img) .card-body > a:first-child > img {
-  object-position: -99999px 0; background-position: center 60%;
+  object-position: -99999px 0; background-position: center 50%;
   background-image: url("https://wolf.wolvden.com/f/19/48/bf/1948bf8021277a088791e7c79ebf05d1320ab985.17835026.1796068240.png");
 }
 .form-row.row-eq-height > div:has(a[href="/wolf/17805612"] > img) .card-body > a:first-child > img {
@@ -1302,7 +1302,7 @@ table[data-cave-key] > tbody[style*="none"] .row-eq-height::after { display: non
   background-image: url("https://wolf.wolvden.com/f/4f/d7/12/4fd712bd6dd3fd29f1b504f52ab25e5d61708b33.17805612.1796011547.png");
 }
 .form-row.row-eq-height > div:has(a[href="/wolf/17805818"] > img) .card-body > a:first-child > img {
-  object-position: -99999px 0; background-position: center 50%;
+  object-position: -99999px 0; background-position: center 40%;
   background-image: url("https://wolf.wolvden.com/f/9f/42/58/9f4258f7a37693be4709e5d4fcdecd173f060cf1.17805818.1796041196.png");
 }
 .form-row.row-eq-height > div:has(a[href="/wolf/18881104"] > img) .card-body > a:first-child > img {
@@ -1318,11 +1318,11 @@ table[data-cave-key] > tbody[style*="none"] .row-eq-height::after { display: non
   background-image: url("https://wolf.wolvden.com/f/f3/23/80/f323800f610f44f620737467fcff82dabc159573.18868155.1796098535.png");
 }
 .form-row.row-eq-height > div:has(a[href="/wolf/17879620"] > img) .card-body > a:first-child > img {
-  object-position: -99999px 0; background-position: center 50%;
+  object-position: -99999px 0; background-position: center 38%;
   background-image: url("https://wolf.wolvden.com/f/97/0a/e4/970ae43085e320e6dadc7e46d200868443c2c971.17879620.1796096765.png");
 }
 .form-row.row-eq-height > div:has(a[href="/wolf/18868352"] > img) .card-body > a:first-child > img {
-  object-position: -99999px 0; background-position: center 85%;
+  object-position: -99999px 0; background-position: center 73%;
   background-image: url("https://wolf.wolvden.com/f/b2/76/37/b276371e493d0379bf63413ea70609a5ad3e5f90.18868352.1796096807.png");
 }
 .form-row.row-eq-height > div:has(a[href="/wolf/18531674"] > img) .card-body > a:first-child > img {
@@ -1334,15 +1334,15 @@ table[data-cave-key] > tbody[style*="none"] .row-eq-height::after { display: non
   background-image: url("https://wolf.wolvden.com/f/81/46/b8/8146b87bc570ff04bb21a738181fe41031b73528.18718497.1796146952.png");
 }
 .form-row.row-eq-height > div:has(a[href="/wolf/18917246"] > img) .card-body > a:first-child > img {
-  object-position: -99999px 0; background-position: center 50%;
+  object-position: -99999px 0; background-position: center 42%;
   background-image: url("https://wolf.wolvden.com/f/f1/c7/de/f1c7ded3bf78136e17af0d5a612a8b84e554da03.18917246.1796678998.png");
 }
 .form-row.row-eq-height > div:has(a[href="/wolf/18905451"] > img) .card-body > a:first-child > img {
-  object-position: -99999px 0; background-position: center 50%;
+  object-position: -99999px 0; background-position: center 65%;
   background-image: url("https://wolf.wolvden.com/f/ad/89/e6/ad89e67534d41481dff9b83d63791afd8ec315d2.18905451.1796274628.png");
 }
 .form-row.row-eq-height > div:has(a[href="/wolf/18917984"] > img) .card-body > a:first-child > img {
-  object-position: -99999px 0; background-position: center 50%;
+  object-position: -99999px 0; background-position: center 25%;
   background-image: url("https://wolf.wolvden.com/f/72/4f/8f/724f8f0a5a93ec75b0230d2bbbe2daf90c3f16eb.18917984.1796678684.png");
 }
 .form-row.row-eq-height > div:has(a[href="/wolf/18868247"] > img) .card-body > a:first-child > img {
