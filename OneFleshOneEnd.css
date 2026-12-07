@@ -3508,24 +3508,19 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
 }
 #main .bones .lore-scroll > input[type="checkbox"]:checked + .house { display: grid !important; animation: house-in .35s ease; }
 @keyframes house-in { from { opacity: 0; transform: translateY(6px); } }
-/* before a House is chosen */
-#main .bones .lore-scroll:not(:has(> input[type="checkbox"]:checked))::after {
-  content: "Choose a House above";
-  order: 2;
-  flex: 0 0 100%;
-  padding: 40px 0;
-  text-align: center;
-  font-style: italic;
-  color: var(--bone-dim);
-  border: var(--black-edge);
-  border-radius: var(--r);
-  background: rgba(34, 34, 34, .3);
-}
 /* no fade at the bottom now that it's shorter */
 #main .bones .lore-scroll {
   -webkit-mask-image: none;
           mask-image: none;
   padding-bottom: 4px;
+}
+/* the Houses stay open on phones too (no spoiler button) */
+#main .bones .btn-spoiler:has(+ * .lore-scroll) { display: none !important; }
+#main .bones .btn-spoiler + *:has(.lore-scroll) {
+  display: block !important;
+  visibility: visible !important;
+  height: auto !important;
+  opacity: 1 !important;
 }
 @media (max-width: 575px) {
   #main .bones .lore-scroll { gap: 3px; }
