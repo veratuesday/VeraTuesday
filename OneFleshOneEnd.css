@@ -3527,3 +3527,34 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
   #main .bones .lore-scroll > input[type="checkbox"] { --s: .21; flex: 1 1 0; min-width: 0; width: auto !important; height: 42px; }
   #main .bones .lore-scroll > input[type="checkbox"] + .house { margin-top: 5px; }
 }
+
+/* the open House: a large faint skull behind the text, bigger title */
+#main .bones .lore-scroll > input[type="checkbox"] + .house {
+  --s: 1.35;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  grid-template-columns: 1fr;
+  min-height: 220px;
+}
+#main .bones .lore-scroll > input[type="checkbox"] + .house::before {
+  position: absolute;
+  left: 50%; top: 50%;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  grid-row: auto;
+  opacity: .08;
+  z-index: -1;
+  pointer-events: none;
+}
+#main .bones .lore-scroll > input[type="checkbox"] + .house h3 {
+  font-family: var(--f-title);
+  font-size: 34px;
+  letter-spacing: .08em;
+  line-height: 1.1;
+  margin-bottom: .3em;
+}
+@media (max-width: 575px) {
+  #main .bones .lore-scroll > input[type="checkbox"] + .house { --s: 1; }
+  #main .bones .lore-scroll > input[type="checkbox"] + .house h3 { font-size: 26px; }
+}
