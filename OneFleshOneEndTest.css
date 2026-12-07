@@ -58,6 +58,7 @@
    44. Gift & trade lists
    45. Title veil
    46. HTML box: effects
+   47. Dramatis: House cards
    ========================================================================== */
 
 
@@ -3528,4 +3529,75 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
   .bones > i:first-child { animation: none; -webkit-mask-image: none; mask-image: none; }
   .bones > i:first-child + p { animation: none; opacity: 1; }
   .bones { animation: none; }
+}
+
+
+/* ==========================================================================
+   47. Dramatis: House cards
+   ========================================================================== */
+/* the Houses as cards: four across, the Ninth centred below */
+.bones .lore-scroll {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+.bones .lore-scroll > :not(.house) { grid-column: 1 / -1; }
+.bones .lore-scroll > .house {
+  --s: .3;
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 14px 10px 12px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(34, 34, 34, .55), rgba(8, 8, 8, .6));
+  border: var(--black-edge);
+  border-top: 2px solid var(--bone-dim);
+  border-radius: var(--r);
+  box-shadow: var(--lift-sm);
+  transition: box-shadow .3s, transform .3s;
+}
+.bones .lore-scroll > .house:hover { transform: translateY(-3px); box-shadow: var(--lift-sm), var(--hover-glow); }
+.bones .lore-scroll > .house-9 { grid-column: 4 / span 2; }
+.bones .lore-scroll > .house::before { margin: 0 0 8px; }
+.bones .lore-scroll > .house h3 {
+  margin: 0 0 .25em;
+  text-align: center;
+  font-size: 19px;
+  line-height: 1.15;
+}
+.bones .lore-scroll > .house .epithet {
+  margin: 0 0 .9em;
+  padding-bottom: .8em;
+  border-bottom: 1px solid var(--bone-faint);
+  font-size: 13px;
+  line-height: 1.3;
+}
+.bones .lore-scroll > .house .who {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 0 .9em;
+}
+.bones .lore-scroll > .house .who > img.pix { margin: 0 0 4px !important; --pix-h: 52px; }
+.bones .lore-scroll > .house .who > * { align-self: center !important; }
+.bones .lore-scroll > .house .who b { font-size: 15px; line-height: 1.2; }
+.bones .lore-scroll > .house .who span { font-size: 9.5px; letter-spacing: .08em; line-height: 1.35; }
+.bones .lore-scroll > .house .who.lead { margin: .2em 0 .5em; }
+.bones .lore-scroll > .house .who.lead b { font-size: 11px; color: var(--bone-dim); }
+/* narrower screens: two across, the Ninth centred */
+@media (min-width: 992px) and (max-width: 1199px), (max-width: 767px) {
+  .bones .lore-scroll > .house { grid-column: span 4; }
+  .bones .lore-scroll > .house-9 { grid-column: 3 / span 4; }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+  .bones .lore-scroll > .house { grid-column: span 2; }
+  .bones .lore-scroll > .house-9 { grid-column: 4 / span 2; }
+}
+@media (max-width: 575px) {
+  .bones .lore-scroll { gap: 10px; }
+  .bones .lore-scroll > .house { padding: 12px 6px 10px; }
+  .bones .lore-scroll > .house h3 { font-size: 16px; }
 }
