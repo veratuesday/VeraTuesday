@@ -20,14 +20,14 @@
 
 	/* SKY */
 	body {
-		background-color: #85a5bf !important;
+		background-color: #8caecb !important;
 		background-image:
 			linear-gradient(to bottom, rgba(255, 170, 80, .18), rgba(0, 40, 42, .15) 60%, rgba(0, 32, 34, .35)),
-			url('https://veratuesday.github.io/VeraTuesday/c7659-bg.jpg?v=3') !important;
+			url('https://veratuesday.github.io/VeraTuesday/c7659-bg.jpg?v=4') !important;
 		background-attachment: fixed !important;
 		background-repeat: no-repeat !important;
-		background-position: center, center bottom !important;
-		background-size: 100% 100%, 100% auto !important;
+		background-position: center, 35% bottom !important;
+		background-size: 100% 100%, cover !important;
 	}
 
 	/* tall screens: fill the height instead */
