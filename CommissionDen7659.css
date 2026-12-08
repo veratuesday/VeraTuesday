@@ -1071,25 +1071,25 @@
 		background-color: #0d6062;
 	}
 
-	/* status icons: warm colours instead of white */
-	.form-row.row-eq-height .card-body img:not([class*="rounded"]),
-	.table-striped td img[title],
-	.table-striped td img[alt]:not([alt="Wolf Headshot"]):not(.rounded-left):not(.border-bottom) {
-		filter: brightness(.62) sepia(1) saturate(7) hue-rotate(-8deg) brightness(1.45) drop-shadow(0 1px 2px rgba(0, 0, 0, .5));
-	}
-
-	.form-row.row-eq-height .card-body img[title*="Cooldown"],
-	.form-row.row-eq-height .card-body img[alt*="Cooldown"],
-	.form-row.row-eq-height .card-body img[title*="Pregnan"],
-	.form-row.row-eq-height .card-body img[alt*="Pregnan"] {
-		filter: brightness(.62) sepia(1) saturate(9) hue-rotate(-40deg) brightness(1.35) drop-shadow(0 1px 2px rgba(0, 0, 0, .5));
+	/* status icons: soft gold instead of white (not the stat bars) */
+	.form-row.row-eq-height .card-body img:not([class*="rounded"]):not([title*="%"]):not([alt*="%"]):not([title*=":"]):not(.progress img):not([src*="bar"]),
+	.table-striped td img[title]:not([title*="%"]):not([title*=":"]):not([src*="bar"]) {
+		filter: brightness(.75) sepia(1) saturate(2.6) hue-rotate(2deg) brightness(1.3) drop-shadow(0 1px 2px rgba(0, 0, 0, .5));
 	}
 
 	.form-row.row-eq-height .card-body img[title*="Lock"],
 	.form-row.row-eq-height .card-body img[alt*="Lock"],
 	.form-row.row-eq-height .card-body img[title*="Immortal"],
 	.form-row.row-eq-height .card-body img[alt*="Immortal"] {
-		filter: brightness(.62) sepia(1) saturate(5) hue-rotate(140deg) brightness(1.45) drop-shadow(0 1px 2px rgba(0, 0, 0, .5));
+		filter: brightness(.75) sepia(1) saturate(3) hue-rotate(140deg) brightness(1.35) drop-shadow(0 1px 2px rgba(0, 0, 0, .5));
+	}
+
+	/* symbols in the card text (stars, notes) */
+	.form-row.row-eq-height .card-body .fa,
+	.form-row.row-eq-height .card-body .fas,
+	.form-row.row-eq-height .card-body .far {
+		color: #ffdf8a !important;
+		text-shadow: 0 1px 2px rgba(0, 0, 0, .5);
 	}
 
 	/* CAVE MATS */
