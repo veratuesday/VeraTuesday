@@ -132,24 +132,28 @@
 			0 0 12px rgba(255, 190, 90, .55),
 			0 0 28px rgba(255, 140, 50, .45),
 			0 0 52px rgba(255, 111, 60, .3);
+		position: relative;
+		isolation: isolate;
+	}
+
+	/* sun glow */
+	h1::before {
+		content: "";
+		position: absolute;
+		left: 10%;
+		right: 10%;
+		top: 15%;
+		bottom: 5%;
+		z-index: -1;
+		background: radial-gradient(ellipse closest-side, rgba(255, 170, 80, .45), rgba(255, 120, 60, .18) 60%, transparent);
+		pointer-events: none;
+		will-change: opacity;
 		animation: sun-glow 4s ease-in-out infinite alternate;
 	}
 
 	@keyframes sun-glow {
-		from {
-			text-shadow:
-				0 0 2px rgba(255, 220, 140, .6),
-				0 0 10px rgba(255, 190, 90, .45),
-				0 0 22px rgba(255, 140, 50, .35),
-				0 0 42px rgba(255, 111, 60, .22);
-		}
-		to {
-			text-shadow:
-				0 0 4px rgba(255, 220, 140, .75),
-				0 0 14px rgba(255, 190, 90, .6),
-				0 0 32px rgba(255, 140, 50, .5),
-				0 0 60px rgba(255, 111, 60, .35);
-		}
+		from { opacity: .45; }
+		to { opacity: 1; }
 	}
 
 	@media (max-width: 768px) {
@@ -159,7 +163,7 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		h1 { animation: none; }
+		h1::before { animation: none; opacity: .8; }
 	}
 
 	/* TEXT */
