@@ -662,23 +662,7 @@
 		margin: 0 !important;
 		border: none;
 		border-radius: 50%;
-		box-shadow: 0 0 0 3px var(--gold-hi), 0 0 0 5px rgba(4, 48, 47, .9), 0 0 24px 6px rgba(255, 200, 87, .35);
-	}
-
-	/* jaguar-print ring */
-	#main .table div.card.mb-3 > a::before,
-	#main .featured-wolf > a:first-of-type::before {
-		content: "";
-		position: absolute;
-		inset: -16px;
-		z-index: 0;
-		border-radius: 50%;
-		background: url('https://veratuesday.github.io/VeraTuesday/c7659-rosette.svg') 0 0 / 90px 90px;
-		-webkit-mask-image: radial-gradient(circle closest-side, transparent calc(100% - 15px), #000 calc(100% - 14px));
-		mask-image: radial-gradient(circle closest-side, transparent calc(100% - 15px), #000 calc(100% - 14px));
-		box-shadow: 0 0 0 2px var(--gold);
-		filter: drop-shadow(0 4px 12px rgba(0, 0, 0, .5));
-		pointer-events: none;
+		box-shadow: 0 0 0 4px var(--gold-hi), 0 0 0 7px rgba(4, 48, 47, .85), 0 0 0 9px var(--gold), 0 0 24px 8px rgba(255, 200, 87, .35);
 	}
 
 	/* monstera and seashell wreaths */
@@ -686,7 +670,7 @@
 	#main .featured-wolf > a:first-of-type::after {
 		content: "";
 		position: absolute;
-		inset: -76px;
+		inset: -70px;
 		z-index: 3;
 		background: url('https://veratuesday.github.io/VeraTuesday/c7659-frame-lead.svg?v=1') center / contain no-repeat;
 		pointer-events: none;
