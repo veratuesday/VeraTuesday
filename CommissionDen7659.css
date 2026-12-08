@@ -662,22 +662,37 @@
 		margin: 0 !important;
 		border: none;
 		border-radius: 50%;
-		box-shadow: 0 0 0 4px var(--gold-hi), 0 0 0 7px rgba(4, 48, 47, .85), 0 0 0 9px var(--gold), 0 0 24px 8px rgba(255, 200, 87, .35);
+		box-shadow: 0 0 18px 4px rgba(255, 200, 87, .3);
 	}
 
-	/* monstera and seashell wreaths */
+	/* leaves behind the wolf */
+	#main .table div.card.mb-3 > a::before,
+	#main .featured-wolf > a:first-of-type::before {
+		content: "";
+		position: absolute;
+		inset: -74px;
+		top: -70px;
+		bottom: -78px;
+		z-index: 0;
+		background: url('https://veratuesday.github.io/VeraTuesday/c7659-leaves.webp?v=1') center / contain no-repeat;
+		filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35));
+		pointer-events: none;
+	}
+
+	/* shells on top, around the edge */
 	#main .table div.card.mb-3 > a::after,
 	#main .featured-wolf > a:first-of-type::after {
 		content: "";
 		position: absolute;
-		inset: -70px;
+		inset: -18px;
 		z-index: 3;
-		background: url('https://veratuesday.github.io/VeraTuesday/c7659-frame-lead.svg?v=2') center / contain no-repeat;
+		background: url('https://veratuesday.github.io/VeraTuesday/c7659-shells.png?v=1') center / contain no-repeat;
+		filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .4));
 		pointer-events: none;
 	}
 
-	#main .featured-wolf > a:first-of-type::after {
-		background-image: url('https://veratuesday.github.io/VeraTuesday/c7659-frame-feat.svg?v=2');
+	#main .featured-wolf > a:first-of-type::before {
+		transform: rotate(140deg);
 	}
 
 	table.table.table-striped.border-none.mt-3.mb-0 td.row {
