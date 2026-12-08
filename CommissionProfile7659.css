@@ -140,10 +140,6 @@
 		}
 	}
 
-	@media (prefers-reduced-motion: reduce) {
-
-	}
-
 	/* TEXT */
 	* {
 		font-family: 'Josefin Sans';
