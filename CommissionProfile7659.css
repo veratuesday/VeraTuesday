@@ -20,22 +20,25 @@
 
 	/* SKY */
 	body {
-		background-color: #3c5a3a !important;
+		background-color: #85a5bf !important;
 		background-image:
-			linear-gradient(to bottom, rgba(255, 170, 80, .22), rgba(0, 40, 42, .25) 60%, rgba(0, 32, 34, .45)),
-			url('https://veratuesday.github.io/VeraTuesday/c7659-bg.jpg?v=1') !important;
+			linear-gradient(to bottom, rgba(255, 170, 80, .18), rgba(0, 40, 42, .15) 60%, rgba(0, 32, 34, .35)),
+			url('https://veratuesday.github.io/VeraTuesday/c7659-bg.jpg?v=3') !important;
 		background-attachment: fixed !important;
 		background-repeat: no-repeat !important;
-		background-position: center top !important;
-		background-size: 100% 100%, cover !important;
+		background-position: center, center bottom !important;
+		background-size: 100% 100%, 100% auto !important;
 	}
 
-	/* tall screens */
-	@media (max-aspect-ratio: 3/2) {
+	/* tall screens: fill the height instead */
+	@media (max-aspect-ratio: 1/1) {
 		body {
-			background-position: center, 60% top !important;
+			background-size: 100% 100%, cover !important;
+			background-position: center, 62% bottom !important;
 		}
 	}
+
+
 
 	/* sun rays */
 	html::before,
