@@ -1071,10 +1071,10 @@
 		background-color: #0d6062;
 	}
 
-	/* status icons: soft gold instead of white (not the stat bars) */
+	/* status icons: soft peach instead of white (not the stat bars) */
 	.form-row.row-eq-height .card-body img:not([class*="rounded"]):not([title*="%"]):not([alt*="%"]):not([title*=":"]):not(.progress img):not([src*="bar"]),
 	.table-striped td img[title]:not([title*="%"]):not([title*=":"]):not([src*="bar"]) {
-		filter: brightness(.75) sepia(1) saturate(2.6) hue-rotate(2deg) brightness(1.3) drop-shadow(0 1px 2px rgba(0, 0, 0, .5));
+		filter: brightness(.62) sepia(1) saturate(2.2) hue-rotate(-28deg) brightness(1.3) drop-shadow(0 1px 2px rgba(0, 0, 0, .5));
 	}
 
 	.form-row.row-eq-height .card-body img[title*="Lock"],
@@ -1088,7 +1088,7 @@
 	.form-row.row-eq-height .card-body .fa,
 	.form-row.row-eq-height .card-body .fas,
 	.form-row.row-eq-height .card-body .far {
-		color: #ffdf8a !important;
+		color: #ffd6c7 !important;
 		text-shadow: 0 1px 2px rgba(0, 0, 0, .5);
 	}
 
