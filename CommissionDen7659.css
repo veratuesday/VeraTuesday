@@ -672,12 +672,12 @@
 		position: absolute;
 		inset: -70px;
 		z-index: 3;
-		background: url('https://veratuesday.github.io/VeraTuesday/c7659-frame-lead.svg?v=1') center / contain no-repeat;
+		background: url('https://veratuesday.github.io/VeraTuesday/c7659-frame-lead.svg?v=2') center / contain no-repeat;
 		pointer-events: none;
 	}
 
 	#main .featured-wolf > a:first-of-type::after {
-		background-image: url('https://veratuesday.github.io/VeraTuesday/c7659-frame-feat.svg?v=1');
+		background-image: url('https://veratuesday.github.io/VeraTuesday/c7659-frame-feat.svg?v=2');
 	}
 
 	table.table.table-striped.border-none.mt-3.mb-0 td.row {
