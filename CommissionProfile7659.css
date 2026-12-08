@@ -259,6 +259,49 @@
 		color: var(--silver-dim);
 	}
 
+	/* header menus sit above the page */
+	#header {
+		position: relative;
+		z-index: 1000 !important;
+	}
+
+	#header .dropdown-menu {
+		z-index: 1001 !important;
+		background: rgba(4, 48, 47, .97) !important;
+		border: solid 1px rgba(255, 200, 87, .45) !important;
+		border-radius: 10px !important;
+		box-shadow: 0 10px 28px rgba(0, 0, 0, .5), 0 0 12px rgba(255, 200, 87, .2) !important;
+		padding: 6px 0 !important;
+	}
+
+	#header .dropdown-item {
+		color: var(--cream) !important;
+		background: none !important;
+	}
+
+	#header .dropdown-item .fa,
+	#header .dropdown-item .fas,
+	#header .dropdown-item i {
+		color: var(--gold-hi) !important;
+	}
+
+	#header .dropdown-item:hover,
+	#header .dropdown-item:focus,
+	#header .dropdown-item.active {
+		background: rgba(235, 134, 41, .28) !important;
+		color: var(--gold-hi) !important;
+	}
+
+	#header .dropdown-divider {
+		border-top-color: rgba(255, 200, 87, .25) !important;
+	}
+
+	#main,
+	#sidebar {
+		position: relative;
+		z-index: 1;
+	}
+
 	/* MAIN */
 	#main {
 		background-color: var(--panel);
