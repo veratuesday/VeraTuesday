@@ -1,5 +1,5 @@
 /* FONTS */
-	@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..800&family=Nunito:ital,wght@0,300..800;1,300..800&display=swap');
+	@import url('https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Josefin+Sans:ital,wght@0,300..700;1,300..700&display=swap');
 
 	/* PALETTE */
 	:root {
@@ -123,7 +123,7 @@
 
 	/* HEADER */
 	h1 {
-		font-family: 'Fraunces';
+		font-family: 'Lobster Two';
 		font-size: 125px !important;
 		text-align: center;
 		text-shadow: 0 0 6px var(--gold), 0 0 22px rgba(88, 222, 225, .35);
@@ -138,13 +138,13 @@
 
 	/* TEXT */
 	* {
-		font-family: 'Nunito';
-		font-weight: lighter;
+		font-family: 'Josefin Sans';
+		font-weight: 400;
 		font-size: 16px !important;
 	}
 
 	a {
-		font-family: 'Nunito';
+		font-family: 'Josefin Sans';
 		transition: text-shadow 0.35s ease;
 		font-weight: normal;
 	}
@@ -168,7 +168,7 @@
 	}
 
 	#header .navbar-main .nav-link {
-		font-family: 'Fraunces' !important;
+		font-family: 'Lobster Two' !important;
 		font-size: 19px !important;
 		font-weight: bold !important;
 		margin: 0 6px;
@@ -890,7 +890,7 @@
 	}
 
 	#denCards .card-header b {
-		font-family: 'Nunito' !important;
+		font-family: 'Josefin Sans' !important;
 		font-weight: bold !important;
 		font-size: 33px !important;
 		color: #fffcf2;
@@ -954,7 +954,7 @@
 	}
 
 	table.table.table-striped th.top a.h4 {
-		font-family: 'Fraunces' !important;
+		font-family: 'Lobster Two' !important;
 		font-size: 30px !important;
 		color: #fffbf0;
 		text-shadow: 0 0 5px var(--gold), 0 0 14px rgba(88, 222, 225, .4);
@@ -1304,7 +1304,7 @@
 	th.top,
 	th {
 		text-align: center;
-		font-family: 'Fraunces' !important;
+		font-family: 'Lobster Two' !important;
 		font-size: 30px !important;
 		font-weight: bold !important;
 		text-shadow: 0 0 5px var(--gold), 0 0 14px rgba(88, 222, 225, .4);
