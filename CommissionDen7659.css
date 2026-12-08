@@ -647,9 +647,9 @@
 	#main .featured-wolf > a:first-of-type {
 		display: block;
 		position: relative;
-		width: 190px;
+		width: 170px;
 		max-width: 100%;
-		margin: 34px auto 26px;
+		margin: 78px auto 62px;
 		isolation: isolate;
 	}
 
@@ -681,43 +681,19 @@
 		pointer-events: none;
 	}
 
-	/* lead: sun halo behind */
-	#main .table div.card.mb-3 > a::after {
-		content: "";
-		position: absolute;
-		inset: -46px;
-		z-index: -1;
-		border-radius: 50%;
-		background:
-			repeating-conic-gradient(rgba(255, 200, 87, .75) 0 3deg, transparent 3deg 15deg),
-			radial-gradient(circle, rgba(255, 200, 87, .55) 40%, transparent 70%);
-		-webkit-mask-image: radial-gradient(circle closest-side, transparent 55%, #000 60%, transparent 100%);
-		mask-image: radial-gradient(circle closest-side, transparent 55%, #000 60%, transparent 100%);
-		animation: halo-spin 60s linear infinite;
-		pointer-events: none;
-	}
-
-	@keyframes halo-spin {
-		to { transform: rotate(360deg); }
-	}
-
-	/* featured: a hibiscus tucked on the frame */
+	/* monstera and seashell wreaths */
+	#main .table div.card.mb-3 > a::after,
 	#main .featured-wolf > a:first-of-type::after {
 		content: "";
 		position: absolute;
-		right: -22px;
-		bottom: -14px;
-		width: 74px;
-		height: 74px;
+		inset: -76px;
 		z-index: 3;
-		background: url('https://veratuesday.github.io/VeraTuesday/c7659-hibiscus.svg') center / contain no-repeat;
-		filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .45));
-		transform: rotate(-12deg);
+		background: url('https://veratuesday.github.io/VeraTuesday/c7659-frame-lead.svg?v=1') center / contain no-repeat;
 		pointer-events: none;
 	}
 
-	@media (prefers-reduced-motion: reduce) {
-		#main .table div.card.mb-3 > a::after { animation: none; }
+	#main .featured-wolf > a:first-of-type::after {
+		background-image: url('https://veratuesday.github.io/VeraTuesday/c7659-frame-feat.svg?v=1');
 	}
 
 	table.table.table-striped.border-none.mt-3.mb-0 td.row {
