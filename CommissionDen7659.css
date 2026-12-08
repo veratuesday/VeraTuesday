@@ -126,32 +126,29 @@
 		font-family: 'Lobster Two';
 		font-size: 125px !important;
 		text-align: center;
-		color: #fff6dc;
+		color: #ffe9c4;
 		text-shadow:
-			0 0 4px #fff3c4,
-			0 0 12px #ffd36b,
-			0 0 26px #ffb347,
-			0 0 48px rgba(255, 140, 50, .8),
-			0 0 80px rgba(255, 111, 60, .55);
+			0 0 3px rgba(255, 220, 140, .7),
+			0 0 12px rgba(255, 190, 90, .55),
+			0 0 28px rgba(255, 140, 50, .45),
+			0 0 52px rgba(255, 111, 60, .3);
 		animation: sun-glow 4s ease-in-out infinite alternate;
 	}
 
 	@keyframes sun-glow {
 		from {
 			text-shadow:
-				0 0 3px #fff3c4,
-				0 0 10px #ffd36b,
-				0 0 20px #ffb347,
-				0 0 38px rgba(255, 140, 50, .65),
-				0 0 64px rgba(255, 111, 60, .4);
+				0 0 2px rgba(255, 220, 140, .6),
+				0 0 10px rgba(255, 190, 90, .45),
+				0 0 22px rgba(255, 140, 50, .35),
+				0 0 42px rgba(255, 111, 60, .22);
 		}
 		to {
 			text-shadow:
-				0 0 5px #fff6d8,
-				0 0 16px #ffd970,
-				0 0 34px #ffb347,
-				0 0 60px rgba(255, 140, 50, .9),
-				0 0 100px rgba(255, 111, 60, .65);
+				0 0 4px rgba(255, 220, 140, .75),
+				0 0 14px rgba(255, 190, 90, .6),
+				0 0 32px rgba(255, 140, 50, .5),
+				0 0 60px rgba(255, 111, 60, .35);
 		}
 	}
 
