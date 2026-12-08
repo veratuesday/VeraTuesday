@@ -1113,7 +1113,9 @@ table.table[data-cave-key="219674"] .row-eq-height > div .card-body::after {
    18917984 = Magnus Quinn
    18868247 = Protesilaus Abdoma
    18868061 = Colum Asht
-   18869935 = Silas Octakiseron */
+   18869935 = Silas Octakiseron
+   18069325 = Harrowhark Nonagesimus
+   17782833 = Gideon Nav */
 
 /* ID LIST #1: featured wolves get the first row */
 .form-row.row-eq-height:has(
@@ -1133,7 +1135,9 @@ table.table[data-cave-key="219674"] .row-eq-height > div .card-body::after {
   a[href="/wolf/18917984"] > img,
   a[href="/wolf/18868247"] > img,
   a[href="/wolf/18868061"] > img,
-  a[href="/wolf/18869935"] > img
+  a[href="/wolf/18869935"] > img,
+  a[href="/wolf/18069325"] > img,
+  a[href="/wolf/17782833"] > img
 )::before {
   content: "";
   order: -1;
@@ -1159,7 +1163,9 @@ table.table[data-cave-key="219674"] .row-eq-height > div .card-body::after {
   a[href="/wolf/18917984"] > img,
   a[href="/wolf/18868247"] > img,
   a[href="/wolf/18868061"] > img,
-  a[href="/wolf/18869935"] > img
+  a[href="/wolf/18869935"] > img,
+  a[href="/wolf/18069325"] > img,
+  a[href="/wolf/17782833"] > img
 ) {
   display: block;
   order: -2;
@@ -1254,7 +1260,9 @@ table[data-cave-key] > tbody[style*="none"]:has(
   a[href="/wolf/18917984"] > img,
   a[href="/wolf/18868247"] > img,
   a[href="/wolf/18868061"] > img,
-  a[href="/wolf/18869935"] > img
+  a[href="/wolf/18869935"] > img,
+  a[href="/wolf/18069325"] > img,
+  a[href="/wolf/17782833"] > img
 ) {
   display: table-row-group !important;
   /* listing view: same grid as an open cave */
@@ -1356,6 +1364,14 @@ table[data-cave-key] > tbody[style*="none"] .row-eq-height::after { display: non
 .form-row.row-eq-height > div:has(a[href="/wolf/18869935"] > img) .card-body > a:first-child > img {
   object-position: -99999px 0; background-position: center 50%;
   background-image: url("https://wolf.wolvden.com/f/e7/52/56/e752565f8c46d90e96a44d3b38ea134fb56ba579.18869935.1796347535.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/18069325"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 50%;
+  background-image: url("https://wolf.wolvden.com/f/91/5e/ac/915eacc3ff4458588efd6093badf74b36adb8b02.18069325.1796702201.png");
+}
+.form-row.row-eq-height > div:has(a[href="/wolf/17782833"] > img) .card-body > a:first-child > img {
+  object-position: -99999px 0; background-position: center 50%;
+  background-image: url("https://wolf.wolvden.com/f/00/dc/19/00dc19ad26cc91c53f79d6d11a0ec90268219950.17782833.1796701891.png");
 }
 
 
@@ -2209,7 +2225,9 @@ table.table[data-cave-key] th.top:has(.collapseCave) {
   a[href="/wolf/18917984"] > img,
   a[href="/wolf/18868247"] > img,
   a[href="/wolf/18868061"] > img,
-  a[href="/wolf/18869935"] > img
+  a[href="/wolf/18869935"] > img,
+  a[href="/wolf/18069325"] > img,
+  a[href="/wolf/17782833"] > img
 ) .card-body > a:first-child > div {
   background: linear-gradient(0deg, transparent, rgba(0, 0, 0, .75)) !important;
   border: 0 !important;
@@ -2232,7 +2250,9 @@ table.table[data-cave-key] th.top:has(.collapseCave) {
   a[href="/wolf/18917984"] > img,
   a[href="/wolf/18868247"] > img,
   a[href="/wolf/18868061"] > img,
-  a[href="/wolf/18869935"] > img
+  a[href="/wolf/18869935"] > img,
+  a[href="/wolf/18069325"] > img,
+  a[href="/wolf/17782833"] > img
 ) .card-body > a:first-child > div small { background: transparent !important; }
 
 
@@ -2286,6 +2306,10 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/188
 table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18868061"]) .text-break:first-child::after { content: "Cavalier Primary"; }  /* Colum Asht */
 .form-row.row-eq-height > div:has(a[href="/wolf/18869935"] > img) .card-body > a:first-child > div::after,
 table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18869935"]) .text-break:first-child::after { content: "Necromancer Heir"; }  /* Silas Octakiseron */
+.form-row.row-eq-height > div:has(a[href="/wolf/18069325"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18069325"]) .text-break:first-child::after { content: "Necromancer Heir"; }  /* Harrowhark Nonagesimus */
+.form-row.row-eq-height > div:has(a[href="/wolf/17782833"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/17782833"]) .text-break:first-child::after { content: "Cavalier Primary"; }  /* Gideon Nav */
 @media (max-width: 767px) {
   .form-row.row-eq-height > div .card-body > a:first-child > div::after { font-size: 11px; }
 }
@@ -2322,6 +2346,8 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/188
 .form-row.row-eq-height > div:has(a[href="/wolf/18905451"] > img) .card-body > a:first-child::after { content: "G1 • TIII Opal • 7M"; }  /* Dulcinea Septimus */
 .form-row.row-eq-height > div:has(a[href="/wolf/18868247"] > img) .card-body > a:first-child::after { content: "G1 • TIII Narwhal • 6M"; }  /* Protesilaus Abdoma */
 .form-row.row-eq-height > div:has(a[href="/wolf/18869935"] > img) .card-body > a:first-child::after { content: "G1 • TIII Chromium • 4M"; }  /* Silas Octakiseron */
+.form-row.row-eq-height > div:has(a[href="/wolf/18069325"] > img) .card-body > a:first-child::after { content: "G1 • TIII Iridium • 9M"; }  /* Harrowhark Nonagesimus */
+.form-row.row-eq-height > div:has(a[href="/wolf/17782833"] > img) .card-body > a:first-child::after { content: "G1 • TIII Iron • 9M"; }  /* Gideon Nav */
 .form-row.row-eq-height > div:has(a[href="/wolf/18868061"] > img) .card-body > a:first-child::after { content: "G1 • TIII Blueschist • 6M"; }  /* Colum Asht */
 @media (max-width: 767px) {
   .form-row.row-eq-height > div .card-body > a:first-child::after { font-size: 11px; padding: 18px 6px 6px; }
@@ -2346,6 +2372,8 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/189
 table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18905451"]) > td { order: -5 !important; }  /* Dulcinea Septimus */
 .form-row.row-eq-height > div:has(a[href="/wolf/18869935"] > img),
 table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18869935"]) > td { order: -5 !important; }  /* Silas Octakiseron */
+.form-row.row-eq-height > div:has(a[href="/wolf/18069325"] > img),
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18069325"]) > td { order: -5 !important; }  /* Harrowhark Nonagesimus */
 /* in between (Princess of Ida) */
 .form-row.row-eq-height > div:has(a[href="/wolf/18881104"] > img),
 table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18881104"]) > td { order: -4 !important; }  /* Coronabeth Tridentarius */
@@ -2364,6 +2392,8 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/189
 table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18868247"]) > td { order: -3 !important; }  /* Protesilaus Abdoma */
 .form-row.row-eq-height > div:has(a[href="/wolf/18868061"] > img),
 table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18868061"]) > td { order: -3 !important; }  /* Colum Asht */
+.form-row.row-eq-height > div:has(a[href="/wolf/17782833"] > img),
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/17782833"]) > td { order: -3 !important; }  /* Gideon Nav */
 
 /* ==========================================================================
    31. Caves: title alignment
@@ -3130,7 +3160,9 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(
   a[href="/wolf/18917984"],
   a[href="/wolf/18868247"],
   a[href="/wolf/18868061"],
-  a[href="/wolf/18869935"]
+  a[href="/wolf/18869935"],
+  a[href="/wolf/18069325"],
+  a[href="/wolf/17782833"]
 ) > td {
   display: flex !important;          /* stays visible in a closed cave */
   order: -2;
