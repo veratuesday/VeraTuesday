@@ -865,7 +865,7 @@
 		border: solid 1px rgba(255, 200, 87, .55);
 		background:
 			linear-gradient(to right, rgba(4, 44, 45, .75), rgba(4, 44, 45, .25) 30%, rgba(4, 44, 45, .25) 70%, rgba(4, 44, 45, .75)),
-			url('https://veratuesday.github.io/VeraTuesday/c7659-rosette.svg') 0 0 / 90px 90px;
+			url('https://veratuesday.github.io/VeraTuesday/c7659-rosette.svg?v=2') 0 0 / 120px 120px;
 		opacity: .85;
 		transition: box-shadow 1s ease-in-out, opacity 1s ease-in-out;
 	}
