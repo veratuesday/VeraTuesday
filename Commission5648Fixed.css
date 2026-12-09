@@ -470,10 +470,10 @@
 		position: absolute;
 		left: 50%;
 		top: 50%;
-		width: 116%;
-		aspect-ratio: 1;
-		transform: translate(-50%, -50%);
-		background: url('https://i.postimg.cc/qqN03Rct/Kawaii-frames-to-you-avatar.png') center / contain no-repeat;
+		width: 162%;
+		aspect-ratio: 736 / 664;
+		transform: translate(-51.5%, -47.1%);
+		background: url('https://veratuesday.github.io/VeraTuesday/c5648-frame-lead.webp?v=1') center / 100% 100% no-repeat;
 		pointer-events: none;
 		z-index: 3 !important;
 	}
@@ -560,6 +560,13 @@
 		z-index: 1 !important;
 	}
 
+	@media (max-width: 768px) {
+		div.card.mb-3 {
+			margin-top: 55px !important;
+			margin-bottom: 40px !important;
+		}
+	}
+
 	/* featured frame, centred on the portrait */
 	#main .featured-wolf a:first-of-type {
 		display: inline-block;
@@ -577,10 +584,10 @@
 		position: absolute;
 		left: 50%;
 		top: 50%;
-		width: 235%;
-		aspect-ratio: 1;
-		transform: translate(-48%, -59.5%);
-		background: url('https://i.postimg.cc/fy1sjN5V/download-(14).png') center / contain no-repeat;
+		width: 238%;
+		aspect-ratio: 700 / 495;
+		transform: translate(-50.1%, -59%);
+		background: url('https://veratuesday.github.io/VeraTuesday/c5648-frame-feat.webp?v=1') center / 100% 100% no-repeat;
 		pointer-events: none;
 		z-index: 0;
 	}
