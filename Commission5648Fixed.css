@@ -15,23 +15,8 @@
 
 	/* BG IMAGE */
 	body {
-		background-color: #120d2e !important;
-		background-image:
-			url('https://i.postimg.cc/V6bYyVd2/magical-forest-with-glowing-blue-flowers-purple-sky.jpg'),
-			radial-gradient(circle at 78% 14%, rgba(233, 214, 255, .55) 0 34px, rgba(190, 160, 255, .18) 60px, transparent 150px),
-			radial-gradient(ellipse at 20% 100%, rgba(96, 170, 255, .28), transparent 55%),
-			radial-gradient(ellipse at 85% 95%, rgba(170, 110, 255, .25), transparent 50%),
-			radial-gradient(1px 1px at 12% 20%, #fff, transparent),
-			radial-gradient(1px 1px at 35% 12%, #fff, transparent),
-			radial-gradient(1.5px 1.5px at 58% 30%, #f1e4ff, transparent),
-			radial-gradient(1px 1px at 72% 44%, #fff, transparent),
-			radial-gradient(1px 1px at 90% 26%, #fff, transparent),
-			radial-gradient(1.5px 1.5px at 24% 50%, #e3d9ff, transparent),
-			linear-gradient(to bottom, #0d0a26 0%, #241a55 45%, #3b2a78 75%, #1d3a6b 100%) !important;
-		background-size: cover, 100% 100%, 100% 100%, 100% 100%, 300px 300px, 300px 300px, 300px 300px, 300px 300px, 300px 300px, 300px 300px, 100% 100% !important;
-		background-position: bottom left, center, center, center, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, center !important;
-		background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat, repeat, repeat, repeat, repeat, no-repeat !important;
-		background-attachment: fixed !important;
+		background: #120d2e url('https://veratuesday.github.io/VeraTuesday/c5648-bg.jpg?v=1') bottom left fixed !important;
+		background-size: cover !important;
 	}
 
 	/* SCROLLBAR */
