@@ -470,7 +470,7 @@
 		position: absolute;
 		left: 50%;
 		top: 50%;
-		width: 162%;
+		width: 128%;
 		aspect-ratio: 736 / 664;
 		transform: translate(-51.5%, -47.1%);
 		background: url('https://veratuesday.github.io/VeraTuesday/c5648-frame-lead.webp?v=1') center / 100% 100% no-repeat;
@@ -562,8 +562,8 @@
 
 	@media (max-width: 768px) {
 		div.card.mb-3 {
-			margin-top: 55px !important;
-			margin-bottom: 40px !important;
+			margin-top: 20px !important;
+			margin-bottom: 10px !important;
 		}
 	}
 
