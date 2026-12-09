@@ -725,15 +725,13 @@
 		box-shadow: 0 0 18px 4px rgba(255, 200, 87, .3);
 	}
 
-	/* lead: leaves behind the wolf */
+	/* lead: flowers behind the wolf */
 	#main .table div.card.mb-3 > a::before {
 		content: "";
 		position: absolute;
-		inset: -74px;
-		top: -70px;
-		bottom: -78px;
+		inset: -87px;
 		z-index: 0;
-		background: url('https://veratuesday.github.io/VeraTuesday/c7659-leaves.webp?v=1') center / contain no-repeat;
+		background: url('https://veratuesday.github.io/VeraTuesday/c7659-flowers.png?v=1') center / contain no-repeat;
 		filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35));
 		pointer-events: none;
 	}
