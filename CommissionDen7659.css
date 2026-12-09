@@ -1,4 +1,10 @@
 /* FONTS */
+	@font-face {
+		font-family: 'Seadoh';
+		src: url('https://veratuesday.github.io/VeraTuesday/c7659-seadoh.ttf') format('truetype');
+		unicode-range: U+0020, U+0041-005A, U+0061-007A;
+	}
+
 	@import url('https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Josefin+Sans:ital,wght@0,300..700;1,300..700&display=swap');
 
 	/* PALETTE */
@@ -123,7 +129,7 @@
 
 	/* HEADER */
 	h1 {
-		font-family: 'Lobster Two';
+		font-family: 'Seadoh', 'Lobster Two';
 		font-size: 125px !important;
 		text-align: center;
 		color: #fffaf3;
@@ -719,16 +725,14 @@
 		box-shadow: 0 0 18px 4px rgba(255, 200, 87, .3);
 	}
 
-	/* leaves behind the wolf */
+	/* flowers behind the wolf */
 	#main .table div.card.mb-3 > a::before,
 	#main .featured-wolf > a:first-of-type::before {
 		content: "";
 		position: absolute;
-		inset: -74px;
-		top: -70px;
-		bottom: -78px;
+		inset: -87px;
 		z-index: 0;
-		background: url('https://veratuesday.github.io/VeraTuesday/c7659-leaves.webp?v=1') center / contain no-repeat;
+		background: url('https://veratuesday.github.io/VeraTuesday/c7659-flowers.png?v=1') center / contain no-repeat;
 		filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35));
 		pointer-events: none;
 	}
@@ -746,7 +750,7 @@
 	}
 
 	#main .featured-wolf > a:first-of-type::before {
-		transform: rotate(140deg);
+		transform: scaleX(-1);
 	}
 
 	table.table.table-striped.border-none.mt-3.mb-0 td.row {
@@ -933,9 +937,9 @@
 		border-radius: 5px;
 		border: solid 1px rgba(255, 200, 87, .55);
 		background:
-			linear-gradient(to right, rgba(4, 44, 45, .75), rgba(4, 44, 45, .25) 30%, rgba(4, 44, 45, .25) 70%, rgba(4, 44, 45, .75)),
-			url('https://veratuesday.github.io/VeraTuesday/c7659-leopard.jpg?v=1') 0 0 / 200px 200px;
-		opacity: .85;
+			linear-gradient(to right, rgba(4, 44, 45, .45), rgba(4, 44, 45, 0) 25%, rgba(4, 44, 45, 0) 75%, rgba(4, 44, 45, .45)),
+			url('https://veratuesday.github.io/VeraTuesday/c7659-fur.jpg?v=1') center / cover;
+		opacity: 1;
 		transition: box-shadow 1s ease-in-out, opacity 1s ease-in-out;
 	}
 
@@ -958,7 +962,7 @@
 	}
 
 	table.table.table-striped th.top a.h4 {
-		font-family: 'Lobster Two' !important;
+		font-family: 'Seadoh', 'Lobster Two' !important;
 		font-size: 30px !important;
 		color: #fffbf0;
 		text-shadow: 0 0 5px var(--gold), 0 0 14px rgba(88, 222, 225, .4);
@@ -1329,7 +1333,7 @@
 	th.top,
 	th {
 		text-align: center;
-		font-family: 'Lobster Two' !important;
+		font-family: 'Seadoh', 'Lobster Two' !important;
 		font-size: 30px !important;
 		font-weight: bold !important;
 		text-shadow: 0 0 5px var(--gold), 0 0 14px rgba(88, 222, 225, .4);

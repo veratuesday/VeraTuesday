@@ -1,4 +1,10 @@
 /* FONTS */
+	@font-face {
+		font-family: 'Seadoh';
+		src: url('https://veratuesday.github.io/VeraTuesday/c7659-seadoh.ttf') format('truetype');
+		unicode-range: U+0020, U+0041-005A, U+0061-007A;
+	}
+
 	@import url('https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Josefin+Sans:ital,wght@0,300..700;1,300..700&display=swap');
 
 	/* PALETTE */
@@ -123,7 +129,7 @@
 
 	/* HEADER */
 	h1 {
-		font-family: 'Lobster Two';
+		font-family: 'Seadoh', 'Lobster Two';
 		font-size: 125px !important;
 		text-align: center;
 		color: #fffaf3;
@@ -829,7 +835,7 @@
 	th.top,
 	th {
 		text-align: center;
-		font-family: 'Lobster Two' !important;
+		font-family: 'Seadoh', 'Lobster Two' !important;
 		font-size: 30px !important;
 		font-weight: bold !important;
 		text-shadow: 0 0 5px var(--gold), 0 0 14px rgba(88, 222, 225, .4);
