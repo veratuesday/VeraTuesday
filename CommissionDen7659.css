@@ -742,9 +742,9 @@
 	#main .featured-wolf > a:first-of-type::after {
 		content: "";
 		position: absolute;
-		inset: -18px;
+		inset: -96px;
 		z-index: 3;
-		background: url('https://veratuesday.github.io/VeraTuesday/c7659-shells.png?v=1') center / contain no-repeat;
+		background: url('https://veratuesday.github.io/VeraTuesday/c7659-shells.png?v=2') center / contain no-repeat;
 		filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .4));
 		pointer-events: none;
 	}
