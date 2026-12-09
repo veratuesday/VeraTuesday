@@ -565,6 +565,7 @@
 		display: inline-block;
 		position: relative;
 		margin-top: 60px;
+		margin-bottom: 30px;
 	}
 
 	#main .featured-wolf a:first-of-type img {
@@ -578,7 +579,7 @@
 		top: 50%;
 		width: 235%;
 		aspect-ratio: 1;
-		transform: translate(-50%, -50%);
+		transform: translate(-48%, -59.5%);
 		background: url('https://i.postimg.cc/fy1sjN5V/download-(14).png') center / contain no-repeat;
 		pointer-events: none;
 		z-index: 0;
