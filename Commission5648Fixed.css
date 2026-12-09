@@ -1953,6 +1953,21 @@
 		background-color: #6b4ba8 !important;
 	}
 
+	/* chat text size */
+	#fra_chatContainer,
+	#fra_chatContainer * {
+		font-size: 13px !important;
+		line-height: 1.35 !important;
+	}
+
+	#fra_chatContainer .s-chat__username {
+		font-size: 14px !important;
+	}
+
+	#fra_chatContainer .s-chat-message_timestamp {
+		font-size: 11px !important;
+	}
+
 	/* chat window */
 	body:has(#fra_chatContainer) {
 		background: transparent !important;
