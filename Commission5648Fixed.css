@@ -955,7 +955,8 @@
 		background: none;
 		content: url('https://veratuesday.github.io/VeraTuesday/c5648-border.webp?v=1');
 		width: 600px;
-		height: 100px !important;
+		max-width: 100%;
+		height: auto !important;
 		opacity: 100%;
 		mix-blend-mode: overlay;
 	}
@@ -963,7 +964,8 @@
 	@media (max-width: 768px) {
 		hr.flowers {
 			width: 400px;
-			height: 70px !important;
+			max-width: 100%;
+			height: auto !important;
 		}
 	}
 
@@ -1636,7 +1638,8 @@
         pointer-events: none !important;
     }
 
-    .scroll-container:hover .scroll-middle {
+    .scroll-container:hover .scroll-middle,
+    .scroll-container:focus-within .scroll-middle {
         max-height: 2500px !important;
     }
 
@@ -1873,8 +1876,8 @@
         }
 
 		.lore-text {
-			width: 350px !important;
-		)
+			width: auto !important;
+		}
 		
         .era-tab-button {
             padding: 12px 20px !important;
