@@ -1,16 +1,11 @@
-	@media (prefers-color-scheme: dark) {
-		*,
-		a {
-			color: #fff !important;
-		}
-	}
+@import url('https://fonts.googleapis.com/css2?family=Charm:wght@400;700&display=swap');
 
 /* FONTS */
-	@import url('https://fonts.googleapis.com/css2?family=Charm:wght@400;700&display=swap');
 
 	@font-face {
 		font-family: 'Starlight';
-		src: url('https://veratuesday.github.io/VeraTuesday/StarlightRune-Personal Use.ttf') format('truetype');
+		src: url('https://veratuesday.github.io/VeraTuesday/StarlightRune-Personal%20Use.ttf') format('truetype');
+		font-display: swap;
 	}
 
 	/* CURSOR */
@@ -20,7 +15,7 @@
 
 	/* BG IMAGE */
 	body {
-		background: url('https://i.postimg.cc/V6bYyVd2/magical-forest-with-glowing-blue-flowers-purple-sky.jpg') bottom left fixed !important;
+		background: #120d2e url('https://veratuesday.github.io/VeraTuesday/c5648-bg.jpg?v=2') bottom left fixed !important;
 		background-size: cover !important;
 	}
 
@@ -54,7 +49,7 @@
 
 	@media (max-width: 768px) {
 		h1 {
-			font-size: 110px;
+			font-size: 64px;
 			font-weight: lighter !important;
 		}
 	}
@@ -464,30 +459,23 @@
 		margin-top: -10px;
 	}
 
-	#main .table .card.mb-3 a:before {
-		content: '';
-		background-image: url('https://i.postimg.cc/qqN03Rct/Kawaii-frames-to-you-avatar.png');
-		background-size: 100% auto;
-		background-repeat: no-repeat;
-		display: inline-block;
-		width: 231px;
-		height: 700px;
-		top: -4.3%;
-		left: -16%;
-		position: absolute;
-		pointer-events: none;
-		z-index: 3 !important;
-		opacity: 100%;
+	/* lead frame, centred on the portrait */
+	#main .table .card.mb-3 > a {
+		display: block;
+		position: relative;
 	}
 
-	@media (max-width: 768px) {
-		#main .table .card.mb-3 a:before {
-			top: -3%;
-			left: -15%;
-			width: 251px;
-			height: 700px;
-			position: absolute;
-		}
+	#main .table .card.mb-3 > a:before {
+		content: '';
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		width: 128%;
+		aspect-ratio: 736 / 664;
+		transform: translate(-51.5%, -47.1%);
+		background: url('https://veratuesday.github.io/VeraTuesday/c5648-frame-lead.webp?v=1') center / 100% 100% no-repeat;
+		pointer-events: none;
+		z-index: 3 !important;
 	}
 
 	.order-xl-9 {
@@ -505,7 +493,7 @@
 		}
 	}
 
-	rder-xl-9 table.striped tbody tr {
+	.order-xl-9 table.striped tbody tr {
 		background: none !important;
 	}
 
@@ -572,30 +560,43 @@
 		z-index: 1 !important;
 	}
 
-	#main .featured-wolf a:first-of-type:before {
-		z-index: 0;
-		content: '';
-		background-image: url('https://i.postimg.cc/fy1sjN5V/download-(14).png');
-		background-size: 100% auto;
-		background-repeat: no-repeat;
-		display: inline-block;
-		width: 353px;
-		height: 600px;
-		top: 7.5%;
-		left: -34.5%;
-		position: absolute;
-		pointer-events: none;
-		opacity: 100%;
+	@media (max-width: 768px) {
+		div.card.mb-3 {
+			margin-top: 20px !important;
+			margin-bottom: 10px !important;
+		}
 	}
 
-	@media (max-width: 768px) {
-		#main .featured-wolf a:first-of-type:before {
-			top: 7.8%;
-			left: 14.9%;
-			width: 352px;
-			height: 600px;
-			position: absolute;
+	/* lead level with the featured wolf */
+	@media (min-width: 1200px) {
+		div.col-xl-3.col-sm-7.text-center {
+			transform: translateY(-35px);
 		}
+	}
+
+	/* featured frame, centred on the portrait */
+	#main .featured-wolf a:first-of-type {
+		display: inline-block;
+		position: relative;
+		margin-top: 60px;
+		margin-bottom: 30px;
+	}
+
+	#main .featured-wolf a:first-of-type img {
+		margin-top: 0;
+	}
+
+	#main .featured-wolf a:first-of-type:before {
+		content: '';
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		width: 238%;
+		aspect-ratio: 700 / 495;
+		transform: translate(-50.1%, -59%);
+		background: url('https://veratuesday.github.io/VeraTuesday/c5648-frame-feat.webp?v=1') center / 100% 100% no-repeat;
+		pointer-events: none;
+		z-index: 0;
 	}
 
 	/* DEN CARDS */
@@ -959,9 +960,10 @@
 	}
 	hr.flowers {
 		background: none;
-		content: url('https://i.postimg.cc/2jtn2s4C/vecteezy-celestial-border-black-and-white-decorative-element-67272629-(1).png');
+		content: url('https://veratuesday.github.io/VeraTuesday/c5648-border.webp?v=1');
 		width: 600px;
-		height: 100px !important;
+		max-width: 100%;
+		height: auto !important;
 		opacity: 100%;
 		mix-blend-mode: overlay;
 	}
@@ -969,7 +971,8 @@
 	@media (max-width: 768px) {
 		hr.flowers {
 			width: 400px;
-			height: 70px !important;
+			max-width: 100%;
+			height: auto !important;
 		}
 	}
 
@@ -1634,7 +1637,7 @@
         left: 0 !important;
         right: 0 !important;
         bottom: 0 !important;
-        background: url('https://i.postimg.cc/DzKFkp5t/Scroll-Mid.png') repeat-y !important;
+        background: url('https://veratuesday.github.io/VeraTuesday/c5648-scroll.webp?v=1') repeat-y !important;
         background-size: 100% auto !important;
         background-position: center top !important;
         filter: sepia(0.8) hue-rotate(220deg) saturate(1) !important;
@@ -1642,7 +1645,8 @@
         pointer-events: none !important;
     }
 
-    .scroll-container:hover .scroll-middle {
+    .scroll-container:hover .scroll-middle,
+    .scroll-container:focus-within .scroll-middle {
         max-height: 2500px !important;
     }
 
@@ -1879,8 +1883,8 @@
         }
 
 		.lore-text {
-			width: 350px !important;
-		)
+			width: auto !important;
+		}
 		
         .era-tab-button {
             padding: 12px 20px !important;
@@ -1922,3 +1926,168 @@
             align-items: center !important;
         }
     }
+
+	/* CHAT */
+	#chatMessageContainer,
+	#fra_chatContainer .s-chat-wrapper,
+	#fra_chatContainer .bg-dark {
+		background-color: rgba(15, 0, 39, .55) !important;
+	}
+
+	#fra_chatContainer .form-control,
+	#fra_chatContainer input,
+	#fra_chatContainer select {
+		background-color: #1e1550 !important;
+		color: #f1e8ff !important;
+	}
+
+	#fra_chatContainer .btn,
+	button.btn-chat-connect.btn.btn-info {
+		background-color: #5254b9 !important;
+		border: solid 1px #c290ff !important;
+		color: #f1e8ff !important;
+		border-radius: 10px;
+	}
+
+	#fra_chatContainer .btn:hover {
+		background-color: #6b4ba8 !important;
+	}
+
+	/* chat text size */
+	#fra_chatContainer,
+	#fra_chatContainer * {
+		font-size: 12px !important;
+		font-weight: normal !important;
+		line-height: 1.3 !important;
+	}
+
+	#fra_chatContainer .s-chat__username {
+		font-size: 13px !important;
+		font-weight: bold !important;
+	}
+
+	#fra_chatContainer .s-chat-message_timestamp {
+		font-size: 10px !important;
+	}
+
+	/* chat window */
+	body:has(#fra_chatContainer) {
+		background: transparent !important;
+		scrollbar-width: thin;
+		scrollbar-color: #b2b4c8 transparent;
+	}
+
+	html:has(#fra_chatContainer)::before,
+	html:has(#fra_chatContainer)::after,
+	body:has(#fra_chatContainer)::before {
+		display: none !important;
+	}
+
+	body:has(#fra_chatContainer) ::-webkit-scrollbar {
+		width: 6px;
+		background: transparent;
+	}
+
+	body:has(#fra_chatContainer) ::-webkit-scrollbar-track {
+		background: transparent;
+	}
+
+	body:has(#fra_chatContainer) ::-webkit-scrollbar-thumb {
+		background: #b2b4c8;
+		border-radius: 3px;
+	}
+
+	body:has(#fra_chatContainer) ::-webkit-scrollbar-button {
+		display: none;
+		height: 0;
+	}
+
+	#fra_chatContainer {
+		background: transparent !important;
+	}
+
+	#fra_chatContainer #chatMessageContainer {
+		background-color: rgba(15, 0, 39, .45) !important;
+		border: solid 1px rgba(203, 212, 249, .25) !important;
+		border-radius: 8px;
+	}
+
+	#fra_chatContainer .s-chat-message,
+	#fra_chatContainer .s-chat-message:nth-child(odd),
+	#fra_chatContainer .s-chat-message:nth-child(even) {
+		background: none !important;
+		border: none !important;
+		border-bottom: solid 1px rgba(203, 212, 249, .1) !important;
+		border-radius: 0 !important;
+	}
+
+	#fra_chatContainer .s-chat-message:hover {
+		background: rgba(135, 129, 245, .08) !important;
+	}
+
+	#fra_chatContainer .s-chat__username {
+		color: #e9baff !important;
+	}
+
+	#fra_chatContainer .s-chat-message_content {
+		color: #f1e8ff !important;
+	}
+
+	#fra_chatContainer .s-chat-message_content a {
+		color: #c290ff !important;
+	}
+
+	#fra_chatContainer .s-chat-message_timestamp {
+		color: #b2b4c8 !important;
+	}
+
+	#fra_chatContainer .s-chat-message__pinned,
+	#fra_chatContainer #channelMessage {
+		background: rgba(82, 84, 185, .6) !important;
+		border: solid 1px rgba(203, 212, 249, .3) !important;
+		border-left: solid 3px #c290ff !important;
+		border-radius: 8px !important;
+		color: #f1e8ff !important;
+	}
+
+	#fra_chatContainer .s-chat-message__pinned a,
+	#fra_chatContainer #channelMessage a {
+		color: #e9baff !important;
+	}
+
+	#fra_chatContainer #label_currentChannel,
+	#fra_chatContainer .chatMenu-container {
+		background: #1e1550 !important;
+		border: solid 1px rgba(203, 212, 249, .3) !important;
+		color: #f1e8ff !important;
+	}
+
+	#fra_chatContainer .chatMenu-container button,
+	#fra_chatContainer .chatMenu-container label {
+		background: none !important;
+		color: #ceb2f9 !important;
+	}
+
+	#fra_chatContainer .chatMenu-container button:hover,
+	#fra_chatContainer .chatMenu-container label:hover {
+		background: rgba(135, 129, 245, .15) !important;
+		color: #e9baff !important;
+	}
+
+	#fra_chatContainer .btn-icon,
+	#fra_chatContainer .btn-icon .fa {
+		background: none !important;
+		border: none !important;
+		color: #b2b4c8 !important;
+	}
+
+	#fra_chatContainer #txtChatInput {
+		background: #1e1550 !important;
+		border: solid 1px rgba(203, 212, 249, .3) !important;
+		color: #f1e8ff !important;
+	}
+
+	#fra_chatContainer .emoteList {
+		background: #1e1550 !important;
+		border: solid 1px rgba(203, 212, 249, .3) !important;
+	}
