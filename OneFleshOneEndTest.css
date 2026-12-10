@@ -165,7 +165,7 @@ html, body { overflow-x: clip; }
 #header .navbar-main .nav-link .fa { color: var(--accent); }
 #header .navbar-toggler { border: 1px solid var(--bone-dim) !important; border-radius: 0 !important; }
 /* black and white logo, only on my own view (den options are owner-only) */
-body:has(#txtDenHTML) #header .navbar-brand > * { filter: grayscale(1); }
+body:has(#txtDenHTML) #header .navbar-brand { filter: grayscale(1); }
 
 @media (min-width: 992px) {
   /* unpin the logo and status line so everything stacks */
@@ -201,17 +201,26 @@ body:has(#txtDenHTML) #header .navbar-brand > * { filter: grayscale(1); }
     float: none !important;
     margin: 0 auto 18px !important;
   }
-  /* Harrow and Gideon either side of the logo */
-  #header .navbar-brand::before,
+  /* Harrow and Gideon either side of the logo, cut off at the shoulder */
   #header .navbar-brand::after {
     content: "";
-    position: absolute; bottom: -18px;
-    width: 240px; height: 188px;
-    background: center bottom / contain no-repeat;
+    position: absolute; bottom: -18px; left: -450px; right: -450px;
+    height: 175px;
+    background:
+      url("https://veratuesday.github.io/VeraTuesday/of-harrow-decor.webp") left 0 top -63px / 444px auto no-repeat,
+      url("https://veratuesday.github.io/VeraTuesday/of-gideon-decor.webp") right 0 top -63px / 444px auto no-repeat;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 85%, transparent);
+            mask-image: linear-gradient(180deg, transparent, #000 18%, #000 85%, transparent);
     pointer-events: none;
   }
-  #header .navbar-brand::before { right: calc(100% + 20px); background-image: url("https://veratuesday.github.io/VeraTuesday/of-harrow-decor.webp"); }
-  #header .navbar-brand::after  { left: calc(100% + 20px);  background-image: url("https://veratuesday.github.io/VeraTuesday/of-gideon-decor.webp"); }
+  /* the grey logo, without greying them */
+  body:has(#txtDenHTML) #header .navbar-brand { filter: none; }
+  body:has(#txtDenHTML) #header .navbar-brand::before {
+    content: "";
+    position: absolute; inset: 0;
+    backdrop-filter: grayscale(1);
+    pointer-events: none;
+  }
 
   /* the frieze: full width, double rules above and below */
   #header #main-menu {
