@@ -205,12 +205,12 @@ body:has(#txtDenHTML) #header .navbar-brand > * { filter: grayscale(1); }
   #header .navbar-brand::after {
     content: "";
     position: absolute; bottom: -10px;
-    width: 220px; height: 160px;
+    width: 256px; height: 200px;
     background: center bottom / contain no-repeat;
     pointer-events: none;
   }
-  #header .navbar-brand::before { right: calc(100% + 20px); background-image: url("https://i.postimg.cc/vZDs6Wqz/wolf-18069325-decor.png"); }
-  #header .navbar-brand::after  { left: calc(100% + 20px);  background-image: url("https://i.postimg.cc/K842gnq0/wolf-17782833-decor.png"); }
+  #header .navbar-brand::before { right: calc(100% + 20px); background-image: url("https://veratuesday.github.io/VeraTuesday/of-harrow-decor.webp"); }
+  #header .navbar-brand::after  { left: calc(100% + 20px);  background-image: url("https://veratuesday.github.io/VeraTuesday/of-gideon-decor.webp"); }
 
   /* the frieze: full width, double rules above and below */
   #header #main-menu {
