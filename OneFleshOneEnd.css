@@ -3521,6 +3521,33 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
   #main > h1 { animation: none; -webkit-mask-image: none; mask-image: none; }
 }
 
+/* phones and tablets: the name on two lines, Harrow and Gideon facing each other */
+@media (max-width: 991px) {
+  #main > h1 {
+    display: flex; align-items: center; justify-content: center;
+    width: min(100%, 640px);
+    min-height: clamp(110px, 30vw, 150px);
+    margin: 14px auto 8px;
+    padding: 0 clamp(92px, 28vw, 170px);
+    font-size: 0 !important;
+    letter-spacing: 0;
+    animation: none; -webkit-mask-image: none; mask-image: none;
+    background:
+      url("https://veratuesday.github.io/VeraTuesday/of-harrow-m.webp") left center / auto 100% no-repeat,
+      url("https://veratuesday.github.io/VeraTuesday/of-gideon-m.webp") right center / auto 100% no-repeat;
+    background-size: auto min(100%, 150px);
+    flex-wrap: wrap;
+  }
+  #main > h1::before {
+    content: "One Flesh,\A One End";
+    white-space: pre;
+    font-size: clamp(18px, 6vw, 40px);
+    letter-spacing: .06em;
+    line-height: 1.15;
+  }
+  #main > h1::after { flex: 0 0 100%; max-width: none; }
+}
+
 
 /* ==========================================================================
    45. HTML box: effects
