@@ -209,7 +209,7 @@ body:has(#txtDenHTML) #header .navbar-brand { filter: grayscale(1); }
     height: 150px;   /* tops cropped */
     background:
       url("https://veratuesday.github.io/VeraTuesday/of-harrow-decor.webp?v=2") left 40px bottom / auto 185px no-repeat,
-      url("https://veratuesday.github.io/VeraTuesday/of-gideon-decor.webp?v=2") right bottom / auto 185px no-repeat;
+      url("https://veratuesday.github.io/VeraTuesday/of-gideon-decor.webp?v=3") right bottom / auto 185px no-repeat;
     /* soft edges top, bottom and on the outer sides */
     -webkit-mask-image: linear-gradient(180deg, transparent, #000 15%, #000 85%, transparent), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
     -webkit-mask-composite: source-in;
@@ -3534,7 +3534,7 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
     animation: none; -webkit-mask-image: none; mask-image: none;
     background:
       url("https://veratuesday.github.io/VeraTuesday/of-harrow-m.webp") left center / auto 100% no-repeat,
-      url("https://veratuesday.github.io/VeraTuesday/of-gideon-m.webp") right center / auto 100% no-repeat;
+      url("https://veratuesday.github.io/VeraTuesday/of-gideon-m.webp?v=2") right center / auto 100% no-repeat;
     background-size: auto min(100%, 150px);
     flex-wrap: wrap;
   }
