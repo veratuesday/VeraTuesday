@@ -217,12 +217,12 @@ body:has(#txtDenHTML) #header .navbar-brand { filter: grayscale(1); }
             mask-composite: intersect;
     pointer-events: none;
   }
-  /* clicking them opens their pages: <a class="hdr-harrow" href="/wolf/18069325">Harrowhark</a>
-     <a class="hdr-gideon" href="/wolf/17782833">Gideon</a> in the Den HTML */
+  /* clicking them opens their pages: <a href="/wolf/18069325">Harrowhark</a>
+     <a href="/wolf/17782833">Gideon</a> in the Den HTML, outside .bones */
   #header .navbar-brand { anchor-name: --of-logo; }
   @supports (anchor-name: --a) {
-    #fraDenHTML .hdr-harrow,
-    #fraDenHTML .hdr-gideon {
+    #fraDenHTML a[href$="/wolf/18069325"]:not(.bones a),
+    #fraDenHTML a[href$="/wolf/17782833"]:not(.bones a) {
       display: block !important;
       position: fixed;
       position-anchor: --of-logo;
@@ -232,8 +232,8 @@ body:has(#txtDenHTML) #header .navbar-brand { filter: grayscale(1); }
       font-size: 0 !important;
       color: transparent !important;
     }
-    #fraDenHTML .hdr-harrow { right: calc(anchor(left) + 20px); }
-    #fraDenHTML .hdr-gideon { left: calc(anchor(right) + 20px); }
+    #fraDenHTML a[href$="/wolf/18069325"]:not(.bones a) { right: calc(anchor(left) + 20px); }
+    #fraDenHTML a[href$="/wolf/17782833"]:not(.bones a) { left: calc(anchor(right) + 20px); }
   }
   /* the grey logo, without greying them */
   body:has(#txtDenHTML) #header .navbar-brand { filter: none; }
@@ -3395,7 +3395,7 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
    <a href="#opts" class="opts-close">Close</a>
    folds only when that link is on the page and the browser can place it */
 .opts-open, .opts-close { display: none; }
-.hdr-harrow, .hdr-gideon { display: none; }
+#fraDenHTML a[href$="/wolf/18069325"]:not(.bones a), #fraDenHTML a[href$="/wolf/17782833"]:not(.bones a) { display: none; }
 
 @supports (anchor-name: --a) {
   /* folded unless opened */
