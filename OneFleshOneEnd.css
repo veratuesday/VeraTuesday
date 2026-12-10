@@ -163,6 +163,8 @@ html, body { overflow-x: clip; }
 #header .navbar-main .nav-link:hover { color: var(--accent-hi) !important; text-shadow: 0 0 12px rgba(236, 231, 220, .45); }
 #header .navbar-main .nav-link .fa { color: var(--accent); }
 #header .navbar-toggler { border: 1px solid var(--bone-dim) !important; border-radius: 0 !important; }
+/* black and white logo, only on my own view (den options are owner-only) */
+body:has(#txtDenHTML) #header .navbar-brand { filter: grayscale(1); }
 
 @media (min-width: 992px) {
   /* unpin the logo and status line so everything stacks */
