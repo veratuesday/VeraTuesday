@@ -3522,9 +3522,9 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
   #main > h1 { animation: none; -webkit-mask-image: none; mask-image: none; }
 }
 
-/* phones and tablets: the name on two lines, Harrow and Gideon facing each other */
+/* phones and tablets: the name on two lines, Harrow and Gideon facing each other (den only, not the profile) */
 @media (max-width: 991px) {
-  #main > h1 {
+  body:not(:has(#fraProfileHTML)) #main > h1 {
     display: flex; align-items: center; justify-content: center;
     width: min(100%, 640px);
     min-height: clamp(110px, 30vw, 150px);
@@ -3539,14 +3539,14 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
     background-size: auto min(100%, 150px);
     flex-wrap: wrap;
   }
-  #main > h1::before {
+  body:not(:has(#fraProfileHTML)) #main > h1::before {
     content: "One Flesh,\A One End";
     white-space: pre;
     font-size: clamp(18px, 6vw, 40px);
     letter-spacing: .06em;
     line-height: 1.15;
   }
-  #main > h1::after { flex: 0 0 100%; max-width: none; }
+  body:not(:has(#fraProfileHTML)) #main > h1::after { flex: 0 0 100%; max-width: none; }
 }
 
 
