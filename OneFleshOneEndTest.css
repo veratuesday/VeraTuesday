@@ -209,7 +209,7 @@ body:has(#txtDenHTML) #header .navbar-brand { filter: grayscale(1); }
     position: absolute; bottom: -18px; left: -315px; right: -315px;
     height: 150px;   /* tops cropped */
     background:
-      url("https://veratuesday.github.io/VeraTuesday/of-harrow-decor.webp?v=2") left bottom / auto 185px no-repeat,
+      url("https://veratuesday.github.io/VeraTuesday/of-harrow-decor.webp?v=2") left 40px bottom / auto 185px no-repeat,
       url("https://veratuesday.github.io/VeraTuesday/of-gideon-decor.webp?v=2") right bottom / auto 185px no-repeat;
     /* soft edges top, bottom and on the outer sides */
     -webkit-mask-image: linear-gradient(180deg, transparent, #000 15%, #000 85%, transparent), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
@@ -233,7 +233,7 @@ body:has(#txtDenHTML) #header .navbar-brand { filter: grayscale(1); }
       font-size: 0 !important;
       color: transparent !important;
     }
-    #fraDenHTML a[href$="/wolf/18069325"]:not(.bones a) { right: calc(anchor(left) + 20px); }
+    #fraDenHTML a[href$="/wolf/18069325"]:not(.bones a) { right: anchor(left); width: 275px; }
     #fraDenHTML a[href$="/wolf/17782833"]:not(.bones a) { left: calc(anchor(right) + 20px); }
   }
   /* the grey logo, without greying them */
