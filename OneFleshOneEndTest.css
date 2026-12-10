@@ -191,7 +191,7 @@ body:has(#txtDenHTML) #header .navbar-brand > * { filter: grayscale(1); }
   #header .navbar-main {
     flex-wrap: wrap;
     justify-content: center;
-    padding: 22px 0 0 !important;
+    padding: 110px 0 0 !important;   /* room for Harrow and Gideon */
   }
   /* the logo, untouched, centred on its own line */
   #header .navbar-brand {
@@ -205,8 +205,8 @@ body:has(#txtDenHTML) #header .navbar-brand > * { filter: grayscale(1); }
   #header .navbar-brand::before,
   #header .navbar-brand::after {
     content: "";
-    position: absolute; bottom: -10px;
-    width: 256px; height: 200px;
+    position: absolute; bottom: -18px;
+    width: 240px; height: 188px;
     background: center bottom / contain no-repeat;
     pointer-events: none;
   }
