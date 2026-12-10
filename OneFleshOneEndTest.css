@@ -1412,9 +1412,15 @@ table[data-cave-key] > tbody[style*="none"] .row-eq-height::after { display: non
   object-position: -99999px 0; background-position: center 50%;
   background-image: url("https://wolf.wolvden.com/f/91/5e/ac/915eacc3ff4458588efd6093badf74b36adb8b02.18069325.1796876216.png");
 }
-/* Harrowhark faces the other way */
-.form-row.row-eq-height > div:has(a[href="/wolf/18069325"] > img) .card-body > a:first-child > img { transform: scaleX(-1); }
-.form-row.row-eq-height > div:has(a[href="/wolf/18069325"] > img) .card-body:hover > a:first-child > img { transform: scale(-1.04, 1.04); }
+/* mirrored: Harrowhark, Abigail, Kiriona, Dyas */
+.form-row.row-eq-height > div:has(a[href="/wolf/18069325"] > img) .card-body > a:first-child > img,
+.form-row.row-eq-height > div:has(a[href="/wolf/18917246"] > img) .card-body > a:first-child > img,
+.form-row.row-eq-height > div:has(a[href="/wolf/17938546"] > img) .card-body > a:first-child > img,
+.form-row.row-eq-height > div:has(a[href="/wolf/17805612"] > img) .card-body > a:first-child > img { transform: scaleX(-1); }
+.form-row.row-eq-height > div:has(a[href="/wolf/18069325"] > img) .card-body:hover > a:first-child > img,
+.form-row.row-eq-height > div:has(a[href="/wolf/18917246"] > img) .card-body:hover > a:first-child > img,
+.form-row.row-eq-height > div:has(a[href="/wolf/17938546"] > img) .card-body:hover > a:first-child > img,
+.form-row.row-eq-height > div:has(a[href="/wolf/17805612"] > img) .card-body:hover > a:first-child > img { transform: scale(-1.04, 1.04); }
 .form-row.row-eq-height > div:has(a[href="/wolf/17782833"] > img) .card-body > a:first-child > img {
   object-position: -99999px 0; background-position: center 50%;
   background-image: url("https://wolf.wolvden.com/f/00/dc/19/00dc19ad26cc91c53f79d6d11a0ec90268219950.17782833.1796879091.png");
