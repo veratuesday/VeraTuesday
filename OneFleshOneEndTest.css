@@ -2680,8 +2680,8 @@ table.border-none:has(#lblPackLeaderTitle) {
   & table.striped td:not(.b) { margin: 0 !important; }
 }
 
-/* details under each name */
-table.border-none:has(#lblPackLeaderTitle) > tbody > tr > th::after,
+/* details: above the leader's name, under the Blade's */
+table.border-none:has(#lblPackLeaderTitle) > tbody > tr > th::before,
 table.border-none:has(#lblPackLeaderTitle) .featured-wolf > a:not(:has(img))::after {
   display: block;
   margin-top: 3px;
@@ -2697,10 +2697,11 @@ table.border-none:has(#lblPackLeaderTitle) .featured-wolf > a:not(:has(img))::af
   opacity: .9;
   text-shadow: 0 1px 6px #000, 0 0 2px #000;
 }
-table.border-none:has(#lblPackLeaderTitle) > tbody > tr > th:has(a[href="/wolf/15782209"])::after { content: "G3 • T* Akhlut • 5M • Tar • Macrodontia • Albinism Carrier"; }  /* THE EMPEROR */
+table.border-none:has(#lblPackLeaderTitle) > tbody > tr > th::before { margin: 0 0 4px; }
+table.border-none:has(#lblPackLeaderTitle) > tbody > tr > th:has(a[href="/wolf/15782209"])::before { content: "G3 • T* Akhlut • 5M • Tar • Macrodontia • Albinism Carrier"; }  /* THE EMPEROR */
 table.border-none:has(#lblPackLeaderTitle) .featured-wolf > a[href="/wolf/16908478"]:not(:has(img))::after { content: "G3 • T* Akhlut • 6M • Tar • HC Carrier"; }  /* THE EMPEROR'S BLADE */
 @media (max-width: 767px) {
-  table.border-none:has(#lblPackLeaderTitle) > tbody > tr > th::after,
+  table.border-none:has(#lblPackLeaderTitle) > tbody > tr > th::before,
   table.border-none:has(#lblPackLeaderTitle) .featured-wolf > a:not(:has(img))::after { font-size: 11px; letter-spacing: .02em; }
 }
 
