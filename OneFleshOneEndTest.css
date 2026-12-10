@@ -165,7 +165,7 @@ html, body { overflow-x: clip; }
 #header .navbar-main .nav-link .fa { color: var(--accent); }
 #header .navbar-toggler { border: 1px solid var(--bone-dim) !important; border-radius: 0 !important; }
 /* black and white logo, only on my own view (den options are owner-only) */
-body:has(#txtDenHTML) #header .navbar-brand { filter: grayscale(1); }
+body:has(#txtDenHTML) #header .navbar-brand > * { filter: grayscale(1); }
 
 @media (min-width: 992px) {
   /* unpin the logo and status line so everything stacks */
@@ -201,6 +201,17 @@ body:has(#txtDenHTML) #header .navbar-brand { filter: grayscale(1); }
     float: none !important;
     margin: 0 auto 18px !important;
   }
+  /* Harrow and Gideon either side of the logo */
+  #header .navbar-brand::before,
+  #header .navbar-brand::after {
+    content: "";
+    position: absolute; bottom: -10px;
+    width: 220px; height: 160px;
+    background: center bottom / contain no-repeat;
+    pointer-events: none;
+  }
+  #header .navbar-brand::before { right: calc(100% + 20px); background-image: url("https://i.postimg.cc/vZDs6Wqz/wolf-18069325-decor.png"); }
+  #header .navbar-brand::after  { left: calc(100% + 20px);  background-image: url("https://i.postimg.cc/K842gnq0/wolf-17782833-decor.png"); }
 
   /* the frieze: full width, double rules above and below */
   #header #main-menu {
