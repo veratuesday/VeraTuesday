@@ -575,13 +575,13 @@ body:has(#txtDenHTML) #header .navbar-brand { filter: grayscale(1); }
 #sidebar #card-chat .card-title small,
 #sidebar #card-chat .card-title small a { font-family: var(--f-text); text-transform: none; letter-spacing: 0; font-size: 13px; }
 
-/* Melvin becomes "The Ledger of Tasks" */
+/* Melvin becomes "The Trials" */
 #sidebar a[href="/melvin"] b { font-size: 0 !important; }
 #sidebar a[href="/melvin"] b::after {
-  content: "Ledger of Tasks";
+  content: "The Trials";
   font-size: 13px;
 }
-/* Ledger icon: the sun */
+/* Trials icon: the sun */
 #sidebar a[href="/melvin"] img,
 img[src$="melvinmouse.png"] {
   content: url("https://veratuesday.github.io/VeraTuesday/sigilsdominicus.svg");
