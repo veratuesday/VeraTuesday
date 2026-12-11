@@ -81,8 +81,8 @@
     text-transform: uppercase;
     color: var(--bone);
   }
-  #fraProfileHTML a[href="#sidebar"]::after { content: "\2720  The Ledger  \25BE"; }
-  #fraProfileHTML a[href="#close"]::after   { content: "\2720  Fold Away  \25B4"; }
+  #fraProfileHTML a[href="#sidebar"]::after { content: "\2020  The Ledger  \25BE"; }
+  #fraProfileHTML a[href="#close"]::after   { content: "\2020  Fold Away  \25B4"; }
   #fraProfileHTML a[href="#sidebar"]:hover,
   #fraProfileHTML a[href="#close"]:hover { background: var(--panel-2); border-color: var(--bone-dim); }
   body:has(#sidebar:target) #fraProfileHTML a[href="#sidebar"],
@@ -200,7 +200,7 @@
     color: var(--bone);
   }
   & th::before {
-    content: "\2720";
+    content: "\2020";
     margin-right: 10px;
     font-size: 14px;
     color: var(--accent-hi);

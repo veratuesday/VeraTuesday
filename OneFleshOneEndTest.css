@@ -266,7 +266,7 @@ body:has(#txtDenHTML) #header .navbar-brand { filter: grayscale(1); }
   }
   /* small cross between names */
   #header #main-menu .nav-item + .nav-item::before {
-    content: "\2720";
+    content: "\2020";
     position: absolute; left: 0; top: 50%;
     transform: translate(-50%, -50%);
     font-size: 11px;
@@ -390,9 +390,9 @@ body:has(#txtDenHTML) #header .navbar-brand { filter: grayscale(1); }
 @media (max-width: 575px) {
   #main > h1 { font-size: clamp(22px, 7.6vw, 34px); letter-spacing: .06em; }
 }
-/* ornament under the title: ——— ✠ ——— */
+/* ornament under the title: ——— † ——— */
 #main > h1::after {
-  content: "\2720";
+  content: "\2020";
   display: block;
   margin: 6px auto 0;
   max-width: 420px;
@@ -520,8 +520,8 @@ body:has(#txtDenHTML) #header .navbar-brand { filter: grayscale(1); }
     text-transform: uppercase;
     color: var(--bone);
   }
-  #fraDenHTML a[href="#sidebar"]::after { content: "\2720  The Ledger  \25BE"; }
-  #fraDenHTML a[href="#close"]::after   { content: "\2720  Fold Away  \25B4"; }
+  #fraDenHTML a[href="#sidebar"]::after { content: "\2020  The Ledger  \25BE"; }
+  #fraDenHTML a[href="#close"]::after   { content: "\2020  Fold Away  \25B4"; }
   #fraDenHTML a[href="#sidebar"]:hover,
   #fraDenHTML a[href="#close"]:hover { background: var(--panel-2); border-color: var(--bone-dim); }
   /* show only the tab that makes sense */
@@ -650,7 +650,7 @@ table.border-none:has(#lblPackLeaderTitle) {
   }
   & #lblPackLeaderTitle { display: block; font-size: 0; margin-bottom: 4px; }
   & #lblPackLeaderTitle::before {
-    content: "\2720  Leader of the Nine Houses  \2720";
+    content: "\2020  Leader of the Nine Houses  \2020";
     font-family: var(--f-text); font-style: italic; font-weight: 600;
     font-size: 18px; letter-spacing: .06em;
     color: var(--bone-dim);
@@ -875,7 +875,7 @@ table.table[data-cave-key] td { border-top: 0 !important; }
 
 /* "The Nine Houses" heading above the first cave */
 #denCards + form:has(table[data-cave-key])::before {
-  content: "\2720  The Nine Houses  \2720";
+  content: "\2020  The Nine Houses  \2020";
   display: block;
   margin: 0 0 16px;
   padding-bottom: 10px;
@@ -906,7 +906,7 @@ table.table[data-cave-key] th.top a.h4 {
   color: var(--bone) !important;
 }
 table.table[data-cave-key] th.top a.h4::before {
-  content: "\2720";
+  content: "\2020";
   margin-right: 10px;
   font-size: 15px;
   color: var(--accent-hi);
@@ -1325,7 +1325,7 @@ table[data-cave-key] > tbody[style*="none"] .row-eq-height::after { display: non
    ========================================================================== */
 .form-row.row-eq-height > div:has([data-original-title^="Survival Chance"]) { order: 2; }
 .form-row.row-eq-height:has([data-original-title^="Survival Chance"])::after {
-  content: "\2720  Pups  \2720";
+  content: "\2020  Pups  \2020";
   order: 1;
   flex: 0 0 100%;
   margin: 8px 0 12px;
@@ -2834,7 +2834,7 @@ table.border-none:has(#lblPackLeaderTitle) .featured-wolf > a[href="/wolf/169084
     font-size: 0 !important;                /* hide Wolvden's "Spoiler" label */
   }
   #main .bones .btn-spoiler::after {
-    content: "\2720  The Houses  \25BE";     /* label while closed */
+    content: "\2020  The Houses  \25BE";     /* label while closed */
     font-family: var(--f-display);
     font-size: 12px;
     letter-spacing: .24em;
@@ -2845,7 +2845,7 @@ table.border-none:has(#lblPackLeaderTitle) .featured-wolf > a[href="/wolf/169084
   .bones .lore-scroll { max-height: 70vh; }
   /* second spoiler: gallery */
   #main .bones .btn-spoiler[data-idx="spoiler_2"]::after,
-  #main .bones .btn-spoiler ~ .btn-spoiler::after { content: "\2720  Commissioned Art  \25BE"; }
+  #main .bones .btn-spoiler ~ .btn-spoiler::after { content: "\2020  Commissioned Art  \25BE"; }
   #main .bones .btn-spoiler[data-idx="spoiler_2"].active::after,
   #main .bones .btn-spoiler ~ .btn-spoiler.active::after { content: "\2715  Close"; }
   #main .bones .btn-spoiler + * .gallery,
@@ -3161,7 +3161,7 @@ table.table[data-cave-key] > tbody:has(> tr > td.subheader) {
   & > tr:has([data-original-title^="Survival Chance"]) .text-break:first-child a { font-size: 15px; }
   & > tr > td > .ml-3 { margin-left: 6px !important; }
   &:has([data-original-title^="Survival Chance"])::before {
-    content: "\2720  Pups  \2720";
+    content: "\2020  Pups  \2020";
     order: 1;
     grid-column: 1 / -1;
     padding: 12px 0 8px;
