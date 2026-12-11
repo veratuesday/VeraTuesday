@@ -520,7 +520,7 @@ body:has(#txtDenHTML) #header .navbar-brand { filter: grayscale(1); }
     text-transform: uppercase;
     color: var(--bone);
   }
-  #fraDenHTML a[href="#sidebar"]::after { content: "\2020  The Ledger  \25BE"; }
+  #fraDenHTML a[href="#sidebar"]::after { content: "\2020  The Eightfold Word  \25BE"; }
   #fraDenHTML a[href="#close"]::after   { content: "\2020  Fold Away  \25B4"; }
   #fraDenHTML a[href="#sidebar"]:hover,
   #fraDenHTML a[href="#close"]:hover { background: var(--panel-2); border-color: var(--bone-dim); }
