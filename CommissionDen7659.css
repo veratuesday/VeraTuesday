@@ -1,11 +1,24 @@
 /* FONTS */
+	@import url('https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Josefin+Sans:ital,wght@0,300..700;1,300..700&display=swap');
+
 	@font-face {
 		font-family: 'Seadoh';
 		src: url('https://veratuesday.github.io/VeraTuesday/c7659-seadoh.ttf') format('truetype');
 		unicode-range: U+0020, U+0041-005A, U+0061-007A;
 	}
 
-	@import url('https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Josefin+Sans:ital,wght@0,300..700;1,300..700&display=swap');
+	@font-face {
+		font-family: 'JLR Waves';
+		src: url('https://veratuesday.github.io/VeraTuesday/c7659-waves.ttf') format('truetype');
+		unicode-range: U+0020, U+002D, U+0041-005A, U+0061-007A;
+	}
+
+	@font-face {
+		font-family: 'Vtks Autorized';
+		src: url('https://veratuesday.github.io/VeraTuesday/c7659-autorized.ttf') format('truetype');
+		unicode-range: U+0020, U+0041-005A, U+0061-007A;
+	}
+
 
 	/* PALETTE */
 	:root {
@@ -676,7 +689,10 @@
 	}
 
 	th.pt-1.pb-1 a {
-		font-size: 24px !important;
+		font-family: 'Vtks Autorized', 'Lobster Two' !important;
+		font-weight: normal !important;
+		font-size: 32px !important;
+		line-height: 1.15 !important;
 		color: var(--cream);
 	}
 
@@ -877,7 +893,10 @@
 	}
 
 	.featured-wolf a {
-		font-size: 22px !important;
+		font-family: 'Vtks Autorized', 'Lobster Two' !important;
+		font-weight: normal !important;
+		font-size: 32px !important;
+		line-height: 1.15 !important;
 		color: var(--cream) !important;
 	}
 
@@ -897,10 +916,13 @@
 		border: none;
 	}
 
+	#denCards .card { container-type: inline-size; }
+
 	#denCards .card-header b {
-		font-family: 'Josefin Sans' !important;
-		font-weight: bold !important;
-		font-size: 33px !important;
+		font-family: 'JLR Waves', 'Josefin Sans' !important;
+		font-weight: normal !important;
+		font-size: min(22px, 7.2cqi) !important;
+		white-space: nowrap;
 		color: #fffcf2;
 		transition: text-shadow .5s ease-in-out;
 	}
@@ -925,6 +947,9 @@
 		}
 
 		#denCards .card-header b {
+			font-family: 'Josefin Sans' !important;
+			font-weight: bold !important;
+			white-space: normal;
 			font-size: 24px !important;
 		}
 	}
