@@ -1533,7 +1533,7 @@
 	span.badge.badge-info { background: var(--coral); color: #fff; }
 
 	/* gift and info notes */
-	#main .card:has(img[src*="gift.png"]) { border-color: var(--zinn) !important; box-shadow: 0 0 10px 2px rgba(255, 77, 141, .35); }
+	#main .card:has(img[src*="gift.png"]) { border-color: var(--zinn) !important; box-shadow: none !important; }
 	.alert-info a,
 	.alert-info b { color: var(--sun) !important; }
 
