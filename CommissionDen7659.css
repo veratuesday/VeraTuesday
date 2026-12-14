@@ -1557,6 +1557,20 @@
 	/* den buttons: orange frame, sunshine glow */
 	#denCards img.card-img-top { border: solid 2px var(--orange); }
 	#denCards .card:hover img.card-img-top { box-shadow: 0 0 12px 3px rgba(255, 200, 87, .55); }
+	/* den button text: centred in the button */
+	#denCards .card-header {
+		top: 0 !important;
+		bottom: 0 !important;
+		display: flex !important;
+		align-items: center;
+		justify-content: center;
+		padding: 0 4px !important;
+	}
+	#denCards .card-header b {
+		line-height: 1 !important;
+		position: relative;
+		top: calc(.05em + 1px);   /* evens out the space above and below the letters */
+	}
 	/* den button text: Seadoh's curly letters, black on a warm glow */
 	#denCards .card-header b {
 		font-feature-settings: 'ss01', 'ss02';
