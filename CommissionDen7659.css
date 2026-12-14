@@ -1411,3 +1411,135 @@
 		border: none !important;
 		border-radius: 0;
 	}
+
+	/* PALETTE ACCENTS */
+	:root {
+		--teal: #006d6f;
+		--turq: #3dbca8;
+		--sun: #ffc857;
+		--coral: #ff6f61;
+		--pink: #ff4d8d;
+		--zinn: #ffd6c7;
+		--orange: #eb8629;
+		--crab: #dc4a44;
+		--malachite: #5febb6;
+		--aqua: #58dee1;
+		--bay: #3f9cb0;
+	}
+
+	/* scrollbar */
+	::-webkit-scrollbar-track { background: var(--teal); }
+	::-webkit-scrollbar-thumb { background: linear-gradient(var(--turq), var(--bay)); }
+	::-webkit-scrollbar-thumb:hover { background: var(--sun); }
+
+	/* top bar */
+	#header .navbar-main .nav-link { color: var(--zinn) !important; }
+	#header .navbar-main .nav-link:hover { color: var(--sun) !important; text-shadow: 0 0 8px rgba(255, 111, 97, .7); }
+	#header .navbar-status a, .navbar-text { color: var(--zinn); }
+	#header .navbar-status a:hover { color: var(--sun); }
+	.breadcrumb-item.active { color: var(--sun); }
+	li.breadcrumb-item a:hover { color: var(--sun) !important; }
+	#header.container { border-bottom: solid 2px var(--turq); }
+
+	/* tabs and links */
+	.nav-tabs .nav-link:hover { color: var(--coral) !important; }
+	.nav-tabs .nav-link.active { color: var(--sun) !important; text-shadow: 0 0 8px rgba(255, 111, 97, .6) !important; }
+	a:hover { text-shadow: 0 0 6px var(--sun), 0 0 12px rgba(255, 111, 97, .5); }
+
+	/* buttons: coral to pink, sunshine when hovered */
+	button.btn.btn-warning.btn-spoiler,
+	button.btn.btn-success,
+	button.btn.btn-info,
+	button#submitBtn.btn.btn-primary,
+	.btn.btn-htmlinput,
+	.btn-danger,
+	button.btn.btn-danger.mb-3 {
+		background: linear-gradient(135deg, var(--coral), var(--pink)) !important;
+		border: solid 1px rgba(255, 200, 87, .6) !important;
+		color: #fff !important;
+		text-shadow: 0 1px 2px rgba(120, 20, 40, .45);
+	}
+	button.btn.btn-warning.btn-spoiler:hover,
+	button.btn.btn-warning.btn-spoiler.active,
+	button.btn.btn-success:hover,
+	button.btn.btn-info:hover,
+	button#submitBtn.btn.btn-primary:hover,
+	.btn.btn-htmlinput:hover,
+	.btn-danger:hover {
+		background: linear-gradient(135deg, var(--sun), var(--orange)) !important;
+		color: #4a2500 !important;
+		text-shadow: none;
+	}
+	button.collapseCave.btn.btn-info.btn-sm { background: none !important; border: none !important; }
+	button.collapseCave.btn.btn-info.btn-sm:hover { background: none !important; color: var(--sun) !important; }
+
+	/* inputs */
+	.form-control,
+	.bg-bar-input { background-color: var(--teal) !important; border: solid 1px var(--turq) !important; }
+	.form-control:focus { box-shadow: 0 0 0 2px rgba(255, 200, 87, .5) !important; }
+
+	/* sidebar cards: turquoise edge, coral glow, sunshine headings */
+	#sidebar div.card-body {
+		border-color: var(--turq) !important;
+		box-shadow: 0 0 6px 2px rgba(255, 111, 97, .35) !important;
+	}
+	#sidebar div.card-body h4,
+	#sidebar div.card-body h4 *,
+	#sidebar div.card-body h3.mb-3,
+	#sidebar div.card-body h3.mb-3 a,
+	#sidebar div.card-body > b:first-child { color: var(--sun) !important; }
+	#sidebar div.card-body a:hover,
+	#sidebar div.card-body li a:hover { color: var(--sun) !important; }
+	img[alt="Wolf Headshot"] { border-color: var(--zinn); box-shadow: 0 0 8px rgba(255, 111, 97, .45); }
+
+	/* lead and featured */
+	th.pt-1.pb-1 a,
+	.featured-wolf a { color: var(--zinn) !important; text-shadow: 0 0 8px rgba(255, 111, 97, .55); }
+	span#lblPackLeaderTitle,
+	span#lblFeaturedWolfTitle.b,
+	th.pt-1.pb-1 { color: var(--sun) !important; }
+	.order-xl-9 table.striped td.b { color: var(--sun) !important; }
+	.order-xl-9 table.striped td,
+	.order-xl-9 table.striped tr { border-color: rgba(61, 188, 168, .6) !important; }
+	.order-xl-9 table.striped a:hover { color: var(--coral) !important; }
+	i.fas.fa-circle { color: var(--malachite); }
+
+	/* den buttons: orange frame, sunshine glow */
+	#denCards img.card-img-top { border: solid 2px var(--orange); }
+	#denCards .card:hover img.card-img-top { box-shadow: 0 0 12px 3px rgba(255, 200, 87, .55); }
+	#denCards .card-header b:hover { text-shadow: 0 0 6px var(--sun), 0 0 14px rgba(255, 111, 97, .6); }
+
+	/* caves: teal into Navagio Bay, turquoise rule, sea-glass title glow */
+	table.table.table-striped th.top {
+		background: linear-gradient(to bottom, var(--bay), var(--teal)) !important;
+		border-top: solid 2px var(--turq) !important;
+	}
+	table.table.table-striped th.top a.h4 {
+		color: #fffbf0;
+		text-shadow: 0 0 5px var(--aqua), 0 0 14px rgba(95, 235, 182, .55);
+	}
+	.font-weight-bold td.subheader,
+	td.bottom { background-color: var(--teal) !important; }
+	table.table.table-striped div.text-break a:hover { color: var(--sun) !important; }
+
+	/* wolf cards: turquoise edge, sunshine names */
+	#main .bg-light {
+		border-color: var(--turq) !important;
+		background-image: linear-gradient(to bottom, var(--teal), #05393a) !important;
+	}
+	#main .bg-light:hover { box-shadow: 0 0 10px rgba(255, 200, 87, .45); }
+	.text-truncate,
+	.text-truncate small.b { color: var(--sun) !important; }
+	span.badge.badge-info { background: var(--coral); color: #fff; }
+
+	/* gift and info notes */
+	#main .card:has(img[src*="gift.png"]) { border-color: var(--zinn) !important; box-shadow: 0 0 10px 2px rgba(255, 77, 141, .35); }
+	.alert-info a,
+	.alert-info b { color: var(--sun) !important; }
+
+	/* chat */
+	#fra_chatContainer .btn,
+	button.btn-chat-connect.btn.btn-info { background: linear-gradient(135deg, var(--coral), var(--pink)) !important; border-color: var(--sun) !important; }
+	#fra_chatContainer .form-control,
+	#fra_chatContainer input,
+	#fra_chatContainer select { background-color: var(--teal) !important; border: solid 1px var(--turq) !important; }
