@@ -1434,14 +1434,14 @@
 
 	/* top bar */
 	#header .navbar-main .nav-link {
-		font-family: 'Seadoh', 'Lobster Two' !important;
+		font-family: 'JLR Waves', 'Lobster Two' !important;
 		font-weight: normal !important;
-		font-size: 20px !important;
-		letter-spacing: .04em;
-		color: var(--sun) !important;
-		text-shadow: 0 1px 3px rgba(0, 0, 0, .45);
+		font-size: clamp(13px, 1.3vw, 16px) !important;
+		letter-spacing: 0;
+		color: #e4f6fb !important;
+		text-shadow: 0 1px 3px rgba(0, 0, 0, .45), 0 0 6px rgba(88, 222, 225, .35);
 	}
-	#header .navbar-main .nav-link:hover { color: var(--aqua) !important; text-shadow: 0 0 8px rgba(88, 222, 225, .6); }
+	#header .navbar-main .nav-link:hover { color: var(--sun) !important; text-shadow: 0 0 8px rgba(255, 200, 87, .6); }
 	#header .navbar-status a, .navbar-text { color: var(--zinn); }
 	#header .navbar-status a:hover { color: var(--sun); }
 	.breadcrumb-item.active { color: var(--sun); }
