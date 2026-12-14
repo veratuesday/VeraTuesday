@@ -1436,12 +1436,19 @@
 	#header .navbar-main .nav-link {
 		font-family: 'JLR Waves', 'Lobster Two' !important;
 		font-weight: normal !important;
-		font-size: clamp(13px, 1.3vw, 16px) !important;
+		font-size: min(17.6px, 1.4vw) !important;
 		letter-spacing: 0;
+		padding-left: 3px !important;
+		padding-right: 3px !important;
+		margin: 0 1px !important;
+		-webkit-text-stroke: .6px currentColor;   /* bold: the font has no bold of its own */
 		color: #e4f6fb !important;
 		text-shadow: 0 1px 3px rgba(0, 0, 0, .45), 0 0 6px rgba(88, 222, 225, .35);
 	}
 	#header .navbar-main .nav-link:hover { color: var(--sun) !important; text-shadow: 0 0 8px rgba(255, 200, 87, .6); }
+	@media (max-width: 991px) {
+		#header .navbar-main .nav-link { font-size: 18px !important; }
+	}
 	#header .navbar-status a, .navbar-text { color: var(--zinn); }
 	#header .navbar-status a:hover { color: var(--sun); }
 	.breadcrumb-item.active { color: var(--sun); }
