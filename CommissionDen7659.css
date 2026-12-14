@@ -1458,12 +1458,12 @@
 		box-shadow: none !important;
 		margin-bottom: 14px !important;
 	}
-	/* white with a blue edge and glow, so it stands out from the pale sky */
+	/* white with a teal edge and glow, so it stands out from the pale sky */
 	#header .navbar-main .nav-link {
 		text-shadow:
-			0 0 1px #0f5f86, 0 0 1px #0f5f86, 0 0 2px #0f5f86,
-			0 0 8px rgba(63, 156, 176, .9),
-			0 0 14px rgba(0, 60, 90, .7) !important;
+			0 0 1px #00585a, 0 0 1px #00585a, 0 0 2px #00585a,
+			0 0 8px rgba(0, 109, 111, .9),
+			0 0 14px rgba(0, 64, 66, .7) !important;
 	}
 	#header .navbar-main .nav-link:hover { text-shadow: 0 0 1px #8a5a00, 0 0 8px rgba(255, 200, 87, .8) !important; }
 	/* menu sits right after the logo */
