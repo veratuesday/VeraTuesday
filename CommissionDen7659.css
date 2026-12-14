@@ -1591,9 +1591,14 @@
 
 	/* caves: teal into Navagio Bay, turquoise rule, sea-glass title glow */
 	table.table.table-striped th.top {
-		background: linear-gradient(to bottom, var(--bay), var(--teal)) !important;
-		border-top: solid 2px var(--turq) !important;
+		background: rgba(0, 52, 54, .42) !important;
+		backdrop-filter: blur(6px);
+		-webkit-backdrop-filter: blur(6px);
+		border: none !important;
+		border-radius: 12px !important;
 	}
+	table.table.table-striped:has(th.top) { border-top: none !important; }
+	table.table.table-striped:has(th.top) > tbody > tr:first-child > * { border-top: none !important; }
 	table.table.table-striped th.top a.h4 {
 		color: #fffbf0;
 		text-shadow: 0 0 5px var(--aqua), 0 0 14px rgba(95, 235, 182, .55);
