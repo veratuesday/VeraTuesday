@@ -1575,19 +1575,18 @@
 	#denCards .card-header b {
 		font-feature-settings: 'ss01', 'ss02';
 		color: #1c0f02 !important;
+		-webkit-text-stroke: .8px currentColor;   /* bold: Seadoh has no bold of its own */
 		text-shadow:
 			0 0 2px rgba(255, 236, 190, .95),
-			0 0 6px rgba(255, 214, 140, .95),
-			0 0 12px rgba(255, 200, 87, .85),
-			0 0 22px rgba(255, 170, 60, .6) !important;
+			0 0 4px rgba(255, 214, 140, .9),
+			0 0 8px rgba(255, 200, 87, .6) !important;
 	}
 	#denCards .card-header b:hover {
 		color: #000 !important;
 		text-shadow:
 			0 0 2px #fff6dc,
-			0 0 8px rgba(255, 228, 120, 1),
-			0 0 16px rgba(255, 200, 87, 1),
-			0 0 28px rgba(255, 140, 50, .8) !important;
+			0 0 5px rgba(255, 228, 120, 1),
+			0 0 10px rgba(255, 200, 87, .9) !important;
 	}
 
 	/* caves: teal into Navagio Bay, turquoise rule, sea-glass title glow */
