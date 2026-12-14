@@ -1557,7 +1557,18 @@
 	/* den buttons: orange frame, sunshine glow */
 	#denCards img.card-img-top { border: solid 2px var(--orange); }
 	#denCards .card:hover img.card-img-top { box-shadow: 0 0 12px 3px rgba(255, 200, 87, .55); }
-	#denCards .card-header b:hover { text-shadow: 0 0 6px var(--sun), 0 0 14px rgba(255, 111, 97, .6); }
+	/* den button text: Seadoh's curly letters, sea-glass with a deep teal edge */
+	#denCards .card-header b {
+		font-feature-settings: 'ss01', 'ss02';
+		color: #b9fbef !important;
+		text-shadow:
+			0 0 1px #00484a, 0 0 1px #00484a, 0 0 2px #00484a, 0 1px 3px #00383a,
+			0 0 10px rgba(0, 64, 66, .85) !important;
+	}
+	#denCards .card-header b:hover {
+		color: var(--sun) !important;
+		text-shadow: 0 0 1px #6a3a00, 0 0 2px #6a3a00, 0 0 10px rgba(255, 200, 87, .7) !important;
+	}
 
 	/* caves: teal into Navagio Bay, turquoise rule, sea-glass title glow */
 	table.table.table-striped th.top {
