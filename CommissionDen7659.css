@@ -747,7 +747,7 @@
 		position: absolute;
 		inset: -87px;
 		z-index: 0;
-		background: url('https://veratuesday.github.io/VeraTuesday/c7659-flowers.png?v=1') center / contain no-repeat;
+		background: url('https://veratuesday.github.io/VeraTuesday/c7659-flowers.png?v=2') center / contain no-repeat;
 		filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35));
 		pointer-events: none;
 	}
@@ -1670,7 +1670,7 @@
 		.featured-wolf > a:not(:first-of-type) {
 			position: absolute;
 			right: -24px;    /* 26px in from the panel's right edge */
-			bottom: -26px;   /* 18px up from the panel's bottom */
+			bottom: -12px;   /* 32px up from the panel's bottom */
 			white-space: nowrap;
 			anchor-name: --c7659-feat-name;
 		}
