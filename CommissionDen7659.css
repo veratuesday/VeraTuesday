@@ -1441,9 +1441,7 @@
 		padding-left: 3px !important;
 		padding-right: 3px !important;
 		margin: 0 1px !important;
-		-webkit-text-stroke: .6px currentColor;   /* bold: the font has no bold of its own */
-		color: #e4f6fb !important;
-		text-shadow: 0 1px 3px rgba(0, 0, 0, .45), 0 0 6px rgba(88, 222, 225, .35);
+		color: #fff !important;
 	}
 	#header .navbar-main .nav-link:hover { color: var(--sun) !important; text-shadow: 0 0 8px rgba(255, 200, 87, .6); }
 	@media (max-width: 991px) {
@@ -1460,7 +1458,18 @@
 		box-shadow: none !important;
 		margin-bottom: 14px !important;
 	}
-	#header .navbar-main .nav-link { text-shadow: 0 1px 2px rgba(0, 0, 0, .8), 0 0 10px rgba(0, 32, 34, .9) !important; }
+	/* white with a blue edge and glow, so it stands out from the pale sky */
+	#header .navbar-main .nav-link {
+		text-shadow:
+			0 0 1px #0f5f86, 0 0 1px #0f5f86, 0 0 2px #0f5f86,
+			0 0 8px rgba(63, 156, 176, .9),
+			0 0 14px rgba(0, 60, 90, .7) !important;
+	}
+	#header .navbar-main .nav-link:hover { text-shadow: 0 0 1px #8a5a00, 0 0 8px rgba(255, 200, 87, .8) !important; }
+	/* menu sits right after the logo */
+	@media (min-width: 992px) {
+		#header .navbar-main .navbar-nav { margin-left: 228px !important; margin-right: auto !important; }
+	}
 	#header .navbar-status,
 	#header.container .breadcrumb-nav,
 	#header .breadcrumb-nav .breadcrumb { background: none !important; border: none !important; }
