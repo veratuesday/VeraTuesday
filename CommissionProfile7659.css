@@ -145,12 +145,12 @@
 		font-feature-settings: 'ss01', 'ss02';
 		font-size: 125px !important;
 		text-align: center;
-		color: #ffe44d;
+		color: #fffaf3;
 		text-shadow:
-			0 0 3px rgba(255, 236, 120, .8),
-			0 0 12px rgba(255, 205, 60, .6),
-			0 0 28px rgba(255, 140, 50, .45),
-			0 0 52px rgba(255, 111, 60, .3);
+			0 0 3px rgba(255, 240, 110, .95),
+			0 0 12px rgba(255, 225, 50, .85),
+			0 0 28px rgba(255, 210, 30, .65),
+			0 0 52px rgba(255, 190, 20, .45);
 	}
 
 	@media (max-width: 768px) {
