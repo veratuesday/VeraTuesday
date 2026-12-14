@@ -1707,3 +1707,11 @@
 	@media (max-width: 768px) {
 		table.table.table-striped th.top a.h4 { -webkit-text-stroke: .6px currentColor; }
 	}
+
+	/* caves: nothing behind the wolf cards */
+	table[data-cave-key],
+	table[data-cave-key] > * > tr:not(:has(> th.top)),
+	table[data-cave-key] > * > tr > td:not(.bottom) {
+		background: transparent !important;
+		background-image: none !important;
+	}
