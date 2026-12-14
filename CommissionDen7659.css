@@ -1468,7 +1468,7 @@
 	#header .navbar-main .nav-link:hover { text-shadow: 0 0 1px #8a5a00, 0 0 8px rgba(255, 200, 87, .8) !important; }
 	/* menu sits right after the logo */
 	@media (min-width: 992px) {
-		#header .navbar-main .navbar-nav { margin-left: 228px !important; margin-right: auto !important; }
+		#header .navbar-main .navbar-nav { margin-left: -45px !important; margin-right: auto !important; }
 	}
 	#header .navbar-status,
 	#header.container .breadcrumb-nav,
