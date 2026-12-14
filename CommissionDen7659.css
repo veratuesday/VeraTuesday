@@ -1443,7 +1443,7 @@
 		margin: 0 1px !important;
 		color: #fff !important;
 	}
-	#header .navbar-main .nav-link:hover { color: var(--sun) !important; text-shadow: 0 0 8px rgba(255, 200, 87, .6); }
+	#header .navbar-main .nav-link:hover { color: #6ff3ff !important; }
 	@media (max-width: 991px) {
 		#header .navbar-main .nav-link { font-size: 18px !important; }
 	}
@@ -1465,7 +1465,7 @@
 			0 0 8px rgba(0, 109, 111, .9),
 			0 0 14px rgba(0, 64, 66, .7) !important;
 	}
-	#header .navbar-main .nav-link:hover { text-shadow: 0 0 1px #8a5a00, 0 0 8px rgba(255, 200, 87, .8) !important; }
+	#header .navbar-main .nav-link:hover { text-shadow: 0 0 1px #00585a, 0 0 1px #00585a, 0 0 8px rgba(88, 222, 225, .9), 0 0 16px rgba(88, 222, 225, .5) !important; }
 	/* menu sits right after the logo */
 	@media (min-width: 992px) {
 		#header .navbar-main .navbar-nav { margin-left: -45px !important; margin-right: auto !important; }
