@@ -1696,3 +1696,9 @@
 	@media (min-width: 1200px) {
 		.order-xl-9 { position: relative; top: 26px; }
 	}
+
+	/* cave names: bolder (the handwriting font has no bold of its own) */
+	table.table.table-striped th.top a.h4 { -webkit-text-stroke: .9px currentColor; }
+	@media (max-width: 768px) {
+		table.table.table-striped th.top a.h4 { -webkit-text-stroke: .6px currentColor; }
+	}
