@@ -1481,7 +1481,7 @@
 	/* sidebar cards: turquoise edge, coral glow, sunshine headings */
 	#sidebar div.card-body {
 		border-color: var(--turq) !important;
-		box-shadow: 0 0 6px 2px rgba(255, 111, 97, .35) !important;
+		box-shadow: 0 0 5px 1px rgba(255, 111, 97, .75), 0 0 16px 4px rgba(255, 77, 141, .45) !important;
 	}
 	#sidebar div.card-body h4,
 	#sidebar div.card-body h4 *,
