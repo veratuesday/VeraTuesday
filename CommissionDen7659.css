@@ -689,10 +689,10 @@
 	}
 
 	th.pt-1.pb-1 a {
-		font-family: 'Seadoh', 'Lobster Two' !important;
+		font-family: 'Vtks Autorized', 'Seadoh' !important;
 		font-weight: normal !important;
-		font-size: 26px !important;
-		line-height: 1.2 !important;
+		font-size: 32px !important;
+		line-height: 1.15 !important;
 		color: var(--cream);
 	}
 
@@ -893,10 +893,10 @@
 	}
 
 	.featured-wolf a {
-		font-family: 'Seadoh', 'Lobster Two' !important;
+		font-family: 'Vtks Autorized', 'Seadoh' !important;
 		font-weight: normal !important;
-		font-size: 26px !important;
-		line-height: 1.2 !important;
+		font-size: 32px !important;
+		line-height: 1.15 !important;
 		color: var(--cream) !important;
 	}
 
@@ -917,9 +917,9 @@
 	}
 
 	#denCards .card-header b {
-		font-family: 'Vtks Autorized', 'Josefin Sans' !important;
+		font-family: 'Seadoh', 'Josefin Sans' !important;
 		font-weight: normal !important;
-		font-size: 38px !important;
+		font-size: 30px !important;
 		color: #fffcf2;
 		transition: text-shadow .5s ease-in-out;
 	}
@@ -945,7 +945,7 @@
 
 		#denCards .card-header b {
 			white-space: nowrap;
-			font-size: 21px !important;
+			font-size: 15px !important;
 		}
 	}
 
@@ -1604,4 +1604,10 @@
 	}
 	@media (max-width: 991px) {
 		#sidebar, #main { border-radius: 10px; }
+	}
+
+	/* lead and featured: nudged in towards the middle and up */
+	@media (min-width: 1200px) {
+		div.col-xl-3.col-sm-7.text-center { left: 40px; top: -30px; }
+		div.col-xl-3.col-sm-5.order-xl-12.order-4.text-center.text-break.featured-wolf { left: -40px; top: -30px; }
 	}
