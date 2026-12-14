@@ -1682,3 +1682,17 @@
 			white-space: nowrap;
 		}
 	}
+
+	/* pack details: labels right, values left, meeting in the middle */
+	.order-xl-9 table.striped tbody td.b {
+		width: 50% !important;
+		text-align: right !important;
+		padding-right: 12px !important;
+	}
+	.order-xl-9 table.striped tbody td:not(.b) {
+		text-align: left !important;
+		padding-left: 12px !important;
+	}
+	@media (min-width: 1200px) {
+		.order-xl-9 { position: relative; top: 26px; }
+	}
