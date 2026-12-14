@@ -1611,3 +1611,12 @@
 		div.col-xl-3.col-sm-7.text-center { left: 40px; top: -30px; }
 		div.col-xl-3.col-sm-5.order-xl-12.order-4.text-center.text-break.featured-wolf { left: -40px; top: -30px; }
 	}
+
+	/* lead and featured titles in the same handwriting as the names */
+	span#lblPackLeaderTitle,
+	span#lblFeaturedWolfTitle.b {
+		font-family: 'Vtks Autorized', 'Seadoh' !important;
+		font-weight: normal !important;
+		font-size: 32px !important;
+		line-height: 1.15 !important;
+	}
