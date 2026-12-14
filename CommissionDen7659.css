@@ -1663,3 +1663,22 @@
 	#header .navbar-status .fa,
 	#header .navbar-status .fas,
 	#header .navbar-status i { color: #d6eff3 !important; }
+
+	/* names on one line: lead top-left, featured bottom-right, off the edges */
+	th.pt-1.pb-1 { white-space: nowrap; padding: 18px 26px 0 !important; }
+	@media (min-width: 1200px) {
+		.featured-wolf > a:not(:first-of-type) {
+			position: absolute;
+			right: -24px;    /* 26px in from the panel's right edge */
+			bottom: -26px;   /* 18px up from the panel's bottom */
+			white-space: nowrap;
+			anchor-name: --c7659-feat-name;
+		}
+		span#lblFeaturedWolfTitle.b {
+			position: absolute;
+			position-anchor: --c7659-feat-name;
+			right: calc(anchor(left) + 8px);
+			bottom: anchor(bottom);
+			white-space: nowrap;
+		}
+	}
