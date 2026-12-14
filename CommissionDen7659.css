@@ -1650,3 +1650,16 @@
 		font-size: 32px !important;
 		line-height: 1.15 !important;
 	}
+
+	/* sidebar and top bar text: pale sea-white instead of peach */
+	#sidebar,
+	#header {
+		--cream: #eef9fb;
+		--silver: #d6eff3;
+		--silver-dim: #a9d8de;
+		--zinn: #eef9fb;
+	}
+	.breadcrumb.col-lg-9.ml-auto.text-break::after { color: rgba(214, 239, 243, .55) !important; }
+	#header .navbar-status .fa,
+	#header .navbar-status .fas,
+	#header .navbar-status i { color: #d6eff3 !important; }
