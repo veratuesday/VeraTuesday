@@ -1433,8 +1433,15 @@
 	::-webkit-scrollbar-thumb:hover { background: var(--sun); }
 
 	/* top bar */
-	#header .navbar-main .nav-link { color: var(--zinn) !important; }
-	#header .navbar-main .nav-link:hover { color: var(--sun) !important; text-shadow: 0 0 8px rgba(255, 111, 97, .7); }
+	#header .navbar-main .nav-link {
+		font-family: 'Seadoh', 'Lobster Two' !important;
+		font-weight: normal !important;
+		font-size: 20px !important;
+		letter-spacing: .04em;
+		color: var(--sun) !important;
+		text-shadow: 0 1px 3px rgba(0, 0, 0, .45);
+	}
+	#header .navbar-main .nav-link:hover { color: var(--aqua) !important; text-shadow: 0 0 8px rgba(88, 222, 225, .6); }
 	#header .navbar-status a, .navbar-text { color: var(--zinn); }
 	#header .navbar-status a:hover { color: var(--sun); }
 	.breadcrumb-item.active { color: var(--sun); }
