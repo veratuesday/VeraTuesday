@@ -84,30 +84,17 @@ a:hover {
 
 /* =====================================================================
    2. BACKGROUND
-   Dusk over the moor: warm glow low on the horizon, feathers drifting.
+   Philip Reinagle's hawks (1787), darkened a little at the edges.
    ===================================================================== */
 body {
 	background-color: var(--umber-0) !important;
 	background-image:
-		radial-gradient(ellipse 90% 45% at 50% 105%, rgba(200, 116, 44, .35), transparent 70%),
-		radial-gradient(ellipse 70% 60% at 50% 0%, rgba(101, 109, 74, .28), transparent 70%),
-		linear-gradient(to bottom, #241a0d, #1a1209 55%, #2b1a0b) !important;
+		linear-gradient(to bottom, rgba(30, 20, 10, .45), rgba(30, 20, 10, .2) 40%, rgba(30, 20, 10, .5)),
+		url("https://veratuesday.github.io/VeraTuesday/c29558-bg.jpg?v=1") !important;
+	background-size: cover, cover !important;
+	background-position: center, 60% 40% !important;
+	background-repeat: no-repeat !important;
 	background-attachment: fixed !important;
-}
-
-/* drifting feathers */
-body::before {
-	content: "";
-	position: fixed;
-	inset: 0;
-	z-index: -1;
-	pointer-events: none;
-	background-image: var(--feather), var(--feather);
-	background-size: 34px 102px, 22px 66px;
-	background-position: 0 0, 160px 210px;
-	background-repeat: repeat;
-	opacity: .06;
-	transform: rotate(-24deg) scale(1.6);
 }
 
 /* soft vignette */
