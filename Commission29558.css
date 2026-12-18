@@ -53,8 +53,11 @@
 	--f-head: 'Biancha', Georgia, serif;
 	--f-text: 'Spectral', Georgia, serif;
 
-	/* a drawn flight feather, used as an ornament */
-	--feather: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 120'%3E%3Cpath d='M20 4C33 22 36 58 25 98L20 106 15 98C4 58 7 22 20 4Z' fill='%23a68a64'/%3E%3Cpath d='M20 4C33 22 36 58 25 98L20 106V4Z' fill='%23936639'/%3E%3Cpath d='M9 46 20 52M8 60 20 66M10 74 20 80M31 40 20 47M32 56 20 62M30 72 20 77' stroke='%23582f0e' stroke-width='1.2' opacity='.55'/%3E%3Cpath d='M20 6V118' stroke='%23ece3cd' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+	/* feathers (Vecteezy.com), tinted to the palette */
+	--f-quill: url("https://veratuesday.github.io/VeraTuesday/c29558-feather-quill.webp");
+	--f-curve: url("https://veratuesday.github.io/VeraTuesday/c29558-feather-curve.webp");
+	--f-round: url("https://veratuesday.github.io/VeraTuesday/c29558-feather-round.webp");
+	--f-plume: url("https://veratuesday.github.io/VeraTuesday/c29558-feather-plume.webp");
 }
 
 * {
@@ -161,8 +164,8 @@ body::after {
 		left: -4px; top: 50%;
 		width: 7px; height: 20px;
 		transform: translateY(-50%) rotate(30deg);
-		background: var(--feather) center / contain no-repeat;
-		opacity: .7;
+		background: var(--f-round) center / contain no-repeat;
+		opacity: .8;
 	}
 }
 
@@ -291,12 +294,12 @@ h1 {
 #main > h1::after {
 	content: "";
 	display: block;
-	width: 120px;
-	height: 46px;
+	width: 160px;
+	height: 64px;
 	margin: 10px auto 0;
 	background:
-		var(--feather) 38px 0 / 16px 48px no-repeat,
-		var(--feather) 66px 0 / 16px 48px no-repeat,
+		var(--f-curve) 46px 0 / 31px 64px no-repeat,
+		var(--f-quill) 84px 0 / 27px 64px no-repeat,
 		linear-gradient(to right, transparent, var(--saddle) 30%, var(--saddle) 70%, transparent) center / 100% 1px no-repeat;
 	transform-origin: center;
 }
@@ -577,8 +580,8 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--fawn) !important; }
 	border: solid 1px var(--saddle);
 	border-radius: 6px;
 	background:
-		var(--feather) right 14px center / 14px 42px no-repeat,
-		var(--feather) left 14px center / 14px 42px no-repeat,
+		var(--f-plume) right 14px center / 20px 44px no-repeat,
+		var(--f-plume) left 14px center / 20px 44px no-repeat,
 		linear-gradient(135deg, var(--olive-dark), var(--moss) 55%, var(--umber-2)) !important;
 	box-shadow: inset 0 0 0 1px rgba(236, 227, 205, .08), 0 4px 10px rgba(0, 0, 0, .35);
 	transition: box-shadow .4s, transform .4s;
@@ -648,11 +651,11 @@ table.table.table-striped th.top a.h4::before,
 table.table.table-striped th.top a.h4::after {
 	content: "";
 	display: inline-block;
-	width: 10px;
-	height: 30px;
+	width: 14px;
+	height: 32px;
 	margin: 0 12px;
 	vertical-align: middle;
-	background: var(--feather) center / contain no-repeat;
+	background: var(--f-quill) center / contain no-repeat;
 }
 table.table.table-striped th.top a.h4::before { transform: rotate(-30deg); }
 table.table.table-striped th.top a.h4::after { transform: rotate(30deg) scaleX(-1); }
@@ -850,7 +853,7 @@ textarea#txtDenHTML.form-control { border-radius: 0 !important; }
 }
 
 .breadcrumb.col-lg-9.ml-auto.text-break::after {
-	content: "CSS by #181677";
+	content: "CSS by #181677 · Feathers: Vecteezy.com";
 	position: absolute;
 	right: 4%;
 	color: rgba(182, 173, 144, .5);
