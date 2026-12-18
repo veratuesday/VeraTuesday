@@ -1,0 +1,859 @@
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap');
+
+/* =====================================================================
+   COMMISSION 29558: BIRDS OF PREY
+   A naturalist's field guide: umber and burnt orange, olive feathers.
+
+   1. Palette & fonts
+   2. Background
+   3. Top bar
+   4. Sidebar
+   5. Pack name & tabs
+   6. Alerts & buttons
+   7. Lead & featured (the parallelogram banner)
+   8. Den cards
+   9. Caves & wolf cards
+  10. Chat
+  11. Den options, forms & the rest
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. PALETTE & FONTS
+   ===================================================================== */
+:root {
+	--umber-0: #1e140a;
+	--umber-1: #2c1d0e;
+	--umber-2: #3d2812;
+	--rust: #582f0e;
+	--saddle: #7f4f24;
+	--copper: #936639;
+	--fawn: #a68a64;
+	--sand: #b6ad90;
+	--sage-pale: #c2c5aa;
+	--sage: #a4ac86;
+	--olive: #656d4a;
+	--olive-dark: #414833;
+	--moss: #333d29;
+	--ember: #c8742c;      /* burnt orange accent */
+	--ember-hi: #e39a52;
+	--parchment: #ece3cd;
+
+	--panel: rgba(30, 20, 10, .82);
+	--panel-soft: rgba(44, 29, 14, .7);
+	--line: rgba(166, 138, 100, .35);
+
+	--f-head: 'IM Fell English SC', 'IM Fell English', Georgia, serif;
+	--f-text: 'Spectral', Georgia, serif;
+
+	/* a drawn flight feather, used as an ornament */
+	--feather: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 120'%3E%3Cpath d='M20 4C33 22 36 58 25 98L20 106 15 98C4 58 7 22 20 4Z' fill='%23a68a64'/%3E%3Cpath d='M20 4C33 22 36 58 25 98L20 106V4Z' fill='%23936639'/%3E%3Cpath d='M9 46 20 52M8 60 20 66M10 74 20 80M31 40 20 47M32 56 20 62M30 72 20 77' stroke='%23582f0e' stroke-width='1.2' opacity='.55'/%3E%3Cpath d='M20 6V118' stroke='%23ece3cd' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+* {
+	font-family: var(--f-text);
+}
+
+body,
+#main,
+#sidebar {
+	color: var(--parchment);
+}
+
+a {
+	color: var(--ember-hi);
+	transition: color .3s, text-shadow .3s;
+}
+
+a:hover {
+	color: var(--parchment) !important;
+	text-decoration: none;
+	text-shadow: 0 0 8px rgba(200, 116, 44, .7);
+}
+
+::selection {
+	background: var(--ember);
+	color: var(--umber-0);
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--umber-1); }
+::-webkit-scrollbar-thumb { background: linear-gradient(var(--copper), var(--saddle)); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ember); }
+
+
+/* =====================================================================
+   2. BACKGROUND
+   Dusk over the moor: warm glow low on the horizon, feathers drifting.
+   ===================================================================== */
+body {
+	background-color: var(--umber-0) !important;
+	background-image:
+		radial-gradient(ellipse 90% 45% at 50% 105%, rgba(200, 116, 44, .35), transparent 70%),
+		radial-gradient(ellipse 70% 60% at 50% 0%, rgba(101, 109, 74, .28), transparent 70%),
+		linear-gradient(to bottom, #241a0d, #1a1209 55%, #2b1a0b) !important;
+	background-attachment: fixed !important;
+}
+
+/* drifting feathers */
+body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background-image: var(--feather), var(--feather);
+	background-size: 34px 102px, 22px 66px;
+	background-position: 0 0, 160px 210px;
+	background-repeat: repeat;
+	opacity: .06;
+	transform: rotate(-24deg) scale(1.6);
+}
+
+/* soft vignette */
+body::after {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background: radial-gradient(ellipse at center, transparent 55%, rgba(10, 6, 2, .65));
+}
+
+
+/* =====================================================================
+   3. TOP BAR
+   ===================================================================== */
+#header.container {
+	background: linear-gradient(to bottom, rgba(30, 20, 10, .95), rgba(44, 29, 14, .88)) !important;
+	border: none !important;
+	border-bottom: solid 2px var(--saddle) !important;
+	border-radius: 10px 10px 0 0;
+	margin-top: 10px;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, .45);
+	position: relative;
+	z-index: 1000 !important;
+}
+
+#header .navbar-main,
+#header .navbar-status,
+#header .breadcrumb-nav,
+#header .breadcrumb {
+	background: transparent !important;
+	border: none !important;
+}
+
+#header .navbar-main .nav-link {
+	font-family: var(--f-head) !important;
+	font-size: 19px !important;
+	letter-spacing: .06em;
+	color: var(--sand) !important;
+	padding-left: 10px !important;
+	padding-right: 10px !important;
+}
+
+#header .navbar-main .nav-link:hover {
+	color: var(--ember-hi) !important;
+}
+
+#header .navbar-main .nav-link .fa { display: none; }
+
+/* a small feather between menu items */
+@media (min-width: 992px) {
+	#header .navbar-main .nav-item + .nav-item { position: relative; }
+	#header .navbar-main .nav-item + .nav-item::before {
+		content: "";
+		position: absolute;
+		left: -4px; top: 50%;
+		width: 7px; height: 20px;
+		transform: translateY(-50%) rotate(30deg);
+		background: var(--feather) center / contain no-repeat;
+		opacity: .7;
+	}
+}
+
+#header .navbar-status a,
+.navbar-text,
+button.btn.dropdown-toggle.border-0.text-light.b.m-0.p-0 {
+	color: var(--parchment) !important;
+	font-weight: 600;
+}
+
+#header .navbar-status a:hover { color: var(--ember-hi) !important; }
+
+li.breadcrumb-item a { color: var(--sand); }
+.breadcrumb-item.active { color: var(--ember-hi); }
+.breadcrumb-item + .breadcrumb-item::before { color: var(--fawn) !important; }
+
+#header .dropdown-menu {
+	z-index: 1001 !important;
+	background: rgba(30, 20, 10, .97) !important;
+	border: solid 1px var(--saddle) !important;
+	border-radius: 8px !important;
+	box-shadow: 0 10px 26px rgba(0, 0, 0, .55) !important;
+}
+
+#header .dropdown-item { color: var(--parchment) !important; background: none !important; }
+#header .dropdown-item:hover,
+#header .dropdown-item:focus { background: rgba(200, 116, 44, .22) !important; color: var(--ember-hi) !important; }
+#header .dropdown-divider { border-top-color: var(--line) !important; }
+
+
+/* =====================================================================
+   4. SIDEBAR
+   ===================================================================== */
+#main,
+#sidebar {
+	position: relative;
+	z-index: 1;
+	background-color: var(--panel) !important;
+}
+
+@media (min-width: 992px) {
+	#sidebar { border-radius: 0 0 0 10px; }
+	#main { border-radius: 0 0 10px 0; }
+}
+
+#sidebar div.card {
+	background: none !important;
+	border: none !important;
+}
+
+#sidebar div.card-body {
+	position: relative;
+	margin-top: 12px;
+	background: linear-gradient(160deg, rgba(65, 72, 51, .5), rgba(44, 29, 14, .75));
+	border: solid 1px var(--line);
+	border-left: solid 3px var(--ember);
+	border-radius: 4px 10px 10px 4px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, .35);
+}
+
+#sidebar div.card-body h3,
+#sidebar div.card-body h3 a,
+#sidebar div.card-body h4,
+#sidebar div.card-body h4 a,
+#sidebar div.card-body .card-title {
+	font-family: var(--f-head) !important;
+	color: var(--ember-hi) !important;
+	letter-spacing: .03em;
+}
+
+#sidebar div.card-body,
+#sidebar div.card-body b,
+#sidebar div.card-body a,
+#sidebar div.card-body small,
+#sidebar div.card-body span {
+	color: var(--parchment);
+}
+
+#sidebar div.card-body a:hover { color: var(--ember-hi) !important; }
+
+#sidebar img[alt="Wolf Headshot"] {
+	border-radius: 50%;
+	border: solid 3px var(--copper);
+	box-shadow: 0 0 0 2px var(--umber-1), 0 0 12px rgba(200, 116, 44, .45);
+}
+
+/* stat bars */
+.progress {
+	background-color: rgba(20, 13, 6, .7) !important;
+	border-radius: 100px !important;
+	border: solid 1px rgba(166, 138, 100, .25);
+}
+
+.bg-warning,
+.bg-danger,
+.bg-info,
+.bg-success,
+.bg-primary { background-color: transparent !important; border-radius: 100px; }
+
+.bg-warning { background-image: linear-gradient(to right, var(--saddle), var(--ember-hi)) !important; }   /* energy */
+.bg-danger  { background-image: linear-gradient(to right, var(--rust), var(--ember)) !important; }       /* hunger */
+.bg-info    { background-image: linear-gradient(to right, var(--olive), var(--sage)) !important; }       /* hp */
+.bg-success { background-image: linear-gradient(to right, var(--olive-dark), var(--sage-pale)) !important; } /* exp */
+.bg-primary { background-image: linear-gradient(to right, var(--copper), var(--sand)) !important; }      /* mood */
+
+
+/* =====================================================================
+   5. PACK NAME & TABS
+   ===================================================================== */
+#main > h1,
+h1 {
+	font-family: var(--f-head) !important;
+	font-size: clamp(42px, 6vw, 86px) !important;
+	font-weight: 400;
+	line-height: 1.05;
+	letter-spacing: .04em;
+	text-align: center;
+	color: var(--parchment);
+	text-shadow: 0 2px 0 var(--rust), 0 0 24px rgba(200, 116, 44, .45);
+	margin: 24px 0 8px;
+}
+
+/* a pair of crossed feathers under the name */
+#main > h1::after {
+	content: "";
+	display: block;
+	width: 120px;
+	height: 46px;
+	margin: 10px auto 0;
+	background:
+		var(--feather) 38px 0 / 16px 48px no-repeat,
+		var(--feather) 66px 0 / 16px 48px no-repeat,
+		linear-gradient(to right, transparent, var(--saddle) 30%, var(--saddle) 70%, transparent) center / 100% 1px no-repeat;
+	transform-origin: center;
+}
+
+.nav.nav-tabs {
+	border: none;
+	justify-content: center !important;
+}
+
+.nav-tabs .nav-link {
+	border: none !important;
+	background: none !important;
+	color: var(--sand);
+	font-family: var(--f-head);
+	font-size: 20px;
+}
+
+.nav-tabs .nav-link.active {
+	color: var(--ember-hi) !important;
+	border-bottom: solid 2px var(--ember) !important;
+}
+
+.nav-tabs .nav-link .fas { display: none; }
+
+
+/* =====================================================================
+   6. ALERTS & BUTTONS
+   ===================================================================== */
+.alert-danger,
+.alert-warning {
+	background: linear-gradient(90deg, rgba(88, 47, 14, .92), rgba(127, 79, 36, .88)) !important;
+	border: solid 1px var(--ember) !important;
+	border-left: solid 5px var(--ember) !important;
+	border-radius: 6px !important;
+	color: var(--parchment) !important;
+}
+
+.alert-success {
+	background: linear-gradient(90deg, rgba(65, 72, 51, .92), rgba(101, 109, 74, .85)) !important;
+	border: solid 1px var(--sage) !important;
+	border-left: solid 5px var(--sage) !important;
+	border-radius: 6px !important;
+	color: var(--parchment) !important;
+}
+
+.alert-info {
+	background: rgba(44, 29, 14, .8) !important;
+	border: solid 1px var(--line) !important;
+	border-radius: 6px !important;
+	color: var(--parchment) !important;
+}
+
+.alert a,
+.alert-info b { color: var(--ember-hi) !important; }
+
+.btn-success,
+.btn-info,
+.btn-primary,
+.btn-warning,
+.btn-danger,
+.btn-secondary,
+.btn-htmlinput,
+button.btn.btn-warning.btn-spoiler {
+	background: linear-gradient(to bottom, var(--copper), var(--saddle)) !important;
+	border: solid 1px var(--fawn) !important;
+	border-radius: 4px !important;
+	color: var(--parchment) !important;
+	font-family: var(--f-head) !important;
+	letter-spacing: .04em;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, .5);
+}
+
+.btn-success:hover,
+.btn-info:hover,
+.btn-primary:hover,
+.btn-warning:hover,
+.btn-danger:hover,
+.btn-secondary:hover,
+.btn-htmlinput:hover,
+button.btn.btn-warning.btn-spoiler:hover,
+button.btn.btn-warning.btn-spoiler.active,
+.btn-secondary.active {
+	background: linear-gradient(to bottom, var(--olive), var(--olive-dark)) !important;
+	border-color: var(--sage) !important;
+}
+
+button.collapseCave.btn.btn-info.btn-sm {
+	background: none !important;
+	border: none !important;
+	color: var(--sand) !important;
+	font-family: var(--f-text) !important;
+}
+
+button.collapseCave.btn.btn-info.btn-sm:hover { color: var(--ember-hi) !important; }
+
+.form-control,
+.bg-bar-input {
+	background-color: rgba(20, 13, 6, .8) !important;
+	border: solid 1px var(--saddle) !important;
+	color: var(--parchment) !important;
+	border-radius: 4px !important;
+}
+
+.form-control:focus {
+	border-color: var(--ember) !important;
+	box-shadow: 0 0 0 2px rgba(200, 116, 44, .3) !important;
+}
+
+
+/* =====================================================================
+   7. LEAD & FEATURED
+   The lead's picture stretches into a wide slanted banner, the
+   featured wolf gets a smaller one to match.
+   ===================================================================== */
+table.table.table-striped.border-none.mt-3.mb-0 {
+	background: linear-gradient(160deg, rgba(44, 29, 14, .85), rgba(30, 20, 10, .9)) !important;
+	border: solid 1px var(--line) !important;
+	border-radius: 10px;
+	overflow: hidden;
+}
+
+table.table.table-striped.border-none.mt-3.mb-0 tr,
+table.table.table-striped.border-none.mt-3.mb-0 td,
+table.table.table-striped.border-none.mt-3.mb-0 th { background: none !important; border: none !important; }
+
+/* lead name and title */
+th.pt-1.pb-1 {
+	padding: 14px 22px 4px !important;
+	text-align: left;
+}
+
+th.pt-1.pb-1 a,
+span#lblPackLeaderTitle {
+	font-family: var(--f-head) !important;
+	font-size: 26px !important;
+	font-weight: 400 !important;
+	letter-spacing: .05em;
+}
+
+th.pt-1.pb-1 a { color: var(--parchment) !important; }
+span#lblPackLeaderTitle { color: var(--ember-hi) !important; }
+
+/* the slanted frame: copper edge, picture inside */
+#main .table div.card.mb-3,
+#main .featured-wolf > a:first-of-type {
+	background: none !important;
+	border: none !important;
+}
+
+#main .table div.card.mb-3 > a,
+#main .featured-wolf > a:first-of-type {
+	--slant: 9%;
+	display: block;
+	padding: 4px;
+	background: linear-gradient(135deg, var(--ember-hi), var(--saddle) 45%, var(--fawn) 80%, var(--ember));
+	clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+	filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .5));
+	transition: filter .4s;
+}
+
+#main .table div.card.mb-3 > a img,
+#main .featured-wolf > a:first-of-type img {
+	display: block;
+	width: 100% !important;
+	object-fit: cover;
+	clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+	border-radius: 0 !important;
+	border: none !important;
+	transition: transform .6s ease;
+}
+
+#main .table div.card.mb-3 > a:hover img,
+#main .featured-wolf > a:first-of-type:hover img { transform: scale(1.04); }
+
+/* lead: the main focus */
+#main .table div.card.mb-3 {
+	max-width: none !important;
+	margin: 6px 0 10px !important;
+}
+
+#main .table div.card.mb-3 > a img {
+	height: 240px;
+	object-position: center 35%;
+}
+
+/* featured: smaller, same shape */
+#main .featured-wolf > a:first-of-type {
+	--slant: 12%;
+	margin: 6px auto 8px;
+	max-width: 230px;
+}
+
+#main .featured-wolf > a:first-of-type img { height: 150px; object-position: center 30%; }
+
+span#lblFeaturedWolfTitle.b {
+	font-family: var(--f-head) !important;
+	font-size: 18px !important;
+	color: var(--ember-hi) !important;
+}
+
+.featured-wolf > a:not(:first-of-type) {
+	font-family: var(--f-head) !important;
+	font-size: 19px !important;
+	line-height: 1.2;
+	color: var(--parchment) !important;
+}
+
+/* status icons under the lead */
+#main .table div.card.mb-3 .card-body {
+	background: none !important;
+	padding: 4px 0 0 !important;
+	text-align: left;
+}
+
+/* pack details */
+.order-xl-9 table.striped tr { background: none !important; }
+.order-xl-9 table.striped td {
+	border-bottom: solid 1px var(--line) !important;
+	padding: 7px 6px !important;
+	color: var(--parchment);
+}
+.order-xl-9 table.striped td.b {
+	width: 46% !important;
+	font-family: var(--f-head);
+	font-weight: 400 !important;
+	font-size: 16px;
+	letter-spacing: .03em;
+	color: var(--sage) !important;
+	text-align: right;
+	padding-right: 14px !important;
+}
+.order-xl-9 table.striped a { color: var(--ember-hi); }
+i.fas.fa-question-circle { color: var(--fawn); }
+button.btn.btn-link.btn-sm.text-danger { color: var(--fawn) !important; }
+
+/* desktop: wide lead banner, details beside it, featured on the right */
+@media (min-width: 1200px) {
+	table.table.table-striped.border-none.mt-3.mb-0 td.row {
+		align-items: center;
+		padding: 4px 22px 20px !important;
+	}
+
+	div.col-xl-3.col-sm-7.text-center {
+		flex: 0 0 44% !important;
+		max-width: 44% !important;
+		padding-left: 0 !important;
+	}
+
+	.order-xl-9 {
+		flex: 0 0 35% !important;
+		max-width: 35% !important;
+	}
+
+	div.col-xl-3.col-sm-5.order-xl-12.order-4.text-center.text-break.featured-wolf {
+		flex: 0 0 21% !important;
+		max-width: 21% !important;
+	}
+
+	.featured-wolf > form { display: none; }
+}
+
+
+/* =====================================================================
+   8. DEN CARDS
+   ===================================================================== */
+#denCards .card {
+	background: none !important;
+	border: none !important;
+}
+
+#denCards img.card-img-top {
+	height: 64px;
+	object-fit: none;
+	object-position: -9999px 0;   /* hide Wolvden's picture */
+	border: solid 1px var(--saddle);
+	border-radius: 6px;
+	background:
+		var(--feather) right 14px center / 14px 42px no-repeat,
+		var(--feather) left 14px center / 14px 42px no-repeat,
+		linear-gradient(135deg, var(--olive-dark), var(--moss) 55%, var(--umber-2)) !important;
+	box-shadow: inset 0 0 0 1px rgba(236, 227, 205, .08), 0 4px 10px rgba(0, 0, 0, .35);
+	transition: box-shadow .4s, transform .4s;
+}
+
+#denCards .card:hover img.card-img-top {
+	box-shadow: inset 0 0 0 1px rgba(236, 227, 205, .15), 0 0 14px rgba(200, 116, 44, .55);
+	transform: translateY(-2px);
+}
+
+#denCards .card-header {
+	position: absolute;
+	inset: 0 !important;
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	padding: 0 34px !important;
+	background: none !important;
+	backdrop-filter: none !important;
+	border: none !important;
+	pointer-events: none;
+}
+
+#denCards .card-header b {
+	font-family: var(--f-head) !important;
+	font-weight: 400 !important;
+	font-size: 22px !important;
+	letter-spacing: .05em;
+	color: var(--parchment) !important;
+	text-shadow: 0 1px 3px rgba(0, 0, 0, .7);
+	line-height: 1.1;
+}
+
+#denCards .card:hover .card-header b { color: var(--ember-hi) !important; }
+
+@media (max-width: 768px) {
+	#denCards img.card-img-top { height: 54px; }
+	#denCards .card-header { padding: 0 8px !important; }
+	#denCards .card-header b { font-size: 15px !important; }
+}
+
+
+/* =====================================================================
+   9. CAVES & WOLF CARDS
+   ===================================================================== */
+table.table.table-striped th.top {
+	position: relative;
+	background: linear-gradient(90deg, var(--rust), var(--saddle) 35%, var(--olive-dark)) !important;
+	border: none !important;
+	border-radius: 8px 8px 0 0 !important;
+	padding: 12px 16px !important;
+	text-align: center;
+	box-shadow: inset 0 -2px 0 var(--ember);
+}
+
+table.table.table-striped th.top a.h4 {
+	font-family: var(--f-head) !important;
+	font-size: 26px !important;
+	font-weight: 400 !important;
+	letter-spacing: .05em;
+	color: var(--parchment) !important;
+	text-shadow: 0 2px 4px rgba(0, 0, 0, .55);
+}
+
+/* a feather either side of the cave name */
+table.table.table-striped th.top a.h4::before,
+table.table.table-striped th.top a.h4::after {
+	content: "";
+	display: inline-block;
+	width: 10px;
+	height: 30px;
+	margin: 0 12px;
+	vertical-align: middle;
+	background: var(--feather) center / contain no-repeat;
+}
+table.table.table-striped th.top a.h4::before { transform: rotate(-30deg); }
+table.table.table-striped th.top a.h4::after { transform: rotate(30deg) scaleX(-1); }
+
+table[data-cave-key] > tbody > tr,
+table[data-cave-key] > tbody > tr > td:not(.bottom) {
+	background: rgba(30, 20, 10, .45) !important;
+	border: none !important;
+}
+
+td.bottom,
+.font-weight-bold td.subheader {
+	background: rgba(44, 29, 14, .9) !important;
+	border: none !important;
+	border-radius: 0 0 8px 8px;
+}
+
+@media (max-width: 768px) {
+	table.table.table-striped th.top a.h4 { font-size: 18px !important; }
+}
+
+/* wolf cards */
+#main .bg-light {
+	background: linear-gradient(to bottom, var(--umber-2), var(--umber-0)) !important;
+	border: solid 1px var(--saddle) !important;
+	border-radius: 6px 6px 22px 22px !important;
+	box-shadow: 0 4px 10px rgba(0, 0, 0, .4);
+	color: var(--parchment) !important;
+	transition: box-shadow .4s, transform .4s;
+}
+
+#main .bg-light:hover {
+	box-shadow: 0 0 14px rgba(200, 116, 44, .45);
+	transform: translateY(-2px);
+}
+
+#main .bg-light .text-truncate,
+#main .bg-light .bg-dark {
+	background: linear-gradient(90deg, var(--olive-dark), var(--moss)) !important;
+	color: var(--parchment) !important;
+	border-bottom: solid 1px var(--ember);
+}
+
+#main .bg-light .text-truncate small.b {
+	font-family: var(--f-head) !important;
+	font-size: 16px !important;
+	font-weight: 400 !important;
+	letter-spacing: .03em;
+}
+
+#main .bg-light img.rounded-bottom {
+	border-radius: 50% !important;
+	border: solid 2px var(--copper) !important;
+	margin-top: 8px;
+	width: 100px;
+}
+
+#main .bg-light small { color: var(--sand); }
+#main .bg-light .fas,
+#main .bg-light .far { color: var(--ember-hi) !important; }
+
+span.badge.badge-info { background: var(--olive) !important; color: var(--parchment) !important; }
+
+/* lines between things */
+hr,
+hr.flowers {
+	border: none !important;
+	height: 1px !important;
+	background: linear-gradient(to right, transparent, var(--saddle), transparent) !important;
+}
+
+
+/* =====================================================================
+   10. CHAT (it loads this sheet inside its own frame)
+   ===================================================================== */
+body:has(#fra_chatContainer) {
+	background: transparent !important;
+	scrollbar-width: thin;
+	scrollbar-color: var(--copper) transparent;
+}
+
+body:has(#fra_chatContainer)::before,
+body:has(#fra_chatContainer)::after { display: none !important; }
+
+#fra_chatContainer,
+#fra_chatContainer .s-chat-wrapper,
+#fra_chatContainer .bg-dark { background: transparent !important; }
+
+#fra_chatContainer #chatMessageContainer,
+#chatMessageContainer {
+	background: rgba(20, 13, 6, .6) !important;
+	border: solid 1px var(--line) !important;
+	border-radius: 6px;
+}
+
+#fra_chatContainer .s-chat-message,
+#fra_chatContainer .s-chat-message:nth-child(odd),
+#fra_chatContainer .s-chat-message:nth-child(even) {
+	background: none !important;
+	border: none !important;
+	border-bottom: solid 1px rgba(166, 138, 100, .12) !important;
+}
+
+#fra_chatContainer .s-chat-message:hover { background: rgba(200, 116, 44, .08) !important; }
+#fra_chatContainer .s-chat__username { color: var(--ember-hi) !important; font-weight: 600; }
+#fra_chatContainer .s-chat-message_content { color: var(--parchment) !important; }
+#fra_chatContainer .s-chat-message_content a { color: var(--sage) !important; }
+#fra_chatContainer .s-chat-message_timestamp { color: var(--fawn) !important; }
+
+#fra_chatContainer .s-chat-message__pinned,
+#fra_chatContainer #channelMessage {
+	background: rgba(65, 72, 51, .6) !important;
+	border: solid 1px var(--line) !important;
+	border-left: solid 3px var(--ember) !important;
+	border-radius: 6px !important;
+	color: var(--parchment) !important;
+}
+
+#fra_chatContainer .form-control,
+#fra_chatContainer input,
+#fra_chatContainer select,
+#fra_chatContainer #txtChatInput,
+#fra_chatContainer #label_currentChannel,
+#fra_chatContainer .chatMenu-container,
+#fra_chatContainer .emoteList {
+	background: rgba(30, 20, 10, .95) !important;
+	border: solid 1px var(--saddle) !important;
+	color: var(--parchment) !important;
+}
+
+#fra_chatContainer .chatMenu-container button,
+#fra_chatContainer .chatMenu-container label { background: none !important; color: var(--sand) !important; }
+#fra_chatContainer .chatMenu-container button:hover,
+#fra_chatContainer .chatMenu-container label:hover { color: var(--ember-hi) !important; }
+
+#fra_chatContainer .btn,
+button.btn-chat-connect.btn.btn-info {
+	background: linear-gradient(to bottom, var(--copper), var(--saddle)) !important;
+	border: solid 1px var(--fawn) !important;
+	color: var(--parchment) !important;
+}
+
+#fra_chatContainer .btn-icon,
+#fra_chatContainer .btn-icon .fa { background: none !important; border: none !important; color: var(--fawn) !important; }
+
+
+/* =====================================================================
+   11. DEN OPTIONS, FORMS & THE REST
+   ===================================================================== */
+#main h2,
+#main h3,
+#main h4 {
+	font-family: var(--f-head);
+	color: var(--ember-hi);
+	letter-spacing: .03em;
+}
+
+.card {
+	background: var(--panel-soft) !important;
+	border: solid 1px var(--line) !important;
+	color: var(--parchment);
+}
+
+.card-header {
+	background: rgba(65, 72, 51, .55) !important;
+	border-bottom: solid 1px var(--line) !important;
+	font-family: var(--f-head);
+	color: var(--parchment);
+}
+
+/* the gift note */
+#main .card:has(img[src*="gift.png"]) {
+	background: rgba(44, 29, 14, .85) !important;
+	border: solid 1px var(--fawn) !important;
+	border-radius: 6px !important;
+	text-align: center;
+}
+
+textarea#txtDenHTML.form-control { border-radius: 0 !important; }
+
+.table,
+.table td,
+.table th { color: var(--parchment); border-color: var(--line) !important; }
+
+.table-striped tbody tr:nth-of-type(odd) { background: rgba(236, 227, 205, .03) !important; }
+
+.custom-control-label::before { background: var(--umber-1) !important; border-color: var(--saddle) !important; }
+.custom-control-input:checked ~ .custom-control-label::before { background: var(--ember) !important; border-color: var(--ember) !important; }
+
+#footer.container {
+	background: rgba(30, 20, 10, .9) !important;
+	color: var(--sand);
+	border-top: solid 1px var(--saddle);
+	border-radius: 0 0 10px 10px;
+}
+
+.breadcrumb.col-lg-9.ml-auto.text-break::after {
+	content: "CSS by #181677";
+	position: absolute;
+	right: 4%;
+	color: rgba(182, 173, 144, .5);
+	font-size: 12px;
+}
