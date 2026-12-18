@@ -483,7 +483,9 @@ span#lblPackLeaderTitle { color: var(--ember-hi) !important; }
 
 #main .table div.card.mb-3 > a img {
 	height: 240px;
-	object-position: center 35%;
+	/* the lead's full-body picture instead of Wolvden's */
+	object-position: -99999px 0;
+	background: url("https://wolf.wolvden.com/f/72/ab/89/72ab894a0d95ac245e2971e23485e4fa44917d8b.17143287.1797554985.png") center 55% / cover no-repeat;
 }
 
 /* featured: smaller, same shape */
