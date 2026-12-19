@@ -1,9 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+Double+Pica+SC&family=Cinzel+Decorative:wght@400;700&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap');
 
 /* =====================================================================
    COMMISSION 29558: BIRDS OF PREY
    A naturalist's field guide: umber and burnt orange, olive feathers.
-   Headings in IM Fell English SC, text in Spectral.
+   Pack name and caves in Cinzel Decorative, headings in IM Fell
+   Double Pica SC, text in Spectral.
 
    1. Palette & fonts
    2. Background
@@ -44,7 +45,8 @@
 	--panel-soft: rgba(44, 29, 14, .7);
 	--line: rgba(166, 138, 100, .35);
 
-	--f-head: 'IM Fell English SC', 'IM Fell English', Georgia, serif;
+	--f-head: 'IM Fell Double Pica SC', Georgia, serif;
+	--f-display: 'Cinzel Decorative', Georgia, serif;
 	--f-text: 'Spectral', Georgia, serif;
 
 	/* feathers (Vecteezy.com), tinted to the palette */
@@ -225,6 +227,13 @@ li.breadcrumb-item a { color: var(--sand); }
 }
 
 #sidebar div.card-body a:hover { color: var(--ember-hi) !important; }
+#sidebar div.card-body h3,
+#sidebar div.card-body h3 a { font-size: 22px !important; line-height: 1.15; }
+#sidebar div.card-body h4,
+#sidebar div.card-body h4 a,
+#sidebar div.card-body .card-title { font-size: 17px !important; }
+#sidebar div.card-body .card-title small,
+#sidebar div.card-body .card-title small a { font-size: 12px !important; }
 
 #sidebar img[alt="Wolf Headshot"] {
 	border-radius: 50%;
@@ -257,8 +266,8 @@ li.breadcrumb-item a { color: var(--sand); }
    ===================================================================== */
 #main > h1,
 h1 {
-	font-family: var(--f-head) !important;
-	font-size: clamp(42px, 6vw, 86px) !important;
+	font-family: var(--f-display) !important;
+	font-size: clamp(34px, 4.8vw, 70px) !important;
 	font-weight: 400;
 	line-height: 1.05;
 	letter-spacing: .04em;
@@ -614,10 +623,10 @@ table.table.table-striped th.top {
 }
 
 table.table.table-striped th.top a.h4 {
-	font-family: var(--f-head) !important;
-	font-size: 26px !important;
-	font-weight: 400 !important;
-	letter-spacing: .05em;
+	font-family: var(--f-display) !important;
+	font-size: 24px !important;
+	font-weight: 700 !important;
+	letter-spacing: .03em;
 	color: var(--parchment) !important;
 	text-shadow: 0 2px 4px rgba(0, 0, 0, .55);
 }
@@ -637,7 +646,7 @@ td.bottom,
 }
 
 @media (max-width: 768px) {
-	table.table.table-striped th.top a.h4 { font-size: 18px !important; }
+	table.table.table-striped th.top a.h4 { font-size: 16px !important; }
 }
 
 /* wolf cards */
