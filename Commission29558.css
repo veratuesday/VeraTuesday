@@ -50,8 +50,7 @@
 	--f-text: 'Spectral', Georgia, serif;
 
 	/* feathers (Vecteezy.com), tinted to the palette */
-	--f-quill: url("https://veratuesday.github.io/VeraTuesday/c29558-feather-quill.webp");
-	--f-curve: url("https://veratuesday.github.io/VeraTuesday/c29558-feather-curve.webp");
+	--f-wide: url("https://veratuesday.github.io/VeraTuesday/c29558-feather-wide.webp");   /* a quill lying on its side */
 }
 
 * {
@@ -277,18 +276,17 @@ h1 {
 	margin: 24px 0 8px;
 }
 
-/* a pair of crossed feathers under the name */
+/* one feather lying across a fine line under the name */
 #main > h1::after {
 	content: "";
 	display: block;
-	width: 160px;
-	height: 64px;
-	margin: 10px auto 0;
+	width: 300px;
+	max-width: 90%;
+	height: 54px;
+	margin: 8px auto 0;
 	background:
-		var(--f-curve) 46px 0 / 31px 64px no-repeat,
-		var(--f-quill) 84px 0 / 27px 64px no-repeat,
-		linear-gradient(to right, transparent, var(--saddle) 30%, var(--saddle) 70%, transparent) center / 100% 1px no-repeat;
-	transform-origin: center;
+		var(--f-wide) center / auto 52px no-repeat,
+		linear-gradient(to right, transparent, var(--saddle) 25%, var(--saddle) 75%, transparent) center / 100% 1px no-repeat;
 }
 
 .nav.nav-tabs {
