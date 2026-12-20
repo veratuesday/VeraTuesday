@@ -1,4 +1,4 @@
-@import url("https://veratuesday.github.io/VeraTuesday/Commission29558.css?v=31");
+@import url("https://veratuesday.github.io/VeraTuesday/Commission29558.css?v=32");
 
 /* css by #181677 */
 
@@ -11,6 +11,7 @@
 .featured-wolf { display: none !important; }
 
 table.table.table-striped.border-none.mt-3.mb-0 th.pt-1.pb-1 { text-align: center; padding: 18px 22px 0 !important; }
+table.table.table-striped.border-none.mt-3.mb-0 th.pt-1.pb-1 > * { margin-left: auto; margin-right: auto; min-width: 0 !important; }
 
 table.table.table-striped.border-none.mt-3.mb-0 td.row {
 	display: block !important;

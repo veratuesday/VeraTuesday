@@ -521,11 +521,18 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--fawn) !important; }
 
 	/* lead name centred over the lead */
 	th.pt-1.pb-1 {
-		text-align: center;
-		padding: 16px calc(44px + (100% - 44px) * .75) 0 22px !important;
+		padding: 16px 0 0 22px !important;
+		text-align: left;
 	}
-	th.pt-1.pb-1 a, span#lblPackLeaderTitle { white-space: normal; line-height: 1.15; }
-	span#lblPackLeaderTitle { display: block; }
+	th.pt-1.pb-1 a,
+	span#lblPackLeaderTitle {
+		display: block;
+		width: max-content;
+		min-width: calc((100% - 22px) * .25 - 64px);
+		white-space: nowrap;
+		text-align: center;
+		line-height: 1.15;
+	}
 	table.table.table-striped.border-none.mt-3.mb-0 td.row {
 		padding-top: 0 !important;
 		align-items: flex-start !important;
