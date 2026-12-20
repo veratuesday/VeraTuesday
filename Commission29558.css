@@ -374,7 +374,7 @@ table.table.table-striped.border-none.mt-3.mb-0 {
 	backdrop-filter: blur(3px);
 	border: solid 1px var(--line) !important;
 	border-radius: 10px;
-	overflow: hidden;
+	overflow: visible;
 }
 
 table.table.table-striped.border-none.mt-3.mb-0 tr,
@@ -442,23 +442,26 @@ span#lblPackLeaderTitle { color: var(--ember-hi) !important; }
 }
 
 #main .table div.card.mb-3 > a::after {
-	left: -31.8%;
-	top: -22.5%;
-	width: 161.8%;
+	left: -25.3%;
+	top: -16.9%;
+	width: 149.6%;
 	aspect-ratio: 885 / 813;
 	background: url("https://veratuesday.github.io/VeraTuesday/c29558-frame-lead.webp") center / 100% 100% no-repeat;
 }
 
 #main .featured-wolf > a:has(> img)::after {
-	left: -53.5%;
-	top: -65.9%;
-	width: 228.4%;
+	left: -44.2%;
+	top: -55.4%;
+	width: 207.7%;
+	z-index: 0;
 	aspect-ratio: 1177 / 1148;
 	background: url("https://veratuesday.github.io/VeraTuesday/c29558-frame-feat.webp") center / 100% 100% no-repeat;
 }
 
 #main .table div.card.mb-3 > a { margin-top: 40px; margin-bottom: 48px; }
-#main .featured-wolf > a:has(> img) { margin-top: 70px; margin-bottom: 80px; }
+#main .featured-wolf > a:has(> img) { margin-top: 56px; margin-bottom: 64px; }
+#main .featured-wolf > a:has(> img) img { position: relative; z-index: 1; }
+#main .table div.card.mb-3 > a { margin-top: 30px; margin-bottom: 36px; }
 
 span#lblFeaturedWolfTitle.b {
 	font-family: var(--f-head) !important;
