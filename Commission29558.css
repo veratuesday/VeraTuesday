@@ -554,24 +554,54 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--fawn) !important; }
    8. DEN CARDS
    ===================================================================== */
 #denCards .card {
+	position: relative;
+	isolation: isolate;
 	background: none !important;
 	border: none !important;
+	border-radius: 6px;
+	overflow: hidden;
 }
 
+/* Wolvden's pictures, warmed to sepia */
 #denCards img.card-img-top {
-	height: 64px;
-	object-fit: none;
-	object-position: -9999px 0;   /* hide Wolvden's picture */
+	height: 80px;
+	object-fit: cover;
+	object-position: center;
 	border: solid 1px var(--saddle);
 	border-radius: 6px;
-	background:
-		linear-gradient(135deg, var(--olive-dark), var(--moss) 55%, var(--umber-2)) !important;
-	box-shadow: inset 0 0 0 1px rgba(236, 227, 205, .08), 0 4px 10px rgba(0, 0, 0, .35);
-	transition: box-shadow .4s, transform .4s;
+	filter: sepia(.65) saturate(1.15) brightness(.8) contrast(1.05);
+	box-shadow: 0 4px 10px rgba(0, 0, 0, .35);
+	transition: box-shadow .4s, transform .4s, filter .4s;
 }
 
+/* then tinted into the palette: burnt orange on one side, olive on the other */
+#denCards .card::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	border-radius: 6px;
+	background: linear-gradient(110deg, rgba(200, 116, 44, .55), rgba(127, 79, 36, .35) 45%, rgba(101, 109, 74, .6));
+	mix-blend-mode: color;
+	pointer-events: none;
+}
+
+/* a soft dark band so the name reads */
+#denCards .card::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	border-radius: 6px;
+	background: radial-gradient(ellipse 70% 60% at center, rgba(30, 20, 10, .55), rgba(30, 20, 10, .15) 75%);
+	pointer-events: none;
+}
+
+#denCards .card-header { z-index: 2; }
+
 #denCards .card:hover img.card-img-top {
-	box-shadow: inset 0 0 0 1px rgba(236, 227, 205, .15), 0 0 14px rgba(200, 116, 44, .55);
+	filter: sepia(.45) saturate(1.25) brightness(.95) contrast(1.05);
+	box-shadow: 0 0 14px rgba(200, 116, 44, .55);
 	transform: translateY(-2px);
 }
 
@@ -601,7 +631,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--fawn) !important; }
 #denCards .card:hover .card-header b { color: var(--ember-hi) !important; }
 
 @media (max-width: 768px) {
-	#denCards img.card-img-top { height: 54px; }
+	#denCards img.card-img-top { height: 60px; }
 	#denCards .card-header { padding: 0 8px !important; }
 	#denCards .card-header b { font-size: 15px !important; }
 }
