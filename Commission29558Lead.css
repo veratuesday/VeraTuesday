@@ -56,3 +56,27 @@ div.col-xl-3.col-sm-7.text-center,
 /* details */
 .order-xl-9 { max-width: 640px !important; margin: 0 auto; }
 .order-xl-9 table.striped td.b { width: 50% !important; }
+
+/* LEAD ART FROM THE DEN HTML
+   <img src="full-body image link" alt="lead art"> anywhere in the den html
+   covers the lead picture, so the owner can change it themselves */
+#main .table div.card.mb-3 > a img { anchor-name: --c29558-lead; }
+
+#fraDenHTML img[alt="lead art"] {
+	position: fixed;
+	position-anchor: --c29558-lead;
+	top: calc(anchor(top) + 3px);
+	left: calc(anchor(left) + 3px);
+	width: calc(anchor-size(width) - 6px);
+	height: calc(anchor-size(height) - 6px);
+	object-fit: cover;
+	border-radius: 9px;
+	pointer-events: none;
+	z-index: 5;
+	margin: 0 !important;
+	max-width: none !important;
+}
+
+@supports not (anchor-name: --a) {
+	#fraDenHTML img[alt="lead art"] { display: none; }
+}
