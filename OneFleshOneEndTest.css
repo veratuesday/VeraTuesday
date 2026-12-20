@@ -3695,10 +3695,13 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
   display: block;
   transition: transform .35s ease;
 }
-.bones .gallery .art img { transition: border-color .25s, box-shadow .35s, filter .35s; }
+.bones .gallery .art img { filter: grayscale(1); transition: border-color .25s, box-shadow .35s, filter .45s; }
+@media (hover: none) {
+  .bones .gallery .art img { filter: none; }   /* phones: in colour */
+}
 @media (hover: hover) {
   .bones .gallery .art a:has(img):hover { transform: translateY(-6px) scale(1.05); position: relative; z-index: 1; }
-  .bones .gallery .art a:has(img):hover img { filter: brightness(1.08); }
+  .bones .gallery .art a:has(img):hover img { filter: grayscale(0) brightness(1.08); }
   .bones .gallery .art p {
     opacity: 0;
     transform: translateY(-8px);
