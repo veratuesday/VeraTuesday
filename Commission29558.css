@@ -467,10 +467,11 @@ span#lblPackLeaderTitle { color: var(--ember-hi) !important; }
 }
 
 #main .table div.card.mb-3 > a img {
-	height: 240px;
+	height: auto !important;
+	aspect-ratio: 1.45;   /* grows taller as it gets wider, so the wolf never gets cropped off */
 	/* the lead's full-body picture instead of Wolvden's */
 	object-position: -99999px 0;
-	background: url("https://wolf.wolvden.com/f/72/ab/89/72ab894a0d95ac245e2971e23485e4fa44917d8b.17143287.1797554985.png") center 55% / cover no-repeat;
+	background: url("https://wolf.wolvden.com/f/72/ab/89/72ab894a0d95ac245e2971e23485e4fa44917d8b.17143287.1797554985.png") 55% 72% / cover no-repeat;   /* owl and wolf in the middle */
 }
 
 /* featured: smaller, same shape */
