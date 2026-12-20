@@ -2,6 +2,11 @@
 
 /* css by #181677 */
 
+/* LEAD ART: paste the lead's full-body image link here */
+:root {
+	--lead-art: url("https://wolf.wolvden.com/f/72/ab/89/72ab894a0d95ac245e2971e23485e4fa44917d8b.17143287.1797554985.png");
+}
+
 /* LEAD ONLY */
 .featured-wolf { display: none !important; }
 
