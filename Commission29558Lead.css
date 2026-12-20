@@ -2,7 +2,7 @@
 
 /* css by #181677 */
 
-/* LEAD ART: paste the lead's full-body image link here */
+/* lead art */
 :root {
 	--lead-art: url("https://wolf.wolvden.com/f/72/ab/89/72ab894a0d95ac245e2971e23485e4fa44917d8b.17143287.1797554985.png");
 }
@@ -36,7 +36,7 @@ div.col-xl-3.col-sm-7.text-center,
 	margin: 0;
 }
 
-/* full-body art from --lead-art sits over wolvden's picture */
+/* lead art layer */
 #main .table div.card.mb-3 > a::after {
 	inset: 3px;
 	border-radius: 9px;
@@ -57,9 +57,7 @@ div.col-xl-3.col-sm-7.text-center,
 .order-xl-9 { max-width: 640px !important; margin: 0 auto; }
 .order-xl-9 table.striped td.b { width: 50% !important; }
 
-/* LEAD ART FROM THE DEN HTML
-   <img src="full-body image link" alt="lead art"> anywhere in the den html
-   covers the lead picture, so the owner can change it themselves */
+/* lead art from den html */
 #main .table div.card.mb-3 > a img { anchor-name: --c29558-lead; }
 
 #fraDenHTML img[alt="lead art"] {
