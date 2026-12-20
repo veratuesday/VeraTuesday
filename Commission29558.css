@@ -843,7 +843,7 @@ textarea#txtDenHTML.form-control { border-radius: 0 !important; }
 }
 
 .breadcrumb.col-lg-9.ml-auto.text-break::after {
-	content: "CSS by #181677 · Feathers: Vecteezy.com";
+	content: "CSS by #181677";
 	position: absolute;
 	right: 4%;
 	color: rgba(182, 173, 144, .5);
