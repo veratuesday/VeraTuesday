@@ -687,6 +687,17 @@ td.bottom,
 	border: solid 2px var(--copper) !important;
 	margin-top: 8px;
 	width: 100px;
+	height: 100px !important;
+	padding: 0 !important;
+	object-fit: cover;
+}
+
+/* pups: smaller, still round */
+#main .bg-light img.rounded-bottom[class*="pl-"],
+#main .bg-light img.rounded-bottom[class*="pt-"] {
+	width: 82px;
+	height: 82px !important;
+	margin: 17px auto 1px;
 }
 
 #main .bg-light small { color: var(--sand); }
