@@ -1,28 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=IM+Fell+Double+Pica+SC&family=Cinzel+Decorative:wght@400;700&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap');
 
-/* =====================================================================
-   COMMISSION 29558: BIRDS OF PREY
-   A naturalist's field guide: umber and burnt orange, olive feathers.
-   Pack name and caves in Cinzel Decorative, headings in IM Fell
-   Double Pica SC, text in Spectral.
-
-   1. Palette & fonts
-   2. Background
-   3. Top bar
-   4. Sidebar
-   5. Pack name & tabs
-   6. Alerts & buttons
-   7. Lead & featured (the parallelogram banner)
-   8. Den cards
-   9. Caves & wolf cards
-  10. Chat
-  11. Den options, forms & the rest
-   ===================================================================== */
+/* css by #181677 */
 
 
-/* =====================================================================
-   1. PALETTE & FONTS
-   ===================================================================== */
+/* PALETTE & FONTS */
 :root {
 	--umber-0: #1e140a;
 	--umber-1: #2c1d0e;
@@ -37,7 +18,7 @@
 	--olive: #656d4a;
 	--olive-dark: #414833;
 	--moss: #333d29;
-	--ember: #c8742c;      /* burnt orange accent */
+	--ember: #c8742c;
 	--ember-hi: #e39a52;
 	--parchment: #ece3cd;
 
@@ -49,8 +30,8 @@
 	--f-display: 'Cinzel Decorative', Georgia, serif;
 	--f-text: 'Spectral', Georgia, serif;
 
-	/* feathers (Vecteezy.com), tinted to the palette */
-	--f-wide: url("https://veratuesday.github.io/VeraTuesday/c29558-feather-wide.webp");   /* a quill lying on its side */
+	/* feather: vecteezy.com */
+	--f-wide: url("https://veratuesday.github.io/VeraTuesday/c29558-feather-wide.webp");
 }
 
 * {
@@ -85,10 +66,7 @@ a:hover {
 ::-webkit-scrollbar-thumb:hover { background: var(--ember); }
 
 
-/* =====================================================================
-   2. BACKGROUND
-   Philip Reinagle's hawks (1787), darkened a little at the edges.
-   ===================================================================== */
+/* BACKGROUND */
 body {
 	background-color: var(--umber-0) !important;
 	background-image:
@@ -100,7 +78,7 @@ body {
 	background-attachment: fixed !important;
 }
 
-/* soft vignette */
+/* vignette */
 body::after {
 	content: "";
 	position: fixed;
@@ -111,9 +89,7 @@ body::after {
 }
 
 
-/* =====================================================================
-   3. TOP BAR
-   ===================================================================== */
+/* TOP BAR */
 #header.container {
 	background: linear-gradient(to bottom, rgba(30, 20, 10, .78), rgba(44, 29, 14, .62)) !important;
 	border: none !important;
@@ -176,9 +152,7 @@ li.breadcrumb-item a { color: var(--sand); }
 #header .dropdown-divider { border-top-color: var(--line) !important; }
 
 
-/* =====================================================================
-   4. SIDEBAR
-   ===================================================================== */
+/* SIDEBAR */
 #main,
 #sidebar {
 	position: relative;
@@ -260,9 +234,7 @@ li.breadcrumb-item a { color: var(--sand); }
 .bg-primary { background-image: linear-gradient(to right, var(--copper), var(--sand)) !important; }      /* mood */
 
 
-/* =====================================================================
-   5. PACK NAME & TABS
-   ===================================================================== */
+/* PACK NAME & TABS */
 #main > h1,
 h1 {
 	font-family: var(--f-display) !important;
@@ -276,7 +248,7 @@ h1 {
 	margin: 24px 0 8px;
 }
 
-/* one feather lying across a fine line under the name */
+/* feather under pack name */
 #main > h1::after {
 	content: "";
 	display: block;
@@ -310,9 +282,7 @@ h1 {
 .nav-tabs .nav-link .fas { display: none; }
 
 
-/* =====================================================================
-   6. ALERTS & BUTTONS
-   ===================================================================== */
+/* ALERTS & BUTTONS */
 .alert-danger,
 .alert-warning {
 	background: linear-gradient(90deg, rgba(88, 47, 14, .92), rgba(127, 79, 36, .88)) !important;
@@ -394,11 +364,7 @@ button.collapseCave.btn.btn-info.btn-sm:hover { color: var(--ember-hi) !importan
 }
 
 
-/* =====================================================================
-   7. LEAD & FEATURED
-   The lead's picture stretches into a wide slanted banner, the
-   featured wolf gets a smaller one to match.
-   ===================================================================== */
+/* LEAD & FEATURED */
 table.table.table-striped.border-none.mt-3.mb-0 {
 	background: linear-gradient(160deg, rgba(44, 29, 14, .62), rgba(30, 20, 10, .7)) !important;
 	backdrop-filter: blur(3px);
@@ -411,7 +377,7 @@ table.table.table-striped.border-none.mt-3.mb-0 tr,
 table.table.table-striped.border-none.mt-3.mb-0 td,
 table.table.table-striped.border-none.mt-3.mb-0 th { background: none !important; border: none !important; }
 
-/* lead name and title */
+/* lead name */
 th.pt-1.pb-1 {
 	padding: 14px 22px 4px !important;
 	text-align: left;
@@ -428,7 +394,7 @@ span#lblPackLeaderTitle {
 th.pt-1.pb-1 a { color: var(--parchment) !important; }
 span#lblPackLeaderTitle { color: var(--ember-hi) !important; }
 
-/* the slanted frame: copper edge, picture inside */
+/* frames */
 #main .table div.card.mb-3,
 #main .featured-wolf > a:has(> img) {
 	background: none !important;
@@ -460,7 +426,7 @@ span#lblPackLeaderTitle { color: var(--ember-hi) !important; }
 #main .table div.card.mb-3 > a:hover img,
 #main .featured-wolf > a:has(> img):hover img { transform: scale(1.04); }
 
-/* lead: the main focus */
+/* lead */
 #main .table div.card.mb-3 {
 	max-width: none !important;
 	margin: 6px 0 10px !important;
@@ -468,13 +434,12 @@ span#lblPackLeaderTitle { color: var(--ember-hi) !important; }
 
 #main .table div.card.mb-3 > a img {
 	height: auto !important;
-	aspect-ratio: 1.45;   /* grows taller as it gets wider, so the wolf never gets cropped off */
-	/* the lead's full-body picture instead of Wolvden's */
+	aspect-ratio: 1.45;
 	object-position: -99999px 0;
-	background: url("https://wolf.wolvden.com/f/72/ab/89/72ab894a0d95ac245e2971e23485e4fa44917d8b.17143287.1797554985.png") 55% 72% / cover no-repeat;   /* owl and wolf in the middle */
+	background: url("https://wolf.wolvden.com/f/72/ab/89/72ab894a0d95ac245e2971e23485e4fa44917d8b.17143287.1797554985.png") 55% 72% / cover no-repeat;
 }
 
-/* featured: smaller, same shape */
+/* featured */
 #main .featured-wolf > a:has(> img) {
 	--slant: 12%;
 	margin: 6px auto 8px;
@@ -496,7 +461,7 @@ span#lblFeaturedWolfTitle.b {
 	color: var(--parchment) !important;
 }
 
-/* status icons under the lead */
+/* lead icons */
 #main .table div.card.mb-3 .card-body {
 	background: none !important;
 	padding: 4px 0 0 !important;
@@ -525,7 +490,7 @@ span#lblFeaturedWolfTitle.b {
 i.fas.fa-question-circle { color: var(--fawn); }
 button.btn.btn-link.btn-sm.text-danger { color: var(--fawn) !important; }
 
-/* desktop: wide lead banner, details beside it, featured on the right */
+/* desktop layout */
 @media (min-width: 1200px) {
 	table.table.table-striped.border-none.mt-3.mb-0 td.row {
 		align-items: center;
@@ -548,7 +513,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--fawn) !important; }
 		max-width: 24% !important;
 	}
 
-	/* pack details lean with the banner: each row a step further left */
+	/* slant */
 	.order-xl-9 table.striped tr:nth-child(2) { transform: translateX(-7px); }
 	.order-xl-9 table.striped tr:nth-child(3) { transform: translateX(-14px); }
 	.order-xl-9 table.striped tr:nth-child(4) { transform: translateX(-21px); }
@@ -561,9 +526,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--fawn) !important; }
 }
 
 
-/* =====================================================================
-   8. DEN CARDS
-   ===================================================================== */
+/* DEN CARDS */
 #denCards .card {
 	position: relative;
 	isolation: isolate;
@@ -573,7 +536,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--fawn) !important; }
 	overflow: hidden;
 }
 
-/* Wolvden's pictures, warmed to sepia */
+/* den card images */
 #denCards img.card-img-top {
 	height: 80px;
 	object-fit: cover;
@@ -585,7 +548,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--fawn) !important; }
 	transition: box-shadow .4s, transform .4s, filter .4s;
 }
 
-/* then tinted into the palette: burnt orange on one side, olive on the other */
+/* tint */
 #denCards .card::before {
 	content: "";
 	position: absolute;
@@ -597,7 +560,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--fawn) !important; }
 	pointer-events: none;
 }
 
-/* a soft dark band so the name reads */
+/* shade behind text */
 #denCards .card::after {
 	content: "";
 	position: absolute;
@@ -648,12 +611,10 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--fawn) !important; }
 }
 
 
-/* =====================================================================
-   9. CAVES & WOLF CARDS
-   ===================================================================== */
+/* CAVES & WOLF CARDS */
 table.table.table-striped th.top {
 	position: relative;
-	background: rgba(44, 29, 14, .92) !important;   /* one solid umber, no gradient */
+	background: rgba(44, 29, 14, .92) !important;
 	border: none !important;
 	border-radius: 10px 10px 0 0 !important;
 	padding: 12px 16px !important;
@@ -666,8 +627,8 @@ table.table.table-striped th.top a.h4 {
 	font-size: 24px !important;
 	font-weight: 700 !important;
 	letter-spacing: .03em;
-	/* copper-gold foil, like a gilded book spine */
-	background: linear-gradient(180deg, #ece0c6 0%, #c9a47c 45%, #8f6a48 55%, #ddc6a2 100%);   /* softer, browner gilt */
+	/* gold text */
+	background: linear-gradient(180deg, #ece0c6 0%, #c9a47c 45%, #8f6a48 55%, #ddc6a2 100%);
 	-webkit-background-clip: text;
 	background-clip: text;
 	color: transparent !important;
@@ -676,7 +637,7 @@ table.table.table-striped th.top a.h4 {
 }
 
 
-/* each cave: one rounded box, header and all */
+/* cave box */
 table[data-cave-key] {
 	border-collapse: separate !important;
 	border-spacing: 0;
@@ -747,7 +708,7 @@ td.bottom,
 
 span.badge.badge-info { background: var(--olive) !important; color: var(--parchment) !important; }
 
-/* lines between things */
+/* hr */
 hr,
 hr.flowers {
 	border: none !important;
@@ -756,9 +717,7 @@ hr.flowers {
 }
 
 
-/* =====================================================================
-   10. CHAT (it loads this sheet inside its own frame)
-   ===================================================================== */
+/* CHAT */
 body:has(#fra_chatContainer) {
 	background: transparent !important;
 	scrollbar-width: thin;
@@ -830,9 +789,7 @@ button.btn-chat-connect.btn.btn-info {
 #fra_chatContainer .btn-icon .fa { background: none !important; border: none !important; color: var(--fawn) !important; }
 
 
-/* =====================================================================
-   11. DEN OPTIONS, FORMS & THE REST
-   ===================================================================== */
+/* MISC */
 #main h2,
 #main h3,
 #main h4 {
@@ -854,7 +811,7 @@ button.btn-chat-connect.btn.btn-info {
 	color: var(--parchment);
 }
 
-/* the gift note */
+/* gift note */
 #main .card:has(img[src*="gift.png"]) {
 	background: rgba(44, 29, 14, .85) !important;
 	border: solid 1px var(--fawn) !important;
@@ -888,14 +845,14 @@ textarea#txtDenHTML.form-control { border-radius: 0 !important; }
 	font-size: 12px;
 }
 
-/* wolf cards: no square box around each card */
+/* wolf card fix */
 #main .form-row.row-eq-height > div > .card {
 	background: none !important;
 	border: none !important;
 	box-shadow: none !important;
 }
 
-/* gifting: the item picker */
+/* gifting */
 .combo-selection-container {
 	background: rgba(20, 13, 6, .85) !important;
 	border: solid 1px var(--saddle) !important;
