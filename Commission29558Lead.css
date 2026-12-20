@@ -1,4 +1,4 @@
-@import url("https://veratuesday.github.io/VeraTuesday/Commission29558.css?v=23");
+@import url("https://veratuesday.github.io/VeraTuesday/Commission29558.css?v=24");
 
 /* css by #181677 */
 
@@ -33,12 +33,15 @@ div.col-xl-3.col-sm-7.text-center,
 
 #main .table div.card.mb-3 > a {
 	width: 100%;
-	margin: 0;
+	margin: 0 !important;
 }
 
 /* lead art layer */
 #main .table div.card.mb-3 > a::after {
 	inset: 3px;
+	width: auto;
+	aspect-ratio: auto;
+	filter: none;
 	border-radius: 9px;
 	background: var(--lead-art, none) center / cover no-repeat;
 }

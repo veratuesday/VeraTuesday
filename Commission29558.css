@@ -431,16 +431,34 @@ span#lblPackLeaderTitle { color: var(--ember-hi) !important; }
 #main .table div.card.mb-3 > a:hover img,
 #main .featured-wolf > a:has(> img):hover img { transform: scale(1.04); }
 
-/* frame over each portrait */
+/* frames */
 #main .table div.card.mb-3 > a::after,
 #main .featured-wolf > a:has(> img)::after {
 	content: "";
 	position: absolute;
-	inset: var(--frame-inset, -40px);
-	background: var(--frame) center / contain no-repeat;
 	pointer-events: none;
 	z-index: 2;
+	filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .55));
 }
+
+#main .table div.card.mb-3 > a::after {
+	left: -31.8%;
+	top: -22.5%;
+	width: 161.8%;
+	aspect-ratio: 885 / 813;
+	background: url("https://veratuesday.github.io/VeraTuesday/c29558-frame-lead.webp") center / 100% 100% no-repeat;
+}
+
+#main .featured-wolf > a:has(> img)::after {
+	left: -53.5%;
+	top: -65.9%;
+	width: 228.4%;
+	aspect-ratio: 1177 / 1148;
+	background: url("https://veratuesday.github.io/VeraTuesday/c29558-frame-feat.webp") center / 100% 100% no-repeat;
+}
+
+#main .table div.card.mb-3 > a { margin-top: 40px; margin-bottom: 48px; }
+#main .featured-wolf > a:has(> img) { margin-top: 70px; margin-bottom: 80px; }
 
 span#lblFeaturedWolfTitle.b {
 	font-family: var(--f-head) !important;
