@@ -658,7 +658,7 @@ table.table.table-striped th.top {
 	border-radius: 10px 10px 0 0 !important;
 	padding: 12px 16px !important;
 	text-align: center;
-	box-shadow: inset 0 -2px 0 var(--ember);
+	box-shadow: none !important;
 }
 
 table.table.table-striped th.top a.h4 {
@@ -667,7 +667,7 @@ table.table.table-striped th.top a.h4 {
 	font-weight: 700 !important;
 	letter-spacing: .03em;
 	/* copper-gold foil, like a gilded book spine */
-	background: linear-gradient(180deg, #f6e2b0 0%, #e3a45a 45%, #a3602a 55%, #f0c98a 100%);
+	background: linear-gradient(180deg, #ece0c6 0%, #c9a47c 45%, #8f6a48 55%, #ddc6a2 100%);   /* softer, browner gilt */
 	-webkit-background-clip: text;
 	background-clip: text;
 	color: transparent !important;
