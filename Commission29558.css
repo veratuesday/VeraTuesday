@@ -652,7 +652,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--fawn) !important; }
    ===================================================================== */
 table.table.table-striped th.top {
 	position: relative;
-	background: linear-gradient(90deg, var(--rust), var(--saddle) 35%, var(--olive-dark)) !important;
+	background: rgba(44, 29, 14, .92) !important;   /* one solid umber, no gradient */
 	border: none !important;
 	border-radius: 10px 10px 0 0 !important;
 	padding: 12px 16px !important;
@@ -880,4 +880,11 @@ textarea#txtDenHTML.form-control { border-radius: 0 !important; }
 	right: 4%;
 	color: rgba(182, 173, 144, .5);
 	font-size: 12px;
+}
+
+/* wolf cards: no square box around each card */
+#main .form-row.row-eq-height > div > .card {
+	background: none !important;
+	border: none !important;
+	box-shadow: none !important;
 }
