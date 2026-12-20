@@ -1,0 +1,53 @@
+@import url("https://veratuesday.github.io/VeraTuesday/Commission29558.css?v=23");
+
+/* css by #181677 */
+
+/* LEAD ONLY */
+.featured-wolf { display: none !important; }
+
+table.table.table-striped.border-none.mt-3.mb-0 th.pt-1.pb-1 { text-align: center; padding-top: 18px !important; }
+
+table.table.table-striped.border-none.mt-3.mb-0 td.row {
+	display: block !important;
+	padding: 6px 22px 22px !important;
+}
+
+div.col-xl-3.col-sm-7.text-center,
+.order-xl-9 {
+	flex: none !important;
+	max-width: none !important;
+	width: 100% !important;
+	padding: 0 !important;
+}
+
+/* lead art */
+#main .table div.card.mb-3 {
+	max-width: 560px !important;
+	margin: 6px auto 18px !important;
+}
+
+#main .table div.card.mb-3 > a {
+	width: 100%;
+	margin: 0;
+}
+
+/* full-body art from --lead-art sits over wolvden's picture */
+#main .table div.card.mb-3 > a::after {
+	inset: 3px;
+	border-radius: 9px;
+	background: var(--lead-art, none) center / cover no-repeat;
+}
+
+#main .table div.card.mb-3 > a img {
+	aspect-ratio: 1.28;
+	border-radius: 12px !important;
+	border: solid 3px var(--copper) !important;
+	box-shadow: 0 0 0 2px var(--umber-1), 0 10px 26px rgba(0, 0, 0, .6);
+	object-position: center;
+}
+
+#main .table div.card.mb-3 > a:hover img { transform: none; }
+
+/* details */
+.order-xl-9 { max-width: 640px !important; margin: 0 auto; }
+.order-xl-9 table.striped td.b { width: 50% !important; }
