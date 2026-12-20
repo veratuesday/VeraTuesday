@@ -939,3 +939,11 @@ textarea#txtDenHTML.form-control { border-radius: 0 !important; }
 #main .bg-dark { background: rgba(44, 29, 14, .9) !important; }
 #main table.table:not([data-cave-key]):not(.border-none) a { color: var(--ember-hi) !important; }
 #main table.table:not([data-cave-key]):not(.border-none) a:hover { color: var(--parchment) !important; }
+
+/* pack details help icons */
+.order-xl-9 table.striped td .floatright {
+	float: none !important;
+	display: inline-block;
+	margin-left: 8px;
+	vertical-align: middle;
+}
