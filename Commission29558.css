@@ -398,59 +398,49 @@ span#lblPackLeaderTitle {
 th.pt-1.pb-1 a { color: var(--parchment) !important; }
 span#lblPackLeaderTitle { color: var(--ember-hi) !important; }
 
-/* frames */
-#main .table div.card.mb-3,
-#main .featured-wolf > a:has(> img) {
+/* portraits */
+#main .table div.card.mb-3 {
 	background: none !important;
 	border: none !important;
+	max-width: 200px !important;
+	margin: 30px auto 24px !important;
 }
 
 #main .table div.card.mb-3 > a,
 #main .featured-wolf > a:has(> img) {
-	--slant: 9%;
+	position: relative;
 	display: block;
-	padding: 4px;
-	background: linear-gradient(135deg, var(--ember-hi), var(--saddle) 45%, var(--fawn) 80%, var(--ember));
-	clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
-	filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .5));
-	transition: filter .4s;
+	width: 170px;
+	max-width: 100%;
+	margin: 30px auto 24px;
 }
 
 #main .table div.card.mb-3 > a img,
 #main .featured-wolf > a:has(> img) img {
 	display: block;
 	width: 100% !important;
+	height: auto !important;
+	aspect-ratio: 1;
 	object-fit: cover;
-	clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
-	border-radius: 0 !important;
-	border: none !important;
-	transition: transform .6s ease;
+	border-radius: 50% !important;
+	border: solid 3px var(--copper) !important;
+	box-shadow: 0 0 0 2px var(--umber-1), 0 6px 16px rgba(0, 0, 0, .55);
+	transition: transform .5s ease;
 }
 
 #main .table div.card.mb-3 > a:hover img,
 #main .featured-wolf > a:has(> img):hover img { transform: scale(1.04); }
 
-/* lead */
-#main .table div.card.mb-3 {
-	max-width: none !important;
-	margin: 6px 0 10px !important;
+/* frame over each portrait */
+#main .table div.card.mb-3 > a::after,
+#main .featured-wolf > a:has(> img)::after {
+	content: "";
+	position: absolute;
+	inset: var(--frame-inset, -40px);
+	background: var(--frame) center / contain no-repeat;
+	pointer-events: none;
+	z-index: 2;
 }
-
-#main .table div.card.mb-3 > a img {
-	height: auto !important;
-	aspect-ratio: 1.45;
-	object-position: -99999px 0;
-	background: url("https://wolf.wolvden.com/f/72/ab/89/72ab894a0d95ac245e2971e23485e4fa44917d8b.17143287.1797554985.png") 55% 72% / cover no-repeat;
-}
-
-/* featured */
-#main .featured-wolf > a:has(> img) {
-	--slant: 12%;
-	margin: 6px auto 8px;
-	max-width: 300px;
-}
-
-#main .featured-wolf > a:has(> img) img { height: 210px; object-position: center 30%; }
 
 span#lblFeaturedWolfTitle.b {
 	font-family: var(--f-head) !important;
@@ -469,7 +459,7 @@ span#lblFeaturedWolfTitle.b {
 #main .table div.card.mb-3 .card-body {
 	background: none !important;
 	padding: 4px 0 0 !important;
-	text-align: left;
+	text-align: center;
 }
 
 /* pack details */
@@ -500,31 +490,6 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--fawn) !important; }
 		align-items: center;
 		padding: 4px 22px 20px !important;
 	}
-
-	div.col-xl-3.col-sm-7.text-center {
-		flex: 0 0 41% !important;
-		max-width: 41% !important;
-		padding-left: 0 !important;
-	}
-
-	.order-xl-9 {
-		flex: 0 0 35% !important;
-		max-width: 35% !important;
-	}
-
-	div.col-xl-3.col-sm-5.order-xl-12.order-4.text-center.text-break.featured-wolf {
-		flex: 0 0 24% !important;
-		max-width: 24% !important;
-	}
-
-	/* slant */
-	.order-xl-9 table.striped tr:nth-child(2) { transform: translateX(-7px); }
-	.order-xl-9 table.striped tr:nth-child(3) { transform: translateX(-14px); }
-	.order-xl-9 table.striped tr:nth-child(4) { transform: translateX(-21px); }
-	.order-xl-9 table.striped tr:nth-child(5) { transform: translateX(-28px); }
-	.order-xl-9 table.striped tr:nth-child(6) { transform: translateX(-35px); }
-	.order-xl-9 table.striped tr:nth-child(7) { transform: translateX(-42px); }
-	.order-xl-9 table.striped tr:nth-child(8) { transform: translateX(-49px); }
 
 	.featured-wolf > form { display: none; }
 }
