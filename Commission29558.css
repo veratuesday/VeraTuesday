@@ -665,8 +665,13 @@ table.table.table-striped th.top a.h4 {
 	font-size: 24px !important;
 	font-weight: 700 !important;
 	letter-spacing: .03em;
-	color: var(--parchment) !important;
-	text-shadow: 0 2px 4px rgba(0, 0, 0, .55);
+	/* copper-gold foil, like a gilded book spine */
+	background: linear-gradient(180deg, #f6e2b0 0%, #e3a45a 45%, #a3602a 55%, #f0c98a 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent !important;
+	text-shadow: none;
+	filter: drop-shadow(0 2px 1px rgba(0, 0, 0, .6));
 }
 
 
