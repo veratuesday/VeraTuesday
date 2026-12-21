@@ -471,6 +471,31 @@
 		background-color: #39b8d5 !important;
 	}
 
+	/* chat window */
+	body:has(#fra_chatContainer) {
+		background: transparent !important;
+		scrollbar-width: thin;
+		scrollbar-color: #39b8d5 transparent;
+	}
+
+	#fra_chatContainer,
+	#fra_chatContainer .s-chat-wrapper,
+	#fra_chatContainer .bg-dark {
+		background: transparent !important;
+	}
+
+	.s-chat-error_screen,
+	#fra_chatContainer .s-chat-error_screen {
+		background-color: #001a24 !important;
+		color: #bbf2ff !important;
+		border-radius: 8px;
+	}
+
+	#fra_chatContainer .btn-chat-connect {
+		background-color: #39b8d5 !important;
+		border: none !important;
+	}
+
 	img[src$="melvinmouse.png"] {
 		content: url('https://i.ibb.co/zhg5kHd3/Woodsprite-Back-Bling-Fortnite.png')
 	}
