@@ -58,6 +58,7 @@
    44. Title veil
    45. HTML box: effects
    46. Dramatis: House tabs
+   47. Lead wolf pups
    ========================================================================== */
 
 
@@ -3742,4 +3743,157 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
 @media (max-width: 575px) {
   #main .bones .lore-scroll > input[type="checkbox"] + .house { --s: 1; }
   #main .bones .lore-scroll > input[type="checkbox"] + .house h3 { font-size: 26px; }
+}
+
+
+/* ==========================================================================
+   47. Lead wolf pups
+   ========================================================================== */
+#denCards ~ table.table:not([data-cave-key]) {
+  margin: 0 0 26px;
+  background: var(--cave-bg) !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border: var(--black-edge) !important;
+  border-radius: var(--r) !important;
+  box-shadow: var(--lift) !important;
+  color: var(--bone);
+}
+#denCards ~ table.table:not([data-cave-key]) > tbody > tr { background: none !important; }
+#denCards ~ table.table:not([data-cave-key]) td {
+  border: 0 !important;
+  padding: 14px 10px 6px !important;
+  background: none !important;
+}
+
+/* title bar */
+#denCards ~ table.table:not([data-cave-key]) th.top {
+  padding: 16px 18px 14px !important;
+  background: linear-gradient(180deg, var(--panel-2), var(--char)) !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--edge) !important;
+  border-radius: var(--r) var(--r) 0 0;
+  text-align: center !important;
+  font-family: var(--f-heading) !important;
+  font-weight: 400;
+  font-size: 18px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--bone) !important;
+}
+#denCards ~ table.table:not([data-cave-key]) th.top::before,
+#denCards ~ table.table:not([data-cave-key]) th.top::after {
+  content: "\2020";
+  margin: 0 14px;
+  font-size: 15px;
+  color: var(--accent-hi);
+}
+
+/* pup cards */
+#denCards ~ table.table:not([data-cave-key]) .form-row { justify-content: center; }
+#denCards ~ table.table:not([data-cave-key]) .form-row > div > .card {
+  background: none !important;
+  border: 0 !important;
+  border-radius: var(--r) !important;
+}
+#denCards ~ table.table:not([data-cave-key]) .form-row > div .card-body {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--edge);
+  border-radius: var(--r) !important;
+  overflow: hidden;
+  color: var(--bone);
+  transition: border-color .2s, box-shadow .2s;
+}
+#denCards ~ table.table:not([data-cave-key]) .form-row > div .card-body:hover {
+  border-color: var(--bone-dim);
+  box-shadow: var(--hover-glow);
+}
+/* name plate */
+#denCards ~ table.table:not([data-cave-key]) .form-row > div .card-body > a:first-child > div {
+  background: #000 !important;
+  border-bottom: 1px solid var(--edge);
+  border-radius: 0 !important;
+  padding-top: 3px; padding-bottom: 3px;
+}
+#denCards ~ table.table:not([data-cave-key]) .form-row > div .card-body > a:first-child > div small {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--bone) !important;
+}
+/* round headshot */
+#denCards ~ table.table:not([data-cave-key]) .form-row > div .card-body > a:first-child > img {
+  display: block;
+  width: 100px !important;
+  height: 100px !important;
+  max-width: none;
+  margin: 10px auto 4px;
+  padding: 0 !important;
+  object-fit: cover;
+  border-radius: 50% !important;
+  border: 1px solid rgba(0, 0, 0, .9) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .7) !important;
+}
+/* stats + age */
+#denCards ~ table.table:not([data-cave-key]) .form-row > div .card-body small { color: var(--bone-dim); font-family: var(--f-text); font-size: 12.5px; }
+#denCards ~ table.table:not([data-cave-key]) .form-row > div .card-body .fa-mars,
+#denCards ~ table.table:not([data-cave-key]) .form-row > div .card-body .fa-venus { color: var(--bone-dim); }
+#denCards ~ table.table:not([data-cave-key]) .form-row > div .card-body .pl-4 { padding-left: 12px !important; padding-right: 12px !important; }
+/* Nursing badge */
+#denCards ~ table.table:not([data-cave-key]) .badge-info {
+  background: transparent !important;
+  border: 1px solid var(--bone-dim);
+  border-radius: 0;
+  color: var(--bone) !important;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 10px;
+  letter-spacing: .1em;
+  padding: 1px 5px;
+}
+/* status icons */
+#denCards ~ table.table:not([data-cave-key]) .form-row img[alt]:not([alt=""]):not(.rounded-bottom) {
+  width: 14px; height: auto;
+  filter: grayscale(1) sepia(.45) brightness(1.1);
+  opacity: .9;
+}
+
+/* card size */
+@media (min-width: 768px) {
+  #denCards ~ table.table:not([data-cave-key]) .form-row > div.col-md-2 {
+    flex: 0 0 clamp(126px, 8.6vw, 150px) !important;
+    max-width: clamp(126px, 8.6vw, 150px) !important;
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+    margin-bottom: 8px !important;
+  }
+}
+@media (min-width: 1200px) {
+  #denCards ~ table.table:not([data-cave-key]) .form-row > div.col-md-2 { flex: 0 0 25% !important; max-width: 25% !important; }
+  #denCards + table.table:not([data-cave-key]) { margin-top: 0; }
+}
+@media (max-width: 767px) {
+  #denCards ~ table.table:not([data-cave-key]) th.top { font-size: 15px; }
+  #denCards ~ table.table:not([data-cave-key]) th.top::before,
+  #denCards ~ table.table:not([data-cave-key]) th.top::after { margin: 0 10px; }
+}
+
+/* "The Nine Houses" heading when the pups are above the caves */
+#denCards + table.table:not([data-cave-key]) + table.table[data-cave-key]::before {
+  content: "\2020  The Nine Houses  \2020";
+  display: table-caption;
+  caption-side: top;
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--bone-faint);
+  text-align: center;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(20px, 2vw, 28px);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--bone);
+  text-shadow: 0 0 14px rgba(236, 231, 220, .3);
 }
