@@ -2870,7 +2870,7 @@ table.border-none:has(#lblPackLeaderTitle) .featured-wolf > a[href="/wolf/169084
 .bones .gallery .art p a { color: var(--bone) !important; text-decoration: none; }
 
 /* lore and gallery spoilers: open on computers, buttons on phones */
-@media (min-width: 992px) {
+@media (min-width: 992px) and (hover: hover) {
   #main .bones .btn-spoiler { display: none !important; }
   /* keep the spoiler content open */
   #main .bones .btn-spoiler + *,
@@ -2884,7 +2884,7 @@ table.border-none:has(#lblPackLeaderTitle) .featured-wolf > a[href="/wolf/169084
     overflow: visible !important;
   }
 }
-@media (max-width: 991px) {
+@media (max-width: 991px), (hover: none) {
   #main .bones .btn-spoiler {
     display: block !important;
     width: max-content;
