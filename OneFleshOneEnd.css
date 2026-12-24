@@ -528,6 +528,24 @@ body:has(#txtDenHTML) #header .navbar-brand { filter: grayscale(1); }
   body:has(#sidebar:target) #fraDenHTML a[href="#sidebar"],
   body:not(:has(#sidebar:target)) #fraDenHTML a[href="#close"] { display: none !important; }
 }
+/* unfolded phones and small screens: side cards in two rows */
+@media (min-width: 992px) and (max-width: 1399px) {
+  #sidebar {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-columns: auto;
+  }
+  #sidebar .card,
+  #sidebar .card:has(a[href="/event"]),
+  #sidebar .card:has(a[href="/online"]),
+  #sidebar:not(:has(a[href="/event"])) .card:has(a[href="/online"]) {
+    grid-column: span 1;
+    grid-row: auto;
+    height: 330px;
+  }
+  #sidebar #card-chat { grid-column: span 2; }
+}
 
 
 /* ==========================================================================
