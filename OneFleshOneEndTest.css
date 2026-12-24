@@ -3526,13 +3526,14 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
 .dynasty { display: none; }
 
 @supports (anchor-name: --a) {
-  table.table[data-cave-key="219674"] tbody .form-row.row-eq-height {
+  /* only when the Den HTML has a dynasty block */
+  body:has(.dynasty) table.table[data-cave-key="219674"] tbody .form-row.row-eq-height {
     anchor-name: --ninth;
     padding-top: calc(var(--feat-card-h) + 16px);
   }
 
   /* stays open when collapsed, like caves with featured wolves */
-  table[data-cave-key="219674"] > tbody[style*="none"] { display: table-row-group !important; }
+  body:has(.dynasty) table[data-cave-key="219674"] > tbody[style*="none"] { display: table-row-group !important; }
 
   body:has(table.table[data-cave-key="219674"] tbody .form-row.row-eq-height) .dynasty {
     display: flex;
