@@ -1418,7 +1418,7 @@ table[data-cave-key] > tbody[style*="none"] .row-eq-height::after { display: non
   background-image: url("https://wolf.wolvden.com/f/f1/c7/de/f1c7ded3bf78136e17af0d5a612a8b84e554da03.18917246.1796678998.png");
 }
 .form-row.row-eq-height > div:has(a[href="/wolf/18905451"] > img) .card-body > a:first-child > img {
-  object-position: -99999px 0; background-position: center 65%;
+  object-position: -99999px 0; background-position: center 82%;
   background-image: url("https://wolf.wolvden.com/f/ad/89/e6/ad89e67534d41481dff9b83d63791afd8ec315d2.18905451.1796274628.png");
 }
 .form-row.row-eq-height > div:has(a[href="/wolf/18917984"] > img) .card-body > a:first-child > img {
