@@ -2386,6 +2386,10 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/188
 table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18069325"]) .text-break:first-child::after { content: "Necromancer Heir"; }  /* Harrowhark Nonagesimus */
 .form-row.row-eq-height > div:has(a[href="/wolf/17782833"] > img) .card-body > a:first-child > div::after,
 table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/17782833"]) .text-break:first-child::after { content: "Cavalier Primary"; }  /* Gideon Nav */
+.form-row.row-eq-height > div:has(a[href="/wolf/18821917"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18821917"]) .text-break:first-child::after { content: "The Necrolord Prime"; }  /* John Gaius */
+.form-row.row-eq-height > div:has(a[href="/wolf/18956185"] > img) .card-body > a:first-child > div::after,
+table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/18956185"]) .text-break:first-child::after { content: "The Teacher's Aide"; }  /* Nona */
 @media (max-width: 767px) {
   .form-row.row-eq-height > div .card-body > a:first-child > div::after { font-size: 11px; }
 }
@@ -2424,6 +2428,8 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(a[href="/wolf/177
 .form-row.row-eq-height > div:has(a[href="/wolf/18869935"] > img) .card-body > a:first-child::after { content: "G1 • TIII Chromium • 4M"; }  /* Silas Octakiseron */
 .form-row.row-eq-height > div:has(a[href="/wolf/18069325"] > img) .card-body > a:first-child::after { content: "G1 • TIII Iridium • 9M"; }  /* Harrowhark Nonagesimus */
 .form-row.row-eq-height > div:has(a[href="/wolf/17782833"] > img) .card-body > a:first-child::after { content: "G1 • TIII Iron • 9M"; }  /* Gideon Nav */
+.form-row.row-eq-height > div:has(a[href="/wolf/18821917"] > img) .card-body > a:first-child::after { content: "G1 • T* Giallo Antico • 10M • Tar"; }  /* John Gaius */
+.form-row.row-eq-height > div:has(a[href="/wolf/18956185"] > img) .card-body > a:first-child::after { content: "G1 • T* Uumavoq • 8M"; }  /* Nona */
 .form-row.row-eq-height > div:has(a[href="/wolf/18868061"] > img) .card-body > a:first-child::after { content: "G1 • TIII Blueschist • 6M"; }  /* Colum Asht */
 @media (max-width: 767px) {
   .form-row.row-eq-height > div .card-body > a:first-child::after { font-size: 11px; padding: 18px 6px 6px; }
