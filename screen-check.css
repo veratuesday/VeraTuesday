@@ -1,6 +1,6 @@
 /* screen size check */
 body::before {
-  content: "width " var(--w, "?") "  ·  height " var(--h, "?") "  ·  zoom " var(--d, "?");
+  content: "width " var(--w, "?") "  \00B7  height " var(--h, "?") "  \00B7  zoom " var(--d, "?");
   position: fixed; left: 0; right: 0; top: 0; z-index: 99999;
   padding: 10px; background: #000; color: #fff; border-bottom: 2px solid #fff;
   font: 600 22px/1.2 Arial, sans-serif; text-align: center;
