@@ -23,7 +23,7 @@
 	--parchment: #e6dcc6;
 	--glow: #e8d98a;
 
-	--panel: rgba(15, 11, 8, .42);
+	--panel: rgba(13, 13, 10, .42);
 	--line: rgba(194, 165, 122, .28);
 
 	--f-head: 'Pinyon Script', 'Brush Script MT', cursive;
@@ -72,7 +72,7 @@ body {
 	background-image:
 		radial-gradient(ellipse 70% 50% at 50% 100%, rgba(168, 101, 58, .22), transparent),
 		radial-gradient(ellipse at center, transparent 50%, rgba(8, 5, 3, .7)),
-		linear-gradient(to bottom, rgba(15, 11, 8, .2), transparent 40%, rgba(15, 11, 8, .35)),
+		linear-gradient(to bottom, rgba(13, 13, 10, .2), transparent 40%, rgba(13, 13, 10, .35)),
 		url("https://veratuesday.github.io/VeraTuesday/c74278-forest.svg") !important;
 	background-size: cover, cover, cover, cover !important;
 	background-position: center, center, center, center bottom !important;
@@ -161,7 +161,7 @@ body::after {
 
 /* TOP BAR */
 #header.container {
-	background: linear-gradient(to bottom, rgba(15, 11, 8, .85), rgba(36, 26, 17, .7)) !important;
+	background: linear-gradient(to bottom, rgba(13, 13, 10, .85), rgba(28, 28, 20, .7)) !important;
 	border: none !important;
 	border-bottom: solid 2px var(--rust) !important;
 	border-radius: 10px 10px 0 0;
@@ -211,7 +211,7 @@ li.breadcrumb-item a { color: var(--sage-pale); }
 
 #header .dropdown-menu {
 	z-index: 1001 !important;
-	background: rgba(15, 11, 8, .97) !important;
+	background: rgba(13, 13, 10, .97) !important;
 	border: solid 1px var(--fern) !important;
 	border-radius: 8px !important;
 	box-shadow: 0 10px 26px rgba(0, 0, 0, .6) !important;
@@ -244,7 +244,7 @@ li.breadcrumb-item a { color: var(--sage-pale); }
 #sidebar div.card-body {
 	position: relative;
 	margin-top: 12px;
-	background: linear-gradient(160deg, rgba(66, 44, 28, .5), rgba(23, 18, 13, .7));
+	background: linear-gradient(160deg, rgba(44, 59, 43, .5), rgba(42, 28, 18, .72));
 	backdrop-filter: blur(3px);
 	border: solid 1px var(--line);
 	border-left: solid 3px var(--rust);
@@ -288,7 +288,7 @@ li.breadcrumb-item a { color: var(--sage-pale); }
 
 /* stat bars */
 .progress {
-	background-color: rgba(15, 11, 8, .75) !important;
+	background-color: rgba(13, 13, 10, .75) !important;
 	border-radius: 100px !important;
 	border: solid 1px rgba(194, 165, 122, .22);
 }
@@ -370,7 +370,7 @@ h1 {
 }
 
 .alert-success {
-	background: linear-gradient(90deg, rgba(48, 34, 22, .92), rgba(66, 44, 28, .88)) !important;
+	background: linear-gradient(90deg, rgba(38, 38, 26, .92), rgba(52, 54, 36, .88)) !important;
 	border: solid 1px var(--fern) !important;
 	border-left: solid 5px var(--sage) !important;
 	border-radius: 6px !important;
@@ -378,7 +378,7 @@ h1 {
 }
 
 .alert-info {
-	background: rgba(36, 26, 17, .85) !important;
+	background: rgba(28, 28, 20, .85) !important;
 	border: solid 1px var(--line) !important;
 	border-radius: 6px !important;
 	color: var(--parchment) !important;
@@ -430,7 +430,7 @@ button.collapseCave.btn.btn-info.btn-sm:hover { color: var(--glow) !important; }
 
 .form-control,
 .bg-bar-input {
-	background-color: rgba(15, 11, 8, .85) !important;
+	background-color: rgba(13, 13, 10, .85) !important;
 	border: solid 1px var(--fern) !important;
 	color: var(--parchment) !important;
 	border-radius: 4px !important;
@@ -444,7 +444,7 @@ button.collapseCave.btn.btn-info.btn-sm:hover { color: var(--glow) !important; }
 
 /* LEAD & FEATURED */
 table.table.table-striped.border-none.mt-3.mb-0 {
-	background: linear-gradient(160deg, rgba(48, 34, 22, .6), rgba(15, 11, 8, .75)) !important;
+	background: linear-gradient(160deg, rgba(38, 38, 26, .6), rgba(13, 13, 10, .75)) !important;
 	backdrop-filter: blur(3px);
 	border: solid 1px var(--line) !important;
 	border-radius: 10px;
@@ -638,7 +638,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	inset: 0;
 	z-index: 1;
 	border-radius: 6px;
-	background: linear-gradient(110deg, rgba(138, 75, 42, .6), rgba(61, 46, 31, .55) 50%, rgba(160, 90, 45, .6));
+	background: linear-gradient(110deg, rgba(75, 91, 64, .65), rgba(61, 46, 31, .5) 50%, rgba(150, 82, 42, .6));
 	mix-blend-mode: color;
 	pointer-events: none;
 }
@@ -650,7 +650,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	inset: 0;
 	z-index: 1;
 	border-radius: 6px;
-	background: radial-gradient(ellipse 70% 60% at center, rgba(15, 11, 8, .6), rgba(15, 11, 8, .2) 75%);
+	background: radial-gradient(ellipse 70% 60% at center, rgba(13, 13, 10, .6), rgba(13, 13, 10, .2) 75%);
 	pointer-events: none;
 }
 
@@ -698,7 +698,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 /* CAVES & WOLF CARDS */
 table.table.table-striped th.top {
 	position: relative;
-	background: linear-gradient(to bottom, rgba(48, 34, 22, .95), rgba(36, 26, 17, .95)) !important;
+	background: linear-gradient(100deg, rgba(40, 52, 36, .95), rgba(52, 38, 24, .95)) !important;
 	border: none !important;
 	border-bottom: solid 1px var(--rust-hi) !important;
 	border-radius: 10px 10px 0 0 !important;
@@ -743,13 +743,13 @@ table[data-cave-key] > * > tr > * { border: none !important; }
 
 table[data-cave-key] > tbody > tr,
 table[data-cave-key] > tbody > tr > td:not(.bottom) {
-	background: rgba(15, 11, 8, .3) !important;
+	background: rgba(13, 13, 10, .3) !important;
 	border: none !important;
 }
 
 td.bottom,
 .font-weight-bold td.subheader {
-	background: rgba(36, 26, 17, .92) !important;
+	background: rgba(28, 28, 20, .92) !important;
 	border: none !important;
 	border-radius: 0 0 10px 10px;
 }
@@ -776,7 +776,7 @@ td.bottom,
 
 #main .bg-light .text-truncate,
 #main .bg-light .bg-dark {
-	background: linear-gradient(90deg, #5a3320, var(--bark-2)) !important;
+	background: linear-gradient(90deg, var(--moss-2), #5a3320) !important;
 	color: var(--parchment) !important;
 	border-bottom: solid 1px var(--rust-hi);
 }
@@ -838,7 +838,7 @@ body:has(#fra_chatContainer) #main::before { display: none !important; }
 
 #fra_chatContainer #chatMessageContainer,
 #chatMessageContainer {
-	background: rgba(15, 11, 8, .6) !important;
+	background: rgba(13, 13, 10, .6) !important;
 	border: solid 1px var(--line) !important;
 	border-radius: 6px;
 }
@@ -859,7 +859,7 @@ body:has(#fra_chatContainer) #main::before { display: none !important; }
 
 #fra_chatContainer .s-chat-message__pinned,
 #fra_chatContainer #channelMessage {
-	background: rgba(48, 34, 22, .7) !important;
+	background: rgba(38, 38, 26, .7) !important;
 	border: solid 1px var(--line) !important;
 	border-left: solid 3px var(--rust) !important;
 	border-radius: 6px !important;
@@ -873,7 +873,7 @@ body:has(#fra_chatContainer) #main::before { display: none !important; }
 #fra_chatContainer #label_currentChannel,
 #fra_chatContainer .chatMenu-container,
 #fra_chatContainer .emoteList {
-	background: rgba(15, 11, 8, .95) !important;
+	background: rgba(13, 13, 10, .95) !important;
 	border: solid 1px var(--fern) !important;
 	color: var(--parchment) !important;
 }
@@ -905,14 +905,14 @@ button.btn-chat-connect.btn.btn-info {
 }
 
 .card {
-	background: rgba(15, 11, 8, .85) !important;
+	background: rgba(13, 13, 10, .85) !important;
 	border: solid 1px var(--line) !important;
 	border-radius: 10px !important;
 	color: var(--parchment);
 }
 
 .card-header {
-	background: rgba(48, 34, 22, .92) !important;
+	background: rgba(38, 38, 26, .92) !important;
 	border-bottom: solid 1px var(--line) !important;
 	font-family: var(--f-caps);
 	color: var(--parchment);
@@ -920,7 +920,7 @@ button.btn-chat-connect.btn.btn-info {
 
 /* gift note */
 #main .card:has(img[src*="gift.png"]) {
-	background: rgba(36, 26, 17, .88) !important;
+	background: rgba(28, 28, 20, .88) !important;
 	border: solid 1px var(--fern) !important;
 	border-radius: 6px !important;
 	text-align: center;
@@ -938,7 +938,7 @@ textarea#txtDenHTML.form-control { border-radius: 0 !important; }
 .custom-control-input:checked ~ .custom-control-label::before { background: var(--rust) !important; border-color: var(--rust) !important; }
 
 #footer.container {
-	background: rgba(15, 11, 8, .92) !important;
+	background: rgba(13, 13, 10, .92) !important;
 	color: var(--sage-pale);
 	border-top: solid 1px var(--rust);
 	border-radius: 0 0 10px 10px;
@@ -961,7 +961,7 @@ textarea#txtDenHTML.form-control { border-radius: 0 !important; }
 
 /* gifting */
 .combo-selection-container {
-	background: rgba(15, 11, 8, .88) !important;
+	background: rgba(13, 13, 10, .88) !important;
 	border: solid 1px var(--fern) !important;
 	border-radius: 6px;
 	scrollbar-width: thin;
@@ -1003,7 +1003,7 @@ textarea#txtDenHTML.form-control { border-radius: 0 !important; }
 
 /* profile tables */
 #main table.table:not([data-cave-key]):not(.border-none) {
-	background: rgba(15, 11, 8, .85) !important;
+	background: rgba(13, 13, 10, .85) !important;
 	border: solid 1px var(--line) !important;
 	border-collapse: separate !important;
 	border-spacing: 0;
@@ -1014,7 +1014,7 @@ textarea#txtDenHTML.form-control { border-radius: 0 !important; }
 #main table.table:not([data-cave-key]):not(.border-none) td { background: none !important; }
 #main table.table:not([data-cave-key]):not(.border-none) th,
 #main table.table:not([data-cave-key]):not(.border-none) thead td {
-	background: rgba(48, 34, 22, .92) !important;
+	background: rgba(38, 38, 26, .92) !important;
 	border-bottom: solid 1px var(--line) !important;
 	font-family: var(--f-head);
 	font-size: 30px;
@@ -1023,7 +1023,7 @@ textarea#txtDenHTML.form-control { border-radius: 0 !important; }
 }
 #main table.table:not([data-cave-key]):not(.border-none) td.b,
 #main table.table:not([data-cave-key]):not(.border-none) td:first-child { color: var(--sage-pale); }
-#main .bg-dark { background: rgba(36, 26, 17, .92) !important; }
+#main .bg-dark { background: rgba(28, 28, 20, .92) !important; }
 #main table.table:not([data-cave-key]):not(.border-none) a { color: var(--tan) !important; }
 #main table.table:not([data-cave-key]):not(.border-none) a:hover { color: var(--parchment) !important; }
 
@@ -1046,6 +1046,6 @@ textarea#txtDenHTML.form-control { border-radius: 0 !important; }
 }
 #groveServices h2 .btn-link:hover { color: var(--glow) !important; }
 #groveServices h2 .text-danger { font-size: 14px; color: var(--rust-hi) !important; }
-#groveServices .card-header { background: rgba(36, 26, 17, .92) !important; }
+#groveServices .card-header { background: rgba(28, 28, 20, .92) !important; }
 
 #main .floatright a { color: var(--tan) !important; font-family: var(--f-caps); font-weight: 600; font-size: 17px; }
