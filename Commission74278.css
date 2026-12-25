@@ -721,17 +721,6 @@ table.table.table-striped th.top a.h4 {
 	text-shadow: 0 2px 2px rgba(0, 0, 0, .7);
 }
 
-/* mushroom by cave name */
-table.table.table-striped th.top a.h4::before {
-	content: "";
-	display: inline-block;
-	width: 26px;
-	height: 26px;
-	margin-right: 10px;
-	vertical-align: 2px;
-	background: var(--mushroom) center / contain no-repeat;
-}
-
 table.table.table-striped th.top a.h4:hover { color: var(--glow) !important; }
 
 /* cave box */
@@ -761,7 +750,6 @@ td.bottom,
 
 @media (max-width: 768px) {
 	table.table.table-striped th.top a.h4 { font-size: 20px !important; }
-	table.table.table-striped th.top a.h4::before { width: 20px; height: 20px; }
 }
 
 /* wolf cards */
