@@ -458,7 +458,7 @@ table.table.table-striped.border-none.mt-3.mb-0 th { background: none !important
 /* lead name */
 th.pt-1.pb-1 {
 	padding: 14px 22px 4px !important;
-	text-align: left;
+	text-align: center;
 }
 
 th.pt-1.pb-1 a,
