@@ -781,9 +781,10 @@ td.bottom,
 }
 
 #main .bg-light img.rounded-bottom {
+	display: block;
 	border-radius: 50% !important;
 	border: solid 2px var(--tan) !important;
-	margin-top: 8px;
+	margin: 8px auto 0;
 	width: 100px;
 	height: 100px !important;
 	padding: 0 !important;
@@ -803,6 +804,7 @@ td.bottom,
 #main .bg-light .far { color: var(--tan) !important; }
 
 span.badge.badge-info { background: var(--rust) !important; color: var(--parchment) !important; }
+#main .bg-light > a:has(> .badge) { display: block; margin: 4px 0 2px; }
 
 /* hr */
 hr,
