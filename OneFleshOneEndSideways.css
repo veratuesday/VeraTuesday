@@ -1,0 +1,36 @@
+/* sideways den (load after OneFleshOneEnd.css) */
+@media (min-width: 992px) {
+  body:not(:has(#fraProfileHTML)) #main {
+    column-count: auto !important;
+    column-width: 470px !important;
+    column-gap: 46px !important;
+    column-rule: 1px solid var(--bone-faint) !important;
+    column-fill: auto !important;
+    height: calc(100vh - 40px);
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 16px !important;
+    scrollbar-width: thin;
+    scrollbar-color: var(--bone-dim) rgba(236, 231, 220, .06);
+  }
+  body:not(:has(#fraProfileHTML)) #main::-webkit-scrollbar { height: 8px; }
+  body:not(:has(#fraProfileHTML)) #main::-webkit-scrollbar-thumb { background: var(--bone-dim); }
+  body:not(:has(#fraProfileHTML)) #main::-webkit-scrollbar-track { background: rgba(236, 231, 220, .06); }
+
+  body:not(:has(#fraProfileHTML)) #main > * { break-inside: avoid; }
+  body:not(:has(#fraProfileHTML)) #denCards + * { break-before: auto !important; }
+
+  /* lore box back in the flow */
+  body:not(:has(#fraProfileHTML)) #main .bones {
+    position: static !important;
+    width: auto !important;
+    margin: 0 0 26px !important;
+  }
+
+  /* smaller pieces for narrow columns */
+  body:not(:has(#fraProfileHTML)) #main > h1 { font-size: clamp(34px, 3vw, 54px) !important; letter-spacing: .08em; }
+  body:not(:has(#fraProfileHTML)) table.border-none:has(#lblPackLeaderTitle) { --throne-h: 330px; }
+  body:not(:has(#fraProfileHTML)) table.table[data-cave-key] { --feat-card-h: 150px; }
+  body:not(:has(#fraProfileHTML)) #denCards > div { flex: 0 0 33.333% !important; max-width: 33.333% !important; }
+  body:not(:has(#fraProfileHTML)) .form-row.row-eq-height > div.col-md-2 { flex: 0 0 33.333% !important; max-width: 33.333% !important; }
+}
