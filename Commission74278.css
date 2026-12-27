@@ -31,7 +31,7 @@
 	--f-text: 'EB Garamond', Georgia, serif;
 
 	--antlers: url("https://veratuesday.github.io/VeraTuesday/c74278-antlers.webp");
-	--woodsy: url("https://veratuesday.github.io/VeraTuesday/c74278-woodsy.webp");
+	--pinewreath: url("https://veratuesday.github.io/VeraTuesday/c74278-pinewreath.webp");
 }
 
 * {
@@ -518,12 +518,26 @@ span#lblPackLeaderTitle { color: var(--tan) !important; }
 	top: -1.5%;
 	width: 136.7%;
 	aspect-ratio: 800 / 663;
-	background:
-		var(--woodsy) 50% 104% / 30% auto no-repeat,
-		var(--antlers) center / 100% 100% no-repeat;
+	background: var(--antlers) center / 100% 100% no-repeat;
 	pointer-events: none;
 	z-index: 2;
 	filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .7));
+}
+
+/* pine wreath behind */
+#main .table div.card.mb-3 > a::before,
+#main .featured-wolf > a:has(> img)::before {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 138%;
+	aspect-ratio: 800 / 778;
+	transform: translate(-50%, -50%);
+	background: var(--pinewreath) center / 100% 100% no-repeat;
+	pointer-events: none;
+	z-index: 0;
+	filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .6));
 }
 
 #main .table div.card.mb-3 > a,
