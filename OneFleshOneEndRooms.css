@@ -1,0 +1,77 @@
+/* one room at a time (load after OneFleshOneEnd.css)
+   Den HTML tabs:
+   <a href="#lblPackLeaderTitle">Throne</a> <a href="#fraDenHTML">Lore</a> <a href="#content">Houses</a> <a href="#frmSaveDisplay">Options</a> */
+
+/* tab bar */
+#fraDenHTML { text-align: center; }
+#fraDenHTML > .bones { text-align: start; }
+body:has(#fraDenHTML a[href="#content"]) #fraDenHTML a:is([href="#lblPackLeaderTitle"], [href="#fraDenHTML"], [href="#content"], [href="#frmSaveDisplay"]) {
+  display: inline-block;
+  margin: 0 4px 18px;
+  padding: 9px 22px 8px;
+  border: 1px solid var(--bone-faint);
+  border-radius: var(--r-sm, 6px);
+  background: rgba(8, 8, 8, .75);
+  font-family: var(--f-display);
+  font-size: 12px !important;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  text-decoration: none !important;
+  color: var(--bone-dim) !important;
+  transition: background .2s, color .2s, border-color .2s;
+}
+body:has(#fraDenHTML a[href="#content"]) #fraDenHTML a:is([href="#lblPackLeaderTitle"], [href="#fraDenHTML"], [href="#content"], [href="#frmSaveDisplay"]):hover {
+  color: var(--bone) !important;
+  border-color: var(--bone-dim);
+}
+/* options tab only for the owner */
+body:not(:has(#frmSaveDisplay)) #fraDenHTML a[href="#frmSaveDisplay"] { display: none !important; }
+
+/* active tab */
+body:has(#fraDenHTML a[href="#content"]):not(:has(#fraDenHTML:target, a[name="content"]:target, #frmSaveDisplay:target)) #fraDenHTML a[href="#lblPackLeaderTitle"],
+body:has(#fraDenHTML:target) #fraDenHTML a[href="#fraDenHTML"],
+body:has(a[name="content"]:target) #fraDenHTML a[href="#content"],
+body:has(#frmSaveDisplay:target) #fraDenHTML a[href="#frmSaveDisplay"] {
+  color: var(--ink) !important;
+  background: linear-gradient(180deg, var(--accent-hi), var(--accent)) !important;
+  border-color: var(--accent-hi) !important;
+}
+
+/* throne room (default) */
+body:has(#fraDenHTML a[href="#content"]):not(:has(#fraDenHTML:target, a[name="content"]:target, #frmSaveDisplay:target)) :is(
+  #main > form:has(table[data-cave-key]), #main > table[data-cave-key], #groveServices,
+  #main > hr.flowers, #main > .floatright, #main > h2, #frmSaveDisplay, #main > .row.mt-3,
+  #fraDenHTML > .bones
+) { display: none !important; }
+
+/* lore */
+body:has(#fraDenHTML:target) :is(
+  #main > .alert, #main > .card, #main > table.border-none, #denCards, #main > table.table:not([data-cave-key]):not(.border-none),
+  #main > form:has(table[data-cave-key]), #main > table[data-cave-key], #groveServices,
+  #main > hr.flowers, #main > .floatright, #main > h2, #frmSaveDisplay, #main > .row.mt-3
+) { display: none !important; }
+body:has(#fraDenHTML:target) #fraDenHTML > .bones { position: static !important; width: auto !important; margin: 0 0 26px !important; }
+
+/* houses */
+body:has(a[name="content"]:target) :is(
+  #main > .alert, #main > .card, #main > table.border-none, #denCards, #main > table.table:not([data-cave-key]):not(.border-none),
+  #main > hr.flowers, #main > .floatright, #main > h2, #frmSaveDisplay, #main > .row.mt-3,
+  #fraDenHTML > .bones
+) { display: none !important; }
+
+/* options */
+body:has(#frmSaveDisplay:target) :is(
+  #main > .alert, #main > .card, #main > table.border-none, #denCards, #main > table.table:not([data-cave-key]):not(.border-none),
+  #main > form:has(table[data-cave-key]), #main > table[data-cave-key], #groveServices,
+  #fraDenHTML > .bones
+) { display: none !important; }
+
+/* one column for the smaller rooms */
+@media (min-width: 1200px) {
+  body:has(#fraDenHTML:target, #frmSaveDisplay:target) #main { column-count: 1 !important; }
+  body:has(a[name="content"]:target) #main #denCards + * { break-before: auto !important; }
+  body:has(a[name="content"]:target) #main > :is(h1, ul.nav-tabs, #fraDenHTML) { column-span: all; }
+}
+
+/* jumping to a room keeps the page near the top */
+#fraDenHTML, #frmSaveDisplay, a[name="content"], #lblPackLeaderTitle { scroll-margin-top: 100vh; }
