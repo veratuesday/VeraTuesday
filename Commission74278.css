@@ -31,7 +31,7 @@
 	--f-text: 'EB Garamond', Georgia, serif;
 
 	--antlers: url("https://veratuesday.github.io/VeraTuesday/c74278-antlers.webp");
-	--wreath: url("https://veratuesday.github.io/VeraTuesday/c74278-wreath.webp");
+	--woodsy: url("https://veratuesday.github.io/VeraTuesday/c74278-woodsy.svg");
 }
 
 * {
@@ -509,34 +509,25 @@ span#lblPackLeaderTitle { color: var(--tan) !important; }
 	box-shadow: 0 0 24px rgba(230, 212, 154, .35);
 }
 
-/* antlers around the lead, wreath around the featured */
+/* antlers around the lead and featured */
 #main .table div.card.mb-3 > a::after,
 #main .featured-wolf > a:has(> img)::after {
 	content: "";
 	position: absolute;
+	left: -19.1%;
+	top: -1.5%;
+	width: 136.7%;
+	aspect-ratio: 800 / 663;
+	background:
+		var(--woodsy) 50% 99% / 46% auto no-repeat,
+		var(--antlers) center / 100% 100% no-repeat;
 	pointer-events: none;
 	z-index: 2;
 	filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .7));
 }
 
-#main .table div.card.mb-3 > a::after {
-	left: -19.1%;
-	top: -1.5%;
-	width: 136.7%;
-	aspect-ratio: 800 / 663;
-	background: var(--antlers) center / 100% 100% no-repeat;
-}
-
-#main .featured-wolf > a:has(> img)::after {
-	left: -10%;
-	top: 22%;
-	width: 128%;
-	aspect-ratio: 1000 / 700;
-	background: var(--wreath) center / 100% 100% no-repeat;
-}
-
-#main .table div.card.mb-3 > a { margin-top: 40px; margin-bottom: 30px; }
-#main .featured-wolf > a:has(> img) { margin-top: 26px; margin-bottom: 52px; }
+#main .table div.card.mb-3 > a,
+#main .featured-wolf > a:has(> img) { margin-top: 40px; margin-bottom: 30px; }
 #main .table div.card.mb-3 > a img,
 #main .featured-wolf > a:has(> img) img { position: relative; z-index: 1; }
 @media (max-width: 575px) {
