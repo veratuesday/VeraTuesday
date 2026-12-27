@@ -31,7 +31,7 @@
 	--f-text: 'EB Garamond', Georgia, serif;
 
 	--antlers: url("https://veratuesday.github.io/VeraTuesday/c74278-antlers.webp");
-	--woodsy: url("https://veratuesday.github.io/VeraTuesday/c74278-woodsy.svg");
+	--woodsy: url("https://veratuesday.github.io/VeraTuesday/c74278-woodsy.webp");
 }
 
 * {
@@ -519,7 +519,7 @@ span#lblPackLeaderTitle { color: var(--tan) !important; }
 	width: 136.7%;
 	aspect-ratio: 800 / 663;
 	background:
-		var(--woodsy) 50% 99% / 46% auto no-repeat,
+		var(--woodsy) 50% 104% / 30% auto no-repeat,
 		var(--antlers) center / 100% 100% no-repeat;
 	pointer-events: none;
 	z-index: 2;
