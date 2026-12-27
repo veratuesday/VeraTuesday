@@ -1,0 +1,53 @@
+/* triptych den (load after OneFleshOneEnd.css) */
+@media (min-width: 1300px) {
+  body:not(:has(#fraProfileHTML)) > .container > .row {
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: flex-start;
+  }
+  body:not(:has(#fraProfileHTML)) #main {
+    order: 1 !important;
+    flex: 1 1 auto !important;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0;
+    padding-top: 0 !important;
+  }
+
+  /* sidebar as the right column */
+  body:not(:has(#fraProfileHTML)) #sidebar,
+  body:not(:has(#fraProfileHTML)) #sidebar:not(:target) {
+    order: 2 !important;
+    display: block !important;
+    flex: 0 0 300px !important;
+    width: 300px !important;
+    max-width: 300px !important;
+    margin: 14px 0 0 26px !important;
+    position: sticky !important;
+    top: 14px;
+    max-height: calc(100vh - 28px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    animation: none !important;
+  }
+  body:not(:has(#fraProfileHTML)) #sidebar > .multi-column,
+  body:not(:has(#fraProfileHTML)) #sidebar > .no-gutters { display: block !important; }
+  body:not(:has(#fraProfileHTML)) #sidebar .card {
+    grid-row: auto !important;
+    grid-column: auto !important;
+    height: auto !important;
+    max-height: none;
+    margin: 0 0 14px !important;
+  }
+  body:not(:has(#fraProfileHTML)) #sidebar #card-chat { height: 380px !important; }
+  body:not(:has(#fraProfileHTML)) #sidebar > .no-gutters > form { position: static !important; margin: 0 0 10px !important; text-align: right; }
+
+  /* no fold-down tab */
+  body:not(:has(#fraProfileHTML)) #fraDenHTML a[href="#sidebar"],
+  body:not(:has(#fraProfileHTML)) #fraDenHTML a[href="#close"] { display: none !important; }
+
+  /* split inside the middle */
+  body:not(:has(#fraProfileHTML)) #main { column-gap: 26px !important; }
+  body:not(:has(#fraProfileHTML)) table.border-none:has(#lblPackLeaderTitle) { --throne-h: clamp(260px, 16vw, 360px); }
+  body:not(:has(#fraProfileHTML)) table.table[data-cave-key] { --feat-card-h: 160px; }
+}
