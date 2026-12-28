@@ -669,6 +669,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	--slide: min(430px, 76cqi);
 	container-type: inline-size;
 	display: flex;
+	align-items: center;
 	gap: 120px;
 	overflow-x: auto;
 	overscroll-behavior-x: contain;
@@ -833,6 +834,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	#fraDenHTML .grove { padding: 22px 10px 22px; }
 	.grove-title { font-size: 30px !important; }
 	.grove-gallery { --slide: 70cqi; gap: 44px; padding-top: 52px; }
+	.grove-gallery .art img { max-height: 240px; }
 	.grove-gallery .art p b { font-size: 17px; }
 	.grove-gallery .art p span { font-size: 13px; }
 	.grove-gallery::scroll-button(left),
