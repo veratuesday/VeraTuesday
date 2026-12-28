@@ -675,7 +675,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	scroll-snap-type: x mandatory;
 	scroll-behavior: smooth;
 	scrollbar-width: none;
-	padding: 104px 0 40px;
+	padding: 80px 0 34px;
 	margin: 0;
 	scroll-marker-group: after;
 	anchor-name: --grove-gallery;
@@ -719,10 +719,10 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 .grove-gallery .art p::before {
 	content: "";
 	position: absolute;
-	inset: -16px -42px -16px;
+	inset: -12px -30px -12px;
 	background:
-		var(--woods-left) left bottom / auto 60% no-repeat,
-		var(--woods-right) right bottom / auto 34% no-repeat;
+		var(--woods-left) left bottom / auto 44% no-repeat,
+		var(--woods-right) right bottom / auto 25% no-repeat;
 	filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .6));
 	pointer-events: none;
 	z-index: -1;
@@ -732,16 +732,32 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 .grove-gallery .art p::after {
 	content: "";
 	position: absolute;
-	top: -92px;
-	left: 10%;
-	right: 10%;
-	height: 130px;
+	top: -64px;
+	left: 16%;
+	right: 16%;
+	height: 90px;
 	background:
 		var(--antler-top-r) left top / auto 100% no-repeat,
 		var(--antler-top-l) right top / auto 100% no-repeat;
 	filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .7));
 	pointer-events: none;
 	z-index: 2;
+}
+
+/* decorations only on the current slide */
+@supports (animation-timeline: view()) {
+	.grove-gallery .art { view-timeline: --grove-slide x; }
+	.grove-gallery .art p::before,
+	.grove-gallery .art p::after {
+		animation: grove-deco linear both;
+		animation-timeline: --grove-slide;
+	}
+}
+
+@keyframes grove-deco {
+	0%, 38% { opacity: 0; }
+	46%, 54% { opacity: 1; }
+	62%, 100% { opacity: 0; }
 }
 
 .grove-gallery .art p {
@@ -815,13 +831,13 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 @media (max-width: 575px) {
 	#fraDenHTML .grove { padding: 22px 10px 22px; }
 	.grove-title { font-size: 30px !important; }
-	.grove-gallery { --slide: 70cqi; gap: 44px; padding-top: 80px; }
+	.grove-gallery { --slide: 70cqi; gap: 44px; padding-top: 62px; }
 	.grove-gallery .art p b { font-size: 17px; }
 	.grove-gallery .art p span { font-size: 13px; }
 	.grove-gallery::scroll-button(left),
 	.grove-gallery::scroll-button(right) { width: 32px; height: 32px; font-size: 19px; }
-	.grove-gallery .art p::before { inset: -12px -28px -12px; background-size: auto 50%, auto 28%; }
-	.grove-gallery .art p::after { top: -64px; left: 6%; right: 6%; height: 92px; }
+	.grove-gallery .art p::before { inset: -10px -22px -10px; background-size: auto 38%, auto 22%; }
+	.grove-gallery .art p::after { top: -48px; left: 12%; right: 12%; height: 66px; }
 }
 
 
