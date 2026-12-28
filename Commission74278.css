@@ -738,12 +738,12 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 .grove-gallery .art p::before {
 	content: "";
 	position: absolute;
-	inset: -40px -44px -34px;
+	inset: -26px -28px -22px;
 	background:
-		var(--woods-tl) left top / 34% auto no-repeat,
-		var(--woods-tr) right top / 34% auto no-repeat,
-		var(--woods-bl) left bottom / 36% auto no-repeat,
-		var(--woods-br) right bottom / 36% auto no-repeat;
+		var(--woods-tl) left top / 22% auto no-repeat,
+		var(--woods-tr) right top / 22% auto no-repeat,
+		var(--woods-bl) left bottom / 24% auto no-repeat,
+		var(--woods-br) right bottom / 24% auto no-repeat;
 	filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .6));
 	pointer-events: none;
 	z-index: -1;
