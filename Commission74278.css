@@ -33,8 +33,10 @@
 	--antlers: url("https://veratuesday.github.io/VeraTuesday/c74278-antlers.webp");
 	--pinewreath: url("https://veratuesday.github.io/VeraTuesday/c74278-pinewreath.webp");
 	--antler: url("https://veratuesday.github.io/VeraTuesday/c74278-antler.webp");
-	--pine-tr: url("https://veratuesday.github.io/VeraTuesday/c74278-pine-tr.webp");
-	--pine-bl: url("https://veratuesday.github.io/VeraTuesday/c74278-pine-bl.webp");
+	--woods-tl: url("https://veratuesday.github.io/VeraTuesday/c74278-woods-tl.webp");
+	--woods-tr: url("https://veratuesday.github.io/VeraTuesday/c74278-woods-tr.webp");
+	--woods-bl: url("https://veratuesday.github.io/VeraTuesday/c74278-woods-bl.webp");
+	--woods-br: url("https://veratuesday.github.io/VeraTuesday/c74278-woods-br.webp");
 }
 
 * {
@@ -732,32 +734,19 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 .grove-gallery .art::before { left: -13%; }
 .grove-gallery .art::after { right: -13%; transform: scaleX(-1); }
 
-/* pine at the top right and bottom left */
-.grove-gallery .art p::before,
-.grove-gallery .art p::after {
+/* woodland corners behind */
+.grove-gallery .art p::before {
 	content: "";
 	position: absolute;
+	inset: -40px -44px -34px;
+	background:
+		var(--woods-tl) left top / 34% auto no-repeat,
+		var(--woods-tr) right top / 34% auto no-repeat,
+		var(--woods-bl) left bottom / 36% auto no-repeat,
+		var(--woods-br) right bottom / 36% auto no-repeat;
 	filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .6));
 	pointer-events: none;
 	z-index: -1;
-}
-
-.grove-gallery .art p::before {
-	top: -42px;
-	right: -38px;
-	width: 26%;
-	max-width: 108px;
-	aspect-ratio: 279 / 459;
-	background: var(--pine-tr) center / 100% 100% no-repeat;
-}
-
-.grove-gallery .art p::after {
-	bottom: -30px;
-	left: -46px;
-	width: 34%;
-	max-width: 142px;
-	aspect-ratio: 399 / 377;
-	background: var(--pine-bl) center / 100% 100% no-repeat;
 }
 
 .grove-gallery .art p {
