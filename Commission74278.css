@@ -734,7 +734,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	position: absolute;
 	top: -52px;
 	left: 50%;
-	width: 300px;
+	width: 340px;
 	height: 74px;
 	transform: translateX(-50%);
 	background:
@@ -838,7 +838,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	.grove-gallery::scroll-button(left),
 	.grove-gallery::scroll-button(right) { width: 32px; height: 32px; font-size: 19px; }
 	.grove-gallery .art p::before { inset: -10px -22px -10px; background-size: auto 38%, auto 22%; }
-	.grove-gallery .art p::after { top: -38px; width: 220px; height: 54px; }
+	.grove-gallery .art p::after { top: -38px; width: 250px; height: 54px; }
 }
 
 
