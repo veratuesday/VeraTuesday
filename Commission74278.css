@@ -35,6 +35,8 @@
 	--antler: url("https://veratuesday.github.io/VeraTuesday/c74278-antler.webp");
 	--woods-left: url("https://veratuesday.github.io/VeraTuesday/c74278-woods-left.webp");
 	--woods-right: url("https://veratuesday.github.io/VeraTuesday/c74278-woods-right.webp");
+	--antler-top-l: url("https://veratuesday.github.io/VeraTuesday/c74278-antler-top-l.webp");
+	--antler-top-r: url("https://veratuesday.github.io/VeraTuesday/c74278-antler-top-r.webp");
 }
 
 * {
@@ -674,7 +676,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	scroll-snap-type: x mandatory;
 	scroll-behavior: smooth;
 	scrollbar-width: none;
-	padding: 52px 0 40px;
+	padding: 104px 0 40px;
 	margin: 0;
 	scroll-marker-group: after;
 	anchor-name: --grove-gallery;
@@ -743,6 +745,23 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .6));
 	pointer-events: none;
 	z-index: -1;
+}
+
+/* antlers on the top corners */
+.grove-gallery .art p::after {
+	content: "";
+	position: absolute;
+	top: -92px;
+	left: -40px;
+	right: -40px;
+	aspect-ratio: auto;
+	height: 130px;
+	background:
+		var(--antler-top-l) left top / auto 100% no-repeat,
+		var(--antler-top-r) right top / auto 100% no-repeat;
+	filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .7));
+	pointer-events: none;
+	z-index: 2;
 }
 
 .grove-gallery .art p {
@@ -816,12 +835,13 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 @media (max-width: 575px) {
 	#fraDenHTML .grove { padding: 22px 10px 22px; }
 	.grove-title { font-size: 30px !important; }
-	.grove-gallery { --slide: 70cqi; gap: 44px; padding-top: 44px; }
+	.grove-gallery { --slide: 70cqi; gap: 44px; padding-top: 80px; }
 	.grove-gallery .art p b { font-size: 17px; }
 	.grove-gallery .art p span { font-size: 13px; }
 	.grove-gallery::scroll-button(left),
 	.grove-gallery::scroll-button(right) { width: 32px; height: 32px; font-size: 19px; }
 	.grove-gallery .art p::before { inset: -12px -28px -12px; background-size: auto 50%, auto 28%; }
+	.grove-gallery .art p::after { top: -64px; left: -26px; right: -26px; height: 92px; }
 }
 
 
