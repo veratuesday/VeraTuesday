@@ -33,10 +33,8 @@
 	--antlers: url("https://veratuesday.github.io/VeraTuesday/c74278-antlers.webp");
 	--pinewreath: url("https://veratuesday.github.io/VeraTuesday/c74278-pinewreath.webp");
 	--antler: url("https://veratuesday.github.io/VeraTuesday/c74278-antler.webp");
-	--woods-tl: url("https://veratuesday.github.io/VeraTuesday/c74278-woods-tl.webp");
-	--woods-tr: url("https://veratuesday.github.io/VeraTuesday/c74278-woods-tr.webp");
-	--woods-bl: url("https://veratuesday.github.io/VeraTuesday/c74278-woods-bl.webp");
-	--woods-br: url("https://veratuesday.github.io/VeraTuesday/c74278-woods-br.webp");
+	--woods-left: url("https://veratuesday.github.io/VeraTuesday/c74278-woods-left.webp");
+	--woods-right: url("https://veratuesday.github.io/VeraTuesday/c74278-woods-right.webp");
 }
 
 * {
@@ -734,16 +732,14 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 .grove-gallery .art::before { left: -13%; }
 .grove-gallery .art::after { right: -13%; transform: scaleX(-1); }
 
-/* woodland corners behind */
+/* woodland up the sides, behind */
 .grove-gallery .art p::before {
 	content: "";
 	position: absolute;
-	inset: -26px -28px -22px;
+	inset: -20px -52px -18px;
 	background:
-		var(--woods-tl) left top / 22% auto no-repeat,
-		var(--woods-tr) right top / 22% auto no-repeat,
-		var(--woods-bl) left bottom / 24% auto no-repeat,
-		var(--woods-br) right bottom / 24% auto no-repeat;
+		var(--woods-left) left bottom / auto 72% no-repeat,
+		var(--woods-right) right bottom / auto 72% no-repeat;
 	filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .6));
 	pointer-events: none;
 	z-index: -1;
@@ -825,6 +821,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	.grove-gallery .art p span { font-size: 13px; }
 	.grove-gallery::scroll-button(left),
 	.grove-gallery::scroll-button(right) { width: 32px; height: 32px; font-size: 19px; }
+	.grove-gallery .art p::before { inset: -14px -34px -14px; background-size: auto 56%, auto 56%; }
 }
 
 
