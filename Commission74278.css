@@ -544,6 +544,9 @@ span#lblPackLeaderTitle { color: var(--tan) !important; }
 #main .featured-wolf > a:has(> img) { margin-top: 40px; margin-bottom: 30px; }
 #main .table div.card.mb-3 > a img,
 #main .featured-wolf > a:has(> img) img { position: relative; z-index: 1; }
+@media (min-width: 1200px) {
+	#main .table div.card.mb-3 > a { margin-top: 68px; }
+}
 @media (max-width: 575px) {
 	#main .featured-wolf > a:has(> img) { width: 150px; }
 }
