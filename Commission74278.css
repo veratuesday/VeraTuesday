@@ -34,8 +34,8 @@
 	--pinewreath: url("https://veratuesday.github.io/VeraTuesday/c74278-pinewreath.webp");
 	--woods-left: url("https://veratuesday.github.io/VeraTuesday/c74278-woods-left.webp");
 	--woods-right: url("https://veratuesday.github.io/VeraTuesday/c74278-woods-right.webp");
-	--antler-top-l: url("https://veratuesday.github.io/VeraTuesday/c74278-antler-top-l.webp");
-	--antler-top-r: url("https://veratuesday.github.io/VeraTuesday/c74278-antler-top-r.webp");
+	--antler-top-l: url("https://veratuesday.github.io/VeraTuesday/c74278-antler-tilt-l.webp");
+	--antler-top-r: url("https://veratuesday.github.io/VeraTuesday/c74278-antler-tilt-r.webp");
 }
 
 * {
@@ -675,7 +675,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	scroll-snap-type: x mandatory;
 	scroll-behavior: smooth;
 	scrollbar-width: none;
-	padding: 80px 0 34px;
+	padding: 66px 0 34px;
 	margin: 0;
 	scroll-marker-group: after;
 	anchor-name: --grove-gallery;
@@ -732,13 +732,14 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 .grove-gallery .art p::after {
 	content: "";
 	position: absolute;
-	top: -64px;
-	left: 16%;
-	right: 16%;
-	height: 90px;
+	top: -52px;
+	left: 50%;
+	width: 300px;
+	height: 74px;
+	transform: translateX(-50%);
 	background:
-		var(--antler-top-r) left top / auto 100% no-repeat,
-		var(--antler-top-l) right top / auto 100% no-repeat;
+		var(--antler-top-l) left top / auto 100% no-repeat,
+		var(--antler-top-r) right top / auto 100% no-repeat;
 	filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .7));
 	pointer-events: none;
 	z-index: 2;
@@ -831,13 +832,13 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 @media (max-width: 575px) {
 	#fraDenHTML .grove { padding: 22px 10px 22px; }
 	.grove-title { font-size: 30px !important; }
-	.grove-gallery { --slide: 70cqi; gap: 44px; padding-top: 62px; }
+	.grove-gallery { --slide: 70cqi; gap: 44px; padding-top: 52px; }
 	.grove-gallery .art p b { font-size: 17px; }
 	.grove-gallery .art p span { font-size: 13px; }
 	.grove-gallery::scroll-button(left),
 	.grove-gallery::scroll-button(right) { width: 32px; height: 32px; font-size: 19px; }
 	.grove-gallery .art p::before { inset: -10px -22px -10px; background-size: auto 38%, auto 22%; }
-	.grove-gallery .art p::after { top: -48px; left: 12%; right: 12%; height: 66px; }
+	.grove-gallery .art p::after { top: -38px; width: 220px; height: 54px; }
 }
 
 
