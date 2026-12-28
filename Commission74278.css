@@ -32,7 +32,7 @@
 
 	--antlers: url("https://veratuesday.github.io/VeraTuesday/c74278-antlers.webp");
 	--pinewreath: url("https://veratuesday.github.io/VeraTuesday/c74278-pinewreath.webp");
-	--sprig: url("https://veratuesday.github.io/VeraTuesday/c74278-sprig.webp");
+	--antler: url("https://veratuesday.github.io/VeraTuesday/c74278-antler.webp");
 }
 
 * {
@@ -666,13 +666,13 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	--slide: min(430px, 76cqi);
 	container-type: inline-size;
 	display: flex;
-	gap: 70px;
+	gap: 120px;
 	overflow-x: auto;
 	overscroll-behavior-x: contain;
 	scroll-snap-type: x mandatory;
 	scroll-behavior: smooth;
 	scrollbar-width: none;
-	padding: 84px 0 34px;
+	padding: 26px 0 34px;
 	margin: 0;
 	scroll-marker-group: after;
 	anchor-name: --grove-gallery;
@@ -712,39 +712,23 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	border-radius: 2px;
 }
 
-/* antlers on top */
-.grove-gallery .art::before {
+/* one antler on each bottom corner */
+.grove-gallery .art::before,
+.grove-gallery .art::after {
 	content: "";
 	position: absolute;
-	left: 50%;
-	bottom: calc(100% - 14px);
-	width: 40%;
-	max-width: 170px;
-	aspect-ratio: 800 / 663;
-	transform: translateX(-50%);
-	background: var(--antlers) center / 100% 100% no-repeat;
+	bottom: -18px;
+	width: 30%;
+	max-width: 120px;
+	aspect-ratio: 375 / 662;
+	background: var(--antler) center / 100% 100% no-repeat;
 	filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .7));
 	pointer-events: none;
 	z-index: 2;
 }
 
-/* pine sprigs at the corners */
-.grove-gallery .art::after,
-.grove-gallery .art p::before {
-	content: "";
-	position: absolute;
-	bottom: -22px;
-	width: 26%;
-	max-width: 105px;
-	aspect-ratio: 399 / 377;
-	background: var(--sprig) center / 100% 100% no-repeat;
-	filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .6));
-	pointer-events: none;
-	z-index: -1;
-}
-
-.grove-gallery .art::after { left: -26px; }
-.grove-gallery .art p::before { right: -26px; transform: scaleX(-1); }
+.grove-gallery .art::before { left: -13%; }
+.grove-gallery .art::after { right: -13%; transform: scaleX(-1); }
 
 .grove-gallery .art p {
 	margin: 12px 0 0 !important;
@@ -773,7 +757,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 .grove-gallery::scroll-button(right) {
 	position: absolute;
 	position-anchor: --grove-gallery;
-	top: calc(anchor(center) + 10px);
+	top: calc(anchor(center) - 34px);
 	width: 40px;
 	height: 40px;
 	border: 1px solid var(--rust-hi);
@@ -817,11 +801,9 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 @media (max-width: 575px) {
 	#fraDenHTML .grove { padding: 22px 10px 22px; }
 	.grove-title { font-size: 30px !important; }
-	.grove-gallery { --slide: 74cqi; gap: 40px; padding-top: 74px; }
+	.grove-gallery { --slide: 70cqi; gap: 44px; padding-top: 20px; }
 	.grove-gallery .art p b { font-size: 17px; }
 	.grove-gallery .art p span { font-size: 13px; }
-	.grove-gallery .art::after { left: -16px; }
-	.grove-gallery .art p::before { right: -16px; }
 	.grove-gallery::scroll-button(left),
 	.grove-gallery::scroll-button(right) { width: 32px; height: 32px; font-size: 19px; }
 }
