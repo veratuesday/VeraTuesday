@@ -251,6 +251,35 @@
   #main table.table:not([data-cave-key]) td { font-size: 15px; }
 }
 
+/* message / gift / friend / block bar (seen by visitors) */
+#main table.table:not([data-cave-key]) td.bottom {
+  padding: 12px 18px 11px !important;
+  background: linear-gradient(180deg, var(--char), var(--panel-2)) !important;
+  border-top: 1px solid var(--edge) !important;
+  text-align: center;
+}
+#main td.bottom .row { align-items: center; }
+#main td.bottom a,
+#main td.bottom #friendStatus {
+  font-family: var(--f-display);
+  font-size: 12px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--bone) !important;
+  white-space: nowrap;
+  transition: color .2s;
+}
+#main td.bottom a:hover { color: var(--accent-hi) !important; text-decoration: none; }
+#main td.bottom .fas { margin-right: 6px; font-size: 13px; color: var(--accent); }
+#main td.bottom #friendStatus i { font-style: normal; color: var(--bone-dim); }
+#main td.bottom a.text-danger,
+#main td.bottom a.text-danger .fas { color: #5e2a22 !important; }
+#main td.bottom a.text-danger:hover { color: #3a120c !important; }
+@media (max-width: 575px) {
+  #main td.bottom .row > .col { flex: 0 0 50%; max-width: 50%; padding: 6px 4px; }
+  #main td.bottom a, #main td.bottom #friendStatus { font-size: 10.5px; letter-spacing: .1em; }
+}
+
 /* Recent Friends: round headshots like the den listing */
 #main table.table .form-row > [class*="col-"] > img.float-left {
   width: 64px !important;
