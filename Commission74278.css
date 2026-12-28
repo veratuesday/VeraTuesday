@@ -32,7 +32,6 @@
 
 	--antlers: url("https://veratuesday.github.io/VeraTuesday/c74278-antlers.webp");
 	--pinewreath: url("https://veratuesday.github.io/VeraTuesday/c74278-pinewreath.webp");
-	--antler: url("https://veratuesday.github.io/VeraTuesday/c74278-antler.webp");
 	--woods-left: url("https://veratuesday.github.io/VeraTuesday/c74278-woods-left.webp");
 	--woods-right: url("https://veratuesday.github.io/VeraTuesday/c74278-woods-right.webp");
 	--antler-top-l: url("https://veratuesday.github.io/VeraTuesday/c74278-antler-top-l.webp");
@@ -716,24 +715,6 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	border-radius: 2px;
 }
 
-/* one antler on each bottom corner */
-.grove-gallery .art::before,
-.grove-gallery .art::after {
-	content: "";
-	position: absolute;
-	bottom: -18px;
-	width: 30%;
-	max-width: 120px;
-	aspect-ratio: 375 / 662;
-	background: var(--antler) center / 100% 100% no-repeat;
-	filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .7));
-	pointer-events: none;
-	z-index: 2;
-}
-
-.grove-gallery .art::before { left: -13%; }
-.grove-gallery .art::after { right: -13%; transform: scaleX(-1); }
-
 /* woodland up the sides, behind */
 .grove-gallery .art p::before {
 	content: "";
@@ -752,13 +733,12 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	content: "";
 	position: absolute;
 	top: -92px;
-	left: -40px;
-	right: -40px;
-	aspect-ratio: auto;
+	left: 10%;
+	right: 10%;
 	height: 130px;
 	background:
-		var(--antler-top-l) left top / auto 100% no-repeat,
-		var(--antler-top-r) right top / auto 100% no-repeat;
+		var(--antler-top-r) left top / auto 100% no-repeat,
+		var(--antler-top-l) right top / auto 100% no-repeat;
 	filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .7));
 	pointer-events: none;
 	z-index: 2;
@@ -841,7 +821,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	.grove-gallery::scroll-button(left),
 	.grove-gallery::scroll-button(right) { width: 32px; height: 32px; font-size: 19px; }
 	.grove-gallery .art p::before { inset: -12px -28px -12px; background-size: auto 50%, auto 28%; }
-	.grove-gallery .art p::after { top: -64px; left: -26px; right: -26px; height: 92px; }
+	.grove-gallery .art p::after { top: -64px; left: 6%; right: 6%; height: 92px; }
 }
 
 
