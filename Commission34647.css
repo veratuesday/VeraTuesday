@@ -31,7 +31,13 @@
 	--f-caps: 'Cinzel', Georgia, serif;
 	--f-text: 'Cormorant Garamond', Georgia, serif;
 
-	--sky: url("https://veratuesday.github.io/VeraTuesday/c34647-sky.svg");
+	--sun: url("https://veratuesday.github.io/VeraTuesday/c34647-sun.svg");
+	--orbit: url("https://veratuesday.github.io/VeraTuesday/c34647-orbit.svg");
+	--smoke: url("https://veratuesday.github.io/VeraTuesday/c34647-smoke.svg");
+	--smoke-br: url("https://veratuesday.github.io/VeraTuesday/c34647-smoke-br.svg");
+	--specks: url("https://veratuesday.github.io/VeraTuesday/c34647-specks.svg");
+	--stone: url("https://veratuesday.github.io/VeraTuesday/c34647-stone.svg");
+	--arc: url("https://veratuesday.github.io/VeraTuesday/c34647-arc.svg");
 	--frame: url("https://veratuesday.github.io/VeraTuesday/c34647-frame.svg");
 	--gate: url("https://veratuesday.github.io/VeraTuesday/c34647-gate.svg");
 	--phases: url("https://veratuesday.github.io/VeraTuesday/c34647-phases.svg");
@@ -72,14 +78,26 @@ a:hover {
 /* BACKGROUND */
 body {
 	background-color: var(--night) !important;
+	background-color: #0b0a0c !important;
 	background-image:
-		var(--sky),
-		radial-gradient(ellipse 60% 40% at 50% 8%, rgba(201, 164, 92, .10), transparent 70%),
-		radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, .75)) !important;
-	background-size: cover, cover, cover !important;
-	background-position: center top, center, center !important;
-	background-repeat: no-repeat !important;
+		var(--sun),
+		var(--orbit),
+		var(--smoke),
+		var(--smoke-br),
+		var(--specks),
+		radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, .7)),
+		var(--stone) !important;
+	background-size: auto min(52vh, 520px), auto min(56vh, 560px), min(56vw, 700px) auto, min(56vw, 700px) auto, 600px 600px, cover, 400px 400px !important;
+	background-position: right 4vw top 0, left 2vw bottom 0, left top, right bottom, center, center, center !important;
+	background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat, repeat !important;
 	background-attachment: fixed !important;
+}
+
+@media (max-width: 575px) {
+	body {
+		background-size: auto 240px, auto 260px, 85vw auto, 85vw auto, 600px 600px, cover, 400px 400px !important;
+		background-position: right 2vw top 60px, left 0 bottom 0, left top, right bottom, center, center, center !important;
+	}
 }
 
 /* smoky clouds */
@@ -96,6 +114,7 @@ body::before {
 		radial-gradient(ellipse 26% 10% at 80% 80%, rgba(201, 164, 92, .09), transparent 70%),
 		radial-gradient(ellipse 34% 14% at 60% 52%, rgba(90, 82, 76, .12), transparent 70%);
 	background-size: 200% 100%;
+	opacity: .6;
 	animation: mist 80s ease-in-out infinite alternate;
 }
 
@@ -330,7 +349,7 @@ h1 {
 	display: block;
 	width: 480px;
 	max-width: 92%;
-	aspect-ratio: 600 / 40;
+	aspect-ratio: 640 / 60;
 	margin: 10px auto 6px;
 	background: var(--phases) center / 100% 100% no-repeat;
 }
@@ -634,7 +653,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	position: relative;
 	margin: 22px auto 26px;
 	max-width: 760px;
-	padding: 64px 44px 66px;
+	padding: 76px 44px 124px;
 	background: radial-gradient(ellipse at 50% 0%, rgba(201, 164, 92, .08), transparent 60%), rgba(7, 6, 10, .82);
 	border: 1px solid var(--line);
 	outline: 1px solid rgba(201, 164, 92, .14);
@@ -650,15 +669,12 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	content: "";
 	position: absolute;
 	left: 50%;
-	width: min(520px, 86%);
-	aspect-ratio: 600 / 40;
 	transform: translateX(-50%);
-	background: var(--phases) center / 100% 100% no-repeat;
 	pointer-events: none;
 }
 
-.lunar::before { top: 18px; }
-.lunar::after { bottom: 18px; transform: translateX(-50%) scaleY(-1); }
+.lunar::before { top: 16px; width: min(540px, 90%); aspect-ratio: 640 / 60; background: var(--phases) center / 100% 100% no-repeat; }
+.lunar::after { bottom: 18px; width: min(360px, 72%); aspect-ratio: 520 / 130; background: var(--arc) center / 100% 100% no-repeat; }
 
 .lunar-title {
 	margin: 0 0 6px !important;
@@ -695,7 +711,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 }
 
 @media (max-width: 575px) {
-	.lunar { padding: 50px 18px 52px; }
+	.lunar { padding: 56px 18px 92px; }
 	.lunar-title { font-size: 23px !important; }
 	.lunar p { font-size: 16px; }
 	.lunar::before { top: 14px; }

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 130">
+<circle cx="45.0" cy="104.0" r="13" fill="none" stroke="#c9a45c" stroke-width="1.5"/>
+<path d="M98.75 56.0 A13 13 0 1 0 98.75 82.0 A16.9 16.9 0 0 1 98.75 56.0 Z" fill="none" stroke="#c9a45c" stroke-width="1.5" opacity="1" transform="rotate(180 98.75 69.0)"/>
+<circle cx="152.5" cy="44.0" r="13" fill="none" stroke="#c9a45c" stroke-width="1.5"/><path d="M152.5 31.0 A13 13 0 0 1 152.5 57.0 A0.0 13 0 0 0 152.5 31.0 Z" fill="#c9a45c"/>
+<path d="M206.25 16.0 A13 13 0 1 0 206.25 42.0 A16.9 16.9 0 0 1 206.25 16.0 Z" fill="#c9a45c" opacity="1" transform="rotate(180 206.25 29.0)"/>
+<circle cx="260.0" cy="24.0" r="13" fill="#c9a45c"/>
+<path d="M313.75 16.0 A13 13 0 1 0 313.75 42.0 A16.9 16.9 0 0 1 313.75 16.0 Z" fill="#c9a45c" opacity="1" transform="rotate(0 313.75 29.0)"/>
+<circle cx="367.5" cy="44.0" r="13" fill="none" stroke="#c9a45c" stroke-width="1.5"/><path d="M367.5 31.0 A13 13 0 0 0 367.5 57.0 A0.0 13 0 0 0 367.5 31.0 Z" fill="#c9a45c"/>
+<path d="M421.25 56.0 A13 13 0 1 0 421.25 82.0 A16.9 16.9 0 0 1 421.25 56.0 Z" fill="none" stroke="#c9a45c" stroke-width="1.5" opacity="1" transform="rotate(0 421.25 69.0)"/>
+<circle cx="475.0" cy="104.0" r="13" fill="none" stroke="#c9a45c" stroke-width="1.5"/>
+</svg>
