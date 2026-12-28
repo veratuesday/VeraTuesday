@@ -626,8 +626,15 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 }
 
 
+/* den & profile html links */
+#fraDenHTML a,
+#fraProfileHTML a { color: var(--tan) !important; }
+#fraDenHTML a:hover,
+#fraProfileHTML a:hover { color: var(--parchment) !important; }
+
 /* DEN HTML */
-#fraDenHTML .grove {
+#fraDenHTML .grove,
+#fraProfileHTML .grove {
 	margin: 18px 0 22px;
 	padding: 26px 30px 30px;
 	background: var(--panel);
@@ -831,7 +838,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 .grove-gallery .art::scroll-marker:target-current { background: var(--tan); }
 
 @media (max-width: 575px) {
-	#fraDenHTML .grove { padding: 22px 10px 22px; }
+	#fraDenHTML .grove, #fraProfileHTML .grove { padding: 22px 10px 22px; }
 	.grove-title { font-size: 30px !important; }
 	.grove-gallery { --slide: 70cqi; gap: 44px; padding-top: 52px; }
 	.grove-gallery .art img { max-height: 240px; }
