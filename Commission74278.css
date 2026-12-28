@@ -736,10 +736,10 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 .grove-gallery .art p::before {
 	content: "";
 	position: absolute;
-	inset: -20px -52px -18px;
+	inset: -16px -42px -16px;
 	background:
-		var(--woods-left) left bottom / auto 72% no-repeat,
-		var(--woods-right) right bottom / auto 72% no-repeat;
+		var(--woods-left) left bottom / auto 60% no-repeat,
+		var(--woods-right) right bottom / auto 34% no-repeat;
 	filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .6));
 	pointer-events: none;
 	z-index: -1;
@@ -821,7 +821,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	.grove-gallery .art p span { font-size: 13px; }
 	.grove-gallery::scroll-button(left),
 	.grove-gallery::scroll-button(right) { width: 32px; height: 32px; font-size: 19px; }
-	.grove-gallery .art p::before { inset: -14px -34px -14px; background-size: auto 56%, auto 56%; }
+	.grove-gallery .art p::before { inset: -12px -28px -12px; background-size: auto 50%, auto 28%; }
 }
 
 
