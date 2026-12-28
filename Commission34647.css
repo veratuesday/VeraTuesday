@@ -35,6 +35,9 @@
 	--orbit: url("https://veratuesday.github.io/VeraTuesday/c34647-orbit.svg");
 	--smoke: url("https://veratuesday.github.io/VeraTuesday/c34647-smoke.svg");
 	--smoke-br: url("https://veratuesday.github.io/VeraTuesday/c34647-smoke-br.svg");
+	--smoke-bl: url("https://veratuesday.github.io/VeraTuesday/c34647-smoke-bl.svg");
+	--phasecol: url("https://veratuesday.github.io/VeraTuesday/c34647-phasecol.svg");
+	--bottom: url("https://veratuesday.github.io/VeraTuesday/c34647-bottom.svg");
 	--specks: url("https://veratuesday.github.io/VeraTuesday/c34647-specks.svg");
 	--stone: url("https://veratuesday.github.io/VeraTuesday/c34647-stone.svg");
 	--arc: url("https://veratuesday.github.io/VeraTuesday/c34647-arc.svg");
@@ -82,21 +85,24 @@ body {
 	background-image:
 		var(--sun),
 		var(--orbit),
+		var(--phasecol),
+		var(--bottom),
 		var(--smoke),
+		var(--smoke-bl),
 		var(--smoke-br),
 		var(--specks),
 		radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, .7)),
 		var(--stone) !important;
-	background-size: auto min(52vh, 520px), auto min(56vh, 560px), min(56vw, 700px) auto, min(56vw, 700px) auto, 600px 600px, cover, 400px 400px !important;
-	background-position: right 4vw top 0, left 2vw bottom 0, left top, right bottom, center, center, center !important;
-	background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat, repeat !important;
+	background-size: auto min(46vh, 440px), auto min(64vh, 620px), auto min(66vh, 640px), auto min(50vh, 500px), min(34vw, 480px) auto, min(38vw, 540px) auto, min(38vw, 540px) auto, 500px 500px, cover, 400px 400px !important;
+	background-position: center top, left 1.5vw top 14vh, right 1.5vw center, center bottom, left top, left bottom, right bottom, center, center, center !important;
+	background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat, repeat !important;
 	background-attachment: fixed !important;
 }
 
 @media (max-width: 575px) {
 	body {
-		background-size: auto 240px, auto 260px, 85vw auto, 85vw auto, 600px 600px, cover, 400px 400px !important;
-		background-position: right 2vw top 60px, left 0 bottom 0, left top, right bottom, center, center, center !important;
+		background-size: auto 230px, auto 300px, auto 300px, auto 240px, 70vw auto, 80vw auto, 80vw auto, 500px 500px, cover, 400px 400px !important;
+		background-position: center top 40px, left 0 top 18vh, right 0 center, center bottom, left top, left bottom, right bottom, center, center, center !important;
 	}
 }
 
