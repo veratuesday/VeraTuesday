@@ -33,6 +33,8 @@
 	--antlers: url("https://veratuesday.github.io/VeraTuesday/c74278-antlers.webp");
 	--pinewreath: url("https://veratuesday.github.io/VeraTuesday/c74278-pinewreath.webp");
 	--antler: url("https://veratuesday.github.io/VeraTuesday/c74278-antler.webp");
+	--pine-tr: url("https://veratuesday.github.io/VeraTuesday/c74278-pine-tr.webp");
+	--pine-bl: url("https://veratuesday.github.io/VeraTuesday/c74278-pine-bl.webp");
 }
 
 * {
@@ -672,7 +674,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	scroll-snap-type: x mandatory;
 	scroll-behavior: smooth;
 	scrollbar-width: none;
-	padding: 26px 0 34px;
+	padding: 52px 0 40px;
 	margin: 0;
 	scroll-marker-group: after;
 	anchor-name: --grove-gallery;
@@ -729,6 +731,34 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 
 .grove-gallery .art::before { left: -13%; }
 .grove-gallery .art::after { right: -13%; transform: scaleX(-1); }
+
+/* pine at the top right and bottom left */
+.grove-gallery .art p::before,
+.grove-gallery .art p::after {
+	content: "";
+	position: absolute;
+	filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .6));
+	pointer-events: none;
+	z-index: -1;
+}
+
+.grove-gallery .art p::before {
+	top: -42px;
+	right: -38px;
+	width: 26%;
+	max-width: 108px;
+	aspect-ratio: 279 / 459;
+	background: var(--pine-tr) center / 100% 100% no-repeat;
+}
+
+.grove-gallery .art p::after {
+	bottom: -30px;
+	left: -46px;
+	width: 34%;
+	max-width: 142px;
+	aspect-ratio: 399 / 377;
+	background: var(--pine-bl) center / 100% 100% no-repeat;
+}
 
 .grove-gallery .art p {
 	margin: 12px 0 0 !important;
@@ -801,7 +831,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 @media (max-width: 575px) {
 	#fraDenHTML .grove { padding: 22px 10px 22px; }
 	.grove-title { font-size: 30px !important; }
-	.grove-gallery { --slide: 70cqi; gap: 44px; padding-top: 20px; }
+	.grove-gallery { --slide: 70cqi; gap: 44px; padding-top: 44px; }
 	.grove-gallery .art p b { font-size: 17px; }
 	.grove-gallery .art p span { font-size: 13px; }
 	.grove-gallery::scroll-button(left),
