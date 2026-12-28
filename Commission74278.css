@@ -32,6 +32,7 @@
 
 	--antlers: url("https://veratuesday.github.io/VeraTuesday/c74278-antlers.webp");
 	--pinewreath: url("https://veratuesday.github.io/VeraTuesday/c74278-pinewreath.webp");
+	--sprig: url("https://veratuesday.github.io/VeraTuesday/c74278-sprig.webp");
 }
 
 * {
@@ -619,6 +620,177 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	}
 	.order-xl-9 { align-self: center; }
 	#main .table div.card.mb-3 { margin-top: 0 !important; }
+}
+
+
+/* DEN HTML */
+#fraDenHTML .grove {
+	margin: 18px 0 22px;
+	padding: 26px 30px 30px;
+	background: var(--panel);
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	box-shadow: 0 8px 26px rgba(0, 0, 0, .45);
+	backdrop-filter: blur(3px);
+	text-align: center;
+}
+
+.grove-title {
+	margin: 0 0 6px !important;
+	font-family: var(--f-head) !important;
+	font-size: 38px !important;
+	font-weight: 400 !important;
+	color: var(--tan) !important;
+	text-shadow: 0 2px 8px rgba(0, 0, 0, .8);
+}
+
+.grove-text {
+	max-width: 36em;
+	margin: 0 auto 8px !important;
+	font-size: 17px;
+	line-height: 1.6;
+	color: var(--parchment);
+}
+
+.grove-sub {
+	margin: 6px 0 4px !important;
+	font-family: var(--f-caps) !important;
+	font-size: 22px !important;
+	font-weight: 600 !important;
+	letter-spacing: .14em;
+	color: var(--sage-pale) !important;
+}
+
+/* gallery */
+.grove-gallery {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: flex-start;
+	gap: 84px 54px;
+	padding: 8px 14px 14px;
+	text-align: center;
+}
+
+.grove-gallery > .grove-sub {
+	flex: 0 0 100%;
+	margin-bottom: 26px !important;
+}
+
+.grove-gallery .art {
+	position: relative;
+	isolation: isolate;
+	flex: 0 1 210px;
+	padding: 9px 9px 12px;
+	background: rgba(14, 13, 10, .55);
+	border: 1px solid var(--line);
+	border-radius: 4px;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, .55);
+}
+
+.grove-gallery .art img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border: 1px solid rgba(200, 180, 138, .4);
+	border-radius: 2px;
+	transition: transform .3s, box-shadow .3s;
+}
+
+.grove-gallery .art:hover img {
+	transform: scale(1.03);
+	box-shadow: 0 0 20px rgba(230, 212, 154, .3);
+}
+
+/* antlers on top */
+.grove-gallery .art::before {
+	content: "";
+	position: absolute;
+	left: 50%;
+	bottom: calc(100% - 12px);
+	width: 52%;
+	aspect-ratio: 800 / 663;
+	transform: translateX(-50%);
+	background: var(--antlers) center / 100% 100% no-repeat;
+	filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .7));
+	pointer-events: none;
+	z-index: 2;
+}
+
+/* pine sprigs at the corners */
+.grove-gallery .art::after,
+.grove-gallery .art p::before {
+	content: "";
+	position: absolute;
+	bottom: -20px;
+	width: 34%;
+	max-width: 90px;
+	aspect-ratio: 399 / 377;
+	background: var(--sprig) center / 100% 100% no-repeat;
+	filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .6));
+	pointer-events: none;
+	z-index: -1;
+}
+
+.grove-gallery .art::after { left: -24px; }
+.grove-gallery .art p::before { right: -24px; transform: scaleX(-1); }
+
+.grove-gallery .art p {
+	margin: 10px 0 0 !important;
+	line-height: 1.3;
+}
+
+.grove-gallery .art p b {
+	display: block;
+	font-family: var(--f-caps);
+	font-size: 19px;
+	font-weight: 600;
+	letter-spacing: .04em;
+	color: var(--parchment);
+}
+
+.grove-gallery .art p span {
+	font-size: 14px;
+	font-style: italic;
+	color: var(--sage-pale);
+}
+
+.grove-gallery .art p a { color: var(--tan) !important; }
+
+/* gallery button */
+#fraDenHTML .btn-spoiler {
+	display: block;
+	margin: 14px auto 6px !important;
+	padding: 8px 26px 9px !important;
+	background: linear-gradient(180deg, var(--bark-2), var(--bark-1)) !important;
+	border: 1px solid var(--rust-hi) !important;
+	border-radius: 999px !important;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, .5) !important;
+	font-size: 0 !important;
+}
+
+#fraDenHTML .btn-spoiler::after {
+	content: "View Gallery \25BE";
+	font-family: var(--f-caps);
+	font-size: 17px;
+	font-weight: 600;
+	letter-spacing: .1em;
+	color: var(--tan);
+}
+
+#fraDenHTML .btn-spoiler.active::after { content: "Close Gallery \25B4"; }
+#fraDenHTML .btn-spoiler:hover { border-color: var(--glow) !important; }
+#fraDenHTML .spoiler { margin-top: 30px; background: none !important; border: 0 !important; padding: 0 !important; }
+
+@media (max-width: 575px) {
+	#fraDenHTML .grove { padding: 22px 14px 24px; }
+	.grove-title { font-size: 30px !important; }
+	.grove-gallery { gap: 60px 26px; padding: 6px 4px 12px; }
+	.grove-gallery .art { flex: 0 1 calc(50% - 13px); }
+	.grove-gallery .art p b { font-size: 16px; }
+	.grove-gallery .art p span { font-size: 12.5px; }
+	.grove-gallery .art::after { left: -14px; }
+	.grove-gallery .art p::before { right: -14px; }
 }
 
 
