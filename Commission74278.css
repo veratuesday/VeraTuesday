@@ -691,8 +691,9 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 }
 
 .grove-gallery::-webkit-scrollbar { display: none; }
-.grove-gallery .art:first-child { margin-left: calc((100cqi - var(--slide)) / 2); }
-.grove-gallery .art:last-child { margin-right: calc((100cqi - var(--slide)) / 2); }
+.grove-gallery > br { display: none; }
+.grove-gallery .art:first-of-type { margin-left: calc((100cqi - var(--slide)) / 2); }
+.grove-gallery .art:last-of-type { margin-right: calc((100cqi - var(--slide)) / 2); }
 
 .grove-gallery .art {
 	position: relative;
