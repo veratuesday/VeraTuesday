@@ -36,9 +36,9 @@
 
 	--marble: url("https://veratuesday.github.io/VeraTuesday/c34647-marble.jpg");
 	--marble-wide: url("https://veratuesday.github.io/VeraTuesday/c34647-marble-wide.jpg");
-	--ring: url("https://veratuesday.github.io/VeraTuesday/c34647-ring.webp");
-	--divider: url("https://veratuesday.github.io/VeraTuesday/c34647-divider.webp");
-	--sun-row: url("https://veratuesday.github.io/VeraTuesday/c34647-sun-row.webp");
+	--crescent: url("https://veratuesday.github.io/VeraTuesday/c34647-crescent.webp");
+	--moons: url("https://veratuesday.github.io/VeraTuesday/c34647-moons.webp");
+	--moon-star: url("https://veratuesday.github.io/VeraTuesday/c34647-moon-star.webp");
 	--moon-row: url("https://veratuesday.github.io/VeraTuesday/c34647-moon-row.webp");
 	--rule: url("https://veratuesday.github.io/VeraTuesday/c34647-rule.webp");
 	--box: url("https://veratuesday.github.io/VeraTuesday/c34647-box.webp");
@@ -343,9 +343,9 @@ h1 {
 	display: block;
 	width: 300px;
 	max-width: 70%;
-	aspect-ratio: 1000 / 269;
+	aspect-ratio: 900 / 141;
 	margin: 10px auto 6px;
-	background: var(--divider) center / 100% 100% no-repeat;
+	background: var(--moons) center / 100% 100% no-repeat;
 }
 
 .nav.nav-tabs {
@@ -538,20 +538,21 @@ span#lblPackLeaderTitle { color: var(--silver) !important; }
 	box-shadow: 0 0 0 3px #07060a, 0 0 26px rgba(242, 220, 155, .4);
 }
 
-/* sun rays around the lead and featured */
+/* crescent moon around the lead and featured */
 #main .table div.card.mb-3 > a::after,
 #main .featured-wolf > a:has(> img)::after {
 	content: "";
 	position: absolute;
-	left: -25.3%;
-	top: -25.3%;
-	width: 150.6%;
+	left: -21.7%;
+	top: -21.7%;
+	width: 143.4%;
 	aspect-ratio: 1;
-	background: var(--ring) center / 100% 100% no-repeat;
+	background: var(--crescent) center / 100% 100% no-repeat;
 	pointer-events: none;
 	z-index: 2;
 	filter: drop-shadow(0 0 6px rgba(201, 164, 92, .35));
 }
+#main .table div.card.mb-3 > a::after { transform: scaleX(-1); }
 
 /* soft moonlight behind */
 #main .table div.card.mb-3 > a::before,
@@ -667,7 +668,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	position: relative;
 	margin: 22px auto 26px;
 	max-width: 760px;
-	padding: 128px 44px 88px;
+	padding: 92px 44px 88px;
 	background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, .03), transparent 60%), rgba(3, 3, 4, .82);
 	border: 14px solid transparent;
 	border-image: var(--box) 220 / 84px / 6px stretch;
@@ -676,7 +677,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	text-align: center;
 }
 
-/* sun on top, moon phases below */
+/* moons top and bottom */
 .lunar::before,
 .lunar::after {
 	content: "";
@@ -686,7 +687,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	pointer-events: none;
 }
 
-.lunar::before { top: 14px; width: min(400px, 74%); aspect-ratio: 1000 / 256; background: var(--sun-row) center / 100% 100% no-repeat; }
+.lunar::before { top: 26px; width: min(400px, 74%); aspect-ratio: 900 / 104; background: var(--moon-star) center / 100% 100% no-repeat; }
 .lunar::after { bottom: 22px; width: min(340px, 70%); aspect-ratio: 900 / 113; background: var(--moon-row) center / 100% 100% no-repeat; }
 
 .lunar-title {
@@ -724,10 +725,10 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 }
 
 @media (max-width: 575px) {
-	.lunar { padding: 94px 22px 66px; }
+	.lunar { padding: 72px 22px 66px; }
 	.lunar-title { font-size: 23px !important; }
 	.lunar p { font-size: 16px; }
-	.lunar::before { top: 14px; }
+	.lunar::before { top: 24px; }
 	.lunar::after { bottom: 14px; }
 }
 
@@ -932,6 +933,8 @@ hr.flowers {
 	height: 26px !important;
 	background: var(--rule) center / contain no-repeat !important;
 }
+#frmSaveDisplay hr.flowers,
+#main form hr.flowers { height: 12px !important; background: none !important; }
 
 
 /* CHAT */
