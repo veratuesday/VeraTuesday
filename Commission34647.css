@@ -183,6 +183,25 @@ body::after {
 	padding-right: 10px !important;
 }
 
+/* menu fills the bar on computers and unfolded phones */
+@media (min-width: 992px) {
+	#header .navbar-main .navbar-collapse { flex: 1 1 auto !important; }
+	#header .navbar-main .navbar-nav {
+		flex: 1 1 auto !important;
+		margin: 0 !important;
+		justify-content: space-between !important;
+	}
+	#header .navbar-main .nav-link {
+		font-size: 20px !important;
+		padding-left: 0 !important;
+		padding-right: 0 !important;
+		white-space: nowrap;
+	}
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+	#header .navbar-main .nav-link { font-size: 16px !important; }
+}
+
 #header .navbar-main .nav-link:hover {
 	color: var(--glow) !important;
 	text-shadow: 0 0 10px rgba(242, 220, 155, .5);
