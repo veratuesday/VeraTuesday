@@ -36,7 +36,7 @@
 
 	--marble: url("https://veratuesday.github.io/VeraTuesday/c34647-marble.jpg");
 	--marble-wide: url("https://veratuesday.github.io/VeraTuesday/c34647-marble-wide.jpg");
-	--crescent: url("https://veratuesday.github.io/VeraTuesday/c34647-sliver.webp");
+	--ink-moon: url("https://veratuesday.github.io/VeraTuesday/c34647-ink-moon.webp");
 	--moons: url("https://veratuesday.github.io/VeraTuesday/c34647-moons.webp");
 	--moon-star: url("https://veratuesday.github.io/VeraTuesday/c34647-moon-star.webp");
 	--moon-row: url("https://veratuesday.github.io/VeraTuesday/c34647-moon-row.webp");
@@ -538,16 +538,16 @@ span#lblPackLeaderTitle { color: var(--silver) !important; }
 	box-shadow: 0 0 0 3px #07060a, 0 0 26px rgba(242, 220, 155, .4);
 }
 
-/* crescent moon around the lead and featured */
+/* ink moon around the lead and featured */
 #main .table div.card.mb-3 > a::after,
 #main .featured-wolf > a:has(> img)::after {
 	content: "";
 	position: absolute;
-	left: -21.7%;
-	top: -21.7%;
-	width: 143.4%;
+	left: -38%;
+	top: -38%;
+	width: 176%;
 	aspect-ratio: 1;
-	background: var(--crescent) center / 100% 100% no-repeat;
+	background: var(--ink-moon) center / 100% 100% no-repeat;
 	pointer-events: none;
 	z-index: 2;
 	filter: drop-shadow(0 0 6px rgba(201, 164, 92, .35));
@@ -570,11 +570,11 @@ span#lblPackLeaderTitle { color: var(--silver) !important; }
 }
 
 #main .table div.card.mb-3 > a,
-#main .featured-wolf > a:has(> img) { margin-top: 50px; margin-bottom: 48px; }
+#main .featured-wolf > a:has(> img) { margin-top: 66px; margin-bottom: 64px; }
 #main .table div.card.mb-3 > a img,
 #main .featured-wolf > a:has(> img) img { position: relative; z-index: 1; }
 @media (min-width: 1200px) {
-	#main .table div.card.mb-3 > a { margin-top: 78px; }
+	#main .table div.card.mb-3 > a { margin-top: 94px; }
 }
 @media (max-width: 575px) {
 	#main .featured-wolf > a:has(> img) { width: 150px; }
