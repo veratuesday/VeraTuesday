@@ -31,12 +31,7 @@
 	--f-caps: 'Cinzel', Georgia, serif;
 	--f-text: 'Cormorant Garamond', Georgia, serif;
 
-	--sun: url("https://veratuesday.github.io/VeraTuesday/c34647-sun.svg");
-	--orbit: url("https://veratuesday.github.io/VeraTuesday/c34647-orbit.svg");
-	--phasecol: url("https://veratuesday.github.io/VeraTuesday/c34647-phasecol.svg");
-	--bottom: url("https://veratuesday.github.io/VeraTuesday/c34647-bottom.svg");
-	--specks: url("https://veratuesday.github.io/VeraTuesday/c34647-specks.svg");
-	--nebula: url("https://veratuesday.github.io/VeraTuesday/c34647-nebula.jpg");
+	--marble: url("https://veratuesday.github.io/VeraTuesday/c34647-marble.jpg");
 	--arc: url("https://veratuesday.github.io/VeraTuesday/c34647-arc.svg");
 	--frame: url("https://veratuesday.github.io/VeraTuesday/c34647-frame.svg");
 	--gate: url("https://veratuesday.github.io/VeraTuesday/c34647-gate.svg");
@@ -77,45 +72,14 @@ a:hover {
 
 /* BACKGROUND */
 body {
-	background-color: var(--night) !important;
 	background-color: #000 !important;
-	background-image:
-		var(--sun),
-		var(--orbit),
-		var(--phasecol),
-		var(--bottom),
-		var(--specks),
-		var(--nebula) !important;
-	background-size: auto min(46vh, 440px), auto min(64vh, 620px), auto min(66vh, 640px), auto min(50vh, 500px), 500px 500px, cover !important;
-	background-position: center top, left 1.5vw top 14vh, right 1.5vw center, center bottom, center, center !important;
-	background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat !important;
+	background-image: var(--marble) !important;
+	background-size: cover !important;
+	background-position: center !important;
+	background-repeat: no-repeat !important;
 	background-attachment: fixed !important;
 }
 
-@media (max-width: 575px) {
-	body {
-		background-size: auto 230px, auto 300px, auto 300px, auto 240px, 500px 500px, cover !important;
-		background-position: center top 40px, left 0 top 18vh, right 0 center, center bottom, center, center !important;
-	}
-}
-
-/* smoky clouds */
-body::before {
-	content: "";
-	position: fixed;
-	inset: 0;
-	z-index: -1;
-	pointer-events: none;
-	background:
-		radial-gradient(ellipse 38% 16% at 12% 22%, rgba(120, 108, 96, .22), transparent 70%),
-		radial-gradient(ellipse 30% 12% at 22% 30%, rgba(201, 164, 92, .10), transparent 70%),
-		radial-gradient(ellipse 40% 18% at 88% 74%, rgba(120, 108, 96, .2), transparent 70%),
-		radial-gradient(ellipse 26% 10% at 80% 80%, rgba(201, 164, 92, .09), transparent 70%),
-		radial-gradient(ellipse 34% 14% at 60% 52%, rgba(90, 82, 76, .12), transparent 70%);
-	background-size: 200% 100%;
-	opacity: .6;
-	animation: mist 80s ease-in-out infinite alternate;
-}
 
 @keyframes mist {
 	from { background-position: 0% 0; }
