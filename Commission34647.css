@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap');
 
 /* css by #181677 */
 /* commission for #34647 */
@@ -29,8 +29,8 @@
 	--edge: #34343a;
 	--silver: #b8b5af;
 
-	--f-head: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
-	--f-caps: 'Cinzel', Georgia, serif;
+	--f-head: 'UnifrakturMaguntia', Georgia, serif;
+	--f-caps: 'UnifrakturMaguntia', Georgia, serif;
 	--f-text: 'Cormorant Garamond', Georgia, serif;
 
 	--marble: url("https://veratuesday.github.io/VeraTuesday/c34647-marble.jpg");
@@ -174,9 +174,9 @@ body::after {
 
 #header .navbar-main .nav-link {
 	font-family: var(--f-caps) !important;
-	font-weight: 600;
-	font-size: 19px !important;
-	letter-spacing: .08em;
+	font-weight: 400;
+	font-size: 22px !important;
+	letter-spacing: .01em;
 	color: var(--sage-pale) !important;
 	padding-left: 10px !important;
 	padding-right: 10px !important;
@@ -265,13 +265,13 @@ li.breadcrumb-item a { color: var(--sage-pale); }
 
 #sidebar div.card-body a:hover { color: var(--glow) !important; }
 #sidebar div.card-body h3,
-#sidebar div.card-body h3 a { font-family: var(--f-caps) !important; font-weight: 600 !important; font-size: 22px !important; letter-spacing: .04em; line-height: 1.15; }
+#sidebar div.card-body h3 a { font-family: var(--f-caps) !important; font-weight: 400 !important; font-size: 25px !important; letter-spacing: .01em; line-height: 1.15; }
 #sidebar div.card-body h4,
 #sidebar div.card-body h4 a,
 #sidebar div.card-body .card-title { font-size: 22px !important; }
 #sidebar div.card-body .card-title small,
 #sidebar div.card-body .card-title small a { font-family: var(--f-text) !important; font-size: 12px !important; }
-#sidebar a[href="/melvin"] > b { font-family: var(--f-head); font-weight: 400; font-size: 21px; color: var(--silver) !important; }
+#sidebar a[href="/melvin"] > b { font-family: var(--f-head); font-weight: 400; font-size: 24px; color: var(--silver) !important; }
 
 #sidebar img[alt="Wolf Headshot"] {
 	border-radius: 50%;
@@ -308,7 +308,7 @@ h1 {
 	line-height: 1.1;
 	text-align: center;
 	color: var(--parchment);
-	letter-spacing: .04em;
+	letter-spacing: .01em;
 	color: var(--glow) !important;
 	text-shadow: 0 2px 2px rgba(0, 0, 0, .9), 0 0 22px rgba(242, 220, 155, .35);
 	margin: 18px 0 4px;
@@ -335,9 +335,9 @@ h1 {
 	background: none !important;
 	color: var(--parchment) !important;
 	font-family: var(--f-caps);
-	font-weight: 600;
-	font-size: 20px;
-	letter-spacing: .06em;
+	font-weight: 400;
+	font-size: 23px;
+	letter-spacing: .01em;
 	text-shadow: 0 2px 3px #000, 0 0 10px rgba(0, 0, 0, .9);
 	transition: color .3s;
 }
@@ -393,8 +393,8 @@ button.btn.btn-warning.btn-spoiler {
 	border-radius: 4px !important;
 	color: var(--silver) !important;
 	font-family: var(--f-caps) !important;
-	font-weight: 600;
-	letter-spacing: .06em;
+	font-weight: 400;
+	letter-spacing: .01em;
 	text-shadow: 0 1px 2px rgba(0, 0, 0, .5);
 }
 
@@ -459,9 +459,9 @@ th.pt-1.pb-1 {
 th.pt-1.pb-1 a,
 span#lblPackLeaderTitle {
 	font-family: var(--f-caps) !important;
-	font-size: 28px !important;
-	font-weight: 600 !important;
-	letter-spacing: .05em;
+	font-size: 32px !important;
+	font-weight: 400 !important;
+	letter-spacing: .01em;
 	line-height: 1.15;
 }
 
@@ -547,16 +547,16 @@ span#lblPackLeaderTitle { color: var(--silver) !important; }
 
 span#lblFeaturedWolfTitle.b {
 	font-family: var(--f-caps) !important;
-	font-weight: 600 !important;
-	font-size: 19px !important;
+	font-weight: 400 !important;
+	font-size: 22px !important;
 	color: var(--silver) !important;
 }
 
 .featured-wolf > a:not(:has(> img)) {
 	font-family: var(--f-caps) !important;
-	font-weight: 600;
-	font-size: 22px !important;
-	letter-spacing: .04em;
+	font-weight: 400;
+	font-size: 25px !important;
+	letter-spacing: .01em;
 	line-height: 1.2;
 	color: var(--parchment) !important;
 }
@@ -579,9 +579,9 @@ span#lblFeaturedWolfTitle.b {
 	width: 50% !important;
 	white-space: nowrap;
 	font-family: var(--f-caps);
-	font-weight: 600 !important;
-	font-size: 17px;
-	letter-spacing: .04em;
+	font-weight: 400 !important;
+	font-size: 19px;
+	letter-spacing: .01em;
 	color: var(--sage) !important;
 	text-align: right;
 	padding-right: 14px !important;
@@ -652,9 +652,9 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 .lunar-title {
 	margin: 0 0 6px !important;
 	font-family: var(--f-head) !important;
-	font-size: 30px !important;
+	font-size: 34px !important;
 	font-weight: 400 !important;
-	letter-spacing: .06em;
+	letter-spacing: .01em;
 	color: var(--glow) !important;
 	text-shadow: 0 0 16px rgba(242, 220, 155, .3);
 }
@@ -663,9 +663,9 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	max-width: none;
 	margin: 0 0 22px !important;
 	font-family: var(--f-caps);
-	font-size: 13px;
-	letter-spacing: .3em;
-	text-transform: uppercase;
+	font-size: 15px;
+	letter-spacing: .01em;
+	text-transform: none;
 	color: var(--rust-hi);
 }
 
@@ -758,9 +758,9 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 
 #denCards .card-header b {
 	font-family: var(--f-caps) !important;
-	font-weight: 500 !important;
-	font-size: 19px !important;
-	letter-spacing: .12em;
+	font-weight: 400 !important;
+	font-size: 22px !important;
+	letter-spacing: .01em;
 	color: var(--silver) !important;
 	text-shadow: 0 1px 3px rgba(0, 0, 0, .8);
 	line-height: 1.1;
@@ -774,7 +774,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 @media (max-width: 768px) {
 	#denCards img.card-img-top { height: 60px; }
 	#denCards .card-header { padding: 0 8px !important; }
-	#denCards .card-header b { font-size: 14px !important; letter-spacing: .08em; }
+	#denCards .card-header b { font-size: 17px !important; letter-spacing: 0; }
 }
 
 
@@ -792,7 +792,7 @@ table.table.table-striped th.top {
 
 table.table.table-striped th.top a.h4 {
 	font-family: var(--f-head) !important;
-	font-size: 27px !important;
+	font-size: 31px !important;
 	font-weight: 400 !important;
 	line-height: 1.3;
 	color: var(--parchment) !important;
@@ -854,9 +854,9 @@ td.bottom,
 
 #main .bg-light .text-truncate small.b {
 	font-family: var(--f-caps) !important;
-	font-size: 15px !important;
-	font-weight: 700 !important;
-	letter-spacing: .04em;
+	font-size: 17px !important;
+	font-weight: 400 !important;
+	letter-spacing: .01em;
 }
 
 #main .bg-light img.rounded-bottom {
@@ -973,7 +973,7 @@ button.btn-chat-connect.btn.btn-info {
 #main h4 {
 	font-family: var(--f-head);
 	font-weight: 400;
-	font-size: 28px;
+	font-size: 32px;
 	color: var(--silver);
 }
 
@@ -1090,7 +1090,7 @@ textarea#txtDenHTML.form-control { border-radius: 0 !important; }
 	background: rgba(11, 11, 12, .92) !important;
 	border-bottom: solid 1px var(--line) !important;
 	font-family: var(--f-head);
-	font-size: 23px;
+	font-size: 26px;
 	font-weight: 400 !important;
 	color: var(--silver) !important;
 }
@@ -1112,8 +1112,8 @@ textarea#txtDenHTML.form-control { border-radius: 0 !important; }
 #groveServices h2 { font-size: 18px !important; }
 #groveServices h2 .btn-link {
 	font-family: var(--f-caps) !important;
-	font-weight: 700;
-	font-size: 19px;
+	font-weight: 400;
+	font-size: 22px;
 	color: var(--silver) !important;
 	text-decoration: none !important;
 }
@@ -1121,4 +1121,4 @@ textarea#txtDenHTML.form-control { border-radius: 0 !important; }
 #groveServices h2 .text-danger { font-size: 14px; color: var(--rust-hi) !important; }
 #groveServices .card-header { background: rgba(8, 8, 9, .92) !important; }
 
-#main .floatright a { color: var(--silver) !important; font-family: var(--f-caps); font-weight: 600; font-size: 17px; }
+#main .floatright a { color: var(--silver) !important; font-family: var(--f-caps); font-weight: 400; font-size: 19px; }
