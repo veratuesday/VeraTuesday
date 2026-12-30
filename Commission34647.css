@@ -341,8 +341,8 @@ h1 {
 #main > h1::after {
 	content: "";
 	display: block;
-	width: 460px;
-	max-width: 92%;
+	width: 300px;
+	max-width: 70%;
 	aspect-ratio: 1000 / 269;
 	margin: 10px auto 6px;
 	background: var(--divider) center / 100% 100% no-repeat;
