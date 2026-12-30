@@ -32,6 +32,7 @@
 	--f-text: 'Cormorant Garamond', Georgia, serif;
 
 	--marble: url("https://veratuesday.github.io/VeraTuesday/c34647-marble.jpg");
+	--marble-wide: url("https://veratuesday.github.io/VeraTuesday/c34647-marble-wide.jpg");
 	--arc: url("https://veratuesday.github.io/VeraTuesday/c34647-arc.svg");
 	--frame: url("https://veratuesday.github.io/VeraTuesday/c34647-frame.svg");
 	--gate: url("https://veratuesday.github.io/VeraTuesday/c34647-gate.svg");
@@ -78,6 +79,11 @@ body {
 	background-position: center !important;
 	background-repeat: no-repeat !important;
 	background-attachment: fixed !important;
+}
+
+/* sideways marble on wide screens */
+@media (min-aspect-ratio: 1/1) {
+	body { background-image: var(--marble-wide) !important; }
 }
 
 
