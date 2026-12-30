@@ -726,9 +726,9 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	height: 80px;
 	object-fit: cover;
 	object-position: center;
-	border: solid 1px var(--edge);
+	border: solid 1px rgba(201, 164, 92, .5);
 	border-radius: 6px;
-	filter: grayscale(1) brightness(.45) contrast(1.1);
+	filter: grayscale(1) sepia(.35) brightness(.5) contrast(1.1);
 	box-shadow: 0 4px 10px rgba(0, 0, 0, .4);
 	transition: box-shadow .4s, transform .4s, filter .4s;
 }
@@ -740,8 +740,8 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	inset: 0;
 	z-index: 1;
 	border-radius: 6px;
-	background: linear-gradient(110deg, rgba(0, 0, 0, .2), rgba(0, 0, 0, .3) 50%, rgba(0, 0, 0, .2));
-	mix-blend-mode: color;
+	background: linear-gradient(110deg, rgba(201, 164, 92, .5), rgba(70, 50, 22, .35) 45%, rgba(8, 7, 6, .55) 70%, rgba(168, 126, 58, .42));
+	mix-blend-mode: normal;
 	pointer-events: none;
 }
 
@@ -752,12 +752,12 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	inset: 0;
 	z-index: 1;
 	border-radius: 6px;
-	background: radial-gradient(ellipse 70% 60% at center, rgba(3, 3, 4, .75), rgba(3, 3, 4, .35) 75%);
+	background: radial-gradient(ellipse 70% 60% at center, rgba(3, 3, 4, .55), rgba(3, 3, 4, .12) 75%);
 	pointer-events: none;
 }
 
 #denCards .card:hover img.card-img-top {
-	filter: grayscale(.6) brightness(.65) contrast(1.1);
+	filter: grayscale(.7) sepia(.4) brightness(.75) contrast(1.1);
 	box-shadow: 0 0 14px rgba(242, 220, 155, .35);
 	transform: translateY(-2px);
 }
@@ -781,7 +781,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	font-weight: 400 !important;
 	font-size: 18px !important;
 	letter-spacing: .01em;
-	color: var(--silver) !important;
+	color: var(--glow) !important;
 	text-shadow: 0 1px 3px rgba(0, 0, 0, .8);
 	line-height: 1.1;
 }
