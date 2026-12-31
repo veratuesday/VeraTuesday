@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Pirata+One&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manufacturing+Consent&family=Pirata+One&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap');
 
 /* css by #181677 */
 /* commission for #167357 */
@@ -29,7 +29,7 @@
 	--edge: #3a3750;
 	--silver: #bfc0d1;
 
-	--f-title: 'UnifrakturCook', 'Pirata One', Georgia, serif;
+	--f-title: 'Manufacturing Consent', 'Pirata One', Georgia, serif;
 	--f-head: 'Pirata One', Georgia, serif;
 	--f-caps: 'Pirata One', Georgia, serif;
 	--f-text: 'Spectral', Georgia, serif;
@@ -289,8 +289,8 @@ li.breadcrumb-item a { color: var(--sage-pale); }
 #main > h1,
 h1 {
 	font-family: var(--f-title) !important;
-	font-size: clamp(36px, 4.4vw, 70px) !important;
-	font-weight: 700;
+	font-size: clamp(40px, 4.8vw, 78px) !important;
+	font-weight: 400;
 	line-height: 1.1;
 	text-align: center;
 	color: var(--parchment);
@@ -603,39 +603,25 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	height: 84px;
 	object-fit: cover;
 	border-radius: 3px;
-	filter: grayscale(1) brightness(.5) contrast(1.1);
+	filter: grayscale(1) brightness(.42) contrast(1.1);
 	transition: filter .4s;
 }
 
-/* leaded glass over the picture */
+/* purple tint */
 #denCards .card::before {
 	content: "";
 	position: absolute;
 	inset: 0;
 	z-index: 1;
-	border: 2px solid #0b0a11;
+	border: 1px solid var(--edge);
 	border-radius: 3px;
-	outline: 1px solid var(--edge);
-	outline-offset: -1px;
-	background:
-		repeating-linear-gradient(58deg, transparent 0 25px, rgba(6, 5, 10, .85) 25px 27px),
-		repeating-linear-gradient(-58deg, transparent 0 25px, rgba(6, 5, 10, .85) 25px 27px),
-		linear-gradient(100deg, rgba(96, 81, 155, .62), rgba(49, 50, 62, .45) 50%, rgba(96, 81, 155, .55));
-	transition: outline-color .3s;
+	background: linear-gradient(to top, rgba(8, 6, 14, .8), rgba(58, 42, 108, .5));
+	transition: border-color .3s;
 	pointer-events: none;
 }
 
-#denCards .card::after {
-	content: "";
-	position: absolute;
-	inset: 0;
-	z-index: 1;
-	background: radial-gradient(ellipse 62% 58% at center, rgba(8, 7, 12, .88), transparent 80%);
-	pointer-events: none;
-}
-
-#denCards .card:hover img.card-img-top { filter: grayscale(.7) brightness(.85); }
-#denCards .card:hover::before { outline-color: var(--tan); }
+#denCards .card:hover img.card-img-top { filter: grayscale(1) brightness(.75) contrast(1.1); }
+#denCards .card:hover::before { border-color: var(--tan); }
 
 #denCards .card-header {
 	position: absolute;
