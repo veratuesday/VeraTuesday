@@ -697,14 +697,14 @@ body:has(#fra_chatContainer) { background: #c3bcaf !important; }
   display: inline-block;
   position: relative;
   overflow: hidden;
-  padding: 14px 30px 13px;
+  padding: 7px 18px 6px;
   background: var(--bone-l);
   border: 1px solid #fff8ea;
-  box-shadow: 0 0 0 4px rgba(8, 7, 7, .8), 0 0 0 5px rgba(233, 227, 214, .5), 0 6px 22px rgba(0, 0, 0, .7);
+  box-shadow: 0 0 0 3px rgba(8, 7, 7, .8), 0 0 0 4px rgba(233, 227, 214, .5), 0 4px 14px rgba(0, 0, 0, .7);
   font-family: var(--f-display);
   font-weight: 600;
-  font-size: 15.5px;
-  letter-spacing: .1em;
+  font-size: 12.5px;
+  letter-spacing: .08em;
   line-height: 1.35;
   color: #14110e !important;
   text-decoration: none !important;
@@ -725,7 +725,7 @@ body:has(#fra_chatContainer) { background: #c3bcaf !important; }
 }
 #fraProfileHTML .shop-btn:hover {
   background: #fff;
-  box-shadow: 0 0 0 4px rgba(8, 7, 7, .8), 0 0 0 5px #fff8ea, 0 0 30px rgba(255, 248, 234, .55);
+  box-shadow: 0 0 0 3px rgba(8, 7, 7, .8), 0 0 0 4px #fff8ea, 0 0 22px rgba(255, 248, 234, .55);
 }
 .shop small { display: block; margin-top: 18px; font-size: 14.5px; font-style: italic; color: var(--bone-m) !important; }
 
@@ -789,7 +789,6 @@ body:has(#fra_chatContainer) { background: #c3bcaf !important; }
   .me-name span + span::before { content: none; }
   .shop-price span { flex: 0 0 100%; }
   .shop-price span + span { border: 0; }
-  #fraProfileHTML .shop-btn { padding: 13px 18px 12px; font-size: 14px; letter-spacing: .06em; }
 }
 @media (prefers-reduced-motion: reduce) {
   .shop-open::before, .shop-btn::after { animation: none; }
