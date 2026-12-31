@@ -40,6 +40,7 @@
 	--moons: url("https://veratuesday.github.io/VeraTuesday/c34647-moons.webp");
 	--moon-star: url("https://veratuesday.github.io/VeraTuesday/c34647-moon-star.webp");
 	--moon-row: url("https://veratuesday.github.io/VeraTuesday/c34647-moon-row.webp");
+	--prowl: url("https://veratuesday.github.io/VeraTuesday/c34647-prowl.webp");
 	--rule: url("https://veratuesday.github.io/VeraTuesday/c34647-rule.webp");
 	--box: url("https://veratuesday.github.io/VeraTuesday/c34647-box.webp");
 	--corners: url("https://veratuesday.github.io/VeraTuesday/c34647-corners.webp");
@@ -732,53 +733,67 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 
 
 /* DEN CARDS */
+#denCards {
+	--gap: 8px;
+	display: grid !important;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--gap);
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+	margin-bottom: 16px;
+}
+
+#denCards > * {
+	width: auto !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
 #denCards .card {
 	position: relative;
-	isolation: isolate;
-	background: none !important;
+	aspect-ratio: 1.45;
+	margin: 0 !important;
+	background-color: #040405 !important;
+	background-image: var(--prowl) !important;
+	background-repeat: no-repeat !important;
+	background-size: calc(300% + 2 * var(--gap)) calc(200% + var(--gap)) !important;
 	border: none !important;
 	border-radius: 6px;
 	overflow: hidden;
+	transition: box-shadow .4s, filter .4s;
 }
 
-#denCards img.card-img-top {
-	height: 80px;
-	object-fit: cover;
-	object-position: center;
-	border: solid 1px rgba(201, 164, 92, .22);
-	border-radius: 6px;
-	filter: grayscale(1) sepia(.2) brightness(.44) contrast(1.1);
-	box-shadow: 0 4px 10px rgba(0, 0, 0, .4);
-	transition: box-shadow .4s, transform .4s, filter .4s;
-}
+/* one piece of the wolf per card */
+#denCards > :nth-child(1) .card { background-position: 0% 0% !important; }
+#denCards > :nth-child(2) .card { background-position: 50% 0% !important; }
+#denCards > :nth-child(3) .card { background-position: 100% 0% !important; }
+#denCards > :nth-child(4) .card { background-position: 0% 100% !important; }
+#denCards > :nth-child(5) .card { background-position: 50% 100% !important; }
+#denCards > :nth-child(6) .card { background-position: 100% 100% !important; }
 
-/* tint */
-#denCards .card::before {
-	content: "";
-	position: absolute;
-	inset: 0;
-	z-index: 1;
-	border-radius: 6px;
-	background: linear-gradient(110deg, rgba(201, 164, 92, .2), rgba(20, 16, 10, .3) 45%, rgba(5, 5, 6, .45) 70%, rgba(168, 126, 58, .14));
-	mix-blend-mode: normal;
-	pointer-events: none;
-}
+/* one row of cards */
+#denCards:not(:has(> :nth-child(4))) .card { background-size: calc(300% + 2 * var(--gap)) auto !important; background-position-y: 25% !important; }
+#denCards:not(:has(> :nth-child(3))) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#denCards:not(:has(> :nth-child(3))) .card { background-size: calc(200% + var(--gap)) auto !important; }
+#denCards:not(:has(> :nth-child(3))) > :nth-child(2) .card { background-position-x: 100% !important; }
 
-/* shade behind text */
+#denCards img.card-img-top { display: none !important; }
+
+/* thin edge */
 #denCards .card::after {
 	content: "";
 	position: absolute;
 	inset: 0;
-	z-index: 1;
+	border: 1px solid rgba(201, 164, 92, .22);
 	border-radius: 6px;
-	background: radial-gradient(ellipse 70% 60% at center, rgba(3, 3, 4, .55), rgba(3, 3, 4, .12) 75%);
+	background: linear-gradient(to top, rgba(3, 3, 4, .8), transparent 45%);
 	pointer-events: none;
 }
 
-#denCards .card:hover img.card-img-top {
-	filter: grayscale(.9) sepia(.3) brightness(.5) contrast(1.1);
-	box-shadow: 0 0 14px rgba(242, 220, 155, .35);
-	transform: translateY(-2px);
+#denCards .card:hover {
+	filter: brightness(1.25);
+	box-shadow: 0 0 14px rgba(242, 220, 155, .3);
 }
 
 #denCards .card-header {
@@ -786,9 +801,9 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	inset: 0 !important;
 	z-index: 2;
 	display: flex !important;
-	align-items: center;
+	align-items: flex-end;
 	justify-content: center;
-	padding: 0 12px !important;
+	padding: 0 8px 10px !important;
 	background: none !important;
 	backdrop-filter: none !important;
 	border: none !important;
@@ -798,22 +813,20 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 #denCards .card-header b {
 	font-family: var(--f-caps) !important;
 	font-weight: 400 !important;
-	font-size: 18px !important;
+	font-size: 17px !important;
 	letter-spacing: .01em;
-	color: var(--parchment) !important;
-	text-shadow: 0 1px 3px rgba(0, 0, 0, .8);
 	line-height: 1.1;
+	text-align: center;
+	color: var(--parchment) !important;
+	text-shadow: 0 0 4px #000, 0 1px 3px #000, 0 0 10px #000;
 }
 
-#denCards .card:hover .card-header b {
-	color: var(--glow) !important;
-	text-shadow: 0 0 10px rgba(242, 220, 155, .45), 0 1px 3px rgba(0, 0, 0, .8);
-}
+#denCards .card:hover .card-header b { color: var(--glow) !important; }
 
 @media (max-width: 768px) {
-	#denCards img.card-img-top { height: 60px; }
-	#denCards .card-header { padding: 0 8px !important; }
-	#denCards .card-header b { font-size: 14px !important; letter-spacing: 0; }
+	#denCards { --gap: 5px; }
+	#denCards .card-header { padding: 0 3px 5px !important; }
+	#denCards .card-header b { font-size: 12px !important; }
 }
 
 
