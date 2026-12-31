@@ -664,7 +664,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	position: absolute;
 	inset: 0;
 	z-index: 1;
-	background: #8f8d96;
+	background: #8b82a8;
 	mix-blend-mode: multiply;
 	pointer-events: none;
 }
