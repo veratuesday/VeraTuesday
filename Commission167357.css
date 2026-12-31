@@ -35,6 +35,10 @@
 	--f-text: 'Spectral', Georgia, serif;
 
 	--window: url("https://veratuesday.github.io/VeraTuesday/c167357-glass-2.jpg");
+	--frost: url("https://veratuesday.github.io/VeraTuesday/c167357-frost.webp");
+	--glass: var(--frost) center / 200px, rgba(84, 68, 142, .24);
+	--glass-dim: var(--frost) center / 200px, rgba(60, 50, 100, .13);
+	--glass-hover: var(--frost) center / 200px, rgba(110, 92, 178, .34);
 	--arch: url("https://veratuesday.github.io/VeraTuesday/c167357-arch-3.webp");
 	--scroll: url("https://veratuesday.github.io/VeraTuesday/c167357-scroll-2.webp");
 
@@ -121,7 +125,7 @@ body::before {
 
 /* TOP BAR */
 #header.container {
-	background: linear-gradient(to bottom, rgba(3, 3, 4, .85), rgba(8, 8, 11, .7)) !important;
+	background: rgba(3, 3, 4, .85) !important;
 	border: none !important;
 	border-bottom: solid 2px var(--edge) !important;
 	border-radius: 10px 10px 0 0;
@@ -224,7 +228,7 @@ li.breadcrumb-item a { color: var(--sage-pale); }
 #sidebar div.card-body {
 	position: relative;
 	margin-top: 12px;
-	background: linear-gradient(160deg, rgba(10, 10, 14, .5), rgba(5, 5, 7, .72));
+	background: rgba(6, 6, 8, .7);
 	backdrop-filter: blur(3px);
 	border: solid 1px var(--line);
 	border-left: solid 3px var(--edge);
@@ -342,7 +346,8 @@ h1 {
 /* ALERTS & BUTTONS */
 .alert-danger,
 .alert-warning {
-	background: linear-gradient(90deg, rgba(10, 10, 14, .92), rgba(16, 14, 24, .88)) !important;
+	background: var(--glass-dim) !important;
+	backdrop-filter: blur(10px);
 	border: solid 1px var(--edge) !important;
 	border-left: solid 5px var(--rust-hi) !important;
 	border-radius: 6px !important;
@@ -350,7 +355,8 @@ h1 {
 }
 
 .alert-success {
-	background: linear-gradient(90deg, rgba(10, 10, 14, .92), rgba(10, 10, 14, .88)) !important;
+	background: var(--glass-dim) !important;
+	backdrop-filter: blur(10px);
 	border: solid 1px var(--fern) !important;
 	border-left: solid 5px var(--sage) !important;
 	border-radius: 6px !important;
@@ -375,7 +381,7 @@ h1 {
 .btn-secondary,
 .btn-htmlinput,
 button.btn.btn-warning.btn-spoiler {
-	background: linear-gradient(to bottom, #0f0f14, #060608) !important;
+	background: #0a0a0d !important;
 	border: solid 1px var(--edge) !important;
 	border-radius: 4px !important;
 	color: var(--silver) !important;
@@ -395,7 +401,7 @@ button.btn.btn-warning.btn-spoiler {
 button.btn.btn-warning.btn-spoiler:hover,
 button.btn.btn-warning.btn-spoiler.active,
 .btn-secondary.active {
-	background: linear-gradient(to bottom, #1d1833, #0b0a12) !important;
+	background: var(--glass) !important;
 	border-color: var(--glow) !important;
 	color: var(--glow) !important;
 	box-shadow: 0 0 10px rgba(127, 111, 192, .3) !important;
@@ -426,7 +432,7 @@ button.collapseCave.btn.btn-info.btn-sm:hover { color: var(--glow) !important; }
 
 /* LEAD & FEATURED */
 table.table.table-striped.border-none.mt-3.mb-0 {
-	background: linear-gradient(160deg, rgba(10, 10, 14, .6), rgba(3, 3, 4, .75)) !important;
+	background: rgba(3, 3, 4, .75) !important;
 	backdrop-filter: blur(3px);
 	border: solid 1px var(--line) !important;
 	border-radius: 10px;
@@ -504,9 +510,6 @@ span#lblPackLeaderTitle { color: var(--silver) !important; }
 #main .table div.card.mb-3 > a:hover::after,
 #main .featured-wolf > a:has(> img):hover::after { filter: drop-shadow(0 0 12px rgba(169, 155, 224, .75)); }
 
-@media (min-width: 1200px) {
-	#main .table div.card.mb-3 > a { margin-top: 93px; }
-}
 
 span#lblFeaturedWolfTitle.b {
 	font-family: var(--f-caps) !important;
@@ -525,8 +528,38 @@ span#lblFeaturedWolfTitle.b {
 }
 
 @media (min-width: 1200px) {
-	#main table.border-none th.pt-1.pb-1 { padding-left: 46px !important; }
 	#main .featured-wolf { padding-bottom: 14px; }
+}
+
+/* bigger arches on computers */
+@media (min-width: 1200px) {
+	#main table.border-none div:has(> .card.mb-3),
+	#main table.border-none .featured-wolf {
+		flex: 0 0 35% !important;
+		max-width: 35% !important;
+		padding-left: 0 !important;
+		padding-right: 0 !important;
+	}
+	#main table.border-none .order-xl-9 {
+		flex: 0 0 30% !important;
+		max-width: 30% !important;
+		padding-left: 0 !important;
+		padding-right: 0 !important;
+	}
+	#main .table div.card.mb-3 > a,
+	#main .featured-wolf > a:has(> img) { width: 158px; }
+	#main .table div.card.mb-3 > a { margin: 82px auto 34px; }
+	#main .featured-wolf > a:has(> img) { margin: 80px auto 50px; }
+	#main .featured-wolf { margin-top: -42px; }
+
+	/* names centred over the arches */
+	#main table.border-none th.pt-1.pb-1 { padding: 20px 22px 0 !important; }
+	#main table.border-none th.pt-1.pb-1 a,
+	#main table.border-none span#lblPackLeaderTitle {
+		width: 35%;
+		min-width: 0;
+		white-space: normal;
+	}
 }
 
 /* lead icons */
@@ -594,7 +627,8 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 /* DEN CARDS */
 #denCards .card {
 	position: relative;
-	background: none !important;
+	isolation: isolate;
+	background: #000 !important;
 	border: none !important;
 	border-radius: 8px !important;
 	overflow: hidden;
@@ -604,7 +638,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	height: 84px;
 	object-fit: cover;
 	border-radius: 8px !important;
-	filter: grayscale(1) brightness(.36) contrast(1.1);
+	filter: grayscale(1) contrast(1.55) brightness(.62);
 	transition: filter .4s;
 }
 
@@ -614,15 +648,25 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	position: absolute;
 	inset: 0;
 	z-index: 1;
+	background: #756b9c;
+	mix-blend-mode: multiply;
+	pointer-events: none;
+}
+
+/* outline */
+#denCards .card::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
 	border: 1px solid var(--edge);
 	border-radius: 8px !important;
-	background: linear-gradient(to top, rgba(0, 0, 0, .85), rgba(34, 24, 66, .55));
 	transition: border-color .3s;
 	pointer-events: none;
 }
 
-#denCards .card:hover img.card-img-top { filter: grayscale(1) brightness(.75) contrast(1.1); }
-#denCards .card:hover::before { border-color: var(--tan); }
+#denCards .card:hover img.card-img-top { filter: grayscale(1) contrast(1.5) brightness(.95); }
+#denCards .card:hover::after { border-color: var(--tan); }
 
 #denCards .card-header {
 	position: absolute;
@@ -645,7 +689,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	line-height: 1.05;
 	text-align: center;
 	color: var(--parchment) !important;
-	text-shadow: 0 1px 4px #000;
+	text-shadow: 0 0 3px #000, 0 1px 4px #000, 0 0 14px #000, 0 0 14px #000;
 }
 
 #denCards .card:hover .card-header b { color: var(--glow) !important; }
@@ -659,14 +703,18 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 /* CAVES & WOLF CARDS */
 table.table.table-striped th.top {
 	position: relative;
-	background: linear-gradient(100deg, rgba(10, 10, 14, .95), rgba(20, 16, 34, .95)) !important;
+	background: var(--glass) !important;
+	backdrop-filter: blur(10px);
+	transition: background .3s;
 	border: none !important;
 	border-bottom: solid 1px var(--edge) !important;
 	border-radius: 10px 10px 0 0 !important;
 	padding: 10px 16px !important;
 	text-align: center;
-	box-shadow: none !important;
+	box-shadow: inset 0 0 0 1px rgba(190, 180, 225, .13), inset 0 1px 0 rgba(215, 208, 240, .16) !important;
 }
+
+table.table.table-striped th.top:hover { background: var(--glass-hover) !important; }
 
 table.table.table-striped th.top a.h4 {
 	font-family: var(--f-head) !important;
@@ -710,7 +758,7 @@ td.bottom,
 
 /* wolf cards */
 #main .bg-light {
-	background: linear-gradient(to bottom, var(--bark-1), var(--bark-0)) !important;
+	background: var(--bark-0) !important;
 	border: solid 1px #1c1b24 !important;
 	border-radius: 4px !important;
 	box-shadow: 0 4px 10px rgba(0, 0, 0, .45);
@@ -725,7 +773,7 @@ td.bottom,
 
 #main .bg-light .text-truncate,
 #main .bg-light .bg-dark {
-	background: linear-gradient(90deg, #09090c, #14111f) !important;
+	background: var(--glass-dim) !important;
 	color: var(--parchment) !important;
 	border-bottom: solid 1px var(--edge);
 }
@@ -852,7 +900,7 @@ body:has(#fra_chatContainer) #main::before { display: none !important; }
 
 #fra_chatContainer .btn,
 button.btn-chat-connect.btn.btn-info {
-	background: linear-gradient(to bottom, #0f0f14, #060608) !important;
+	background: #0a0a0d !important;
 	border: solid 1px var(--edge) !important;
 	color: var(--parchment) !important;
 }
@@ -964,7 +1012,7 @@ textarea#txtDenHTML.form-control { border-radius: 0 !important; }
 	font-weight: normal;
 }
 
-.btn-dark { background: linear-gradient(to bottom, #0f0f14, #060608) !important; border: solid 1px var(--edge) !important; color: var(--silver) !important; }
+.btn-dark { background: #0a0a0d !important; border: solid 1px var(--edge) !important; color: var(--silver) !important; }
 .btn-dark:hover,
 .btn-dark.active { background: linear-gradient(to bottom, var(--fern), var(--moss-2)) !important; border-color: var(--sage) !important; }
 
