@@ -3689,6 +3689,120 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
   .bones .gallery .art:hover p { opacity: 1; transform: none; }
 }
 
+/* slideshow gallery: <div class="slides"> around the art inside the gallery */
+.bones .gallery:has(> .slides) {
+  columns: auto;
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0 16px;
+}
+.bones .gallery:has(> .slides) > br,
+.bones .slides > br,
+.bones .slides .art > br { display: none; }
+.bones .gallery:has(> .slides) > .dp-title { flex: 0 0 100%; }
+
+.bones .slides {
+  --slide: 62%;
+  --slide-h: 340px;
+  flex: 0 0 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px calc((100% - var(--slide)) / 2);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  scroll-marker-group: after;
+}
+@supports not selector(::scroll-button(right)) {
+  .bones .slides { scrollbar-width: thin; scrollbar-color: var(--bone-dim) transparent; }
+}
+
+.bones .gallery .slides .art {
+  flex: 0 0 100%;
+  min-width: 0;
+  margin: 0;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+.bones .gallery .slides .art a:has(img) { width: fit-content; max-width: 100%; margin: 0 auto; }
+.bones .gallery .slides .art img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: var(--slide-h);
+}
+.bones .gallery .slides .art a:has(img):hover { transform: scale(1.02); }
+.bones .gallery .slides .art p { opacity: 1; transform: none; }
+
+/* the ones at the sides are dimmed */
+@supports (animation-timeline: view()) {
+  .bones .gallery .slides .art {
+    animation: slide-dim linear both;
+    animation-timeline: view(x);
+  }
+}
+@keyframes slide-dim {
+  0%, 25% { opacity: .22; transform: scale(.88); }
+  45%, 55% { opacity: 1; transform: none; }
+  75%, 100% { opacity: .22; transform: scale(.88); }
+}
+
+/* arrows */
+.bones .slides::scroll-button(left) { order: 1; content: "\2039" / "Previous"; }
+.bones .slides::scroll-button(right) { order: 3; content: "\203A" / "Next"; }
+.bones .slides::scroll-button(*) {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  margin: 4px 0 6px;
+  padding: 0 0 4px;
+  border: 1px solid var(--bone-dim);
+  border-radius: 50%;
+  background: rgba(8, 8, 8, .85);
+  font-family: Georgia, serif;
+  font-size: 23px;
+  line-height: 1;
+  color: var(--bone);
+  cursor: pointer;
+  transition: box-shadow .25s, opacity .25s;
+}
+.bones .slides::scroll-button(*):hover { box-shadow: var(--hover-glow); }
+.bones .slides::scroll-button(*):disabled { opacity: .25; cursor: default; box-shadow: none; }
+
+/* dots */
+.bones .slides::scroll-marker-group {
+  order: 2;
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: 7px 11px;
+  width: 190px;
+  height: 34px;
+}
+.bones .slides .art::scroll-marker {
+  content: "";
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--bone-dim);
+  transform: rotate(45deg);
+  cursor: pointer;
+}
+.bones .slides .art::scroll-marker:target-current { background: var(--bone); }
+
+@media (max-width: 767px) {
+  .bones .slides { --slide: 78%; --slide-h: 260px; gap: 12px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bones > i:first-child { animation: none; -webkit-mask-image: none; mask-image: none; }
   .bones > i:first-child + p { animation: none; opacity: 1; }
