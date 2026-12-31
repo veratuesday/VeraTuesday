@@ -1454,6 +1454,8 @@ textarea#txtDenHTML.form-control { border-radius: 0 !important; }
 #main table.table:not([data-cave-key]):not(.border-none) a { color: var(--silver) !important; }
 #main table.table:not([data-cave-key]):not(.border-none) a:hover { color: var(--parchment) !important; }
 
+#main table.table:not([data-cave-key]) .text-success { color: var(--tan) !important; }
+
 /* pack details help icons */
 .order-xl-9 table.striped td .floatright {
 	float: none !important;
