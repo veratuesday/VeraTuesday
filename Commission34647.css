@@ -42,7 +42,9 @@
 	--moon-row: url("https://veratuesday.github.io/VeraTuesday/c34647-moon-row.webp");
 	--prowl: url("https://veratuesday.github.io/VeraTuesday/c34647-prowl-3.webp");
 	--card-1: url("https://veratuesday.github.io/VeraTuesday/c34647-tarot-phases.webp");
-	--card-2: url("https://veratuesday.github.io/VeraTuesday/c34647-tarot-moon.webp");
+	--card-2: url("https://veratuesday.github.io/VeraTuesday/c34647-tarot-star.webp");
+	--card-3: url("https://veratuesday.github.io/VeraTuesday/c34647-tarot-sun.webp");
+	--card-4: url("https://veratuesday.github.io/VeraTuesday/c34647-tarot-eye.webp");
 	--rule: url("https://veratuesday.github.io/VeraTuesday/c34647-rule.webp");
 	--box: url("https://veratuesday.github.io/VeraTuesday/c34647-box.webp");
 	--corners: url("https://veratuesday.github.io/VeraTuesday/c34647-corners.webp");
@@ -739,8 +741,9 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: center;
-	gap: 18px 44px;
-	margin: 22px 0 30px;
+	gap: 26px 44px;
+	max-width: 720px;
+	margin: 22px auto 30px;
 }
 
 .arcana > br,
@@ -777,7 +780,9 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	box-shadow: 0 10px 26px rgba(0, 0, 0, .7);
 }
 
-.tarot:nth-of-type(even) .tarot-front { background-image: var(--card-2); }
+.tarot:nth-of-type(4n + 2) .tarot-front { background-image: var(--card-2); }
+.tarot:nth-of-type(4n + 3) .tarot-front { background-image: var(--card-3); }
+.tarot:nth-of-type(4n + 4) .tarot-front { background-image: var(--card-4); }
 
 /* writing side */
 .tarot-back {
