@@ -623,11 +623,28 @@ body:has(#fra_chatContainer) { background: #c3bcaf !important; }
 }
 .shop > p { font-size: 20px; font-style: italic; color: var(--bone-l); }
 
+/* recently completed */
+#fraProfileHTML .shop h3 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 20px 0 12px;
+  padding: 0;
+  border: 0;
+  font-size: 13px;
+  letter-spacing: .2em;
+  color: var(--bone-l);
+}
+.shop h3::before,
+.shop h3::after { content: ""; flex: 1; height: 1px; background: rgba(233, 227, 214, .3); }
 .shop-work {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 14px;
-  margin: 18px 0 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 22px;
+}
+@media (min-width: 1600px) {
+  .shop-work:has(> :nth-child(3)) { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 }
 .shop-work a {
   position: relative;
@@ -640,8 +657,9 @@ body:has(#fra_chatContainer) { background: #c3bcaf !important; }
 .shop-work img {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 2 / 1;
   object-fit: cover;
+  object-position: center 30%;
   transition: transform .6s ease;
 }
 .shop-work a:hover { border-color: #fff8ea; box-shadow: 0 0 20px rgba(233, 227, 214, .4); }
@@ -653,9 +671,11 @@ body:has(#fra_chatContainer) { background: #c3bcaf !important; }
   border-top: 1px solid rgba(233, 227, 214, .3);
   font-family: var(--f-display);
   font-style: normal;
-  font-size: 11.5px;
-  letter-spacing: .2em;
+  font-size: 10.5px;
+  letter-spacing: .1em;
   text-transform: uppercase;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   color: var(--bone-l);
 }
 
