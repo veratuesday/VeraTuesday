@@ -40,7 +40,7 @@
 	--moons: url("https://veratuesday.github.io/VeraTuesday/c34647-moons.webp");
 	--moon-star: url("https://veratuesday.github.io/VeraTuesday/c34647-moon-star.webp");
 	--moon-row: url("https://veratuesday.github.io/VeraTuesday/c34647-moon-row.webp");
-	--prowl: url("https://veratuesday.github.io/VeraTuesday/c34647-prowl-2.webp");
+	--prowl: url("https://veratuesday.github.io/VeraTuesday/c34647-prowl-3.webp");
 	--rule: url("https://veratuesday.github.io/VeraTuesday/c34647-rule.webp");
 	--box: url("https://veratuesday.github.io/VeraTuesday/c34647-box.webp");
 	--corners: url("https://veratuesday.github.io/VeraTuesday/c34647-corners.webp");
@@ -754,7 +754,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	position: relative;
 	aspect-ratio: 1.36;
 	margin: 0 !important;
-	background-color: #040405 !important;
+	background-color: #000 !important;
 	background-image: var(--prowl) !important;
 	background-repeat: no-repeat !important;
 	background-size: calc(300% + 2 * var(--gap)) calc(200% + var(--gap)) !important;
@@ -787,7 +787,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	inset: 0;
 	border: 1px solid rgba(201, 164, 92, .22);
 	border-radius: 6px;
-	background: linear-gradient(to top, rgba(3, 3, 4, .8), transparent 45%);
+	background: linear-gradient(to top, rgba(0, 0, 0, .8), transparent 45%);
 	pointer-events: none;
 }
 
