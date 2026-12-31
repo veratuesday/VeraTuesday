@@ -342,8 +342,8 @@ h1 {
 #main > h1::after {
 	content: "";
 	display: block;
-	width: 300px;
-	max-width: 70%;
+	width: 180px;
+	max-width: 45%;
 	aspect-ratio: 900 / 141;
 	margin: 10px auto 6px;
 	background: var(--moons) center / 100% 100% no-repeat;
