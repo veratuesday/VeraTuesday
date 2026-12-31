@@ -3781,7 +3781,7 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
 }
 
 /* slideshow gallery: <div class="slides"> around the art inside the gallery */
-.bones .gallery:has(> .slides) {
+:is(.bones .gallery, .me-art):has(> .slides) {
   columns: auto;
   display: flex !important;
   flex-wrap: wrap;
@@ -3789,12 +3789,12 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
   align-items: center;
   gap: 0 16px;
 }
-.bones .gallery:has(> .slides) > br,
-.bones .slides > br,
-.bones .slides .art > br { display: none; }
-.bones .gallery:has(> .slides) > .dp-title { flex: 0 0 100%; }
+:is(.bones .gallery, .me-art):has(> .slides) > br,
+:is(.bones, .me-art) .slides > br,
+:is(.bones, .me-art) .slides .art > br { display: none; }
+:is(.bones .gallery, .me-art):has(> .slides) > .dp-title { flex: 0 0 100%; }
 
-.bones .slides {
+:is(.bones, .me-art) .slides {
   --slide: 62%;
   --slide-h: 340px;
   flex: 0 0 100%;
@@ -3812,29 +3812,29 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
   scroll-marker-group: after;
 }
 @supports not selector(::scroll-button(right)) {
-  .bones .slides { scrollbar-width: thin; scrollbar-color: var(--bone-dim) transparent; }
+  :is(.bones, .me-art) .slides { scrollbar-width: thin; scrollbar-color: var(--bone-dim) transparent; }
 }
 
-.bones .gallery .slides .art {
+:is(.bones .gallery, .me-art) .slides .art {
   flex: 0 0 100%;
   min-width: 0;
   margin: 0;
   scroll-snap-align: center;
   scroll-snap-stop: always;
 }
-.bones .gallery .slides .art a:has(img) { width: fit-content; max-width: 100%; margin: 0 auto; }
-.bones .gallery .slides .art img {
+:is(.bones .gallery, .me-art) .slides .art a:has(img) { width: fit-content; max-width: 100%; margin: 0 auto; }
+:is(.bones .gallery, .me-art) .slides .art img {
   width: auto;
   max-width: 100%;
   height: auto;
   max-height: var(--slide-h);
 }
-.bones .gallery .slides .art a:has(img):hover { transform: scale(1.02); }
-.bones .gallery .slides .art p { opacity: 1; transform: none; }
+:is(.bones .gallery, .me-art) .slides .art a:has(img):hover { transform: scale(1.02); }
+:is(.bones .gallery, .me-art) .slides .art p { opacity: 1; transform: none; }
 
 /* the ones at the sides are dimmed */
 @supports (animation-timeline: view()) {
-  .bones .gallery .slides .art {
+  :is(.bones .gallery, .me-art) .slides .art {
     animation: slide-dim linear both;
     animation-timeline: view(x);
   }
@@ -3846,9 +3846,9 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
 }
 
 /* arrows */
-.bones .slides::scroll-button(left) { order: 1; content: "\2039" / "Previous"; }
-.bones .slides::scroll-button(right) { order: 3; content: "\203A" / "Next"; }
-.bones .slides::scroll-button(*) {
+:is(.bones, .me-art) .slides::scroll-button(left) { order: 1; content: "\2039" / "Previous"; }
+:is(.bones, .me-art) .slides::scroll-button(right) { order: 3; content: "\203A" / "Next"; }
+:is(.bones, .me-art) .slides::scroll-button(*) {
   flex: 0 0 auto;
   width: 34px;
   height: 34px;
@@ -3864,11 +3864,11 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
   cursor: pointer;
   transition: box-shadow .25s, opacity .25s;
 }
-.bones .slides::scroll-button(*):hover { box-shadow: var(--hover-glow); }
-.bones .slides::scroll-button(*):disabled { opacity: .25; cursor: default; box-shadow: none; }
+:is(.bones, .me-art) .slides::scroll-button(*):hover { box-shadow: var(--hover-glow); }
+:is(.bones, .me-art) .slides::scroll-button(*):disabled { opacity: .25; cursor: default; box-shadow: none; }
 
 /* dots */
-.bones .slides::scroll-marker-group {
+:is(.bones, .me-art) .slides::scroll-marker-group {
   order: 2;
   flex: 0 0 auto;
   display: flex;
@@ -3879,7 +3879,7 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
   width: 190px;
   height: 34px;
 }
-.bones .slides .art::scroll-marker {
+:is(.bones, .me-art) .slides .art::scroll-marker {
   content: "";
   flex: 0 0 auto;
   width: 9px;
@@ -3888,10 +3888,10 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr > td.p-0 img {
   transform: rotate(45deg);
   cursor: pointer;
 }
-.bones .slides .art::scroll-marker:target-current { background: var(--bone); }
+:is(.bones, .me-art) .slides .art::scroll-marker:target-current { background: var(--bone); }
 
 @media (max-width: 767px) {
-  .bones .slides { --slide: 78%; --slide-h: 260px; gap: 12px; }
+  :is(.bones, .me-art) .slides { --slide: 78%; --slide-h: 260px; gap: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

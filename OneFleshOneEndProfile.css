@@ -746,15 +746,25 @@ body:has(#fra_chatContainer) { background: #c3bcaf !important; }
   font-size: 15px;
   color: var(--bone-l);
 }
-.me-art h3:has(+ .btn-spoiler) { margin-bottom: 14px; }
-.me-art .spoiler { padding-top: 16px; }
-.me-art p:has(img) { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin: 10px 0 6px !important; }
-.me-art .art-2 img { flex: 0 1 calc(50% - 6px); }
-.me-art .art-3 img { flex: 0 1 calc(33.333% - 8px); }
-.me-art .art-2 img,
-.me-art .art-3 img { min-width: 0; height: auto; border: 1px solid #000; box-shadow: 0 6px 16px rgba(30, 26, 20, .4); }
+/* slideshow (shared with the den) in the profile's colours */
+#fraProfileHTML .me-art h3 { flex: 0 0 100%; margin-bottom: 4px; }
+.me-art .slides { --slide-h: 380px; }
+.me-art .slides .art img { border: 1px solid #000; box-shadow: 0 6px 18px rgba(30, 26, 20, .45); }
+.me-art .slides .art a:has(img) { display: block; transition: transform .35s ease; }
+#fraProfileHTML .me-art .slides .art p {
+  margin: 11px 0 0;
+  font-family: var(--f-display);
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.me-art .slides .art.dolls a { display: flex; justify-content: center; align-items: center; gap: 14px; }
+.me-art .slides .art.dolls img { border: 0; box-shadow: none; min-width: 0; }
+.me-art .slides::scroll-button(*) { background: #23211e; border-color: #000; color: #e9e3d6; }
+.me-art .slides::scroll-button(*):hover { box-shadow: 0 0 0 3px rgba(35, 33, 30, .25); }
 
 @media (max-width: 575px) {
+  .me-art .slides { --slide-h: 290px; }
   .me-name span { display: block; }
   .me-name span + span::before { content: none; }
   .shop-price span { flex: 0 0 100%; }
