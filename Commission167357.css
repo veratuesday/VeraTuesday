@@ -544,6 +544,9 @@ span#lblFeaturedWolfTitle.b {
 	#main .featured-wolf { padding-bottom: 14px; }
 }
 
+/* featured name close to its arch */
+#main .featured-wolf > a:has(> img) { margin-bottom: 4px; }
+
 /* bigger arches on computers */
 @media (min-width: 1200px) {
 	#main table.border-none div:has(> .card.mb-3),
@@ -561,12 +564,12 @@ span#lblFeaturedWolfTitle.b {
 	}
 	#main .table div.card.mb-3 > a,
 	#main .featured-wolf > a:has(> img) { width: 158px; }
-	#main .table div.card.mb-3 > a { margin: 82px auto 34px; }
-	#main .featured-wolf > a:has(> img) { margin: 80px auto 50px; }
-	#main .featured-wolf { margin-top: -42px; }
+	#main .table div.card.mb-3 > a { margin: 82px auto 20px; }
+	#main .featured-wolf > a:has(> img) { margin: 80px auto 0; }
+	#main .featured-wolf { margin-top: -31px; }
 
 	/* names centred over the arches */
-	#main table.border-none th.pt-1.pb-1 { padding: 20px 22px 0 !important; }
+	#main table.border-none th.pt-1.pb-1 { padding: 20px 7px 0 !important; }
 	#main table.border-none th.pt-1.pb-1 a,
 	#main table.border-none span#lblPackLeaderTitle {
 		width: 35%;
