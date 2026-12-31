@@ -24,7 +24,7 @@
 	--parchment: #d6d5e0;
 	--glow: #bdb2e6;
 
-	--panel: rgba(0, 0, 0, .88);
+	--panel: rgba(0, 0, 0, .84);
 	--line: rgba(191, 192, 209, .09);
 	--edge: #24222e;
 	--silver: #adacbd;
@@ -36,9 +36,9 @@
 
 	--window: url("https://veratuesday.github.io/VeraTuesday/c167357-glass-2.jpg");
 	--frost: url("https://veratuesday.github.io/VeraTuesday/c167357-frost.webp");
-	--glass: var(--frost) center / 200px, rgba(84, 68, 142, .24);
-	--glass-dim: var(--frost) center / 200px, rgba(60, 50, 100, .13);
-	--glass-hover: var(--frost) center / 200px, rgba(110, 92, 178, .34);
+	--glass: var(--frost) center / 200px, rgba(120, 104, 180, .07);
+	--glass-dim: var(--frost) center / 200px, rgba(100, 88, 150, .05);
+	--glass-hover: var(--frost) center / 200px, rgba(130, 112, 195, .16);
 	--arch: url("https://veratuesday.github.io/VeraTuesday/c167357-arch-3.webp");
 	--scroll: url("https://veratuesday.github.io/VeraTuesday/c167357-scroll-2.webp");
 
@@ -88,6 +88,19 @@ body {
 		calc(75vw + 285px - var(--h) * 0.274) 50% !important;
 	background-repeat: no-repeat !important;
 	background-attachment: fixed !important;
+}
+
+/* a dim window behind the caves */
+@media (min-width: 992px) {
+	body {
+		background-image: var(--window), var(--window), linear-gradient(rgba(0, 0, 0, .3), rgba(0, 0, 0, .3)), var(--window) !important;
+		background-size: auto var(--h), auto var(--h), cover, 860px auto !important;
+		background-position:
+			calc(25vw - 285px - var(--h) * 0.274) 50%,
+			calc(75vw + 285px - var(--h) * 0.274) 50%,
+			center,
+			calc(50% + 142px) 42% !important;
+	}
 }
 
 /* one window on phones */
@@ -704,14 +717,14 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 table.table.table-striped th.top {
 	position: relative;
 	background: var(--glass) !important;
-	backdrop-filter: blur(10px);
+	backdrop-filter: blur(1.5px) brightness(1.5);
 	transition: background .3s;
 	border: none !important;
 	border-bottom: solid 1px var(--edge) !important;
 	border-radius: 10px 10px 0 0 !important;
 	padding: 10px 16px !important;
 	text-align: center;
-	box-shadow: inset 0 0 0 1px rgba(190, 180, 225, .13), inset 0 1px 0 rgba(215, 208, 240, .16) !important;
+	box-shadow: inset 0 0 0 1px rgba(200, 192, 230, .16), inset 0 1px 0 rgba(225, 220, 245, .3), inset 0 14px 18px -14px rgba(225, 220, 245, .16) !important;
 }
 
 table.table.table-striped th.top:hover { background: var(--glass-hover) !important; }
@@ -823,8 +836,14 @@ hr {
 
 #main > hr,
 hr.flowers {
+	clear: none !important;
+	float: none !important;
+	display: block !important;
+	width: 100% !important;
+	max-width: none !important;
 	height: 54px !important;
 	margin: 16px 0 !important;
+	overflow: visible !important;
 	background: var(--scroll) center / contain no-repeat !important;
 }
 
