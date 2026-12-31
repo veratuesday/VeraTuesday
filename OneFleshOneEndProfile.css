@@ -568,8 +568,8 @@ body:has(#fra_chatContainer) { background: #c3bcaf !important; }
 .shop {
   position: relative;
   padding: 40px clamp(16px, 4vw, 44px) 26px;
-  background: #776f64;
-  border: 1px solid #554e45;
+  background: #73706a;
+  border: 1px solid #514e49;
   box-shadow: 0 14px 34px rgba(20, 17, 12, .5);
   color: var(--bone-l);
 }
@@ -586,7 +586,7 @@ body:has(#fra_chatContainer) { background: #c3bcaf !important; }
   display: inline-block;
   padding: 4px 16px 3px;
   border: 1px solid rgba(233, 227, 214, .5);
-  background: #453f37;
+  background: #413e3a;
   font-family: var(--f-display);
   font-size: 11.5px;
   letter-spacing: .26em;
@@ -698,7 +698,7 @@ body:has(#fra_chatContainer) { background: #c3bcaf !important; }
   padding: 7px 18px 6px;
   background: var(--bone-l);
   border: 1px solid #fff8ea;
-  box-shadow: 0 0 0 3px #776f64, 0 0 0 4px rgba(233, 227, 214, .5), 0 5px 14px rgba(0, 0, 0, .45);
+  box-shadow: 0 0 0 3px #73706a, 0 0 0 4px rgba(233, 227, 214, .5), 0 5px 14px rgba(0, 0, 0, .45);
   font-family: var(--f-display);
   font-weight: 600;
   font-size: 12.5px;
@@ -723,7 +723,7 @@ body:has(#fra_chatContainer) { background: #c3bcaf !important; }
 }
 #fraProfileHTML .shop a:not(.shop-work a):hover {
   background: #fff;
-  box-shadow: 0 0 0 3px #776f64, 0 0 0 4px #fff8ea, 0 0 22px rgba(255, 248, 234, .55);
+  box-shadow: 0 0 0 3px #73706a, 0 0 0 4px #fff8ea, 0 0 22px rgba(255, 248, 234, .55);
 }
 .shop small { display: block; margin-top: 18px; font-size: 14.5px; font-style: italic; color: var(--bone-m) !important; }
 
