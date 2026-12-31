@@ -654,7 +654,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	height: 84px;
 	object-fit: cover;
 	border-radius: 8px !important;
-	filter: grayscale(1) contrast(1.55) brightness(.62);
+	filter: grayscale(1) brightness(.82) contrast(1.65) brightness(.5);
 	transition: filter .4s;
 }
 
@@ -664,7 +664,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	position: absolute;
 	inset: 0;
 	z-index: 1;
-	background: #756b9c;
+	background: #8f8d96;
 	mix-blend-mode: multiply;
 	pointer-events: none;
 }
@@ -681,7 +681,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	pointer-events: none;
 }
 
-#denCards .card:hover img.card-img-top { filter: grayscale(1) contrast(1.5) brightness(.95); }
+#denCards .card:hover img.card-img-top { filter: grayscale(1) brightness(.8) contrast(1.6) brightness(.8); }
 #denCards .card:hover::after { border-color: var(--tan); }
 
 #denCards .card-header {
