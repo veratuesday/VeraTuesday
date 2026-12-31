@@ -34,8 +34,7 @@
 	--f-caps: 'Pirata One', Georgia, serif;
 	--f-text: 'Spectral', Georgia, serif;
 
-	--window: url("https://veratuesday.github.io/VeraTuesday/c167357-window.webp");
-	--stone: url("https://veratuesday.github.io/VeraTuesday/c167357-stone.jpg");
+	--window: url("https://veratuesday.github.io/VeraTuesday/c167357-glass.jpg");
 	--arch: url("https://veratuesday.github.io/VeraTuesday/c167357-arch.webp");
 	--lavender: url("https://veratuesday.github.io/VeraTuesday/c167357-lavender.webp");
 
@@ -76,27 +75,23 @@ a:hover {
 
 /* BACKGROUND */
 body {
-	background-color: var(--night) !important;
-	background-image:
-		var(--window),
-		var(--window),
-		radial-gradient(ellipse at 50% 40%, transparent 30%, rgba(4, 3, 8, .75)),
-		var(--stone) !important;
-	background-size: auto min(96vh, 1000px), auto min(96vh, 1000px), cover, 480px !important;
+	--h: min(78vh, 842px);
+	background-color: #000 !important;
+	background-image: var(--window), var(--window) !important;
+	background-size: auto var(--h), auto var(--h) !important;
 	background-position:
-		calc(25vw - 285px - min(20.8vh, 217px)) 50%,
-		calc(75vw + 285px - min(20.8vh, 217px)) 50%,
-		center,
-		center top !important;
-	background-repeat: no-repeat, no-repeat, no-repeat, repeat !important;
+		calc(25vw - 285px - var(--h) * 0.274) 50%,
+		calc(75vw + 285px - var(--h) * 0.274) 50% !important;
+	background-repeat: no-repeat !important;
 	background-attachment: fixed !important;
 }
 
 /* one window on phones */
 @media (max-width: 991px) {
 	body {
-		background-size: auto 98vh, 0 0, cover, 380px !important;
-		background-position: center, center, center, center top !important;
+		background-image: var(--window) !important;
+		background-size: auto 100vh !important;
+		background-position: center !important;
 	}
 }
 
@@ -108,8 +103,9 @@ body::before {
 	z-index: -1;
 	pointer-events: none;
 	background:
-		radial-gradient(ellipse 13% 42% at calc(25vw - 285px) 58%, rgba(150, 128, 230, .2), transparent 75%),
-		radial-gradient(ellipse 13% 42% at calc(75vw + 285px) 58%, rgba(150, 128, 230, .2), transparent 75%);
+		radial-gradient(ellipse 13% 42% at calc(25vw - 285px) 58%, rgba(158, 104, 190, .42), transparent 75%),
+		radial-gradient(ellipse 13% 42% at calc(75vw + 285px) 58%, rgba(158, 104, 190, .42), transparent 75%);
+	mix-blend-mode: color-dodge;
 	animation: glass 7s ease-in-out infinite;
 }
 
