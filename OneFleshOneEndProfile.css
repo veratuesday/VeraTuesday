@@ -624,7 +624,7 @@ body:has(#fra_chatContainer) { background: #c3bcaf !important; }
 .shop > p { font-size: 20px; font-style: italic; color: var(--bone-l); }
 
 /* recently completed */
-#fraProfileHTML .shop h3 {
+#fraProfileHTML .me .shop h3 {
   display: flex;
   align-items: center;
   gap: 14px;
