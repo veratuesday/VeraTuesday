@@ -541,7 +541,7 @@ body:has(#fra_chatContainer) { background: #c3bcaf !important; }
   border: 0;
   box-shadow: none !important;
 }
-.me { --bone-l: #e9e3d6; --bone-m: #b5ad9d; text-align: center; }
+.me { --bone-l: #e9e3d6; --bone-m: #cbc3b3; text-align: center; }
 .me br { display: none; }
 #fraProfileHTML .me p { margin: 0 0 .6em; }
 #fraProfileHTML .me ul { list-style: none; margin: 0; padding: 0; }
@@ -564,14 +564,12 @@ body:has(#fra_chatContainer) { background: #c3bcaf !important; }
 .me-name span { font-size: 17px; }
 .me-name span + span::before { content: "\2020"; margin: 0 12px; font-size: 13px; }
 
-/* commissions: dark, so it stands out from the ash */
+/* commissions: charcoal, so it stands out from the ash */
 .shop {
   position: relative;
   padding: 40px clamp(16px, 4vw, 44px) 26px;
-  background:
-    radial-gradient(ellipse at 50% 30%, rgba(8, 7, 7, .55), rgba(8, 7, 7, .93) 78%),
-    url("https://veratuesday.github.io/VeraTuesday/swords.jpg") center 60% / cover;
-  border: 1px solid #000;
+  background: #45413a;
+  border: 1px solid #24211d;
   box-shadow: 0 14px 34px rgba(20, 17, 12, .5);
   color: var(--bone-l);
 }
@@ -588,7 +586,7 @@ body:has(#fra_chatContainer) { background: #c3bcaf !important; }
   display: inline-block;
   padding: 4px 16px 3px;
   border: 1px solid rgba(233, 227, 214, .5);
-  background: rgba(8, 7, 7, .7);
+  background: #2b2824;
   font-family: var(--f-display);
   font-size: 11.5px;
   letter-spacing: .26em;
@@ -619,7 +617,7 @@ body:has(#fra_chatContainer) { background: #c3bcaf !important; }
   line-height: 1.15;
   text-transform: uppercase;
   color: #fff8ea;
-  text-shadow: 0 2px 14px #000;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .45);
 }
 .shop > p { font-size: 20px; font-style: italic; color: var(--bone-l); }
 
@@ -651,7 +649,7 @@ body:has(#fra_chatContainer) { background: #c3bcaf !important; }
   display: block;
   overflow: hidden;
   border: 1px solid rgba(233, 227, 214, .45);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, .7);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .45);
   transition: border-color .3s, box-shadow .3s;
 }
 .shop-work img {
@@ -693,14 +691,14 @@ body:has(#fra_chatContainer) { background: #c3bcaf !important; }
 .shop-price span + span { border-left: 1px solid rgba(233, 227, 214, .3); }
 .shop-price b { font-family: var(--f-heading); font-weight: 500; font-size: 22px; letter-spacing: .02em; color: #fff8ea; }
 
-#fraProfileHTML .shop-btn {
+#fraProfileHTML .shop a:not(.shop-work a) {
   display: inline-block;
   position: relative;
   overflow: hidden;
   padding: 7px 18px 6px;
   background: var(--bone-l);
   border: 1px solid #fff8ea;
-  box-shadow: 0 0 0 3px rgba(8, 7, 7, .8), 0 0 0 4px rgba(233, 227, 214, .5), 0 4px 14px rgba(0, 0, 0, .7);
+  box-shadow: 0 0 0 3px #45413a, 0 0 0 4px rgba(233, 227, 214, .5), 0 5px 14px rgba(0, 0, 0, .45);
   font-family: var(--f-display);
   font-weight: 600;
   font-size: 12.5px;
@@ -710,7 +708,7 @@ body:has(#fra_chatContainer) { background: #c3bcaf !important; }
   text-decoration: none !important;
   transition: background .3s, box-shadow .3s;
 }
-.shop-btn::after {
+.shop a:not(.shop-work a)::after {
   content: "";
   position: absolute;
   top: 0; bottom: 0; left: -40%;
@@ -723,9 +721,9 @@ body:has(#fra_chatContainer) { background: #c3bcaf !important; }
   0%, 60% { left: -40%; }
   85%, 100% { left: 120%; }
 }
-#fraProfileHTML .shop-btn:hover {
+#fraProfileHTML .shop a:not(.shop-work a):hover {
   background: #fff;
-  box-shadow: 0 0 0 3px rgba(8, 7, 7, .8), 0 0 0 4px #fff8ea, 0 0 22px rgba(255, 248, 234, .55);
+  box-shadow: 0 0 0 3px #45413a, 0 0 0 4px #fff8ea, 0 0 22px rgba(255, 248, 234, .55);
 }
 .shop small { display: block; margin-top: 18px; font-size: 14.5px; font-style: italic; color: var(--bone-m) !important; }
 
@@ -791,5 +789,5 @@ body:has(#fra_chatContainer) { background: #c3bcaf !important; }
   .shop-price span + span { border: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .shop-open::before, .shop-btn::after { animation: none; }
+  .shop-open::before, .shop a:not(.shop-work a)::after { animation: none; }
 }
