@@ -741,8 +741,8 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: center;
-	gap: 26px 44px;
-	max-width: 720px;
+	gap: 22px 36px;
+	max-width: 580px;
 	margin: 22px auto 30px;
 }
 
@@ -753,7 +753,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 
 .tarot {
 	position: relative;
-	width: 310px;
+	width: 250px;
 	perspective: 1300px;
 	text-align: center;
 	transition: width .5s;
@@ -789,7 +789,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	transform: rotateY(180deg);
 	overflow-y: auto;
 	border: solid transparent;
-	border-width: 34px 34px 66px;
+	border-width: 27px 28px 55px;
 	background: radial-gradient(ellipse at 50% 30%, #14120e, #050505 75%) border-box;
 	scrollbar-width: thin;
 	scrollbar-color: #4a4a50 transparent;
@@ -800,10 +800,10 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 .tarot-card::after {
 	content: "";
 	position: absolute;
-	inset: 12px;
+	inset: 9px;
 	transform: rotateY(180deg) translateZ(1px);
 	border: 1px solid transparent;
-	border-image: var(--box) 220 / 58px stretch;
+	border-image: var(--box) 220 / 47px stretch;
 	-webkit-backface-visibility: hidden;
 	backface-visibility: hidden;
 	pointer-events: none;
@@ -814,23 +814,23 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	display: block;
 	width: 78%;
 	aspect-ratio: 900 / 104;
-	margin: 4px auto 10px;
+	margin: 3px auto 7px;
 	background: var(--moon-star) center / 100% 100% no-repeat;
 }
 
 .tarot-back h2 {
-	margin: 0 0 12px !important;
+	margin: 0 0 8px !important;
 	font-family: var(--f-head) !important;
-	font-size: 22px !important;
+	font-size: 19px !important;
 	font-weight: 400 !important;
 	line-height: 1.2;
 	color: var(--glow) !important;
 }
 
 .tarot-back p {
-	margin: 0 0 11px;
-	font-size: 16.5px;
-	line-height: 1.45;
+	margin: 0 0 9px;
+	font-size: 15.5px;
+	line-height: 1.38;
 	color: var(--parchment);
 }
 
@@ -845,8 +845,8 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	overflow: hidden;
 }
 
-.tarot-gallery::before { margin: 4px 11% 8px; }
-.tarot-gallery h2 { flex: 0 0 100%; margin-bottom: 10px !important; }
+.tarot-gallery::before { margin: 3px 11% 6px; }
+.tarot-gallery h2 { flex: 0 0 100%; margin-bottom: 7px !important; }
 
 .slides {
 	display: flex;
@@ -878,8 +878,8 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 .pic img {
 	display: block;
 	max-width: 100%;
-	height: 182px;
-	margin: 0 auto 8px;
+	height: 142px;
+	margin: 0 auto 5px;
 	object-fit: contain;
 	border-radius: 4px;
 }
@@ -887,14 +887,14 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 .pic p {
 	margin: 0;
 	font-family: var(--f-caps);
-	font-size: 15px;
-	line-height: 1.3;
+	font-size: 14px;
+	line-height: 1.25;
 }
 
 .pic span {
 	display: block;
 	font-family: var(--f-text);
-	font-size: 14.5px;
+	font-size: 13.5px;
 	font-style: italic;
 	color: var(--silver);
 }
@@ -905,9 +905,9 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 
 .slides::scroll-button(*) {
 	flex: 0 0 auto;
-	width: 28px;
-	height: 28px;
-	margin-top: 8px;
+	width: 25px;
+	height: 25px;
+	margin-top: 5px;
 	padding: 0 0 3px;
 	border: 1px solid var(--edge);
 	border-radius: 50%;
@@ -931,9 +931,9 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	gap: 6px 8px;
 	flex: 0 0 auto;
 	align-content: center;
-	width: 104px;
-	height: 28px;
-	margin-top: 8px;
+	width: 88px;
+	height: 25px;
+	margin-top: 5px;
 }
 
 .pic::scroll-marker {
@@ -950,10 +950,10 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 
 /* name under the card */
 .tarot-name {
-	margin-top: 12px;
+	margin-top: 10px;
 	font-family: var(--f-caps);
-	font-size: 19px;
-	line-height: 1.25;
+	font-size: 17px;
+	line-height: 22px;
 	color: var(--parchment);
 	transition: color .3s;
 }
@@ -981,7 +981,7 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 /* flipped */
 .tarot > input:checked ~ .tarot-card { transform: rotateY(180deg); }
 
-.tarot > input:checked { inset: auto 0 67px; width: 112px; height: 30px; margin: 0 auto; }
+.tarot > input:checked { inset: auto 0 56px; width: 100px; height: 27px; margin: 0 auto; }
 .tarot > input:checked::after { content: "Turn over"; }
 
 .tarot > input::after {
@@ -990,8 +990,8 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 	border-radius: 4px;
 	background: #0a0a0a;
 	font-family: var(--f-caps);
-	font-size: 13.5px;
-	line-height: 27px;
+	font-size: 12.5px;
+	line-height: 25px;
 	text-align: center;
 	color: var(--silver);
 	animation: tarot-fade .4s .55s both;
@@ -1004,16 +1004,15 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 /* flips on hover with a mouse */
 @media (hover: hover) and (pointer: fine) {
 	.tarot:hover .tarot-card { transform: rotateY(180deg); }
-	.tarot:hover > input { inset: auto 0 67px; width: 112px; height: 30px; margin: 0 auto; }
+	.tarot:hover > input { inset: auto 0 56px; width: 100px; height: 27px; margin: 0 auto; }
 	.tarot:hover > input:not(:checked)::after { content: "Keep open"; }
 }
 
 @media (max-width: 767px) {
 	.arcana { gap: 16px; }
-	.tarot { width: calc(50% - 8px); max-width: 230px; }
-	.tarot:has(> input:checked) { width: 310px; max-width: 100%; }
-	.tarot-name { font-size: 16px; }
-	.tarot > input:checked { bottom: 62px; }
+	.tarot { width: calc(50% - 22px); max-width: 190px; }
+	.tarot:has(> input:checked) { width: 270px; max-width: 100%; }
+	.tarot-name { font-size: 15.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
