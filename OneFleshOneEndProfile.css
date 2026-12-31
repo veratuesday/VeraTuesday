@@ -747,6 +747,12 @@ body:has(#fra_chatContainer) { background: #c3bcaf !important; }
   color: var(--bone-l);
 }
 .me-art h3:has(+ .btn-spoiler) { margin-bottom: 14px; }
+.me-art .spoiler { padding-top: 16px; }
+.me-art p:has(img) { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin: 10px 0 6px !important; }
+.me-art .art-2 img { flex: 0 1 calc(50% - 6px); }
+.me-art .art-3 img { flex: 0 1 calc(33.333% - 8px); }
+.me-art .art-2 img,
+.me-art .art-3 img { min-width: 0; height: auto; border: 1px solid #000; box-shadow: 0 6px 16px rgba(30, 26, 20, .4); }
 
 @media (max-width: 575px) {
   .me-name span { display: block; }
