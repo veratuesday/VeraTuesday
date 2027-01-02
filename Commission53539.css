@@ -49,8 +49,8 @@
 /* CURSOR */
 /* bare branch everywhere, snowflake on links */
 html, body, body * {
-	cursor: url("https://veratuesday.github.io/VeraTuesday/c53539-twig-32.png") 2 2, auto !important;
-	cursor: image-set(url("https://veratuesday.github.io/VeraTuesday/c53539-twig-32.png") 1x, url("https://veratuesday.github.io/VeraTuesday/c53539-twig-64.png") 2x) 2 2, auto !important;
+	cursor: url("https://veratuesday.github.io/VeraTuesday/c53539-twig-32-2.png") 2 2, auto !important;
+	cursor: image-set(url("https://veratuesday.github.io/VeraTuesday/c53539-twig-32-2.png") 1x, url("https://veratuesday.github.io/VeraTuesday/c53539-twig-64-2.png") 2x) 2 2, auto !important;
 }
 body a[href], body a[href] *,
 body button, body button *,
