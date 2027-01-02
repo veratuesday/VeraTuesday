@@ -3137,6 +3137,9 @@ table.table[data-cave-key] > tbody:has(> tr > td.subheader) {
     position: relative;
     z-index: 1;
   }
+  /* cells follow the columns, not their own width */
+  & > tr > td { width: auto !important; min-width: 0 !important; }
+  & > tr > td .progress { width: 100% !important; min-width: 0 !important; }
   & > tr > td[colspan="2"] { grid-column: span 2; }
   & > tr > td[colspan="6"],
   & > tr > td.bottom { grid-column: 1 / -1; order: 3; }
@@ -3299,6 +3302,7 @@ table[data-cave-key] > tbody:has(> tr > td.subheader) > tr:has(
   order: -2;
   background: rgba(236, 231, 220, .055) !important;
   &:first-child { box-shadow: inset 2px 0 0 var(--bone-dim); }
+  &.p-0 { background-color: rgba(236, 231, 220, .055) !important; }
   &.p-0 img {
     width: var(--feat-hs, 54px) !important; height: var(--feat-hs, 54px) !important;
     border: 2px solid var(--bone-dim) !important;   /* one clean ring */
@@ -3313,10 +3317,10 @@ table[data-cave-key] > tbody[style*="none"]:has(> tr > td.subheader)::before { c
 /* phones */
 @media (max-width: 767px) {
   table.table[data-cave-key] > tbody:has(> tr > td.subheader) {
-    grid-template-columns: 48px minmax(104px, 1fr) auto auto auto 58px;
-    &:not(:has(> tr > td.p-0)) { grid-template-columns: 0 minmax(104px, 1fr) auto auto auto 58px; }
+    grid-template-columns: 62px minmax(104px, 1fr) auto auto auto 62px;
+    &:not(:has(> tr > td.p-0)) { grid-template-columns: 0 minmax(104px, 1fr) auto auto auto 62px; }
     & > tr > td { padding: 7px 6px !important; }
-    & > tr > td.p-0 { padding: 5px 2px 5px 8px !important; }
+    & > tr > td.p-0 { padding: 5px 4px 5px 8px !important; }
     & > tr > td.p-0 img { width: 38px; height: 38px; }
     & > tr:has([data-original-title^="Survival Chance"]) > td.p-0 img { width: 30px; height: 30px; }
     & > tr > td.subheader { font-size: 9.5px; letter-spacing: .12em; }
