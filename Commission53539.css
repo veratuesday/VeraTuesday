@@ -632,6 +632,76 @@ button.btn.btn-link.btn-sm.text-danger { color: var(--sage) !important; }
 #fraProfileHTML a:hover { color: var(--glow) !important; }
 
 
+/* WOLF COLOUR BUTTON */
+/* <div class="wolf-color"><input type="checkbox"></div> */
+body {
+	--wolves: none;
+	--wolves-label: "Black & White Wolves";
+}
+body:has(.wolf-color input:checked) {
+	--wolves: grayscale(1) contrast(1.05);
+	--wolves-label: "Wolves in Color";
+}
+
+#sidebar img[src*="wolf.wolvden.com"],
+#main img[src*="wolf.wolvden.com"]:not(#denCards img),
+#sidebar img[alt="Wolf Headshot"],
+#main .bg-light img.rounded-bottom,
+#main .featured-wolf > a > img,
+#main .table div.card.mb-3 > a img {
+	filter: var(--wolves) !important;
+	transition: filter .45s, box-shadow .4s !important;
+}
+
+/* colour on hover */
+#sidebar img[src*="wolf.wolvden.com"]:hover,
+#main img[src*="wolf.wolvden.com"]:not(#denCards img):hover,
+#sidebar img[alt="Wolf Headshot"]:hover,
+#main .bg-light:hover img.rounded-bottom,
+#main .featured-wolf > a:hover > img,
+#main .table div.card.mb-3 > a:hover img { filter: none !important; }
+
+.wolf-color { text-align: center; margin: 12px 0; }
+.wolf-color br { display: none; }
+.wolf-color input[type="checkbox"] {
+	-webkit-appearance: none;
+	appearance: none;
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	position: static !important;
+	width: auto !important;
+	height: auto !important;
+	min-width: 210px;
+	margin: 0 !important;
+	padding: 8px 20px;
+	background: rgba(8, 12, 18, .85);
+	border: solid 1px var(--edge);
+	border-radius: 20px;
+	opacity: 1 !important;
+	transition: border-color .3s, box-shadow .3s;
+}
+.wolf-color input[type="checkbox"]::before {
+	content: var(--wolves-label);
+	font-family: var(--f-caps);
+	font-size: 16px;
+	line-height: 1.2;
+	word-spacing: .2em;
+	color: var(--silver);
+}
+.wolf-color input[type="checkbox"]::after {
+	content: "";
+	width: 13px;
+	height: 13px;
+	margin-left: 11px;
+	border: solid 1px var(--silver);
+	border-radius: 50%;
+	background: linear-gradient(90deg, #e0e6ec 50%, #0a0e14 50%);
+}
+.wolf-color input[type="checkbox"]:hover { border-color: var(--tan); box-shadow: 0 0 12px rgba(190, 215, 240, .3); }
+.wolf-color input[type="checkbox"]:hover::before { color: var(--glow); }
+
+
 /* DEN CARDS */
 #denCards .card {
 	position: relative;
