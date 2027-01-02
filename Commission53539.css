@@ -22,6 +22,7 @@
 	--rust: #3d4f62;
 	--rust-hi: #a3202e;
 	--berry: #a3202e;
+	--berry-hi: #d23c4b;
 	--tan: #a9c0d6;
 	--parchment: #e0e6ec;
 	--glow: #ffffff;
@@ -206,7 +207,10 @@ button.btn.dropdown-toggle.border-0.text-light.b.m-0.p-0 {
 #header .navbar-status a:hover { color: var(--glow) !important; }
 
 li.breadcrumb-item a { color: var(--sage-pale); }
-.breadcrumb-item.active { color: var(--silver); }
+/* current page in red */
+#header li.breadcrumb-item:last-child,
+#header li.breadcrumb-item:last-child a { color: var(--berry-hi) !important; }
+#header li.breadcrumb-item a:hover { color: var(--glow) !important; }
 .breadcrumb-item + .breadcrumb-item::before { color: var(--fern) !important; }
 
 #header .dropdown-menu {
@@ -648,6 +652,7 @@ body:has(.wolf-color input:checked) {
 #sidebar img[src*="wolf.wolvden.com"],
 #main img[src*="wolf.wolvden.com"]:not(#denCards img),
 #sidebar img[alt="Wolf Headshot"],
+table[data-cave-key] > tbody > tr > td.p-0 img,
 #main .bg-light img.rounded-bottom,
 #main .featured-wolf > a > img,
 #main .table div.card.mb-3 > a img {
@@ -659,6 +664,7 @@ body:has(.wolf-color input:checked) {
 #sidebar img[src*="wolf.wolvden.com"]:hover,
 #main img[src*="wolf.wolvden.com"]:not(#denCards img):hover,
 #sidebar img[alt="Wolf Headshot"]:hover,
+table[data-cave-key] > tbody > tr:hover > td.p-0 img,
 #main .bg-light:hover img.rounded-bottom,
 #main .featured-wolf > a:hover > img,
 #main .table div.card.mb-3 > a:hover img { filter: none !important; }
@@ -837,6 +843,36 @@ td.bottom,
 }
 
 /* wolf cards */
+/* round headshots in standard listing */
+table[data-cave-key] > tbody > tr > td.p-0:has(img) {
+	width: 86px;
+	padding: 6px 4px 6px 10px !important;
+	vertical-align: middle !important;
+}
+table[data-cave-key] > tbody > tr > td.p-0 > a {
+	display: block;
+	line-height: 0;
+	background: none !important;
+}
+table[data-cave-key] > tbody > tr > td.p-0 img {
+	display: block;
+	width: 70px !important;
+	height: 70px !important;
+	max-width: none !important;
+	object-fit: cover;
+	border: solid 2px var(--rust) !important;
+	border-radius: 50% !important;
+	box-shadow: 0 0 10px rgba(150, 185, 220, .14);
+}
+table[data-cave-key] > tbody > tr:hover > td.p-0 img {
+	border-color: var(--tan) !important;
+	box-shadow: 0 0 14px rgba(190, 215, 240, .35);
+}
+@media (max-width: 767px) {
+	table[data-cave-key] > tbody > tr > td.p-0:has(img) { width: 64px; padding: 5px 2px 5px 6px !important; }
+	table[data-cave-key] > tbody > tr > td.p-0 img { width: 54px !important; height: 54px !important; }
+}
+
 #main .bg-light {
 	background: var(--bark-0) !important;
 	border: solid 1px #1c2023 !important;
