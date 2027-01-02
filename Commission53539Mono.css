@@ -1,0 +1,20 @@
+/* css by #181677 */
+/* black and white wolves for #53539 */
+
+#sidebar img[src*="wolf.wolvden.com"],
+#main img[src*="wolf.wolvden.com"],
+#sidebar img[alt="Wolf Headshot"],
+#main .bg-light img.rounded-bottom,
+#main .featured-wolf > a > img,
+#main .table div.card.mb-3 > a img {
+	filter: grayscale(1) contrast(1.05) !important;
+	transition: filter .45s !important;
+}
+
+/* colour comes back on hover */
+#sidebar img[src*="wolf.wolvden.com"]:hover,
+#main img[src*="wolf.wolvden.com"]:hover,
+#sidebar img[alt="Wolf Headshot"]:hover,
+#main .bg-light:hover img.rounded-bottom,
+#main .featured-wolf > a:hover > img,
+#main .table div.card.mb-3 > a:hover img { filter: none !important; }
