@@ -4,6 +4,8 @@
 /* commission for #53539 */
 
 
+/* branch art from vecteezy.com */
+
 /* PALETTE & FONTS */
 :root {
 	--night: #05080c;
@@ -37,8 +39,8 @@
 	--forest: url("https://veratuesday.github.io/VeraTuesday/c53539-forest.jpg");
 	--snow-far: url("https://veratuesday.github.io/VeraTuesday/c53539-snow-far.webp");
 	--snow-near: url("https://veratuesday.github.io/VeraTuesday/c53539-snow-near.webp");
-	--frame: url("https://veratuesday.github.io/VeraTuesday/c53539-frame.webp");
-	--branch: url("https://veratuesday.github.io/VeraTuesday/c53539-branch.webp");
+	--frame: url("https://veratuesday.github.io/VeraTuesday/c53539-frame-2.webp");
+	--branch: url("https://veratuesday.github.io/VeraTuesday/c53539-branch-2.webp");
 
 	--glass: rgba(130, 158, 186, .12);
 	--glass-dim: rgba(130, 158, 186, .07);
@@ -49,8 +51,8 @@
 /* CURSOR */
 /* bare branch everywhere, snowflake on links */
 html, body, body * {
-	cursor: url("https://veratuesday.github.io/VeraTuesday/c53539-twig-32-3.png") 2 2, auto !important;
-	cursor: image-set(url("https://veratuesday.github.io/VeraTuesday/c53539-twig-32-3.png") 1x, url("https://veratuesday.github.io/VeraTuesday/c53539-twig-64-3.png") 2x) 2 2, auto !important;
+	cursor: url("https://veratuesday.github.io/VeraTuesday/c53539-twig-40.png") 6 3, auto !important;
+	cursor: image-set(url("https://veratuesday.github.io/VeraTuesday/c53539-twig-40.png") 1x, url("https://veratuesday.github.io/VeraTuesday/c53539-twig-80.png") 2x) 6 3, auto !important;
 }
 body a[href], body a[href] *,
 body button, body button *,
@@ -325,7 +327,7 @@ h1 {
 	display: block;
 	width: 330px;
 	max-width: 76%;
-	aspect-ratio: 886 / 150;
+	aspect-ratio: 956 / 206;
 	margin: 2px auto 6px;
 	background: var(--branch) center / contain no-repeat;
 }
